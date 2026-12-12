@@ -4,11 +4,14 @@
 .lake/*
 .cache/*
 ## Blueprint
+/.venv-blueprint/
 /blueprint/print/print.log
 /blueprint/web/
 /blueprint/src/web.paux
 /blueprint/src/web.bbl
 /blueprint/print/
+/blueprint/validation.json
+/blueprint/node-inventory.json
 ## TeX
 *.aux
 *.lof

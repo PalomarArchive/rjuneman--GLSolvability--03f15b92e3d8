@@ -817,7 +817,8 @@ at `0` from the right.
   `α = lim w/r` (the regular solution has `w/r = a α (r²) → α`).
 - **Uses:** M2
 - **Notes for users.** The germ of `a α` at `0` does not depend on `A` or `δ` (by the uniqueness
-  statement); V3 defines `w_α` as the maximal continuation of that germ. `(a α)'(0) = −α/8` is
+  statement); V3 continues that germ to `W α`, a solution on `(0, ∞)` of the equation with the
+  nonlinearity truncated outside `|w| ≤ 2`. `(a α)'(0) = −α/8` is
   the coefficient `β = −α/8` of `w = αr + βr³ + …` used in T2 and H1 (via V8).
 - **Proof.**
   0. *Two reformulations.* For `w = r v` on `(0, ε)`,
@@ -918,20 +919,121 @@ at `0` from the right.
 - **Audit** (fresh subagent, 13 Dec 2026, with V8): all statements true; proved in scratch.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
-### V3 — Continuation and continuous dependence
-- **Lean:** `Infra/Profile/Continuation.lean`
-- **Statement:** Each `w_α` extends to a maximal interval `(0, R_α)`, where `R_α < ∞` forces
-  `|w_α| + |w_α'| → ∞`. The map `α ↦ (w_α, w_α')` is continuous, uniformly on compact subsets of
-  `[0, R_α)`.
-- **Uses:** V1
-- **Mathlib:** `IsPicardLindelof`, `ODE_solution_unique_of_mem_Icc_right`
-- **Status:** todo · **Risk:** med
+### V3 — The shooting family: continuation and continuous dependence
+- **Lean:** `GLSolvability.truncatedNonlinearity`, `GLSolvability.SolvesTruncatedProfileODE`,
+  `GLSolvability.truncatedProfileField` and their lemmas,
+  `GLSolvability.eqOn_of_solvesTruncatedProfileODE` (`Infra/Profile/Truncated.lean`);
+  `exists_hasDerivWithinAt_Ici_of_lipschitzWith`
+  (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`, step 3 as a general lemma);
+  `GLSolvability.exists_shootingFamily` (`Infra/Profile/Continuation.lean`)
+- **Design change** (13 Dec 2026, reported to the author with this batch). The old statement used
+  maximal intervals `(0, R_α)` with a blow-up alternative. V3 is used only by V4, and the shooting
+  argument of V4 only looks at `w_α` while `0 < w_α ≤ 1` (the sets `A`, `B` are defined by which of
+  "`w_α` reaches `1`" and "`w_α'` vanishes" happens first, and for `α* ∉ A ∪ B` the solution stays
+  in `(0, 1)`). So V3 now truncates the nonlinearity outside `|w| ≤ 2`: solutions of the truncated
+  equation exist on all of `(0, ∞)`, and they solve (1.3) wherever `|w| ≤ 2`. No maximal interval,
+  no blow-up alternative.
+- **Statement.** Let `c(x) = max(−2, min(2, x))` and `g(x) = (1 − c(x)²) x`, so `g(x) = (1 − x²) x`
+  for `|x| ≤ 2`, `g` is odd and `11`-Lipschitz. Call `w` a solution of the truncated equation on
+  `s` if `w ∈ C²(s)` and `w'' + w'/r − w/r² + g(w) = 0` on `s`.
+  (a) Where `|w| ≤ 2`, the truncated equation and (1.3) have the same solutions. Solutions on an
+      open interval `J ⊆ (0, ∞)` with the same `(w, w')` at one `r₀ ∈ J` agree on `J`.
+  (b) There is a family `W : ℝ → ℝ → ℝ` such that:
+      - each `W α` solves the truncated equation on `(0, ∞)`, `W α (0) = 0`, `W α` is continuous
+        from the right at `0`, and `W α (r)/r → α`;
+      - (uniqueness) every solution of the truncated equation on `(0, ε)` with `w(r)/r → α` equals
+        `W α` on `(0, ε)`;
+      - (symmetry) `W 0 = 0` and `W(−α) = −W α` on `[0, ∞)`;
+      - (uniformly near `0`) for every `A` there are `ρ > 0`, `L` with `|W α r − αr| ≤ L|α| r³`
+        and `|(W α)'(r) − α| ≤ L|α| r²` for `|α| ≤ A`, `0 < r < ρ`;
+      - (continuous dependence) for all `α₀`, `r₁` and `ε > 0` there is `η > 0` such that
+        `|α − α₀| < η` implies `|W α − W α₀| ≤ ε` and `|(W α)' − (W α₀)'| ≤ ε` on `(0, r₁]`.
+- **Uses:** V1, M2
+- **Proof.**
+  0. *Truncation.* `g(x) = −3x + 4c(x) − c(x)³` for all `x` (check the three cases `|x| ≤ 2`,
+     `x > 2`, `x < −2`). The map `t ↦ 4t − t³` is `8`-Lipschitz on `[−2, 2]` (its derivative
+     `4 − 3t²` lies in `[−8, 4]`) and `c` is `1`-Lipschitz with values in `[−2, 2]`, so `g` is
+     `3 + 8 = 11`-Lipschitz. `c(−x) = −c(x)` gives oddness; `g(0) = 0`.
+  1. *Uniqueness (a)* (with the field API of `Truncated.lean`: `truncatedProfileField`, its
+     Lipschitz bound, `hasDerivAt_field` and the converse
+     `solvesTruncatedProfileODE_of_hasDerivAt`). With `Y = (w, w')`, the truncated equation is `Y'
+     = F(r, Y)`, `F(r, y) = (y₂, −y₂/r + y₁/r² − g(y₁))`. For `r ≥ a > 0`, `F(r, ·)` is
+     `K_a`-Lipschitz on `ℝ × ℝ` (sup norm) with `K_a = 1 + 1/a + 1/a² + 11`. Apply
+     `ODE_solution_unique_of_mem_Ioo` on intervals `Ioo c d ⊆ J`, `c > 0`, containing `r₀` and the
+     point considered. Derivatives: `w ∈ C²` on the open `J` gives `HasDerivAt w (w' r) r` and
+     `HasDerivAt w' (w'' r) r`, with `w''` from the equation.
+  2. *Germs at `0`.* Fix `A ≥ 0` and take `δ, a, L` from V1 for `A`; replace `L` by `max L 0`
+     (V1 does not promise `L ≥ 0`). For `|α| ≤ A`,
+     `|a_α(s)| ≤ |α| (1 + Lδ)` on `(−δ, δ)`, so with
+     `ρ_A = min(√δ / 2, 1/(A(1 + Lδ) + 1))`, `w_α(r) = r a_α(r²)` has
+     `|w_α| ≤ 2ρ_A A(1 + Lδ) < 2` on `(0, 2ρ_A)` (and `r² < 4ρ_A² ≤ δ`), so it solves the
+     truncated equation there (by (a)). Also, from V1,
+     `|w_α − αr| ≤ L|α| r³` and `|w_α' − α| ≤ 3L|α| r²` on `(0, 2ρ_A)`, using
+     `w_α'(r) = a_α(r²) + 2r² a_α'(r²)`.
+  3. *Global continuation* (general lemma `exists_hasDerivWithinAt_Ici_of_lipschitzWith`: `F`
+     continuous on `[t₀, ∞) × E`, `K`-Lipschitz in the state, `‖F t 0‖ ≤ M`). Fix `r₀ > 0` and
+     `Y₀`. Let `K = K_{r₀}`, `I = [r₀, ∞)`, `ω(r) = exp(2K(r − r₀))`, `C = {Y : ContinuousOn Y I}`
+     and `Φ(Y)(r) = Y₀ + ∫_{r₀}^r f_Y(s) ds` with `f_Y(s) = F(max r₀ s, Y(max r₀ s))`: clamping
+     **both** arguments makes `f_Y` continuous on `ℝ` (the `1/s` terms are not integrable across
+     `0`), so `Φ(Y)` has a two-sided derivative everywhere, including at `r₀`; since `Y = Φ(Y)` on
+     `I`, `Y` has the right derivative needed by the uniqueness theorems at `r₀`. Apply M2 (a)
+     with `q = 1/2`, `R = 2‖Y₀‖ + 1` (in general `R = 2‖Y₀‖ + M/K + 1`), `u₀ = 0`:
+     - closedness: weighted-uniform convergence on `I` is locally uniform (`ω` is bounded on
+       compacts), so the limit is continuous on `I`;
+     - `F(s, 0) = 0`, so `‖Φ(Y)(r)‖ ≤ ‖Y₀‖ + ∫_{r₀}^r K R ω = ‖Y₀‖ + (R/2)(ω(r) − 1) ≤ R ω(r)`;
+     - `‖Φ(Y) − Φ(Z)‖(r) ≤ ∫_{r₀}^r K D ω = (D/2)(ω(r) − 1) ≤ (1/2) D ω(r)` (`D ≥ 0` from the
+       hypothesis at `r₀ ∈ I`).
+     The fixed point `Y` is continuous on `I`, so `s ↦ F(s, Y(s))` is continuous on `I` and `Y` is
+     differentiable on `(r₀, ∞)` with `Y' = F(r, Y)` (FTC). So `w = Y₁` is `C²` on `(r₀, ∞)`
+     (`w' = Y₂`, `w'' = F₂(r, Y)` continuous) and solves the truncated equation there.
+  4. *The family.* Prove `∀ α, ∃ w, (clause 1 for w)`, then `choose W`; get every other clause
+     from uniqueness (step 5) plus V1 for whatever `A` is needed. For each `α` put `A = |α|`, take
+     `ρ_A`, `w_α` from step 2, `r₀ = ρ_A`, and `Y` from step 3 with `Y₀ = (w_α(r₀), w_α'(r₀))`. On
+     `[r₀, 2ρ_A)` the pair `(w_α, w_α')` and `Y` solve the same system with the same value at `r₀`,
+     so they agree there (`ODE_solution_unique_of_mem_Icc_right`). Define `W α (r) = w_α(r)` for `0
+     < r < 2ρ_A`, `Y₁(r)` for `r ≥ 2ρ_A`, and `0` for `r ≤ 0`. On the open sets `(0, 2ρ_A)` and
+     `(r₀, ∞)`, which cover `(0, ∞)`, `W α` agrees with a `C²` solution; so `W α` solves the
+     truncated equation on `(0, ∞)` (both `C²` and the equation are local). `W α (r)/r = a_α(r²) →
+     α`, and `W α → 0 = W α (0)` from the right.
+  5. *Uniqueness.* Let `w` solve the truncated equation on `(0, ε)` with `w/r → α`. Then `w → 0`,
+     so `|w| ≤ 2` on some `(0, ε₁)`, where `w` solves (1.3) (by (a)); likewise `W α` near `0`. The
+     uniqueness half of V1 gives `w = W α` on some `(0, ε₂)`, so at any `r₂ ∈ (0, ε₂)` they have the
+     same value and derivative (`deriv` is local). By (a) on `J = (0, ε)`, `w = W α` on `(0, ε)`.
+  6. *Symmetry.* `−W α` solves the truncated equation (`SolvesTruncatedProfileODE.neg`) with
+     `(−W α)/r → −α`, so `W(−α) = −W α` on `(0, ∞)` by step 5; both vanish at `0`. The zero
+     function solves it with `0/r → 0`, so `W 0 = 0`.
+  7. *Uniform bounds near `0`.* For `|α| ≤ A`, step 5 shows `W α = w_α` (the V1 solution for this
+     `A`) on `(0, 2ρ_A)`; step 2 gives the bounds with `ρ = ρ_A` and `3L`.
+  8. *Continuous dependence.* Fix `α₀`, `r₁`, `ε`; put `A = |α₀| + 1` and restrict to
+     `|α − α₀| < 1`. By step 7 (and step 5), `W α = r a_α(r²)` on `(0, 2ρ_A)` with V1's family for
+     this `A`. V1's Lipschitz bounds give, for `0 < r < 2ρ_A`,
+     `|W α r − W α₀ r| ≤ 2r |α − α₀|` and
+     `|(W α)'(r) − (W α₀)'(r)| ≤ |a_α − a_α₀|(r²) + 2r² |a_α' − a_α₀'|(r²) ≤ (2 + 8ρ_A² L)|α − α₀|`.
+     On `[ρ_A, r₁]` (if `r₁ > ρ_A`), both `Y_α = (W α, (W α)')` and `Y_α₀` solve `Y' = F(r, Y)`
+     with `F(r, ·)` `K`-Lipschitz for `r ≥ ρ_A`, `K = K_{ρ_A}`; Gronwall
+     (`dist_le_of_trajectories_ODE_of_mem` with `s t = univ`; the plain version needs Lipschitz
+     for every `t`) gives
+     `‖Y_α(r) − Y_α₀(r)‖ ≤ ‖Y_α(ρ_A) − Y_α₀(ρ_A)‖ exp(K(r − ρ_A))`. Choose `η` accordingly.
+- **Mathlib:** `ODE_solution_unique_of_mem_Icc_right`, `ODE_solution_unique_of_mem_Icc`,
+  `dist_le_of_trajectories_ODE`, `intervalIntegral.integral_hasDerivAt_right`,
+  `TendstoUniformlyOn.continuousOn`, `contDiffOn_succ_iff_deriv_of_isOpen`, `HasDerivAt.prodMk`
+- **Notes for V4** (audit). Openness of `B` needs `w''(T) < 0` at the first critical point; the
+  degenerate case `w' = w'' = 0` needs `C³` (`w''' = −2w/T³`), from bootstrapping the ODE (V10's
+  smoothness argument, or a lemma `SolvesProfileODE → ContDiffOn 3` for V4).
+- **Audit** (fresh subagent, 13 Dec 2026): all statements true (Lipschitz identity and constant
+  proved in scratch); design adequate for V4; Mathlib has no global existence theorem, so step 3
+  via M2 is right. Its fixes (no V2 import, shared field API, the clamping of both arguments,
+  `max L 0`, `dist_le_of_trajectories_ODE_of_mem`) are folded in above.
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** med
 
 ### V4 — Note (S2): existence by shooting (Chen–Elliott–Qi [1])
 - **Lean:** `GLSolvability.exists_isVortexProfile` · `Infra/Profile/Shooting.lean`
 - **Statement:** There is `α* > 0` such that `w_{α*}` exists on `(0,∞)`, satisfies `0 < w < 1` and
   `w' > 0`, and `w → 1`. In particular `IsVortexProfile w_{α*}` holds.
 - **Uses:** V1, V2, V3
+- **Note** (13 Dec 2026): `w_α` is `W α` from V3 (`exists_shootingFamily`), defined on all of
+  `(0, ∞)`; it solves (1.3) wherever `|W α| ≤ 2`, in particular while `0 < W α ≤ 1`. See V3's
+  notes for V4 (the `C³` needed for openness of `B`).
 - **Proof:** Define the two sets by which event happens first. Let `A` be the set of `α > 0` for
   which `w_α` reaches `1` before `w_α'` vanishes, and `B` the set for which `w_α'` vanishes while
   `0 < w_α < 1`. Both sets are open and nonempty, and they are disjoint. Any `α* ∉ A ∪ B` gives a

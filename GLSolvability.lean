@@ -8,6 +8,7 @@ import GLSolvability.Infra.Fourier.Modes
 import GLSolvability.Infra.ModeSystem.Euler
 import GLSolvability.Infra.Profile.Basic
 import GLSolvability.Infra.Profile.Bounds
+import GLSolvability.Infra.Profile.Continuation
 import GLSolvability.Infra.Profile.LocalRegular
 import GLSolvability.Infra.Profile.LocalUniqueness
 import GLSolvability.Infra.Profile.LogVariable

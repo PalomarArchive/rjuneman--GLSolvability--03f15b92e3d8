@@ -144,7 +144,12 @@
     and uniqueness on open intervals of `(0, ∞)`. By `%1`.
   - V3 global existence (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`): a field on
     `[t₀, ∞) × E`, continuous, `K`-Lipschitz in the state with `‖F t 0‖ ≤ M`, has a solution on
-    all of `[t₀, ∞)` (weighted contraction of M2). By `%2`. V3 stays partial (the family).
+    all of `[t₀, ∞)` (weighted contraction of M2). By `%2`.
+  - V3 shooting family (`Infra/Profile/Continuation.lean`, `exists_shootingFamily`): for every `α`
+    the solution `W α` of the truncated equation on `(0, ∞)` with `W α (r)/r → α`; uniqueness,
+    `W 0 = 0`, `W (−α) = −W α`, uniform bounds near `0`, continuous dependence on `α`. By `%2`.
+    **V3 is proved.** Design change for the author's review: V3 truncates the nonlinearity
+    outside `|w| ≤ 2` instead of using maximal intervals (V4 only needs `0 < w ≤ 1`).
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -262,13 +267,13 @@
 
 ## Next
 
-- **Current batch** (approved 13 Dec 2026): E4, V2, V3, V8 and the new node M18, each audited
-  by a fresh subagent before dispatch. In progress: V3, the shooting family
-  (`Infra/Profile/Continuation.lean`, `%2`). Everything else in the batch is proved.
+- **Batch done** (13 Dec 2026): E4, V2, V3, V8 and the new node M18, each audited by a fresh
+  subagent before dispatch, all proved. Awaiting the author's go-ahead for the next batch.
+  Newly unblocked: E6 (elliptic compactness; budget about 100 lines of glue from M15), V4
+  (shooting; needs `C³` for solutions of (1.3), see V3's notes) and V10 (smoothness of `W`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
-  verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
-  batch: proposed E4, V2, V3, V8 and the variation-of-constants node.
+  verified (no `sorry`, standard axioms only) and committed on its own.
 - **Shared Laplacian lemmas:** use `GLSolvability/Mathlib/Analysis/InnerProductSpace/Laplacian.lean`
   (support, continuity, translations, reflections, dilations, and
   `fderiv_fderiv_apply_eq_iteratedFDeriv`), `GreenIdentity.lean` and `integrableOn_log_norm_ball`
@@ -276,8 +281,8 @@
   13 Dec 2026.
 - **Mode vectors** are `EuclideanSpace ℝ (Fin 2)` (Decision 8 in `BLUEPRINT.md`, approved
   13 Dec 2026).
-- **Planned:** a shared node turning the integral equations of M2 back into ODEs (variation of
-  constants with a projection), for T2, T3, H1, H2 and V9; it needs its own audit.
+- **Variation of constants:** T2, T3, H1, H2, V9, Z2 and Z3 should build their solutions with
+  M18 (`VariationOfConstants.lean`) and M2, not with new copies.
 - `Solution.lean` (node X6) comes last; the bridge for Corollary V′ is already checked (see
   X5 above). It is `Challenge.lean` verbatim plus `import GLSolvability`,
   with bridges from `GLSolvability.theoremV`, etc.

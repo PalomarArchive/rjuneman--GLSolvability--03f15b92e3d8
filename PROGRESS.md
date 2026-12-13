@@ -65,6 +65,11 @@
   - M9, third part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialGradHolder.lean`):
     `∇N f` is `α`-Hölder on `ℝ²` for every `α < 1`, with constant `C_{a,α} sup |f|`
     (`exists_holderWith_logPotentialGrad`). M9 is now complete. Proved by `%1`; axioms std.
+  - M11 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`): Weyl's lemma in
+    the plane (`exists_harmonicOnNhd_ae_eq_of_integral_mul_laplacian_eq_zero`): a locally
+    integrable `u` with `∫ u Δη = 0` for all smooth compactly supported `η` in `Ω` agrees a.e.
+    on `Ω` with a smooth harmonic function, by radial mollification and the mean value
+    property. Proved by `%2`; axioms std.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -171,12 +176,11 @@
 
 ## Next
 
-- **In progress:** E7 (`GLSolvability/Infra/Elliptic/Barrier.lean`), pane `%1`; M11 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`), pane
-  `%2`.
+- **In progress:** E7 (`GLSolvability/Infra/Elliptic/Barrier.lean`), pane `%1`.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
-  pair: E1 (needs M11), M12 (needs M11), and the mode definitions F2.
+  pair: E1, M12, and the mode definitions F2.
 - **Not yet dispatched:** M2 (weighted Volterra contraction) and V1 (local regular solutions
   near `0`, risk high). Each needs a precise Lean design and a fully written informal proof,
   audited by a fresh subagent, before Lean work starts (as was done for V6).

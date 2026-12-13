@@ -325,7 +325,10 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `ae_eq_zero_of_integral_contDiff_smul_eq_zero`
 - **Proof:** mollify with radial bumps. Each `u_ε` is smooth and harmonic, and the mean value
   property gives `u_ε = u_δ` on common domains.
-- **Status:** todo · **Risk:** med
+- **Status:** proved (13 Dec 2026), axioms std:
+  `exists_harmonicOnNhd_ae_eq_of_integral_mul_laplacian_eq_zero` (`LocallyIntegrableOn u Ω`,
+  smooth compactly supported test functions; the representative is `ContDiffOn ℝ ∞` and
+  `HarmonicOnNhd` on `Ω`) · **Risk:** med
 
 ### M12 — Removable point for bounded harmonic functions
 - **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/RemovablePoint.lean`

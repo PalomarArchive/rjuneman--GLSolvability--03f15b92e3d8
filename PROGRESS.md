@@ -91,6 +91,13 @@
   - E3 (`GLSolvability/Infra/Elliptic/InteriorGradientScaled.lean`): the scaled form
     `interior_gradient_estimate_scaled`, `‖∇u(x)‖ ≤ K(F, Λ)(U/s + sG)` on `B(x, s)` when
     `s‖Bⱼ‖, s²‖Q‖ ≤ Λ`. Proved by `%2`; axioms std.
+  - M12, second part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/RemovablePoint.lean`):
+    a bounded harmonic function on a punctured disc agrees there with a harmonic function on the
+    disc (`exists_harmonicOnNhd_eqOn_of_bounded`), via radial cutoffs, the constant circle means
+    and Weyl's lemma. With it, Green's identity against compactly supported test functions
+    (`integral_mul_laplacian_eq_integral_laplacian_mul`,
+    `GLSolvability/Mathlib/Analysis/InnerProductSpace/GreenIdentity.lean`). M12 is now complete.
+    Proved by `%1`; axioms std.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -197,16 +204,16 @@
 
 ## Next
 
-- **In progress:** M12, second part (`.../InnerProductSpace/Harmonic/RemovablePoint.lean`, with a
-  public Green identity in `.../InnerProductSpace/GreenIdentity.lean`), pane `%1`.
+- **In progress:** nothing; both workers are idle pending the decisions below.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
   pair: the mode definitions F2 and the Euler systems K3 (after a design decision, below).
-- **Cleanup:** Green's identity `∫ u Δη = ∫ Δu η` (for `u` `C²` near the support of a compactly
-  supported `η`) is proved privately in `LogPotentialLaplacian.lean`, `Harmonic/Weyl.lean` and
-  `Elliptic/GradientLaplace.lean`; move one public version to `GLSolvability/Mathlib/` and reuse
-  it.
+- **Cleanup:** Green's identity is now public (`integral_mul_laplacian_eq_integral_laplacian_mul`
+  in `GreenIdentity.lean`); the private copies in `LogPotentialLaplacian.lean`,
+  `Harmonic/Weyl.lean` and `Elliptic/GradientLaplace.lean` (and the private Laplacian scaling
+  lemmas in `GradientLaplace.lean`, `InteriorGradientScaled.lean` and `RemovablePoint.lean`) can
+  be replaced by shared public lemmas.
 - **Design decision for the author:** the Lean type of the mode vectors `(u₁, u₂)` used by
   chapters F, K, Z, T and H (F2's real coefficients, the systems `Q_{k,σ}`, the bases of K3).
   Candidates: `EuclideanSpace ℝ (Fin 2)` (Euclidean norm and inner product for the energy and

@@ -15,8 +15,10 @@ import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimit
 import GLSolvability.Mathlib.Analysis.Fourier.Circle
 import GLSolvability.Mathlib.Analysis.Fourier.Fejer
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.CircleMean
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Gradient
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.RemovablePoint
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotential

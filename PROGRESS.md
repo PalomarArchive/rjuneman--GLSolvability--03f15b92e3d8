@@ -13,6 +13,9 @@
   - Profile API (`Infra/Profile/Basic.lean`): `C²` and differentiability at each `r > 0`,
     continuity of `w'` and `w''` on `(0, ∞)`, (1.3) solved for `w''`, continuity at `0`.
     Proved by `%1`; axioms std.
+  - V5 (`Infra/Profile/Bounds.lean`): `IsVortexProfile.abs_lt_one` (`|w| < 1` on `(0, ∞)`),
+    with `lt_one` and `neg_one_lt`, by M3 at an interior maximum or minimum. Proved by `%1`;
+    axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).
@@ -76,9 +79,8 @@
 
 ## Next
 
-- **In progress:** the profile API (`Infra/Profile/Basic.lean`) and V5
-  (`Infra/Profile/Bounds.lean`), pane `%1`. Stub with `sorry`, not yet committed: step 3 of V6
-  (`Infra/Profile/LogVariable.lean`).
+- **In progress:** step 3 of V6 (`Infra/Profile/LogVariable.lean`, pane `%1`); M17 and V6
+  (`Mathlib/Analysis/ODE/SecondOrderLinear.lean`, `Infra/Profile/Positivity.lean`, pane `%2`).
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

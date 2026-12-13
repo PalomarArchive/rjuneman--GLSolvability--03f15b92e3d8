@@ -523,7 +523,7 @@ at `0` from the right.
   `w` (if `w(r₀) ≥ 1`) or the minimum (if `w(r₀) ≤ −1`) is attained at an interior point. There
   `w'' = w(1/r² − 1 + w²)` has the wrong sign: at a maximum with `w ≥ 1`, `w'' ≥ w/r² > 0`; at a
   minimum with `w ≤ −1`, `w'' < 0`.
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### V15 — Reflection comparison (Hervé–Hervé [9, Prop. 3]; Chen–Elliott–Qi [1, Lemma 5.4])
 - **Lean:** `GLSolvability.reflection_comparison` · `Infra/Profile/Reflection.lean`

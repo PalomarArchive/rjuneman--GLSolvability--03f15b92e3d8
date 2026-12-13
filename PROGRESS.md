@@ -91,10 +91,11 @@
   - E3 (`GLSolvability/Infra/Elliptic/InteriorGradientScaled.lean`): the scaled form
     `interior_gradient_estimate_scaled`, `‖∇u(x)‖ ≤ K(F, Λ)(U/s + sG)` on `B(x, s)` when
     `s‖Bⱼ‖, s²‖Q‖ ≤ Λ`. Proved by `%2`; axioms std.
-  - M12, second part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/RemovablePoint.lean`):
-    a bounded harmonic function on a punctured disc agrees there with a harmonic function on the
-    disc (`exists_harmonicOnNhd_eqOn_of_bounded`), via radial cutoffs, the constant circle means
-    and Weyl's lemma. With it, Green's identity against compactly supported test functions
+  - M12, second part
+    (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/RemovablePoint.lean`): a bounded
+    harmonic function on a punctured disc agrees there with a harmonic function on the disc
+    (`exists_harmonicOnNhd_eqOn_of_bounded`), via radial cutoffs, the constant circle means and
+    Weyl's lemma. With it, Green's identity against compactly supported test functions
     (`integral_mul_laplacian_eq_integral_laplacian_mul`,
     `GLSolvability/Mathlib/Analysis/InnerProductSpace/GreenIdentity.lean`). M12 is now complete.
     Proved by `%1`; axioms std.

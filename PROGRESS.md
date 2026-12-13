@@ -61,8 +61,10 @@
   - M9, second part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialLaplacian.lean`):
     `∫ log |z| Δφ = 2π φ(0)` for compactly supported `C²` functions
     (`integral_log_norm_mul_laplacian`), hence `∫ N f Δη = ∫ f η`
-    (`integral_logPotential_mul_laplacian`). Proved by `%2`; axioms std. Still to do in M9: the
-    Hölder bound for `∇N f`.
+    (`integral_logPotential_mul_laplacian`). Proved by `%2`; axioms std.
+  - M9, third part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialGradHolder.lean`):
+    `∇N f` is `α`-Hölder on `ℝ²` for every `α < 1`, with constant `C_{a,α} sup |f|`
+    (`exists_holderWith_logPotentialGrad`). M9 is now complete. Proved by `%1`; axioms std.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -169,13 +171,15 @@
 
 ## Next
 
-- **In progress:** M9, third part
-  (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialGradHolder.lean`), pane `%1`; M11 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`), pane
+- **In progress:** E7 (`GLSolvability/Infra/Elliptic/Barrier.lean`), pane `%1`; M11 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`), pane
   `%2`.
-- **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
-  go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
-  results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first
-  stated with `sorry` proofs, so that its dependents can begin.
+- **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
+  `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
+  verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
+  pair: E1 (needs M11), M12 (needs M11), and the mode definitions F2.
+- **Not yet dispatched:** M2 (weighted Volterra contraction) and V1 (local regular solutions
+  near `0`, risk high). Each needs a precise Lean design and a fully written informal proof,
+  audited by a fresh subagent, before Lean work starts (as was done for V6).
 - `Solution.lean` (node X6) comes last; the bridge for Corollary V′ is already checked (see
   X5 above). It is `Challenge.lean` verbatim plus `import GLSolvability`,
   with bridges from `GLSolvability.theoremV`, etc.

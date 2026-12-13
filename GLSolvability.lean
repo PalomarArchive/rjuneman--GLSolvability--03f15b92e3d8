@@ -14,6 +14,7 @@ import GLSolvability.Mathlib.Analysis.Fourier.Fejer
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Gradient
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotential
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialGradHolder
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation

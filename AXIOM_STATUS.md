@@ -134,7 +134,7 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| V1 | Note (S1): local regular solutions near 0 | partial | no | std | 13 Dec 2026: design audited; `SolvesProfileODE` (`Infra/Profile/ProfileODE.lean`), `exists_tendsto_div_of_solvesProfileODE`, `eventuallyEq_of_solvesProfileODE` (`Infra/Profile/LocalUniqueness.lean`); existence todo |
+| V1 | Note (S1): local regular solutions near 0 | partial | no | std | 13 Dec 2026: design audited; `SolvesProfileODE` (`Infra/Profile/ProfileODE.lean`), `exists_tendsto_div_of_solvesProfileODE`, `eventuallyEq_of_solvesProfileODE` (`Infra/Profile/LocalUniqueness.lean`), Lemma B `contDiffOn_integral_mul_comp_mul` (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`); existence todo |
 | V2 | Symmetries of the profile ODE | todo | — | — |  |
 | V3 | Continuation and continuous dependence | todo | — | — |  |
 | V4 | Note (S2): existence by shooting (Chen–Elliott–Qi [1]) | todo | — | — |  |

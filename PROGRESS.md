@@ -127,6 +127,9 @@
     gradient kernel and a uniform Cauchy estimate; no Schauder theory. Design audited; proved
     by `%2`; axioms std. The helper `integrableOn_closedBall_smul_comp_sub` in
     `LogPotential.lean` is now public.
+  - V1 Lemma B (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`): averages
+    along rays `σ ↦ ∫₀¹ φ(u) F(σu) du` preserve `C^n` on open star-shaped sets
+    (`contDiffOn_integral_mul_comp_mul`; Mathlib has no parametric `ContDiff` lemma). By `%1`.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -233,9 +236,8 @@
 
 ## Next
 
-- **In progress:** V1 Lemma B (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`),
-  pane `%1`; V1 existence (`Infra/Profile/LocalRegular.lean`), pane `%2`. Both designs passed
-  a fresh-subagent audit.
+- **In progress:** V1 existence (`Infra/Profile/LocalRegular.lean`), pane `%2`; its design
+  passed a fresh-subagent audit.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current

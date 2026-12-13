@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.InnerProductSpace.Laplacian
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # Green's identity against compactly supported test functions
@@ -27,12 +27,8 @@ private noncomputable abbrev directional (d : E) (f : E → ℝ) (x : E) := fder
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 private theorem directional_twice {f : E → ℝ} {x : E} (hf : ContDiffAt ℝ 2 f x) (d : E) :
-    directional d (directional d f) x = iteratedFDeriv ℝ 2 f x ![d, d] := by
-  have hd : ContDiffAt ℝ 1 (fderiv ℝ f) x := hf.fderiv_right (by norm_num)
-  rw [iteratedFDeriv_two_apply]
-  change fderiv ℝ (fun y => fderiv ℝ f y d) x d = _
-  rw [fderiv_clm_apply (hd.differentiableAt (by norm_num)) (differentiableAt_const d)]
-  simp
+    directional d (directional d f) x = iteratedFDeriv ℝ 2 f x ![d, d] :=
+  fderiv_fderiv_apply_eq_iteratedFDeriv hf d
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
 private theorem integrable_on_compact_support {K : Set E} (hK : IsCompact K)

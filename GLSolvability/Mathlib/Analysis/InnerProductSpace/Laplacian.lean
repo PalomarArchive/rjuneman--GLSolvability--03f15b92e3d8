@@ -25,6 +25,16 @@ Laplacian `Δ` on a finite-dimensional real inner product space. These complemen
 open Set Filter Function InnerProductSpace
 open scoped Laplacian Topology
 
+/-- The second directional derivative of a function that is `C²` at `x` equals its second
+iterated Fréchet derivative evaluated on the diagonal. -/
+theorem fderiv_fderiv_apply_eq_iteratedFDeriv {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {f : E → ℝ} {x : E} (hf : ContDiffAt ℝ 2 f x) (d : E) :
+    fderiv ℝ (fun y ↦ fderiv ℝ f y d) x d = iteratedFDeriv ℝ 2 f x ![d, d] := by
+  have hd : ContDiffAt ℝ 1 (fderiv ℝ f) x := hf.fderiv_right (by norm_num)
+  rw [iteratedFDeriv_two_apply]
+  rw [fderiv_clm_apply (hd.differentiableAt (by norm_num)) (differentiableAt_const d)]
+  simp
+
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 

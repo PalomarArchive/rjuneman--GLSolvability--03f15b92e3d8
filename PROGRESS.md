@@ -248,8 +248,10 @@
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
   batch: proposed E4, V2, V3, V8 and the variation-of-constants node.
 - **Shared Laplacian lemmas:** use `GLSolvability/Mathlib/Analysis/InnerProductSpace/Laplacian.lean`
-  (support, continuity, translations, reflections, dilations) and `GreenIdentity.lean` instead of
-  new private copies; the old copies were removed on 13 Dec 2026.
+  (support, continuity, translations, reflections, dilations, and
+  `fderiv_fderiv_apply_eq_iteratedFDeriv`), `GreenIdentity.lean` and `integrableOn_log_norm_ball`
+  (`LogPotential.lean`) instead of new private copies; the old copies were removed on
+  13 Dec 2026.
 - **Mode vectors** are `EuclideanSpace ℝ (Fin 2)` (Decision 8 in `BLUEPRINT.md`, approved
   13 Dec 2026).
 - **Planned:** a shared node turning the integral equations of M2 back into ODEs (variation of

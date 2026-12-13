@@ -95,9 +95,10 @@ private theorem abs_log_norm_le {z : Plane} {R : ℝ} (hz : z ∈ ball 0 R) :
       linarith
     · linarith [Real.log_le_sub_one_of_pos hn, inv_nonneg.mpr (norm_nonneg z)]
 
-/-- The logarithm of the radial distance is locally integrable. -/
-private theorem integrableOn_log_norm (R : ℝ) :
-    IntegrableOn (fun z : Plane ↦ log ‖z‖) (ball 0 R) := by
+/-- The logarithm of the radial distance is integrable on every ball centered at the origin
+in the Euclidean plane. -/
+theorem integrableOn_log_norm_ball (R : ℝ) :
+    IntegrableOn (fun z : EuclideanSpace ℝ (Fin 2) ↦ log ‖z‖) (ball 0 R) := by
   have hb : IntegrableOn (fun z : Plane ↦ R + ‖z‖⁻¹) (ball 0 R) :=
     (integrableOn_const measure_ball_lt_top.ne).add (integrableOn_inv_norm R)
   apply hb.mono' (Real.measurable_log.comp continuous_norm.measurable).aestronglyMeasurable
@@ -399,7 +400,7 @@ private theorem tendsto_log_potential (R : ℝ) (hf : AEStronglyMeasurable f vol
   let S := ball (0 : Plane) (R + a)
   have hnz : ∀ᵐ z ∂volume.restrict S, z ≠ 0 := ae_restrict_of_ae (volume.ae_ne 0)
   have hlog : IntegrableOn (fun z : Plane ↦ |log ‖z‖|) S := by
-    simpa only [S, IntegrableOn, Real.norm_eq_abs] using (integrableOn_log_norm (R + a)).norm
+    simpa only [S, IntegrableOn, Real.norm_eq_abs] using (integrableOn_log_norm_ball (R + a)).norm
   have hb : IntegrableOn (fun z : Plane ↦ |log ‖z‖| + (R + a) ^ 2) S := by
     change IntegrableOn ((fun z : Plane ↦ |log ‖z‖|) + fun _ ↦ (R + a) ^ 2) S
     exact hlog.add (integrableOn_const measure_ball_lt_top.ne)
@@ -500,7 +501,7 @@ theorem exists_bound_logPotential (a : ℝ) :
   have hF₀ := (abs_nonneg (f 0)).trans (hF 0)
   have hL : IntegrableOn (logKernel 0) (ball 0 (2 * a + a)) := by
     rw [show logKernel 0 = fun z ↦ log ‖z‖ from funext logKernel_zero]
-    exact integrableOn_log_norm (2 * a + a)
+    exact integrableOn_log_norm_ball (2 * a + a)
   have hG : IntegrableOn (gradKernel 0) (ball 0 (2 * a + a)) :=
     (integrableOn_inv_norm (2 * a + a)).mono' (measurable_gradKernel _).aestronglyMeasurable
       (Eventually.of_forall (norm_gradKernel_le _ le_rfl))

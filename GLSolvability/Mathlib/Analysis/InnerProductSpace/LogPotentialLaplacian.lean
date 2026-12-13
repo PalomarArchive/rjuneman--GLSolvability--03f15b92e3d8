@@ -42,13 +42,8 @@ private theorem contDiff_directional {f : Plane → ℝ} (hf : ContDiff ℝ 2 f)
 
 /-- Two directional derivatives evaluate the second Fréchet derivative on the same direction. -/
 private theorem directional_twice {f : Plane → ℝ} (hf : ContDiff ℝ 2 f) (v x : Plane) :
-    directional v (directional v f) x = iteratedFDeriv ℝ 2 f x ![v, v] := by
-  have h : ContDiff ℝ 1 (fderiv ℝ f) := hf.fderiv_right (by norm_num)
-  have hd := h.differentiable (by norm_num) x
-  rw [iteratedFDeriv_two_apply]
-  change fderiv ℝ (fun y ↦ fderiv ℝ f y v) x v = _
-  rw [fderiv_clm_apply hd (differentiableAt_const v)]
-  simp
+    directional v (directional v f) x = iteratedFDeriv ℝ 2 f x ![v, v] :=
+  fderiv_fderiv_apply_eq_iteratedFDeriv hf.contDiffAt v
 
 /-- The smooth logarithmic kernel with positive regularization. -/
 private def regularLog (ε : ℝ) (z : Plane) := log (‖z‖ ^ 2 + ε) / 2
@@ -210,29 +205,6 @@ private theorem tendsto_integral_radialDensity {φ : Plane → ℝ} (hφ : Conti
       rw [zero_smul] at hh
       exact (hφ.continuousAt.tendsto.comp hh).const_mul _
 
-/-- The logarithm is integrable on a bounded ball around its singularity. -/
-private theorem integrableOn_log_norm (R : ℝ) :
-    IntegrableOn (fun z : Plane ↦ log ‖z‖) (ball 0 R) := by
-  have hi : IntegrableOn (fun z : Plane ↦ ‖z‖⁻¹) (ball 0 R) := by
-    refine integrableOn_ball_of_norm_le_rpow (by simp [Plane]) (α := 1) (C := 1)
-      (by simp [Plane]) ?_ continuous_norm.measurable.inv.aestronglyMeasurable
-    exact Eventually.of_forall fun z ↦ by
-      rw [Real.norm_eq_abs, abs_of_nonneg (by positivity), one_mul, Real.rpow_neg_one]
-  have hb : IntegrableOn (fun z : Plane ↦ R + ‖z‖⁻¹) (ball 0 R) :=
-    (integrableOn_const measure_ball_lt_top.ne).add hi
-  apply hb.mono' (Real.measurable_log.comp continuous_norm.measurable).aestronglyMeasurable
-  filter_upwards [self_mem_ae_restrict (measurableSet_ball : MeasurableSet (ball (0 : Plane) R)),
-    ae_restrict_of_ae (volume.ae_ne (0 : Plane))] with z hz hne
-  have h := mem_ball_zero_iff.mp hz
-  have hr := norm_pos_iff.mpr hne
-  change ‖log ‖z‖‖ ≤ R + ‖z‖⁻¹
-  rw [Real.norm_eq_abs, abs_le]
-  constructor
-  · have hh := Real.log_le_sub_one_of_pos (inv_pos.mpr hr)
-    rw [Real.log_inv] at hh
-    linarith
-  · linarith [Real.log_le_sub_one_of_pos hr, inv_nonneg.mpr hr.le]
-
 /-- An integrable bound for the regularized logarithms on a fixed ball. -/
 private theorem norm_regularLog_le {R ε : ℝ} (hε : 0 ≤ ε) (hε₁ : ε ≤ 1) {z : Plane}
     (hz : z ∈ ball 0 R) (hne : z ≠ 0) : ‖regularLog ε z‖ ≤ |log ‖z‖| + R ^ 2 := by
@@ -263,7 +235,7 @@ private theorem tendsto_integral_regularLog {g : Plane → ℝ} (hg : Continuous
   have hout (z : Plane) (hz : z ∉ S) : g z = 0 :=
     image_eq_zero_of_notMem_tsupport (fun h ↦ hz (hR h))
   have hlog : IntegrableOn (fun z : Plane ↦ |log ‖z‖|) S := by
-    simpa only [S, IntegrableOn, Real.norm_eq_abs] using (integrableOn_log_norm R).norm
+    simpa only [S, IntegrableOn, Real.norm_eq_abs] using (integrableOn_log_norm_ball R).norm
   have hb : Integrable (fun z : Plane ↦ (|log ‖z‖| + R ^ 2) * M) μ :=
     (hlog.add (integrableOn_const (s := S) measure_ball_lt_top.ne)).mul_const M
   have hne : ∀ᵐ z ∂μ, z ≠ 0 := ae_restrict_of_ae (volume.ae_ne (0 : Plane))
@@ -346,7 +318,7 @@ private theorem translated_log_estimate {g : Plane → ℝ} (hg : Continuous g)
       rw [he] at htri
       exact hz (mem_ball_zero_iff.mpr (htri.trans_lt (add_lt_add_of_lt_of_le hh hy)))
     simp [H, h]
-  have hlog := integrableOn_log_norm (R + A)
+  have hlog := integrableOn_log_norm_ball (R + A)
   have hb (z : Plane) : ‖H z‖ ≤ M * ‖log ‖z‖‖ := by
     change ‖log ‖z‖ * g (y + z)‖ ≤ _
     rw [norm_mul, mul_comm M]

@@ -35,12 +35,8 @@ private abbrev Plane := EuclideanSpace ℝ (Fin 2)
 private abbrev D (f : Plane → ℝ) (d x : Plane) := fderiv ℝ f x d
 
 private theorem directional_twice {f : Plane → ℝ} (hf : ContDiff ℝ 2 f) (d x : Plane) :
-    D (D f d) d x = iteratedFDeriv ℝ 2 f x ![d, d] := by
-  have hd : ContDiff ℝ 1 (fderiv ℝ f) := hf.fderiv_right (by norm_num)
-  rw [iteratedFDeriv_two_apply]
-  change fderiv ℝ (fun y => fderiv ℝ f y d) x d = _
-  rw [fderiv_clm_apply (hd.differentiable (by norm_num) x) (differentiableAt_const d)]
-  simp
+    D (D f d) d x = iteratedFDeriv ℝ 2 f x ![d, d] :=
+  fderiv_fderiv_apply_eq_iteratedFDeriv hf.contDiffAt d
 
 private theorem laplacian_mul {f g : Plane → ℝ} (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g)
     (x : Plane) :

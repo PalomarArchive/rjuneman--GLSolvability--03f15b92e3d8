@@ -62,12 +62,8 @@ private theorem directional_conv {k g : Plane → ℝ} (hk : ContDiff ℝ ∞ k)
     hg.locallyIntegrable (hkc.fderiv ℝ) (hk.continuous_fderiv (by simp))]
 
 private theorem directional_twice {f : Plane → ℝ} (hf : ContDiff ℝ ∞ f) (v x : Plane) :
-    directional v (directional v f) x = iteratedFDeriv ℝ 2 f x ![v, v] := by
-  have hc : ContDiff ℝ 1 (fderiv ℝ f) := hf.fderiv_right (by decide)
-  rw [iteratedFDeriv_two_apply]
-  change fderiv ℝ (fun y ↦ fderiv ℝ f y v) x v = _
-  rw [fderiv_clm_apply (hc.differentiable (by norm_num) x) (differentiableAt_const v)]
-  simp
+    directional v (directional v f) x = iteratedFDeriv ℝ 2 f x ![v, v] :=
+  fderiv_fderiv_apply_eq_iteratedFDeriv (hf.of_le (by decide)).contDiffAt v
 
 /-- Differentiating a convolution twice places the Laplacian on its smooth kernel. -/
 private theorem laplacian_conv {k g : Plane → ℝ} (hk : ContDiff ℝ ∞ k)

@@ -99,7 +99,7 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| M1 | Linear ODE systems on an open interval | partial | no | std | 13 Dec 2026: `eqOn_of_hasDerivAt_linearODE`, `exists_hasDerivAt_linearODE` (`GLSolvability/Mathlib/Analysis/ODE/Linear.lean`); solution-space isomorphism and second-order reduction todo |
+| M1 | Linear ODE systems on an open interval | partial | no | std | 13 Dec 2026: `eqOn_of_hasDerivAt_linearODE`, `exists_hasDerivAt_linearODE` (`GLSolvability/Mathlib/Analysis/ODE/Linear.lean`); `exists_secondOrder_linearODE`, `eqOn_of_secondOrder_linearODE` (`.../ODE/LinearSecondOrder.lean`); solution-space isomorphism todo |
 | M2 | Weighted Volterra contraction | todo | — | — |  |
 | M3 | Second-derivative test | proved | no | std | 13 Dec 2026: `IsLocalMax.deriv_deriv_nonpos`, `IsLocalMin.deriv_deriv_nonneg` (`.../LocalExtr/SecondDeriv.lean`); `IsLocalMax.iteratedFDeriv_two_nonpos`, `IsLocalMin.iteratedFDeriv_two_nonneg`, `IsLocalMax.laplacian_nonpos`, `IsLocalMin.laplacian_nonneg` (`.../LocalExtr/Laplacian.lean`) |
 | M4 | Fourier coefficients on circles | proved | no | std | 13 Dec 2026: `eq_zero_of_fourierCoeffOn_eq_zero`, `fourierCoeffOn_deriv`, `hasDerivAt_fourierCoeffOn_of_contDiffOn` (`GLSolvability/Mathlib/Analysis/Fourier/Circle.lean`); (iii) is stated for `C¹` and is applied twice for `C²` |

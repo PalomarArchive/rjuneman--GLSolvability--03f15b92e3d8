@@ -207,8 +207,9 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   constant), then glue by uniqueness.
 - **Status:** partial — uniqueness and global existence are proved (13 Dec 2026):
   `eqOn_of_hasDerivAt_linearODE`, `exists_hasDerivAt_linearODE`, for any Banach space and
-  `A : ℝ → E →L[ℝ] E`. The solution-space isomorphism and the second-order reduction are
-  todo. · **Risk:** med
+  `A : ℝ → E →L[ℝ] E`; the second-order reduction is proved in `LinearSecondOrder.lean`
+  (`exists_secondOrder_linearODE`, `eqOn_of_secondOrder_linearODE`). The solution-space
+  isomorphism is todo. · **Risk:** med
 
 ### M2 — Weighted Volterra contraction
 - **Lean:** `GLSolvability/Mathlib/Analysis/ODE/Volterra.lean`

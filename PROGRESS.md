@@ -38,6 +38,10 @@
     and `f` continuous on an open interval `I` (any Banach space `E`), uniqueness
     (`eqOn_of_hasDerivAt_linearODE`) and global existence on all of `I`
     (`exists_hasDerivAt_linearODE`) for `u' = A u + f`. Proved by `%2`; axioms std.
+  - M1, second part (`GLSolvability/Mathlib/Analysis/ODE/LinearSecondOrder.lean`): global
+    existence and uniqueness for `u'' + B u' + C u = f` on an open interval, by reduction to the
+    first-order system on `E × E` (`exists_secondOrder_linearODE`,
+    `eqOn_of_secondOrder_linearODE`). Proved by `%1`; axioms std.
   - M7 (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`): the one-dimensional weak
     maximum principle `le_max_of_secondOrder_nonneg` and the comparison principle
     `le_of_secondOrder_comparison`, for `u'' + β u' + γ u` with `γ ≤ 0`. Proved by `%1`;

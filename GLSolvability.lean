@@ -11,6 +11,7 @@ import GLSolvability.Mathlib.Analysis.Fourier.Circle
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.ODE.Linear
+import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder
 import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
 import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar

@@ -70,6 +70,11 @@
     integrable `u` with `∫ u Δη = 0` for all smooth compactly supported `η` in `Ω` agrees a.e.
     on `Ω` with a smooth harmonic function, by radial mollification and the mean value
     property. Proved by `%2`; axioms std.
+  - E7 (`GLSolvability/Infra/Elliptic/Barrier.lean`, Note §6(b)): the exterior-disc boundary
+    barrier `boundary_distance_barrier`, `|v(y + tν)| ≤ C(Λ, c₀)(U/s + sF) t`, by comparison
+    (M8) on the shrunken disc with the exponential barrier
+    `K(1 - exp(p((c₀s)² - |x - z'|²)/s²))` in place of the blueprint's power barrier. Proved by
+    `%1`; axioms std.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -176,11 +181,13 @@
 
 ## Next
 
-- **In progress:** E7 (`GLSolvability/Infra/Elliptic/Barrier.lean`), pane `%1`.
+- **In progress:** E1 (`GLSolvability/Infra/Elliptic/GradientLaplace.lean`), pane `%2`; M12,
+  first part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/CircleMean.lean`),
+  pane `%1`.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
-  pair: E1, M12, and the mode definitions F2.
+  pair: M12 (second part), E2, and the mode definitions F2.
 - **Not yet dispatched:** M2 (weighted Volterra contraction) and V1 (local regular solutions
   near `0`, risk high). Each needs a precise Lean design and a fully written informal proof,
   audited by a fresh subagent, before Lean work starts (as was done for V6).

@@ -477,7 +477,9 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
     grow like `a/s` (audit finding).
   - For thin annuli both circles carry zero data, which only helps.
   - This settles the old not-ready node `lem:boundary-barrier`.
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std. The Lean proof keeps the shrinking step but uses
+  the exponential barrier `K(1 − exp(p((c₀s)² − |x − z'|²)/s²))` instead of the power barrier;
+  the constant still depends only on `Λ` and `c₀`. · **Risk:** low
 
 ### E8 — Note §5 (A2): finite-mode Dirichlet problems on annuli
 - **Lean:** `GLSolvability.annulus_dirichlet_finite_mode` · `Infra/Elliptic/AnnulusDirichlet.lean`

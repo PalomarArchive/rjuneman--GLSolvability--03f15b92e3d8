@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 88 |
+| `todo` | 87 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 20 (M1, M3, M4, M5, M6, M7, M8, M9, M11, M13, M14, M15, M16, M17, G1, V5, V6, V14, V15, X5) |
+| Proved | 21 (M1, M3, M4, M5, M6, M7, M8, M9, M11, M13, M14, M15, M16, M17, E7, G1, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -127,7 +127,7 @@ written). Axioms is the `#print axioms` output.
 | E4 | Note §5 (A4): regularity of Lipschitz distributional solutions | todo | — | — |  |
 | E5 | Removable origin for `L` | todo | — | — |  |
 | E6 | Note §6(c): elliptic compactness | todo | — | — |  |
-| E7 | Exterior-disc boundary barrier (Note §6(b)) | todo | — | — |  |
+| E7 | Exterior-disc boundary barrier (Note §6(b)) | proved | no | std | 13 Dec 2026: `GLSolvability.boundary_distance_barrier` (`GLSolvability/Infra/Elliptic/Barrier.lean`), with an exponential barrier on the shrunken disc |
 | E8 | Note §5 (A2): finite-mode Dirichlet problems on annuli | todo | — | — |  |
 
 ### Chapter V — The radial profile

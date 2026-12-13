@@ -68,9 +68,9 @@ CI checks:
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
 | `todo` | 94 |
-| `partial` | 1 (M1) |
+| `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 13 (M3, M4, M5, M6, M7, M8, M16, M17, V5, V6, V14, V15, X5) |
+| Proved | 14 (M1, M3, M4, M5, M6, M7, M8, M16, M17, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -99,7 +99,7 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| M1 | Linear ODE systems on an open interval | partial | no | std | 13 Dec 2026: `eqOn_of_hasDerivAt_linearODE`, `exists_hasDerivAt_linearODE` (`GLSolvability/Mathlib/Analysis/ODE/Linear.lean`); `exists_secondOrder_linearODE`, `eqOn_of_secondOrder_linearODE` (`.../ODE/LinearSecondOrder.lean`); solution-space isomorphism todo |
+| M1 | Linear ODE systems on an open interval | proved | no | std | 13 Dec 2026: `eqOn_of_hasDerivAt_linearODE`, `exists_hasDerivAt_linearODE` (`GLSolvability/Mathlib/Analysis/ODE/Linear.lean`); `exists_secondOrder_linearODE`, `eqOn_of_secondOrder_linearODE` (`.../ODE/LinearSecondOrder.lean`); `exists_linearMap_linearODE`, `eqOn_sum_of_linearODE`, `eqOn_sum_of_secondOrder_linearODE` (`.../ODE/LinearSolutionSpace.lean`) |
 | M2 | Weighted Volterra contraction | todo | — | — |  |
 | M3 | Second-derivative test | proved | no | std | 13 Dec 2026: `IsLocalMax.deriv_deriv_nonpos`, `IsLocalMin.deriv_deriv_nonneg` (`.../LocalExtr/SecondDeriv.lean`); `IsLocalMax.iteratedFDeriv_two_nonpos`, `IsLocalMin.iteratedFDeriv_two_nonneg`, `IsLocalMax.laplacian_nonpos`, `IsLocalMin.laplacian_nonneg` (`.../LocalExtr/Laplacian.lean`) |
 | M4 | Fourier coefficients on circles | proved | no | std | 13 Dec 2026: `eq_zero_of_fourierCoeffOn_eq_zero`, `fourierCoeffOn_deriv`, `hasDerivAt_fourierCoeffOn_of_contDiffOn` (`GLSolvability/Mathlib/Analysis/Fourier/Circle.lean`); (iii) is stated for `C¹` and is applied twice for `C²` |

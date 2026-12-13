@@ -42,6 +42,10 @@
     existence and uniqueness for `u'' + B u' + C u = f` on an open interval, by reduction to the
     first-order system on `E × E` (`exists_secondOrder_linearODE`,
     `eqOn_of_secondOrder_linearODE`). Proved by `%1`; axioms std.
+  - M1, third part (`GLSolvability/Mathlib/Analysis/ODE/LinearSolutionSpace.lean`): the
+    solution space of a homogeneous linear ODE, as a linear solution map
+    (`exists_linearMap_linearODE`) and in a basis of initial data (`eqOn_sum_of_linearODE`,
+    `eqOn_sum_of_secondOrder_linearODE`). M1 is now complete. Proved by `%1`; axioms std.
   - M7 (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`): the one-dimensional weak
     maximum principle `le_max_of_secondOrder_nonneg` and the comparison principle
     `le_of_secondOrder_comparison`, for `u'' + β u' + γ u` with `γ ≤ 0`. Proved by `%1`;
@@ -132,7 +136,8 @@
 
 ## Next
 
-- **In progress:** M1, third part (`GLSolvability/Mathlib/Analysis/ODE/LinearSolutionSpace.lean`), pane `%1`.
+- **In progress:** M9, first part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`),
+  pane `%2`.
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

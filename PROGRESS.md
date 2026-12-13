@@ -46,6 +46,12 @@
     solution space of a homogeneous linear ODE, as a linear solution map
     (`exists_linearMap_linearODE`) and in a basis of initial data (`eqOn_sum_of_linearODE`,
     `eqOn_sum_of_secondOrder_linearODE`). M1 is now complete. Proved by `%1`; axioms std.
+  - G1 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/PlaneRotation.lean`,
+    `GLSolvability/Infra/Setup/Vortex.lean`): the rotations `EuclideanSpace.planeRotation t` and
+    the reflection `EuclideanSpace.planeReflection` of the plane (linear isometry equivalences),
+    and `W(r e^{iθ}) = w(r) e^{iθ}`, `W(R_t x) = e^{it} W(x)`, `W(S x) = conj W(x)`
+    (`vortex_polar`, `vortex_planeRotation`, `vortex_planeReflection`). Proved by `%1`; axioms
+    std.
   - M7 (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`): the one-dimensional weak
     maximum principle `le_max_of_secondOrder_nonneg` and the comparison principle
     `le_of_secondOrder_comparison`, for `u'' + β u' + γ u` with `γ ≤ 0`. Proved by `%1`;
@@ -136,8 +142,9 @@
 
 ## Next
 
-- **In progress:** M9, first part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`),
-  pane `%2`.
+- **In progress:** M9, first part
+  (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`), pane `%2`; M13
+  (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`), pane `%1`.
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

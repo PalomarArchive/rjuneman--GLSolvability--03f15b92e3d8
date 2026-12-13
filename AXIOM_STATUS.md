@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 94 |
+| `todo` | 93 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 14 (M1, M3, M4, M5, M6, M7, M8, M16, M17, V5, V6, V14, V15, X5) |
+| Proved | 15 (M1, M3, M4, M5, M6, M7, M8, M16, M17, G1, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -154,7 +154,7 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| G1 | Polar form and rotation covariance of `W` | todo | — | — |  |
+| G1 | Polar form and rotation covariance of `W` | proved | no | std | 13 Dec 2026: `vortex_polar`, `vortex_planeRotation`, `vortex_planeReflection` (`GLSolvability/Infra/Setup/Vortex.lean`), with `EuclideanSpace.planeRotation`, `EuclideanSpace.planeReflection` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/PlaneRotation.lean`); `W ≠ 0` off the origin is `IsVortexProfile.vortex_ne_zero` (V14) |
 | G2 | Translation derivatives | todo | — | — |  |
 | G3 | Integrability of the real pairing (Note §3) | todo | — | — |  |
 | G4 | Norm calculus | todo | — | — |  |

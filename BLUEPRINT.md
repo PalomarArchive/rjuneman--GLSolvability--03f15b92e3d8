@@ -703,7 +703,10 @@ at `0` from the right.
 - **Statement:** `W(re^{iθ}) = w(r)e^{iθ}`, `W(R_t x) = e^{it}W(x)`, `W(Sx) = conj W(x)` for the
   reflection `S(x₁,x₂) = (x₁,−x₂)`, and `W ≠ 0` off the origin.
 - **Uses:** S3, V6
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std. `R_t = EuclideanSpace.planeRotation t` and
+  `S = EuclideanSpace.planeReflection` are linear isometry equivalences
+  (`Mathlib/Analysis/InnerProductSpace/PlaneRotation.lean`); `W ≠ 0` off the origin is
+  `IsVortexProfile.vortex_ne_zero` (V14) · **Risk:** low
 
 ### G2 — Translation derivatives
 - **Lean:** `Infra/Setup/PartialVortex.lean`

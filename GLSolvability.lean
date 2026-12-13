@@ -1,1 +1,13 @@
 import GLSolvability.Example
+import GLSolvability.Statements.CorollaryV
+import GLSolvability.Statements.IsVortexProfile
+import GLSolvability.Statements.LinearizedOp
+import GLSolvability.Statements.LocallyHolder
+import GLSolvability.Statements.NormStar
+import GLSolvability.Statements.NormStarStar
+import GLSolvability.Statements.Psi
+import GLSolvability.Statements.SatisfiesOrthogonality
+import GLSolvability.Statements.TheoremA
+import GLSolvability.Statements.TheoremB
+import GLSolvability.Statements.TheoremV
+import GLSolvability.Statements.Vortex

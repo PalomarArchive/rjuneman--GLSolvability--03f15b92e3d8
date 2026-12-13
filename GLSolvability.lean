@@ -1,5 +1,6 @@
 import GLSolvability.Example
 import GLSolvability.Infra.Elliptic.Barrier
+import GLSolvability.Infra.Elliptic.CompactnessAux
 import GLSolvability.Infra.Elliptic.GradientLaplace
 import GLSolvability.Infra.Elliptic.InteriorGradient
 import GLSolvability.Infra.Elliptic.InteriorGradientScaled
@@ -28,6 +29,7 @@ import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.Laplacian
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 import GLSolvability.Mathlib.Analysis.Calculus.ParametricIntegral
 import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimit
+import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimitOperator
 import GLSolvability.Mathlib.Analysis.Fourier.Circle
 import GLSolvability.Mathlib.Analysis.Fourier.Fejer
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity

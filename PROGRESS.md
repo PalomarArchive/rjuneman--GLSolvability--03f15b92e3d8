@@ -166,6 +166,11 @@
     form disjoint open sets (continuous dependence, V3), both nonempty, so some slope does
     neither, and its solution increases to `1`. By `%2`, from the auditor's scratch proofs.
     **V4 is proved**; with V11 (uniqueness) it gives Theorem V (V13).
+  - E6 part 1: `tendsto_integral_smul_fderiv_of_tendstoLocallyUniformlyOn`
+    (`GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`, M15 for
+    `F`-valued maps against an operator weight) and `Infra/Elliptic/CompactnessAux.lean` (the
+    weak form of a classical solution, Lipschitz bounds from gradient bounds on a thickening,
+    eventual gradient and Lipschitz bounds on compacts from E3). By `%1`. E6 stays partial.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -284,7 +289,8 @@
 ## Next
 
 - **Current batch** (approved 13 Dec 2026): E6, V4, V10 and the new node V16, each audited by a
-  fresh subagent before dispatch. V16, V10 and V4 are proved; E6 is in audit. Files: V4
+  fresh subagent before dispatch. V16, V10 and V4 are proved; E6 part 1 is proved and the main
+  theorem is in progress (`%2`). Files: V4
   `Infra/Profile/ShootingBounds.lean`, `Infra/Profile/Shooting.lean`;
   E6 `Infra/Elliptic/CompactnessAux.lean`, `Infra/Elliptic/Compactness.lean`,
   `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`.

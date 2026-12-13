@@ -1274,7 +1274,7 @@ Lemmas 5.2–5.4 take general bounded data, which this route never needs.
 ### X5 — Corollary V′
 - **Lean:** `Proofs/CorollaryV.lean`
 - **Uses:** V14, S10
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### X6 — `Solution.lean` and comparator check
 - **Lean:** `Solution.lean` (top level)

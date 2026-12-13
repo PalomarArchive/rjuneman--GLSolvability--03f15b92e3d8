@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 102 |
+| `todo` | 101 |
 | `partial` | 1 (M3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 5 (M17, V5, V6, V14, V15) |
+| Proved | 6 (M17, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -260,5 +260,5 @@ written). Axioms is the `#print axioms` output.
 | X2 | Theorem A | todo | — | — |  |
 | X3 | Theorem B | todo | — | — |  |
 | X4 | Theorem V | todo | — | — |  |
-| X5 | Corollary V′ | todo | — | — |  |
+| X5 | Corollary V′ | proved | no | std | 13 Dec 2026: `GLSolvability.corollaryV : CorollaryV` (`Proofs/CorollaryV.lean`); bridge to `Challenge.lean` checked in a scratch copy |
 | X6 | `Solution.lean` and comparator check | todo | — | — |  |

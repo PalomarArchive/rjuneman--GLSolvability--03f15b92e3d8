@@ -7,6 +7,7 @@ import GLSolvability.Infra.Profile.Reflection
 import GLSolvability.Infra.Profile.TheoremV
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
+import GLSolvability.Proofs.CorollaryV
 import GLSolvability.Statements.CorollaryV
 import GLSolvability.Statements.IsVortexProfile
 import GLSolvability.Statements.LinearizedOp

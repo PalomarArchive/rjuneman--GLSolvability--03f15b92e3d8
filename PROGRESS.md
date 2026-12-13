@@ -29,6 +29,11 @@
   - V14 (`Infra/Profile/TheoremV.lean`): `norm_vortex` (`‖vortex w x‖ = |w ‖x‖|` for `x ≠ 0`),
     `IsVortexProfile.norm_vortex_eq` and `IsVortexProfile.vortex_ne_zero`. Proved by `%1`;
     axioms std.
+  - **X5 (`Proofs/CorollaryV.lean`): `GLSolvability.corollaryV : CorollaryV`, the first of the
+    four frozen statements, proved.** Axioms std. A scratch copy of `Challenge.lean` with
+    `import GLSolvability` closes `GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero` by
+    `GLSolvability.corollaryV ⟨hw.1, hw.2, hw.3, hw.4, hw.5⟩`; `#print axioms` then shows only
+    `propext`, `Classical.choice` and `Quot.sound` (13 Dec 2026).
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).
@@ -98,7 +103,8 @@
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first
   stated with `sorry` proofs, so that its dependents can begin.
-- `Solution.lean` (node X6) comes last. It is `Challenge.lean` verbatim plus `import GLSolvability`,
+- `Solution.lean` (node X6) comes last; the bridge for Corollary V′ is already checked (see
+  X5 above). It is `Challenge.lean` verbatim plus `import GLSolvability`,
   with bridges from `GLSolvability.theoremV`, etc.
 
 ## Remaining `sorry`s
@@ -108,4 +114,4 @@
   `GLChallenge.exists_solution_of_orthogonal` (Theorem A) and `GLChallenge.exists_solution`
   (Theorem B). These are the challenge statements and stay `sorry` by design; `Solution.lean` will
   prove them.
-- The library (`GLSolvability/`) has no `sorry`: so far it contains only definitions.
+- The library (`GLSolvability/`) has no `sorry`: only finished modules are committed.

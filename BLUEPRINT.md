@@ -539,7 +539,7 @@ in `refs/` (git-ignored): `refs/chen-elliott-qi.pdf` ([1]) and `refs/herve-herve
   `β'(T₀)`; the expansions agree, since `W ≈ −cp²(t − T₀)⁴` and `g ≈ 1 − c(t − T₀)³/3` with
   `p = φ'(T₀)`. Step 3 follows [9] (the Wronskian ratio); [1] instead uses an interior-maximum
   argument.
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### V6 — Any profile is positive (core of Corollary V′)
 - **Lean:** `GLSolvability.IsVortexProfile.pos` · `Infra/Profile/Positivity.lean`

@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 119 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 106 |
+| `todo` | 105 |
 | `partial` | 1 (M3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 0 |
+| Proved | 1 (V15) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -138,7 +138,7 @@ written). Axioms is the `#print axioms` output.
 | V3 | Continuation and continuous dependence | todo | — | — |  |
 | V4 | Note (S2): existence by shooting (Chen–Elliott–Qi [1]) | todo | — | — |  |
 | V5 | Any profile satisfies `|w| < 1` | todo | — | — |  |
-| V15 | Reflection comparison (Hervé–Hervé [9, Prop. 3]; Chen–Elliott–Qi [1, Lemma 5.4]) | todo | — | — |  |
+| V15 | Reflection comparison (Hervé–Hervé [9, Prop. 3]; Chen–Elliott–Qi [1, Lemma 5.4]) | proved | no | std | 13 Dec 2026: `GLSolvability.reflection_comparison` (`Infra/Profile/Reflection.lean`) |
 | V6 | Any profile is positive (core of Corollary V′) | todo | — | — |  |
 | V7 | (P2): `0 < w < 1` and `w' > 0` | todo | — | — |  |
 | V8 | (P3) without the sign: asymptotics at the origin | todo | — | — |  |

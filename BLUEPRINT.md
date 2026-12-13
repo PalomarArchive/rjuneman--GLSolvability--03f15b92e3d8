@@ -260,11 +260,17 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Status:** todo · **Risk:** low
 
 ### M7 — One-dimensional maximum principle
-- **Lean:** `GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`
-- **Statement:** On `[a,b]`, if `u'' + β u' + γ u ≥ 0` on `(a,b)` with continuous `β` and `γ ≤ 0`,
-  then `u ≤ max(0, u(a), u(b))`. A comparison form gives two-sided barrier bounds.
+- **Lean:** `le_max_of_secondOrder_nonneg`, `le_of_secondOrder_comparison` ·
+  `GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`
+- **Statement:** On `[a,b]`, if `u'' + β u' + γ u ≥ 0` on `(a,b)`, with `β` and `γ ≤ 0`
+  continuous on the closed interval `[a,b]`, then `u ≤ max(0, u(a), u(b))`. A comparison form
+  gives two-sided barrier bounds.
 - **Uses:** M3
-- **Status:** todo · **Risk:** low
+- **Proof:** perturb by `ε e^{αx}` with `α² − α sup|β| − sup|γ| > 0`, apply M3 at an interior
+  positive maximum, and let `ε → 0`. (13 Dec 2026: the statement now asks for continuity on the
+  closed interval, since the perturbation needs `β` and `γ` bounded. With `γ ≤ 0` alone, the
+  unperturbed argument gives only `Lu ≤ 0` at the maximum, which is no contradiction.)
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### M8 — Weak maximum principle in ℝ² (Note §6(a))
 - **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/MaximumPrinciple.lean`

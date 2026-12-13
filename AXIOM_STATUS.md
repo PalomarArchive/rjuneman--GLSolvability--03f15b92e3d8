@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 100 |
+| `todo` | 99 |
 | `partial` | 2 (M1, M3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 6 (M17, V5, V6, V14, V15, X5) |
+| Proved | 7 (M7, M17, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -105,7 +105,7 @@ written). Axioms is the `#print axioms` output.
 | M4 | Fourier coefficients on circles | todo | — | — |  |
 | M5 | Fejér kernel | todo | — | — |  |
 | M6 | Laplacian in polar coordinates | todo | — | — |  |
-| M7 | One-dimensional maximum principle | todo | — | — |  |
+| M7 | One-dimensional maximum principle | proved | no | std | 13 Dec 2026: `le_max_of_secondOrder_nonneg`, `le_of_secondOrder_comparison` (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`) |
 | M8 | Weak maximum principle in ℝ² (Note §6(a)) | todo | — | — |  |
 | M9 | Logarithmic potential of a bounded density | todo | — | — |  |
 | M10 | Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D) | todo | — | — |  |

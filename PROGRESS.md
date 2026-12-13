@@ -38,6 +38,10 @@
     and `f` continuous on an open interval `I` (any Banach space `E`), uniqueness
     (`eqOn_of_hasDerivAt_linearODE`) and global existence on all of `I`
     (`exists_hasDerivAt_linearODE`) for `u' = A u + f`. Proved by `%2`; axioms std.
+  - M7 (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`): the one-dimensional weak
+    maximum principle `le_max_of_secondOrder_nonneg` and the comparison principle
+    `le_of_secondOrder_comparison`, for `u'' + β u' + γ u` with `γ ≤ 0`. Proved by `%1`;
+    axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).
@@ -101,7 +105,8 @@
 
 ## Next
 
-- **In progress:** M7 (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`), pane `%1`.
+- **In progress:** M6 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LaplacianPolar.lean`),
+  pane `%2`.
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

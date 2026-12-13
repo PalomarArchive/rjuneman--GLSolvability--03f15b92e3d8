@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.Elliptic.InteriorGradient
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # Interior gradient estimate with drift at scale `s`
@@ -23,26 +24,6 @@ open scoped Laplacian
 namespace GLSolvability
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
-
-/-- The Laplacian gains two powers of the scale under an affine change of variables. -/
-private theorem laplacian_affine {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (u : Plane → F) (x y : Plane) {s : ℝ} (hs : s ≠ 0) :
-    Δ (fun z ↦ u (x + s • z)) y = s ^ 2 • Δ u (x + s • y) := by
-  let e : Plane ≃L[ℝ] Plane := ContinuousLinearEquiv.smulLeft (Units.mk0 s hs)
-  let b := EuclideanSpace.basisFun (Fin 2) ℝ
-  let f (z : Plane) := u (x + z)
-  have h := e.iteratedFDerivWithin_comp_right f uniqueDiffOn_univ (Set.mem_univ (e y)) 2
-  simp only [preimage_univ, iteratedFDerivWithin_univ] at h
-  change Δ (f ∘ e) y = _
-  rw [laplacian_eq_iteratedFDeriv_orthonormalBasis _ b,
-    laplacian_eq_iteratedFDeriv_orthonormalBasis u b]
-  simp only [h, Finset.smul_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-  change iteratedFDeriv ℝ 2 f (s • y) (fun j ↦ s • (![b i, b i] : Fin 2 → Plane) j) = _
-  rw [ContinuousMultilinearMap.map_smul_univ, iteratedFDeriv_comp_add_left 2 x]
-  simp
 
 /-- **Interior gradient estimate with drift at scale `s`** (blueprint E3). The constant `K`
 depends only on `F` and `Λ`. Here `∂ⱼu(y) = fderiv ℝ u y (EuclideanSpace.single j 1)`. -/
@@ -91,7 +72,7 @@ theorem interior_gradient_estimate_scaled (F : Type*) [NormedAddCommGroup F]
       mul_le_mul_of_nonneg_left (hG (p z) (hball z hz)) (sq_nonneg s)
   have hwEq (z : Plane) (hz : z ∈ ball 0 1) :
       Δ w z + ∑ j, b j z (fderiv ℝ w z (EuclideanSpace.single j 1)) + q z (w z) = g z := by
-    have hΔ : Δ w z = s ^ 2 • Δ u (p z) := laplacian_affine u x z hs.ne'
+    have hΔ : Δ w z = s ^ 2 • Δ u (p z) := laplacian_comp_add_smul u x s z
     have hh := congrArg (s ^ 2 • ·) (heq (p z) (hball z hz))
     simpa only [hΔ, hw' z hz, b, q, w, g, Function.comp_apply,
       smul_apply, map_smul, smul_smul, pow_two, smul_add, Finset.smul_sum]

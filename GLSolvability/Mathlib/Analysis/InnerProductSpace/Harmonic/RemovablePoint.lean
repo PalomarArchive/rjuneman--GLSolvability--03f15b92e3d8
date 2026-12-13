@@ -6,6 +6,7 @@ Authors: Rowan Juneman
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.CircleMean
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-!
@@ -30,39 +31,6 @@ open scoped Topology Laplacian ContDiff
 noncomputable section
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
-
-private theorem laplacian_support (f : Plane → ℝ) : tsupport (Δ f) ⊆ tsupport f := by
-  apply closure_minimal _ isClosed_closure
-  intro x hx
-  by_contra hn
-  have he : f =ᶠ[𝓝 x] fun _ => 0 := by
-    filter_upwards [(isClosed_tsupport f).isOpen_compl.mem_nhds hn] with y hy
-      using image_eq_zero_of_notMem_tsupport hy
-  exact hx ((laplacian_congr_nhds he).self_of_nhds.trans (by simp))
-
-private theorem continuous_laplacian {f : Plane → ℝ} (hf : ContDiff ℝ 2 f) :
-    Continuous (Δ f) := by
-  rw [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]
-  refine continuous_finsetSum _ fun i _ => ?_
-  have h := hf.continuous_iteratedFDeriv'
-  fun_prop
-
-private theorem laplacian_scale {f : Plane → ℝ} (hf : ContDiff ℝ 2 f) (c : ℝ) (x : Plane) :
-    Δ (fun y => f (c • y)) x = c ^ 2 * Δ f (c • x) := by
-  let l := c • ContinuousLinearMap.id ℝ Plane
-  have hl (y : Plane) : l y = c • y := rfl
-  let b := EuclideanSpace.basisFun (Fin 2) ℝ
-  have hd : iteratedFDeriv ℝ 2 (fun y => f (c • y)) x =
-      (iteratedFDeriv ℝ 2 f (c • x)).compContinuousLinearMap (fun _ => l) :=
-    l.iteratedFDeriv_comp_right hf x (by norm_num)
-  rw [laplacian_eq_iteratedFDeriv_orthonormalBasis _ b,
-    laplacian_eq_iteratedFDeriv_orthonormalBasis f b]
-  simp only [hd, Finset.mul_sum, ContinuousMultilinearMap.compContinuousLinearMap_apply, hl]
-  apply Finset.sum_congr rfl
-  intro i _
-  change iteratedFDeriv ℝ 2 f (c • x) (fun j => (fun _ : Fin 2 => c) j • ![b i, b i] j) = _
-  rw [ContinuousMultilinearMap.map_smul_univ]
-  simp [smul_eq_mul]
 
 private abbrev D (f : Plane → ℝ) (d x : Plane) := fderiv ℝ f x d
 
@@ -119,9 +87,9 @@ private theorem exists_deriv_laplacian_bound {f : Plane → ℝ} (hf : ContDiff 
     (hfc : HasCompactSupport f) :
     ∃ B : ℝ, 0 ≤ B ∧ (∀ x, ‖fderiv ℝ f x‖ ≤ B) ∧ (∀ x, |Δ f x| ≤ B) := by
   have hc : HasCompactSupport (Δ f) :=
-    hfc.of_isClosed_subset (isClosed_tsupport _) (laplacian_support f)
+    hfc.of_isClosed_subset (isClosed_tsupport _) (tsupport_laplacian_subset f)
   obtain ⟨A, hA⟩ := (hfc.fderiv ℝ).exists_bound_of_continuous (hf.continuous_fderiv (by norm_num))
-  obtain ⟨B, hB⟩ := hc.exists_bound_of_continuous (continuous_laplacian hf)
+  obtain ⟨B, hB⟩ := hc.exists_bound_of_continuous hf.continuous_laplacian
   exact ⟨max (max A B) 0, le_max_right _ _,
     fun x => (hA x).trans (le_max_of_le_left (le_max_left _ _)),
     fun x => (hB x).trans (le_max_of_le_left (le_max_right _ _))⟩
@@ -172,8 +140,8 @@ private theorem scaledBump_one {r : ℝ} (hr : 0 < r) {x : Plane}
 private theorem integrable_mul_laplacian {u f : Plane → ℝ} {M : ℝ} (hu : Measurable u)
     (hM : ∀ x, |u x| ≤ M) (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f) :
     Integrable (fun x => u x * Δ f x) := by
-  have hi : Integrable (Δ f) := (continuous_laplacian hf).integrable_of_hasCompactSupport
-    (hfc.of_isClosed_subset (isClosed_tsupport _) (laplacian_support f))
+  have hi : Integrable (Δ f) := hf.continuous_laplacian.integrable_of_hasCompactSupport
+    (hfc.of_isClosed_subset (isClosed_tsupport _) (tsupport_laplacian_subset f))
   exact hi.bdd_mul hu.aestronglyMeasurable (Eventually.of_forall hM)
 
 private theorem integral_mul_laplacian_scaledBump {u : Plane → ℝ} {M a r c : ℝ}
@@ -185,8 +153,8 @@ private theorem integral_mul_laplacian_scaledBump {u : Plane → ℝ} {M a r c :
   have hk : ContDiff ℝ 2 k := contDiff_two_of_smooth (scaledBump_smooth r)
   have hkc : HasCompactSupport k :=
     (isCompact_closedBall _ _).of_isClosed_subset (isClosed_tsupport k) (scaledBump_support hr)
-  have hki : Integrable (Δ k) := (continuous_laplacian hk).integrable_of_hasCompactSupport
-    (hkc.of_isClosed_subset (isClosed_tsupport _) (laplacian_support k))
+  have hki : Integrable (Δ k) := hk.continuous_laplacian.integrable_of_hasCompactSupport
+    (hkc.of_isClosed_subset (isClosed_tsupport _) (tsupport_laplacian_subset k))
   have hzero : (∫ x, Δ k x) = 0 := by
     simpa using integral_mul_laplacian_eq_integral_laplacian_mul (μ := volume)
       (U := univ) isOpen_univ (u := fun _ => 1) (η := k) (fun _ _ => contDiffAt_const)
@@ -223,7 +191,8 @@ private theorem integral_mul_laplacian_scaledBump {u : Plane → ℝ} {M a r c :
     · have hz (θ : ℝ) : Δ k (EuclideanSpace.polar t θ) = 0 := by
         apply image_eq_zero_of_notMem_tsupport
         intro hx
-        have hnorm := mem_closedBall_zero_iff.mp (scaledBump_support hr (laplacian_support k hx))
+        have hnorm := mem_closedBall_zero_iff.mp
+          (scaledBump_support hr (tsupport_laplacian_subset k hx))
         rw [EuclideanSpace.norm_polar, abs_of_pos ht] at hnorm
         exact hta (hnorm.trans_lt hra)
       simp [hz]
@@ -244,7 +213,7 @@ private theorem norm_integral_mul_laplacian_cutoff_le {u η : Plane → ℝ} {M 
   let k := scaledBump r
   have hk : ContDiff ℝ 2 k := contDiff_two_of_smooth (scaledBump_smooth r)
   have hks : tsupport (Δ (η * k)) ⊆ closedBall (0 : Plane) r :=
-    (laplacian_support _).trans (tsupport_mul_subset_right.trans (scaledBump_support hr))
+    (tsupport_laplacian_subset _).trans (tsupport_mul_subset_right.trans (scaledBump_support hr))
   rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := closedBall (0 : Plane) r)
     (fun x hx => by rw [image_eq_zero_of_notMem_tsupport (fun h => hx (hks h)), mul_zero])]
   have hbd (x : Plane) (hx : x ∈ closedBall (0 : Plane) r) :
@@ -257,7 +226,9 @@ private theorem norm_integral_mul_laplacian_cutoff_le {u η : Plane → ℝ} {M 
       exact hh.trans (mul_le_mul_of_nonneg_left (mem_closedBall_zero_iff.mp hx) hA₀)
     have hLk : |Δ k x| ≤ r⁻¹ ^ 2 * B := by
       change |Δ (fun y => β (r⁻¹ • y)) x| ≤ _
-      rw [laplacian_scale (contDiff_two_of_smooth β_smooth), abs_mul, abs_of_nonneg (sq_nonneg _)]
+      have h := laplacian_comp_add_smul β 0 r⁻¹ x
+      simp only [zero_add, smul_eq_mul] at h
+      rw [h, abs_mul, abs_of_nonneg (sq_nonneg _)]
       exact mul_le_mul_of_nonneg_left (hLβ _) (sq_nonneg _)
     have hDk (d : Plane) (hd : ‖d‖ = 1) : |D k d x| ≤ r⁻¹ * B := by
       have h := ((contDiff_two_of_smooth β_smooth).differentiable (by norm_num)

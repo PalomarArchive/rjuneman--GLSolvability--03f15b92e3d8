@@ -109,6 +109,9 @@
     `HasModesAtLeast`, `IsFiniteAngularSum`; real against complex coefficients, the modes of a
     single mode, continuity in `r`, and Fourier uniqueness on each circle (F5). Proved by `%2`;
     axioms std.
+  - Cleanup: public Laplacian lemmas
+    (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Laplacian.lean`) replace private copies in
+    five files, which now also use the public Green identity (275 lines fewer). By `%1`.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -221,11 +224,9 @@
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
   pair: M2, then V1 and M10 once audited.
-- **Cleanup:** Green's identity is now public (`integral_mul_laplacian_eq_integral_laplacian_mul`
-  in `GreenIdentity.lean`); the private copies in `LogPotentialLaplacian.lean`,
-  `Harmonic/Weyl.lean` and `Elliptic/GradientLaplace.lean` (and the private Laplacian scaling
-  lemmas in `GradientLaplace.lean`, `InteriorGradientScaled.lean` and `RemovablePoint.lean`) can
-  be replaced by shared public lemmas.
+- **Shared Laplacian lemmas:** use `GLSolvability/Mathlib/Analysis/InnerProductSpace/Laplacian.lean`
+  (support, continuity, translations, reflections, dilations) and `GreenIdentity.lean` instead of
+  new private copies; the old copies were removed on 13 Dec 2026.
 - **Mode vectors** are `EuclideanSpace ℝ (Fin 2)` (Decision 8 in `BLUEPRINT.md`, approved
   13 Dec 2026).
 - **Not yet dispatched:** M2 (weighted Volterra contraction) and V1 (local regular solutions

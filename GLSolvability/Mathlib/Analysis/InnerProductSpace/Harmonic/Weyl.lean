@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Gradient
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
 import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -42,27 +43,6 @@ private theorem conv_comm (f g : Plane → ℝ) : conv f g = conv g f := by
   funext x
   rw [show conv f g x = ∫ y, f (x - y) * g y from convolution_mul_swap]
   exact integral_congr_ae (Eventually.of_forall fun _ ↦ mul_comm _ _)
-
-/-- The Laplacian commutes with translations. -/
-private theorem laplacian_translate (f : Plane → ℝ) (x y : Plane) :
-    Δ (fun z ↦ f (x + z)) y = Δ f (x + y) := by
-  simp only [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis, iteratedFDeriv_comp_add_left]
-
-/-- The Laplacian commutes with reflection through the midpoint of the two arguments. -/
-private theorem laplacian_sub_left (f : Plane → ℝ) (x y : Plane) :
-    Δ (fun z ↦ f (x - z)) y = Δ f (x - y) := by
-  let e : Plane ≃ₗᵢ[ℝ] Plane := LinearIsometryEquiv.neg ℝ
-  change Δ ((fun z ↦ f (x + z)) ∘ e) y = _
-  rw [laplacian_comp_linearIsometryEquiv, laplacian_translate]
-  rfl
-
-/-- The Laplacian vanishes off the topological support. -/
-private theorem laplacian_eq_zero_off_support {f : Plane → ℝ} {x : Plane}
-    (hx : x ∉ tsupport f) : Δ f x = 0 := by
-  have he : f =ᶠ[𝓝 x] (fun _ ↦ 0) := by
-    filter_upwards [isClosed_tsupport f |>.isOpen_compl.mem_nhds hx] with y hy
-    exact image_eq_zero_of_notMem_tsupport hy
-  exact (laplacian_congr_nhds he).eq_of_nhds.trans (by simp)
 
 private abbrev directional (v : Plane) (f : Plane → ℝ) : Plane → ℝ := fun x ↦ fderiv ℝ f x v
 
@@ -138,11 +118,11 @@ private theorem laplacian_conv_eq_zero {Ω K : Set Plane} {u k : Plane → ℝ} 
       apply integral_congr_ae
       refine Eventually.of_forall fun y ↦ ?_
       change Δ k (x - y) * K.indicator u y = u y * Δ η y
-      rw [← laplacian_sub_left k x y]
+      rw [← laplacian_comp_sub_left k x y]
       change Δ η y * K.indicator u y = u y * Δ η y
       by_cases hy : y ∈ K
       · rw [indicator_of_mem hy, mul_comm]
-      · simp [laplacian_eq_zero_off_support (fun hm ↦ hy (hxK (hsub hm)))]
+      · simp [laplacian_eq_zero_of_notMem_tsupport (fun hm ↦ hy (hxK (hsub hm)))]
     _ = 0 := h η hd hc (hsub.trans hxΩ)
 
 

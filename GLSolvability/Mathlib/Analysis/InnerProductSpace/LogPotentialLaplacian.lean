@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotential
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.InnerProductSpace.Laplacian
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
@@ -40,9 +40,6 @@ private theorem contDiff_directional {f : Plane → ℝ} (hf : ContDiff ℝ 2 f)
     ContDiff ℝ 1 (directional v f) :=
   (hf.fderiv_right (by norm_num)).clm_apply contDiff_const
 
-private theorem compactSupport_directional {f : Plane → ℝ} (hf : HasCompactSupport f)
-    (v : Plane) : HasCompactSupport (directional v f) := hf.fderiv_apply ℝ v
-
 /-- Two directional derivatives evaluate the second Fréchet derivative on the same direction. -/
 private theorem directional_twice {f : Plane → ℝ} (hf : ContDiff ℝ 2 f) (v x : Plane) :
     directional v (directional v f) x = iteratedFDeriv ℝ 2 f x ![v, v] := by
@@ -52,69 +49,6 @@ private theorem directional_twice {f : Plane → ℝ} (hf : ContDiff ℝ 2 f) (v
   change fderiv ℝ (fun y ↦ fderiv ℝ f y v) x v = _
   rw [fderiv_clm_apply hd (differentiableAt_const v)]
   simp
-
-/-- Integration by parts twice in a fixed direction, with one compactly supported factor. -/
-private theorem integral_mul_directional_twice {g φ : Plane → ℝ} (hg : ContDiff ℝ 2 g)
-    (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) (v : Plane) :
-    ∫ x, g x * directional v (directional v φ) x =
-      ∫ x, directional v (directional v g) x * φ x := by
-  have hφ₁ := contDiff_directional hφ v
-  have hg₁ := contDiff_directional hg v
-  have hφc₁ := compactSupport_directional hφc v
-  have hφc₂ := compactSupport_directional hφc₁ v
-  have hφ₂ : Continuous (directional v (directional v φ)) :=
-    (hφ₁.continuous_fderiv (by norm_num)).clm_apply continuous_const
-  have hg₂ : Continuous (directional v (directional v g)) :=
-    (hg₁.continuous_fderiv (by norm_num)).clm_apply continuous_const
-  have hmid : Integrable (fun x ↦ directional v g x * directional v φ x) :=
-    (hg₁.continuous.mul hφ₁.continuous).integrable_of_hasCompactSupport hφc₁.mul_left
-  have h₁ := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (v := v) (μ := volume)
-    hmid ((hg.continuous.mul hφ₂).integrable_of_hasCompactSupport hφc₂.mul_left)
-    ((hg.continuous.mul hφ₁.continuous).integrable_of_hasCompactSupport hφc₁.mul_left)
-    (fun x _ ↦ hg.differentiable (by norm_num) x)
-    (fun x _ ↦ hφ₁.differentiable (by norm_num) x)
-  have h₂ := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (v := v) (μ := volume)
-    ((hg₂.mul hφ.continuous).integrable_of_hasCompactSupport hφc.mul_left) hmid
-    ((hg₁.continuous.mul hφ.continuous).integrable_of_hasCompactSupport hφc.mul_left)
-    (fun x _ ↦ hg₁.differentiable (by norm_num) x)
-    (fun x _ ↦ hφ.differentiable (by norm_num) x)
-  exact h₁.trans ((congrArg Neg.neg h₂).trans (neg_neg _))
-
-/-- Green's identity with a compactly supported test function. -/
-private theorem integral_mul_laplacian_eq {g φ : Plane → ℝ} (hg : ContDiff ℝ 2 g)
-    (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) :
-    ∫ x, g x * Δ φ x = ∫ x, Δ g x * φ x := by
-  let e := EuclideanSpace.basisFun (Fin 2) ℝ
-  rw [laplacian_eq_iteratedFDeriv_orthonormalBasis g e,
-    laplacian_eq_iteratedFDeriv_orthonormalBasis φ e]
-  simp_rw [← directional_twice hφ, ← directional_twice hg, Finset.mul_sum, Finset.sum_mul]
-  rw [integral_finsetSum, integral_finsetSum]
-  · exact Finset.sum_congr rfl fun i _ ↦ integral_mul_directional_twice hg hφ hφc (e i)
-  · intro i _
-    have h := (contDiff_directional hg (e i)).continuous_fderiv (by norm_num)
-    exact ((h.clm_apply continuous_const).mul hφ.continuous).integrable_of_hasCompactSupport
-      hφc.mul_left
-  · intro i _
-    have h := (contDiff_directional hφ (e i)).continuous_fderiv (by norm_num)
-    exact (hg.continuous.mul (h.clm_apply continuous_const)).integrable_of_hasCompactSupport
-      (compactSupport_directional (compactSupport_directional hφc (e i)) (e i)).mul_left
-
-/-- The Laplacian is continuous for a twice continuously differentiable function. -/
-private theorem continuous_laplacian {φ : Plane → ℝ} (hφ : ContDiff ℝ 2 φ) :
-    Continuous (Δ φ) := by
-  rw [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]
-  refine continuous_finsetSum _ fun i _ ↦ ?_
-  have h := hφ.continuous_iteratedFDeriv'
-  fun_prop
-
-/-- The Laplacian vanishes off the topological support of the function. -/
-private theorem support_laplacian_subset (φ : Plane → ℝ) : support (Δ φ) ⊆ tsupport φ := by
-  intro x hx
-  by_contra hn
-  have hzero : iteratedFDeriv ℝ 2 φ x = 0 := by
-    by_contra hne
-    exact hn (support_iteratedFDeriv_subset 2 hne)
-  exact hx (by simp [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis, hzero])
 
 /-- The smooth logarithmic kernel with positive regularization. -/
 private def regularLog (ε : ℝ) (z : Plane) := log (‖z‖ ^ 2 + ε) / 2
@@ -364,17 +298,14 @@ supported `C²` function `φ` on `ℝ²`, `∫ log |z| Δφ(z) dz = 2π φ(0)`. 
 theorem integral_log_norm_mul_laplacian {φ : EuclideanSpace ℝ (Fin 2) → ℝ} (hφ : ContDiff ℝ 2 φ)
     (hφc : HasCompactSupport φ) : ∫ z, log ‖z‖ * Δ φ z = 2 * π * φ 0 := by
   have hΔc : HasCompactSupport (Δ φ) :=
-    HasCompactSupport.of_support_subset_isCompact hφc.isCompact (support_laplacian_subset φ)
-  apply tendsto_nhds_unique (tendsto_integral_regularLog (continuous_laplacian hφ) hΔc)
+    HasCompactSupport.of_support_subset_isCompact hφc.isCompact
+      (support_laplacian_subset_tsupport φ)
+  apply tendsto_nhds_unique (tendsto_integral_regularLog hφ.continuous_laplacian hΔc)
   refine (tendsto_integral_radialDensity hφ.continuous hφc).congr fun n ↦ ?_
   have hn := pow_pos (scale_pos n) 2
-  rw [integral_mul_laplacian_eq (contDiff_regularLog hn) hφ hφc]
+  rw [integral_mul_laplacian_eq_integral_laplacian_mul (U := univ) isOpen_univ
+    (fun _ _ => (contDiff_regularLog hn).contDiffAt) hφ hφc (subset_univ _)]
   simp only [laplacian_regularLog hn, radialDensity]
-
-/-- Translation commutes with the Laplacian. -/
-private theorem laplacian_translate (η : Plane → ℝ) (y z : Plane) :
-    Δ (fun t ↦ η (y + t)) z = Δ η (y + z) := by
-  simp only [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis, iteratedFDeriv_comp_add_left]
 
 /-- The fundamental solution identity with a singularity at an arbitrary point. -/
 private theorem integral_log_sub_mul_laplacian {η : Plane → ℝ} (hη : ContDiff ℝ 2 η)
@@ -391,7 +322,7 @@ private theorem integral_log_sub_mul_laplacian {η : Plane → ℝ} (hη : ContD
     exact hz ⟨y + z, ht, by simp [← add_assoc]⟩
   have he (z : Plane) : log ‖(y + z) - y‖ * Δ η (y + z) = log ‖z‖ * Δ ψ z := by
     rw [show (y + z) - y = z by abel]
-    exact congrArg (log ‖z‖ * ·) (laplacian_translate η y z).symm
+    exact congrArg (log ‖z‖ * ·) (laplacian_comp_add_left η y z).symm
   calc
     _ = ∫ z, log ‖(y + z) - y‖ * Δ η (y + z) := (integral_add_left_eq_self _ y).symm
     _ = ∫ z, log ‖z‖ * Δ ψ z := integral_congr_ae (Eventually.of_forall he)
@@ -490,8 +421,9 @@ theorem integral_logPotential_mul_laplacian {f : EuclideanSpace ℝ (Fin 2) → 
     (hη : ContDiff ℝ 2 η) (hηc : HasCompactSupport η) :
     ∫ x, logPotential f x * Δ η x = ∫ x, f x * η x := by
   have hΔc : HasCompactSupport (Δ η) :=
-    HasCompactSupport.of_support_subset_isCompact hηc.isCompact (support_laplacian_subset η)
-  have hi := integrable_prod_log_mul hf hF hsupp (continuous_laplacian hη) hΔc
+    HasCompactSupport.of_support_subset_isCompact hηc.isCompact
+      (support_laplacian_subset_tsupport η)
+  have hi := integrable_prod_log_mul hf hF hsupp hη.continuous_laplacian hΔc
   calc
     _ = (2 * π)⁻¹ * ∫ x, ∫ y, (log ‖x - y‖ * Δ η x) * f y := by
       rw [← integral_const_mul]

@@ -22,6 +22,7 @@ import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.CircleMean
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Gradient
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.RemovablePoint
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotential
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialGradHolder

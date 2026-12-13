@@ -6,6 +6,7 @@ import GLSolvability.Infra.Profile.Positivity
 import GLSolvability.Infra.Profile.Reflection
 import GLSolvability.Infra.Profile.TheoremV
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
 import GLSolvability.Mathlib.Analysis.ODE.Linear
 import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear

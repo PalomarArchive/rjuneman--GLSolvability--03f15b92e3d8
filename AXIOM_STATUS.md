@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 99 |
+| `todo` | 98 |
 | `partial` | 2 (M1, M3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 7 (M7, M17, V5, V6, V14, V15, X5) |
+| Proved | 8 (M6, M7, M17, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -104,7 +104,7 @@ written). Axioms is the `#print axioms` output.
 | M3 | Second-derivative test | partial | no | std | 1D part proved 13 Dec 2026: `IsLocalMax.deriv_deriv_nonpos`, `IsLocalMin.deriv_deriv_nonneg` (`GLSolvability/Mathlib/Analysis/Calculus/LocalExtr/SecondDeriv.lean`); 2D part todo |
 | M4 | Fourier coefficients on circles | todo | — | — |  |
 | M5 | Fejér kernel | todo | — | — |  |
-| M6 | Laplacian in polar coordinates | todo | — | — |  |
+| M6 | Laplacian in polar coordinates | proved | no | std | 13 Dec 2026: `EuclideanSpace.polar`, `EuclideanSpace.norm_polar`, `hasDerivAt_comp_polar_radial`, `hasDerivAt_comp_polar_angular`, `laplacian_eq_polar` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LaplacianPolar.lean`); the product formula for radial × angular functions is left to its users |
 | M7 | One-dimensional maximum principle | proved | no | std | 13 Dec 2026: `le_max_of_secondOrder_nonneg`, `le_of_secondOrder_comparison` (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`) |
 | M8 | Weak maximum principle in ℝ² (Note §6(a)) | todo | — | — |  |
 | M9 | Logarithmic potential of a bounded density | todo | — | — |  |

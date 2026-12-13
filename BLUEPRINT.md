@@ -257,7 +257,9 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `Δu = U_rr + U_r/r + U_θθ/r²`. Also `∂_r`, `∂_θ` of a radial times angular product.
 - **Uses:** none
 - **Mathlib:** `laplacian_eq_iteratedFDeriv_stdOrthonormalBasis`, chain rule, `polarCoord`
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std: `EuclideanSpace.polar`, `laplacian_eq_polar`,
+  `hasDerivAt_comp_polar_radial`, `hasDerivAt_comp_polar_angular`. The radial × angular product
+  rule is a two-line consequence, left to its users. · **Risk:** low
 
 ### M7 — One-dimensional maximum principle
 - **Lean:** `le_max_of_secondOrder_nonneg`, `le_of_secondOrder_comparison` ·

@@ -13,6 +13,7 @@ import GLSolvability.Infra.Profile.LogVariable
 import GLSolvability.Infra.Profile.Positivity
 import GLSolvability.Infra.Profile.ProfileODE
 import GLSolvability.Infra.Profile.Reflection
+import GLSolvability.Infra.Profile.Symmetry
 import GLSolvability.Infra.Profile.TheoremV
 import GLSolvability.Infra.Setup.Vortex
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.Laplacian

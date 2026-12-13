@@ -757,11 +757,29 @@ at `0` from the right.
   by `%1` · **Risk:** high (was)
 
 ### V2 — Symmetries of the profile ODE
-- **Lean:** `Infra/Profile/LocalRegular.lean`
-- **Statement:** `−w` solves the ODE whenever `w` does. The regular solution with `α = 0` is `0`,
-  and `w_{−α} = −w_α`.
+- **Lean:** `GLSolvability.SolvesProfileODE.neg`, `GLSolvability.solvesProfileODE_zero`,
+  `GLSolvability.eqOn_zero_of_solvesProfileODE`, `GLSolvability.eqOn_neg_of_solvesProfileODE` ·
+  `Infra/Profile/Symmetry.lean`
+- **Statement:**
+  (a) If `w` solves (1.3) on `s` (`SolvesProfileODE w s`), so does `−w`; `0` solves (1.3) on every
+  set.
+  (b) A solution on `(0, ε)` with `w(r)/r → 0` as `r ↓ 0` vanishes on some `(0, ε')`.
+  (c) If `w₁, w₂` solve (1.3) on `(0, ε)` with `w₁/r → α` and `w₂/r → −α`, then `w₂ = −w₁` on some
+  `(0, ε')`.
+  The same facts for the global shooting family (`W 0 = 0`, `W(−α) = −W α`) are part of V3, where
+  the family is defined.
 - **Uses:** V1
-- **Status:** todo · **Risk:** low
+- **Proof:**
+  (a) `deriv (fun r ↦ −w r) = −deriv w` for every function (`deriv.fun_neg'` / `deriv.fun_neg`;
+  `deriv.neg` is stated for `deriv (-f)` and does not rewrite `fun r ↦ -w r`), so also for the
+  second derivative; `ContDiffOn.neg`. Each term of (1.3) is odd in `w`:
+  `(1 − (−w)²)(−w) = −(1 − w²) w`. For `0`: the derivative of a constant is `0`.
+  (b) `0` solves (1.3) on `(0, ε)` with `0/r → 0`; apply the uniqueness half of V1
+  (`eventuallyEq_of_solvesProfileODE`) to `w` and `0`.
+  (c) By (a), `−w₁` solves (1.3) on `(0, ε)`, and `(−w₁)/r = −(w₁/r) → −α`; apply the uniqueness
+  half of V1 to `w₂` and `−w₁`.
+- **Audit** (fresh subagent, 13 Dec 2026, with V8): all statements true; proved in scratch.
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### V3 — Continuation and continuous dependence
 - **Lean:** `Infra/Profile/Continuation.lean`

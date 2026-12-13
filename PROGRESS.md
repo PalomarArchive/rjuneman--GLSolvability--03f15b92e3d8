@@ -134,6 +134,8 @@
     solution `w = r a(r²)` near `0` with `a` smooth, `a(0) = α`, `a'(0) = −α/8`, bounds uniform
     in `α` and Lipschitz dependence on `α` (`exists_regular_local_solution`), by the weighted
     contraction of M2 and Lemma B. By `%2`; axioms std. **V1 is proved.**
+  - V2 (`Infra/Profile/Symmetry.lean`): the profile equation is odd; near `0` the solution with
+    `w/r → 0` is `0` and the one with `w/r → −α` is minus the one with `α`. By `%1`.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -240,9 +242,11 @@
 
 ## Next
 
-- **Batch done** (13 Dec 2026): M2, M10 and V1, each audited by a fresh subagent before
-  dispatch. Awaiting the author's go-ahead for the next batch. Newly unblocked: E4 (by M10)
-  and V2 (by V1); V3 and V8 follow V2.
+- **Current batch** (approved 13 Dec 2026): E4, V2, V3, V8 and the new node M18, each audited
+  by a fresh subagent before dispatch. In progress: E4 (`%2`), V3 part 1 `Truncated.lean`
+  (`%1`). Queued: V3 global existence (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`),
+  V3 part 2 (`Infra/Profile/Continuation.lean`), M18
+  (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current

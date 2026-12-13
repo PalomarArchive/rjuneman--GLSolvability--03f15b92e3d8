@@ -50,6 +50,9 @@
     integrability over `EuclideanSpace ℝ (Fin 2)` in polar coordinates, and the iterated form
     (`EuclideanSpace.integral_comp_polar`, `integrableOn_comp_polar_iff`,
     `integral_eq_integral_polar_iterated`). Proved by `%1`; axioms std.
+  - M3, several variables (`GLSolvability/Mathlib/Analysis/Calculus/LocalExtr/Laplacian.lean`):
+    `D²u(x)(v, v) ≤ 0` and `Δu(x) ≤ 0` at a local maximum of a `C²` function (and the minimum
+    versions). M3 is now complete. Proved by `%2`; axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).

@@ -228,8 +228,8 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `∂ᵢ²u ≤ 0`, so `Δu ≤ 0`.
 - **Uses:** none
 - **Mathlib:** `IsLocalMax.hasFDerivAt_eq_zero`, `laplacian_eq_iteratedFDeriv_stdOrthonormalBasis`
-- **Status:** partial — the one-dimensional part is proved (13 Dec 2026): `IsLocalMax.deriv_deriv_nonpos`
-  and `IsLocalMin.deriv_deriv_nonneg`. The `ℝ²` part is todo. · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std: `SecondDeriv.lean` (one variable) and
+  `LocalExtr/Laplacian.lean` (`D²u(x)(v, v)` and `Δu`) · **Risk:** low
 
 ### M4 — Fourier coefficients on circles
 - **Lean:** `GLSolvability/Mathlib/Analysis/Fourier/Circle.lean`

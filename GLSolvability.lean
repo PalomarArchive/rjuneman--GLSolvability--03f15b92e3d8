@@ -5,6 +5,7 @@ import GLSolvability.Infra.Profile.LogVariable
 import GLSolvability.Infra.Profile.Positivity
 import GLSolvability.Infra.Profile.Reflection
 import GLSolvability.Infra.Profile.TheoremV
+import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.Laplacian
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
 import GLSolvability.Mathlib.Analysis.ODE.Linear

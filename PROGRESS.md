@@ -59,6 +59,11 @@
     on `B_{2a}` (`exists_bound_logPotential`), via the regularised kernels
     `log (|z|² + ε) / 2`. Proved by `%2`; axioms std. Still to do in M9: Hölder continuity of the
     gradient and `∫ N f Δη = ∫ f η`.
+  - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
+    gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
+    (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
+    and invariance of the Laplacian and of harmonicity under linear isometry equivalences.
+    Proved by `%1`; axioms std.
   - M7 (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`): the one-dimensional weak
     maximum principle `le_max_of_secondOrder_nonneg` and the comparison principle
     `le_of_secondOrder_comparison`, for `u'' + β u' + γ u` with `γ ≤ 0`. Proved by `%1`;
@@ -149,9 +154,8 @@
 
 ## Next
 
-- **In progress:** M9, first part
-  (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`), pane `%2`; M13
-  (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`), pane `%1`.
+- **In progress:** M9, second part
+  (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialLaplacian.lean`), pane `%2`.
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

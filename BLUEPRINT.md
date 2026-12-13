@@ -342,7 +342,9 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Uses:** none
 - **Mathlib:** `InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq`,
   `HarmonicContOnCl.circleAverage_poissonKernel_smul`
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std, with `C = 2`:
+  `norm_gradient_le_of_harmonicOnNhd` (`InnerProductSpace.HarmonicOnNhd v (ball x ρ)`,
+  `|v| ≤ M` ⟹ `‖gradient v x‖ ≤ 2M/ρ`) · **Risk:** low
 
 ### M14 — Diagonal Arzelà–Ascoli on an exhaustion
 - **Lean:** `GLSolvability/Mathlib/Topology/UniformSpace/AscoliExhaustion.lean`

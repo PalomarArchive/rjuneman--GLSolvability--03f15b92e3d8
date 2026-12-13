@@ -99,6 +99,10 @@
     (`integral_mul_laplacian_eq_integral_laplacian_mul`,
     `GLSolvability/Mathlib/Analysis/InnerProductSpace/GreenIdentity.lean`). M12 is now complete.
     Proved by `%1`; axioms std.
+  - K3 (`GLSolvability/Infra/ModeSystem/Euler.lean`): the Euler model systems (3.13), (4.12)
+    `u'' + (3/r)u' − r⁻² M_k u = 0`; the four basis solutions of the paper (with `r⁻¹ log r` for
+    `k = 1`), their independence, and that they span every solution on an open interval in
+    `(0, ∞)` (`exists_eqOn_sum_eulerBasis`). Proved by `%1`; axioms std.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -205,25 +209,23 @@
 
 ## Next
 
-- **In progress:** nothing; both workers are idle pending the decisions below.
+- **In progress:** F2 and F5 (`GLSolvability/Infra/Fourier/Modes.lean`), pane `%2`. Being prepared:
+  informal proofs and Lean designs for M2, V1 and M10, each to be audited by a fresh subagent.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
-  pair: the mode definitions F2 and the Euler systems K3 (after a design decision, below).
+  pair: M2, then V1 and M10 once audited; F3 and F5's users after F2.
 - **Cleanup:** Green's identity is now public (`integral_mul_laplacian_eq_integral_laplacian_mul`
   in `GreenIdentity.lean`); the private copies in `LogPotentialLaplacian.lean`,
   `Harmonic/Weyl.lean` and `Elliptic/GradientLaplace.lean` (and the private Laplacian scaling
   lemmas in `GradientLaplace.lean`, `InteriorGradientScaled.lean` and `RemovablePoint.lean`) can
   be replaced by shared public lemmas.
-- **Design decision for the author:** the Lean type of the mode vectors `(u₁, u₂)` used by
-  chapters F, K, Z, T and H (F2's real coefficients, the systems `Q_{k,σ}`, the bases of K3).
-  Candidates: `EuclideanSpace ℝ (Fin 2)` (Euclidean norm and inner product for the energy and
-  positivity arguments, matrices via `Matrix.toEuclideanCLM`), `ℝ × ℝ`, or `Fin 2 → ℝ`. The
-  elliptic chapter avoids the choice by working in any finite-dimensional inner product space.
+- **Mode vectors** are `EuclideanSpace ℝ (Fin 2)` (Decision 8 in `BLUEPRINT.md`, approved
+  13 Dec 2026).
 - **Not yet dispatched:** M2 (weighted Volterra contraction) and V1 (local regular solutions
-  near `0`, risk high), and M10 (Gilbarg–Trudinger Lemma 4.2 in 2D, risk high). Each needs a
-  precise Lean design and a fully written informal proof, audited by a fresh subagent, before
-  Lean work starts (as was done for V6).
+  near `0`, risk high), and M10 (Gilbarg–Trudinger Lemma 4.2 in 2D, risk high). The author
+  approved (13 Dec 2026) writing a precise Lean design and a full informal proof for each,
+  audited by a fresh subagent, then dispatching them.
 - `Solution.lean` (node X6) comes last; the bridge for Corollary V′ is already checked (see
   X5 above). It is `Challenge.lean` verbatim plus `import GLSolvability`,
   with bridges from `GLSolvability.theoremV`, etc.

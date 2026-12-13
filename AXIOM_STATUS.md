@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 83 |
+| `todo` | 82 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 25 (M1, M3, M4, M5, M6, M7, M8, M9, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, G1, V5, V6, V14, V15, X5) |
+| Proved | 26 (M1, M3, M4, M5, M6, M7, M8, M9, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, G1, K3, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -178,7 +178,7 @@ written). Axioms is the `#print axioms` output.
 |---|---|---|---|---|---|
 | K1 | Global theory of `Q_{k,σ} u = f` | todo | — | — |  |
 | K2 | Sign conjugacy (paper Corollaries 3.2 and 4.2) | todo | — | — |  |
-| K3 | Euler model systems, paper (3.13) and (4.12) | todo | — | — |  |
+| K3 | Euler model systems, paper (3.13) and (4.12) | proved | no | std | 13 Dec 2026: `GLSolvability.exists_eqOn_sum_eulerBasis` and companions (`GLSolvability/Infra/ModeSystem/Euler.lean`) |
 | K4 | Lagrange pairing and variation of parameters | todo | — | — |  |
 | K5 | Positivity propagation (paper Lemmas 3.7, 4.7) | todo | — | — |  |
 | K6 | Energy identity for `k ≥ 2` | todo | — | — |  |

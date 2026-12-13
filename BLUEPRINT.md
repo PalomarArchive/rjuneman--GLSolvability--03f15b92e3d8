@@ -851,7 +851,10 @@ at `0` from the right.
   `r^{−k}(1,−1)`, `r^{k−2}(1,−1)`, `r^k(1,1)`, `r^{−k−2}(1,1)`. For `k = 1` the basis is
   `r⁻¹(1,−1)`, `r⁻¹ log r (1,−1)`, `r(1,1)`, `r⁻³(1,1)`.
 - **Uses:** M1
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std: `eulerCoupling`, `IsEulerSolution`,
+  `eulerBasis`, `eulerBasisDeriv`; `isEulerSolution_eulerBasis`,
+  `linearIndependent_eulerBasis`, `exists_eqOn_sum_eulerBasis` (every solution on an open
+  interval in `(0, ∞)` is a combination of the basis, derivatives included) · **Risk:** low
 
 ### K4 — Lagrange pairing and variation of parameters
 - **Lean:** `Infra/ModeSystem/Lagrange.lean`
@@ -1389,6 +1392,13 @@ approved on 13 Dec 2026).
 - runs `scripts/check_statements.sh`.
 
 The workflow also runs when the hash file, the scripts or the workflow itself change.
+
+**Decision 8: the type of mode vectors** (approved 13 Dec 2026). Mode vectors `(u₁, u₂)` in
+chapters F, K, Z, T and H, the real mode coefficients of F2 and the solutions of the radial
+systems, have type `EuclideanSpace ℝ (Fin 2)`, with the Euclidean norm and inner product.
+Matrices act through `Matrix.toEuclideanCLM`, and vectors are written `!₂[a, b]`. The two mode
+types are the inductive `ModeType` (`one`, `two`), with `ModeType.sign` the `σ` of global
+invariant 4.
 
 ## 4. Changes from the 24 November LaTeX blueprint
 

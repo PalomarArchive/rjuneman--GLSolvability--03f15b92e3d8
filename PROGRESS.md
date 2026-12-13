@@ -117,6 +117,10 @@
     integral equations (`exists_eq_add_integral`) and continuity of their solutions
     (`continuousOn_of_eq_add_integral`). Design audited by a fresh subagent; proved by `%1`
     from the auditor's scratch proofs; axioms std.
+  - V1 setup and converse half: `SolvesProfileODE` (`Infra/Profile/ProfileODE.lean`); every
+    solution on `(0, ε)` tending to `0` has `w/r → α` and `w' → α`, and two solutions with the
+    same `α` agree near `0` (`Infra/Profile/LocalUniqueness.lean`). Design audited; proved by
+    `%1`; axioms std. V1 stays partial until the existence half is proved.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -223,23 +227,20 @@
 
 ## Next
 
-- **In progress:** audits of the informal proofs and Lean designs of V1 and M10 (fresh
-  subagents); their stubs are written (`Infra/Profile/LocalRegular.lean`,
-  `Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`).
+- **In progress:** M10 (`.../InnerProductSpace/LogPotentialHolder.lean`), pane `%2`; V1 Lemma B
+  (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`), pane `%1`. Both designs
+  passed fresh-subagent audits. Then: V1 existence (`Infra/Profile/LocalRegular.lean`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
-  pair: V1 and M10 once audited.
+  pair: V1 existence and Lemma B, then V2, V3 and V8.
 - **Shared Laplacian lemmas:** use `GLSolvability/Mathlib/Analysis/InnerProductSpace/Laplacian.lean`
   (support, continuity, translations, reflections, dilations) and `GreenIdentity.lean` instead of
   new private copies; the old copies were removed on 13 Dec 2026.
 - **Mode vectors** are `EuclideanSpace ℝ (Fin 2)` (Decision 8 in `BLUEPRINT.md`, approved
   13 Dec 2026).
-- **Not yet dispatched:** V1 (local regular solutions near `0`, risk high) and M10
-  (Gilbarg–Trudinger Lemma 4.2 in 2D). The author approved (13 Dec 2026) dispatching them once
-  their designs pass a fresh-subagent audit. Planned: a shared node turning the integral
-  equations of M2 back into ODEs (variation of constants with a projection), for T2, T3, H1,
-  H2 and V9; it needs its own audit.
+- **Planned:** a shared node turning the integral equations of M2 back into ODEs (variation of
+  constants with a projection), for T2, T3, H1, H2 and V9; it needs its own audit.
 - `Solution.lean` (node X6) comes last; the bridge for Corollary V′ is already checked (see
   X5 above). It is `Challenge.lean` verbatim plus `import GLSolvability`,
   with bridges from `GLSolvability.theoremV`, etc.

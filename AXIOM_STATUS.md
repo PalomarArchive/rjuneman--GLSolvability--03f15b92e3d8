@@ -67,8 +67,8 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 79 |
-| `partial` | 0 |
+| `todo` | 78 |
+| `partial` | 1 (V1) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
 | Proved | 29 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, F2, F5, G1, K3, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
@@ -134,7 +134,7 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| V1 | Note (S1): local regular solutions near 0 | todo | — | — |  |
+| V1 | Note (S1): local regular solutions near 0 | partial | no | std | 13 Dec 2026: design audited; `SolvesProfileODE` (`Infra/Profile/ProfileODE.lean`), `exists_tendsto_div_of_solvesProfileODE`, `eventuallyEq_of_solvesProfileODE` (`Infra/Profile/LocalUniqueness.lean`); existence todo |
 | V2 | Symmetries of the profile ODE | todo | — | — |  |
 | V3 | Continuation and continuous dependence | todo | — | — |  |
 | V4 | Note (S2): existence by shooting (Chen–Elliott–Qi [1]) | todo | — | — |  |

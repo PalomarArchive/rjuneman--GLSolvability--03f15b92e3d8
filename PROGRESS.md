@@ -141,7 +141,10 @@
     `w'/w = 1/r − r/4 + O(r³)`. By `%1`, from the auditor's scratch proofs.
   - V3 part 1 (`Infra/Profile/Truncated.lean`): the profile equation with the nonlinearity
     truncated outside `|w| ≤ 2` (11-Lipschitz), its first-order field (Lipschitz for `r ≥ a > 0`)
-    and uniqueness on open intervals of `(0, ∞)`. By `%1`. V3 stays partial.
+    and uniqueness on open intervals of `(0, ∞)`. By `%1`.
+  - V3 global existence (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`): a field on
+    `[t₀, ∞) × E`, continuous, `K`-Lipschitz in the state with `‖F t 0‖ ≤ M`, has a solution on
+    all of `[t₀, ∞)` (weighted contraction of M2). By `%2`. V3 stays partial (the family).
   - E4 (`Infra/Elliptic/Regularity.lean`): a locally Lipschitz weak solution of
     `Δu + ∑ Bⱼ ∂ⱼu + Q u = f` with locally Hölder `B, Q, f` is `C²` and a classical solution.
     Shared pieces: `exists_harmonicOnNhd_eqOn_add_logPotential`
@@ -255,10 +258,8 @@
 ## Next
 
 - **Current batch** (approved 13 Dec 2026): E4, V2, V3, V8 and the new node M18, each audited
-  by a fresh subagent before dispatch. In progress: V3 global existence
-  (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`, `%2`), M18
-  (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, `%1`). Queued: V3 part 2
-  (`Infra/Profile/Continuation.lean`).
+  by a fresh subagent before dispatch. In progress: V3 part 2 (`Infra/Profile/Continuation.lean`,
+  `%2`), M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, `%1`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current

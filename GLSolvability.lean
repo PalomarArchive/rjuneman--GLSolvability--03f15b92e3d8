@@ -39,6 +39,7 @@ import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
+import GLSolvability.Mathlib.Analysis.ODE.GlobalExistence
 import GLSolvability.Mathlib.Analysis.ODE.Linear
 import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder
 import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace

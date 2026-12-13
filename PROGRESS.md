@@ -156,6 +156,11 @@
   - V10 (`Infra/Profile/Smooth.lean`): the vortex `W` is `C^∞` on `ℝ²` (near `0` it is
     `a(|x|²)(x₁ + ix₂)` by V8) and solves `ΔW + (1 − |W|²)W = 0` on all of `ℝ²` (polar Laplacian
     off `0`, continuity at `0`). By `%1`, from the auditor's scratch proofs.
+  - V4 part 1 (`Infra/Profile/ShootingBounds.lean`): comparison lemmas for (1.3) while
+    `0 < w < 1` (`αr − αr³/8 ≤ w ≤ αr`, `rw' ≤ w`), slopes `≥ 2` reach `1` before `r = 1`,
+    slopes `≤ 1/6` turn before `r = 3`, the first critical point has `w'' < 0` and `T > 1`, the
+    first time `w = 1` has `w' > 0`, increasing solutions below `1` tend to `1`. By `%1`, from
+    the auditor's scratch proofs. V4 stays partial.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -274,7 +279,8 @@
 ## Next
 
 - **Current batch** (approved 13 Dec 2026): E6, V4, V10 and the new node V16, each audited by a
-  fresh subagent before dispatch. V16 and V10 are proved; V4 and E6 are in audit. Files: V4
+  fresh subagent before dispatch. V16 and V10 are proved; V4 part 1 is proved and part 2 is in
+  progress (`%2`); E6 is in audit. Files: V4
   `Infra/Profile/ShootingBounds.lean`, `Infra/Profile/Shooting.lean`;
   E6 `Infra/Elliptic/CompactnessAux.lean`, `Infra/Elliptic/Compactness.lean`,
   `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`.

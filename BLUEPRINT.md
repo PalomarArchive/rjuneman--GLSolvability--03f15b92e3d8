@@ -737,19 +737,108 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Status:** todo · **Risk:** med
 
 ### E6 — Note §6(c): elliptic compactness
-- **Lean:** `GLSolvability.elliptic_compactness` · `Infra/Elliptic/Compactness.lean`
-- **Statement:** Let `Ω_n ⊂ Ω` be open sets such that every compact `K ⊂ Ω` lies in `Ω_n` for all
-  large `n` (monotonicity not required: D7 uses `B_{R_n}` with `R_n → R_∞`). Suppose the continuous
-  coefficients of `P_n` converge locally
-  uniformly to locally Hölder limits, `f_n → f` locally uniformly with `f` locally Hölder,
-  `u_n ∈ C²(Ω_n)`, `P_n u_n = f_n`, and the `u_n` are locally uniformly bounded. Then a
-  subsequence converges locally uniformly to some `u ∈ C²(Ω)` with `Pu = f`.
+- **Lean:** `GLSolvability.elliptic_compactness` · `Infra/Elliptic/Compactness.lean`; ingredients
+  `integral_weak_form_of_contDiffAt`, `lipschitzOnWith_of_thickening`,
+  `eventually_norm_fderiv_le`, `eventually_lipschitzOnWith` · `Infra/Elliptic/CompactnessAux.lean`;
+  `TendstoLocallyUniformlyOn.comp_strictMono` (subsequences; for D5, D7, D8) ·
+  `GLSolvability/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean`;
+  `tendsto_integral_smul_fderiv_of_tendstoLocallyUniformlyOn` (vector-valued M15 with an operator
+  weight, a Mathlib candidate) ·
+  `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`
+- **Statement:** `F` a finite-dimensional real inner product space (`ℂ` for the users). Let `Ω` and
+  `Ωₙ n` be open subsets of `ℝ²` such that every compact `K ⊆ Ω` lies in `Ωₙ n` for all large `n`
+  (no monotonicity; `Ωₙ n ⊆ Ω` is not required). Let `u n` be `C²` on `Ωₙ n` with
+  `Δuₙ + ∑ⱼ Bₙⱼ ∂ⱼuₙ + Qₙ uₙ = fₙ` on `Ωₙ n`, where `Bₙⱼ, Qₙ, fₙ` are continuous on `Ωₙ n`; on each
+  compact `K ⊆ Ω` let `‖uₙ‖ ≤ C_K` for all large `n`; let `Bₙⱼ → Bⱼ`, `Qₙ → Q`, `fₙ → f` locally
+  uniformly on `Ω`, with `Bⱼ, Q, f` Hölder near each point of `Ω` (as in E4). Then there are a
+  strictly increasing `φ` and `v` with `u (φ n) → v` locally uniformly on `Ω`, `v ∈ C²(Ω)` and
+  `Δv + ∑ⱼ Bⱼ ∂ⱼv + Q v = f` on `Ω`.
 - **Uses:** E3, E4, M14, M15
-- **Note** (E4 audit): E4 takes the weak form for `F`-valued `u`, while M15 is real-valued.
-  Turning M15's output into E4's `hweak` needs about 100 lines of glue (componentwise
-  expansion, a globally continuous weight, `fderiv ⟪eᵢ, u⟫ = ⟪eᵢ, fderiv u ·⟫` a.e., a
-  componentwise Green identity); budget it in E6.
-- **Status:** todo · **Risk:** med
+- **Proof.**
+  1. *Coefficient bounds* (`hcoef`). `Bⱼ, Q, f` are continuous on `Ω` (Hölder near each point).
+     For compact `K ⊆ Ω`, locally uniform convergence is uniform on `K`
+     (`tendstoLocallyUniformlyOn_iff_forall_isCompact`), and the limits are bounded on `K`
+     (`IsCompact.exists_bound_of_continuousOn`), so `‖Bₙⱼ‖, ‖Qₙ‖, ‖fₙ‖ ≤ M_K` on `K` eventually.
+  2. *Gradient bounds* (`eventually_norm_fderiv_le`). Given compact `K ⊆ Ω`, pick `δ ∈ (0, 1]` with
+     `K' = cthickening (2δ) K ⊆ Ω` (`IsCompact.exists_cthickening_subset_open`; `K'` is compact).
+     Eventually `K' ⊆ Ωₙ n`, `‖uₙ‖ ≤ C` on `K'`, and the coefficients are bounded by `M` on `K'`.
+     For `x ∈ K` (indeed for `x ∈ cthickening δ K`), `ball x δ ⊆ K'`, so E3 with `s = δ` and
+     `Λ = max (δ M) (δ² M)` gives `‖Duₙ(x)‖ ≤ K_E3(Λ) (C/δ + δ M)`. (`uₙ` is `C²`, hence
+     differentiable, on `K' ⊆ Ωₙ n`.)
+  3. *Lipschitz bounds* (`lipschitzOnWith_of_thickening`, then `eventually_lipschitzOnWith`). For
+     `x, y ∈ K`: if `‖x − y‖ < δ`, the segment lies in `ball x δ ⊆ thickening δ K`, where
+     `‖Du‖ ≤ G`, so `‖u x − u y‖ ≤ G ‖x − y‖` (`Convex.norm_image_sub_le_of_norm_fderiv_le` on the
+     convex ball); otherwise `‖u x − u y‖ ≤ 2C ≤ (2C/δ) ‖x − y‖`. Apply step 2 to the compact
+     `cthickening δ K ⊆ Ω` to get the derivative bound on `thickening δ K`.
+  4. *Subsequence.* M14 (`exists_tendstoLocallyUniformlyOn_subseq`) with steps 1–3 gives `φ`, `v`,
+     `u (φ n) → v` locally uniformly on `Ω`, `v` Lipschitz on each compact `K ⊆ Ω`; hence locally
+     Lipschitz on `Ω` (use `K = closedBall x r ⊆ Ω`), as E4 requires.
+  5. *Weak form of `uₙ`* (`integral_weak_form_of_contDiffAt`). Green's identity componentwise: for
+     an orthonormal basis `b` of `F`, `⟪b i, ∫ Δη • u⟫ = ∫ Δη ⟪b i, u⟫ = ∫ η Δ⟪b i, u⟫ =
+     ⟪b i, ∫ η • Δu⟫` (`integral_inner`, M-node `integral_mul_laplacian_eq_integral_laplacian_mul`
+     in `GreenIdentity.lean`, `ContDiffAt.laplacian_CLM_comp_left`), then `ext` in the basis
+     (`b.sum_repr` / `ext_inner_left`). On `U`, `η • (∑ⱼ Bⱼ∂ⱼu + Q u) = η • (f − Δu)`, and `η = 0`
+     off `U`, so the integrand equals `Δη • u + η • f − η • Δu` everywhere; all three terms are
+     continuous with compact support (`Δu` continuous on `U` by
+     `continuousOn_laplacian_of_contDiffAt`, `Laplacian.lean`), hence integrable. No continuity of
+     `B`, `Q` is needed here.
+  6. *Passing to the limit.* Fix a test function `η` (smooth, compact support, `tsupport η ⊆ Ω`).
+     Eventually `tsupport η ⊆ Ωₙ (φ n)`, so step 5 gives the weak identity for `u (φ n)`. Term by
+     term, on the compact `S = tsupport η`:
+     - `∫ Δη • uₙ → ∫ Δη • v`, `∫ η • Qₙ uₙ → ∫ η • Q v`, `∫ η • fₙ → ∫ η • f`: uniform
+       convergence on `S` and uniform bounds (dominated convergence with a constant times the
+       indicator of `S`, or a direct `‖∫‖ ≤ vol(S) sup` estimate);
+     - `∫ η • Bₙⱼ (∂ⱼuₙ) = ∫ η • Bⱼ (∂ⱼuₙ) + ∫ η • (Bₙⱼ − Bⱼ)(∂ⱼuₙ)`: the second term is at most
+       `vol(S) sup|η| sup_S ‖Bₙⱼ − Bⱼ‖ · G → 0` (step 2 on `S`); the first tends to
+       `∫ η • Bⱼ (∂ⱼv)` by `tendsto_integral_smul_fderiv_of_tendstoLocallyUniformlyOn` with
+       `T = Bⱼ` (continuous on `Ω`) and `e = single j 1`.
+     The weak identities converge to the weak identity for `v` (`tendsto_nhds_unique`), which is
+     `hweak` of E4 with the limit coefficients.
+  7. *Regularity.* E4 (`contDiffOn_of_weak_solution`) with `hu` from step 4 and `hB, hQ, hf`.
+  8. *Vector M15* (`tendsto_integral_smul_fderiv_of_tendstoLocallyUniformlyOn`). With an orthonormal
+     basis `b` of `F`: `⟪b k, η x • T x y⟫ = ∑ i, gₖᵢ(x) ⟪b i, y⟫` with
+     `gₖᵢ(x) = η x * ⟪b k, T x (b i)⟫`, continuous on all of `E` (it vanishes off `tsupport η` and
+     `T` is continuous on the open `Ω ⊇ tsupport η`) with compact support in `Ω`. For `n` large,
+     `⟪b i, fderiv (u n) x e⟫ = fderiv (fun y ↦ ⟪b i, u n y⟫) x e` on `tsupport η` (`uₙ`
+     differentiable there); the components `⟪b i, u n ·⟫ → ⟪b i, v ·⟫` locally uniformly
+     (`UniformContinuous.comp_tendstoLocallyUniformlyOn` or a direct estimate) with the same
+     derivative bounds. M15 gives the convergence of each `∫ gₖᵢ ∂_e⟪b i, uₙ⟫`. For `v`: `v` is
+     locally Lipschitz on `Ω` (M15's first lemma applied to components, or directly), so
+     differentiable a.e. on `Ω`, and where `v` is differentiable the same identity holds; where it
+     is not, `gₖᵢ = 0` or the point lies in a null set
+     (`ae_differentiableAt_of_tendstoLocallyUniformlyOn` for each component, and differentiability
+     of all components implies that of `v`). Sum over `i` and reassemble the vector from its
+     components (`b.sum_repr`, `integral_inner`).
+- **Mathlib:** `tendstoLocallyUniformlyOn_iff_forall_isCompact`,
+  `IsCompact.exists_cthickening_subset_open`, `IsCompact.cthickening`, `ball_subset_thickening`,
+  `Convex.norm_image_sub_le_of_norm_fderiv_le`, `ContDiffAt.laplacian_CLM_comp_left`,
+  `integral_inner`, `stdOrthonormalBasis`, `OrthonormalBasis.sum_repr`, `ext_inner_left`,
+  `tendsto_integral_of_dominated_convergence`, `tendsto_nhds_unique`; project: E3
+  `interior_gradient_estimate_scaled`, E4 `contDiffOn_of_weak_solution`, M14
+  `exists_tendstoLocallyUniformlyOn_subseq`, M15 (`WeakLimit.lean`), Green's identity
+  (`GreenIdentity.lean`), `continuousOn_laplacian_of_contDiffAt` (`Laplacian.lean`)
+- **Audit fixes** (fresh subagent, 13 Dec 2026; folded in here rather than above).
+  - *Gap:* integrability of `η • T (∂_e v)` (step 8) and of `η • Bⱼ (∂ⱼv)` (step 6) was not shown.
+    Bound `‖Dv‖ ≤ L` on `tsupport η`: a compact `J` between `tsupport η` and `Ω`
+    (`exists_compact_between`), `v` Lipschitz on `J` (M14), `norm_fderiv_le_of_lipschitzOn`;
+    measurability from `(measurable_fderiv ℝ v).aestronglyMeasurable.apply_continuousLinearMap e`.
+  - *Step 2:* take `δ` from `IsCompact.exists_cthickening_subset_open` and `K' = cthickening δ K`
+    (no `δ ≤ 1`, no `2δ`); E3 applies on `ball x δ ⊆ K'` for `x ∈ K` with
+    `Λ = max (δ M) (δ² M)`.
+  - *Step 5:* `integral_inner` needs an extra import; use `(innerSL ℝ c).integral_comp_comm` and
+    `ext_inner_left ℝ` with arbitrary `c` (no basis needed).
+  - *Step 6:* the bounds hold only eventually, so use
+    `tendsto_integral_filter_of_dominated_convergence` with bound `S.indicator (fun _ ↦ M)`.
+  - *Step 8:* M15's local-Lipschitz and a.e.-differentiability lemmas hold verbatim for
+    `F`-valued maps; use components only to expand `⟪c, η x • T x D⟫` and apply the real M15.
+  - *Subsequences:* `TendstoLocallyUniformlyOn` along a strictly increasing `φ` is a 3-line
+    helper (no Mathlib lemma); D5, D7, D8 will want it public later.
+  - Names: `integral_finsetSum`, `tendsto_finsetSum`, root `smul_apply`/`sub_apply`.
+  - `hfc` is redundant (it follows from the other hypotheses); kept, since all users have it.
+- **Audit** (fresh subagent, 13 Dec 2026): verdict *ready*; no critical or major finding; all
+  five statements machine-checked in scratch with the stubs' exact signatures (std axioms).
+  Adequate for D5, D7, D8, D10.
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** med
 
 ### E7 — Exterior-disc boundary barrier (Note §6(b))
 - **Lean:** `GLSolvability.boundary_distance_barrier` · `Infra/Elliptic/Barrier.lean`

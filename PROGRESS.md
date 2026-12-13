@@ -170,7 +170,13 @@
     (`GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`, M15 for
     `F`-valued maps against an operator weight) and `Infra/Elliptic/CompactnessAux.lean` (the
     weak form of a classical solution, Lipschitz bounds from gradient bounds on a thickening,
-    eventual gradient and Lipschitz bounds on compacts from E3). By `%1`. E6 stays partial.
+    eventual gradient and Lipschitz bounds on compacts from E3). By `%1`.
+  - E6 part 2 (`Infra/Elliptic/Compactness.lean`, `elliptic_compactness`): solutions on an
+    exhaustion with locally bounded data and locally uniformly convergent Hölder coefficients have
+    a subsequence converging locally uniformly to a `C²` solution of the limit equation (M14, the
+    weak form and the vector M15, then E4). By `%2`, from the auditor's scratch proofs. The
+    subsequence lemma `TendstoLocallyUniformlyOn.comp_strictMono` went to
+    `GLSolvability/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean`. **E6 is proved.**
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -288,12 +294,11 @@
 
 ## Next
 
-- **Current batch** (approved 13 Dec 2026): E6, V4, V10 and the new node V16, each audited by a
-  fresh subagent before dispatch. V16, V10 and V4 are proved; E6 part 1 is proved and the main
-  theorem is in progress (`%2`). Files: V4
-  `Infra/Profile/ShootingBounds.lean`, `Infra/Profile/Shooting.lean`;
-  E6 `Infra/Elliptic/CompactnessAux.lean`, `Infra/Elliptic/Compactness.lean`,
-  `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`.
+- **Batch done** (13 Dec 2026): E6, V4, V10 and the new node V16, each audited by a fresh
+  subagent before dispatch, all proved. Awaiting the author's go-ahead for the next batch.
+  Ready now: V7 (`0 < w < 1`, `w' > 0` for every profile), V9 (asymptotics at infinity), F1
+  (polar reduction) and E5 (removable origin for `L`). V9 unblocks V11 (uniqueness), hence V13
+  (Theorem V); V7 and V9 together unblock V12, which unblocks E8, G2, G4, K1, Z2 and R1.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.

@@ -1,5 +1,6 @@
 import GLSolvability.Example
 import GLSolvability.Infra.Elliptic.Barrier
+import GLSolvability.Infra.Elliptic.Compactness
 import GLSolvability.Infra.Elliptic.CompactnessAux
 import GLSolvability.Infra.Elliptic.GradientLaplace
 import GLSolvability.Infra.Elliptic.InteriorGradient
@@ -57,6 +58,7 @@ import GLSolvability.Mathlib.Analysis.ODE.Volterra
 import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
 import GLSolvability.Mathlib.Topology.MetricSpace.Holder
 import GLSolvability.Mathlib.Topology.UniformSpace.AscoliExhaustion
+import GLSolvability.Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import GLSolvability.Proofs.CorollaryV
 import GLSolvability.Statements.CorollaryV
 import GLSolvability.Statements.IsVortexProfile

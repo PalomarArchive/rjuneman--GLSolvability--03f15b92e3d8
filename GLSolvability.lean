@@ -2,6 +2,7 @@ import GLSolvability.Example
 import GLSolvability.Infra.Elliptic.Barrier
 import GLSolvability.Infra.Elliptic.GradientLaplace
 import GLSolvability.Infra.Elliptic.InteriorGradient
+import GLSolvability.Infra.Elliptic.InteriorGradientScaled
 import GLSolvability.Infra.Profile.Basic
 import GLSolvability.Infra.Profile.Bounds
 import GLSolvability.Infra.Profile.LogVariable

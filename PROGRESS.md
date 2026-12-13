@@ -88,6 +88,9 @@
     `Δu + ∑ⱼ Bⱼ ∂ⱼu + Qu = f` on the unit disc, for `u` valued in any finite-dimensional inner
     product space `F` (E1 componentwise and absorption in a weighted seminorm). Proved by `%2`;
     axioms std.
+  - E3 (`GLSolvability/Infra/Elliptic/InteriorGradientScaled.lean`): the scaled form
+    `interior_gradient_estimate_scaled`, `‖∇u(x)‖ ≤ K(F, Λ)(U/s + sG)` on `B(x, s)` when
+    `s‖Bⱼ‖, s²‖Q‖ ≤ Λ`. Proved by `%2`; axioms std.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -199,14 +202,20 @@
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
-  pair: M12 (second part) and the mode definitions F2.
+  pair: the mode definitions F2 and the Euler systems K3 (after a design decision, below).
 - **Cleanup:** Green's identity `∫ u Δη = ∫ Δu η` (for `u` `C²` near the support of a compactly
   supported `η`) is proved privately in `LogPotentialLaplacian.lean`, `Harmonic/Weyl.lean` and
   `Elliptic/GradientLaplace.lean`; move one public version to `GLSolvability/Mathlib/` and reuse
   it.
+- **Design decision for the author:** the Lean type of the mode vectors `(u₁, u₂)` used by
+  chapters F, K, Z, T and H (F2's real coefficients, the systems `Q_{k,σ}`, the bases of K3).
+  Candidates: `EuclideanSpace ℝ (Fin 2)` (Euclidean norm and inner product for the energy and
+  positivity arguments, matrices via `Matrix.toEuclideanCLM`), `ℝ × ℝ`, or `Fin 2 → ℝ`. The
+  elliptic chapter avoids the choice by working in any finite-dimensional inner product space.
 - **Not yet dispatched:** M2 (weighted Volterra contraction) and V1 (local regular solutions
-  near `0`, risk high). Each needs a precise Lean design and a fully written informal proof,
-  audited by a fresh subagent, before Lean work starts (as was done for V6).
+  near `0`, risk high), and M10 (Gilbarg–Trudinger Lemma 4.2 in 2D, risk high). Each needs a
+  precise Lean design and a fully written informal proof, audited by a fresh subagent, before
+  Lean work starts (as was done for V6).
 - `Solution.lean` (node X6) comes last; the bridge for Corollary V′ is already checked (see
   X5 above). It is `Challenge.lean` verbatim plus `import GLSolvability`,
   with bridges from `GLSolvability.theoremV`, etc.

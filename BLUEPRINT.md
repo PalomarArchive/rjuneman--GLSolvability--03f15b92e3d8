@@ -430,11 +430,11 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   coefficients is needed, and `δ = 1/2` replaces the limit `δ → 0` · **Risk:** med
 
 ### E3 — Scaled form of (A3)
-- **Lean:** `GLSolvability.interior_gradient_estimate_scaled` · `Infra/Elliptic/InteriorGradient.lean`
+- **Lean:** `GLSolvability.interior_gradient_estimate_scaled` · `Infra/Elliptic/InteriorGradientScaled.lean`
 - **Statement:** On `B(x,s)`, if `s|Bⱼ| ≤ Λ` and `s²|Q| ≤ Λ`, then
   `|∇u(x)| ≤ K(Λ) (s⁻¹ sup|u| + s sup|f|)`.
 - **Uses:** E2
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std, with `K = K(F, Λ)` as in E2 · **Risk:** low
 
 ### E4 — Note §5 (A4): regularity of Lipschitz distributional solutions
 - **Lean:** `GLSolvability.distributional_regularity` · `Infra/Elliptic/Regularity.lean`

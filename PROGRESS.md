@@ -19,6 +19,9 @@
   - M17 (`GLSolvability/Mathlib/Analysis/ODE/SecondOrderLinear.lean`):
     `eqOn_zero_of_secondOrderLinear`, uniqueness for `y'' + p y' + q y = 0` with zero data,
     from `ODE_solution_unique_of_mem_Icc_right`. Proved by `%2`; axioms std.
+  - Step 3 of V6 (`Infra/Profile/LogVariable.lean`): `logProfile w t = w (exp t)` and
+    `reflect φ T₀ t = -φ (2 T₀ - t)` are `C²` and satisfy the two equations of V15. Proved by
+    `%1`; axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).

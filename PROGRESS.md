@@ -52,6 +52,13 @@
     and `W(r e^{iθ}) = w(r) e^{iθ}`, `W(R_t x) = e^{it} W(x)`, `W(S x) = conj W(x)`
     (`vortex_polar`, `vortex_planeRotation`, `vortex_planeReflection`). Proved by `%1`; axioms
     std.
+  - M9, first part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`): the
+    logarithmic potential `logPotential f` of a bounded measurable `f` supported in a disc is `C¹`
+    with gradient `logPotentialGrad f` (`hasGradientAt_logPotential`,
+    `continuous_logPotentialGrad`, `contDiff_logPotential`), and both are bounded by `C_a sup |f|`
+    on `B_{2a}` (`exists_bound_logPotential`), via the regularised kernels
+    `log (|z|² + ε) / 2`. Proved by `%2`; axioms std. Still to do in M9: Hölder continuity of the
+    gradient and `∫ N f Δη = ∫ f η`.
   - M7 (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`): the one-dimensional weak
     maximum principle `le_max_of_secondOrder_nonneg` and the comparison principle
     `le_of_secondOrder_comparison`, for `u'' + β u' + γ u` with `γ ≤ 0`. Proved by `%1`;

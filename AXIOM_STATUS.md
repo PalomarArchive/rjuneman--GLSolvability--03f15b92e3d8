@@ -67,8 +67,8 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 93 |
-| `partial` | 0 |
+| `todo` | 92 |
+| `partial` | 1 (M9) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
 | Proved | 15 (M1, M3, M4, M5, M6, M7, M8, M16, M17, G1, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
@@ -107,7 +107,7 @@ written). Axioms is the `#print axioms` output.
 | M6 | Laplacian in polar coordinates | proved | no | std | 13 Dec 2026: `EuclideanSpace.polar`, `EuclideanSpace.norm_polar`, `hasDerivAt_comp_polar_radial`, `hasDerivAt_comp_polar_angular`, `laplacian_eq_polar` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LaplacianPolar.lean`); the product formula for radial × angular functions is left to its users |
 | M7 | One-dimensional maximum principle | proved | no | std | 13 Dec 2026: `le_max_of_secondOrder_nonneg`, `le_of_secondOrder_comparison` (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`) |
 | M8 | Weak maximum principle in ℝ² (Note §6(a)) | proved | no | std | 13 Dec 2026: `le_of_laplacian_add_nonneg`, `le_of_laplacian_comparison` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/MaximumPrinciple.lean`), for any nontrivial finite-dimensional inner product space |
-| M9 | Logarithmic potential of a bounded density | todo | — | — |  |
+| M9 | Logarithmic potential of a bounded density | partial | no | std | 13 Dec 2026: `logPotential`, `logPotentialGrad`, `hasGradientAt_logPotential`, `continuous_logPotentialGrad`, `contDiff_logPotential`, `exists_bound_logPotential` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`); Hölder continuity of the gradient and the distributional identity todo |
 | M10 | Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D) | todo | — | — |  |
 | M11 | Weyl's lemma in ℝ² | todo | — | — |  |
 | M12 | Removable point for bounded harmonic functions | todo | — | — |  |

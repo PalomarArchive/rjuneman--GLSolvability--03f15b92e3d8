@@ -299,7 +299,10 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Proof:** local integrability of `log|z|` and `|z|⁻¹` in polar coordinates, then dominated
   differentiation. For the distributional identity: `∫ log|z| Δη(z) dz = 2π η(0)` by integration by
   parts in polar coordinates, then Fubini.
-- **Status:** todo · **Risk:** med
+- **Status:** partial — `C¹` with the gradient formula and the bounds on `B_{2a}` are proved
+  (13 Dec 2026, axioms std): `logPotential`, `logPotentialGrad`, `hasGradientAt_logPotential`,
+  `contDiff_logPotential`, `exists_bound_logPotential`. The Hölder bound and `∫ N f Δη = ∫ f η`
+  are todo. · **Risk:** med
 
 ### M10 — Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D)
 - **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`

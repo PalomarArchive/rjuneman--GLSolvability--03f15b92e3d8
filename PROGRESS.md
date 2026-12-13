@@ -57,8 +57,12 @@
     with gradient `logPotentialGrad f` (`hasGradientAt_logPotential`,
     `continuous_logPotentialGrad`, `contDiff_logPotential`), and both are bounded by `C_a sup |f|`
     on `B_{2a}` (`exists_bound_logPotential`), via the regularised kernels
-    `log (|z|² + ε) / 2`. Proved by `%2`; axioms std. Still to do in M9: Hölder continuity of the
-    gradient and `∫ N f Δη = ∫ f η`.
+    `log (|z|² + ε) / 2`. Proved by `%2`; axioms std.
+  - M9, second part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialLaplacian.lean`):
+    `∫ log |z| Δφ = 2π φ(0)` for compactly supported `C²` functions
+    (`integral_log_norm_mul_laplacian`), hence `∫ N f Δη = ∫ f η`
+    (`integral_logPotential_mul_laplacian`). Proved by `%2`; axioms std. Still to do in M9: the
+    Hölder bound for `∇N f`.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -159,8 +163,9 @@
 
 ## Next
 
-- **In progress:** M9, second part
-  (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialLaplacian.lean`), pane `%2`.
+- **In progress:** M15 (`GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimit.lean`),
+  pane `%1`; M11 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`), pane
+  `%2`.
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

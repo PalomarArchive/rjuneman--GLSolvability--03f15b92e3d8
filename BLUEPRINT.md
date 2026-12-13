@@ -301,8 +301,9 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   parts in polar coordinates, then Fubini.
 - **Status:** partial — `C¹` with the gradient formula and the bounds on `B_{2a}` are proved
   (13 Dec 2026, axioms std): `logPotential`, `logPotentialGrad`, `hasGradientAt_logPotential`,
-  `contDiff_logPotential`, `exists_bound_logPotential`. The Hölder bound and `∫ N f Δη = ∫ f η`
-  are todo. · **Risk:** med
+  `contDiff_logPotential`, `exists_bound_logPotential`; and `∫ N f Δη = ∫ f η` for compactly
+  supported `C²` `η`: `integral_log_norm_mul_laplacian`, `integral_logPotential_mul_laplacian`.
+  The Hölder bound is todo. · **Risk:** med
 
 ### M10 — Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D)
 - **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`

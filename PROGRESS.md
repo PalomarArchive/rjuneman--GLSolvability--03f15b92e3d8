@@ -53,6 +53,10 @@
   - M3, several variables (`GLSolvability/Mathlib/Analysis/Calculus/LocalExtr/Laplacian.lean`):
     `D²u(x)(v, v) ≤ 0` and `Δu(x) ≤ 0` at a local maximum of a `C²` function (and the minimum
     versions). M3 is now complete. Proved by `%2`; axioms std.
+  - M8 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/MaximumPrinciple.lean`, Note §6(a)):
+    the weak maximum principle `le_of_laplacian_add_nonneg` for `Δu + Du(b) + cu ≥ 0` with
+    `c ≤ 0` on a bounded open set, and the comparison principle `le_of_laplacian_comparison`.
+    Proved by `%2`; axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).
@@ -116,8 +120,8 @@
 
 ## Next
 
-- **In progress:** M3, several variables (`Mathlib/Analysis/Calculus/LocalExtr/Laplacian.lean`)
-  and M8 (`Mathlib/Analysis/InnerProductSpace/MaximumPrinciple.lean`), pane `%2`.
+- **In progress:** M4 (`GLSolvability/Mathlib/Analysis/Fourier/Circle.lean`), pane `%1`;
+  M5 (`GLSolvability/Mathlib/Analysis/Fourier/Fejer.lean`), pane `%2`.
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

@@ -282,7 +282,9 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Uses:** M3
 - **Proof:** perturb by `ε e^{α x₁}` with `α² − α‖b‖ − ‖c‖ > 0`, then apply M3 at an interior
   positive maximum.
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std: `le_of_laplacian_add_nonneg`,
+  `le_of_laplacian_comparison`, for `Du(b)` the derivative along `b`, `‖b‖ ≤ B`, `-C ≤ c ≤ 0`, in
+  any nontrivial finite-dimensional inner product space · **Risk:** low
 
 ### M9 — Logarithmic potential of a bounded density
 - **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`

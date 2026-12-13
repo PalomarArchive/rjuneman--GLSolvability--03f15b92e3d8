@@ -26,6 +26,9 @@
     on `(0, ∞)`**, the core of Corollary V′. The proof follows the audited blueprint: last zero
     `R₀`, transversality by M17, the reflection comparison V15 in the log variable, and the
     limit `r → ∞`. Proved by `%2`; axioms std, no `sorry` in its dependencies.
+  - V14 (`Infra/Profile/TheoremV.lean`): `norm_vortex` (`‖vortex w x‖ = |w ‖x‖|` for `x ≠ 0`),
+    `IsVortexProfile.norm_vortex_eq` and `IsVortexProfile.vortex_ne_zero`. Proved by `%1`;
+    axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).

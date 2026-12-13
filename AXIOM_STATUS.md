@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 103 |
+| `todo` | 102 |
 | `partial` | 1 (M3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 4 (M17, V5, V6, V15) |
+| Proved | 5 (M17, V5, V6, V14, V15) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -148,7 +148,7 @@ written). Axioms is the `#print axioms` output.
 | V11 | Uniqueness of the profile | todo | — | — |  |
 | V12 | Profile bounds used downstream | todo | — | — |  |
 | V13 | Theorem V | todo | — | — |  |
-| V14 | Corollary V′ | todo | — | — |  |
+| V14 | Corollary V′ | proved | no | std | 13 Dec 2026: `norm_vortex`, `IsVortexProfile.norm_vortex_eq`, `IsVortexProfile.vortex_ne_zero` (`Infra/Profile/TheoremV.lean`) |
 
 ### Chapter G — Vortex geometry, norms and pairings
 

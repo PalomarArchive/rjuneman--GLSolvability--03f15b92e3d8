@@ -4,6 +4,7 @@ import GLSolvability.Infra.Profile.Bounds
 import GLSolvability.Infra.Profile.LogVariable
 import GLSolvability.Infra.Profile.Positivity
 import GLSolvability.Infra.Profile.Reflection
+import GLSolvability.Infra.Profile.TheoremV
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
 import GLSolvability.Statements.CorollaryV

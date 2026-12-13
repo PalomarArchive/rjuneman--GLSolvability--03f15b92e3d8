@@ -678,7 +678,7 @@ at `0` from the right.
 - **Lean:** `Infra/Profile/TheoremV.lean`
 - **Statement:** `w > 0` on `(0,∞)`, and `|vortex w x| = w(|x|) > 0` for `x ≠ 0`.
 - **Uses:** V6, S3
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ---
 

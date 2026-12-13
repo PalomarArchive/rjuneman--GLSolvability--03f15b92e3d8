@@ -338,7 +338,9 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Proof:** The circle mean `ū` satisfies `(r ū')' = 0`, so `ū = c₁ + c₂ log r`, and boundedness
   gives `c₂ = 0`. Hence `∫ u Δη = 0` for all test functions on `B_a` (use radial cutoffs and Green's
   identity on annuli). Then apply M11.
-- **Status:** todo · **Risk:** med
+- **Status:** partial — the circle-mean step is proved (13 Dec 2026, axioms std):
+  `exists_circleMean_eq_add_mul_log`, `exists_circleMean_eq_const_of_bounded`
+  (`Harmonic/CircleMean.lean`). The extension (`RemovablePoint.lean`) is todo. · **Risk:** med
 
 ### M13 — Interior gradient bound for harmonic functions
 - **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`

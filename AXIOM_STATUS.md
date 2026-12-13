@@ -67,8 +67,8 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 86 |
-| `partial` | 0 |
+| `todo` | 85 |
+| `partial` | 1 (M12) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
 | Proved | 22 (M1, M3, M4, M5, M6, M7, M8, M9, M11, M13, M14, M15, M16, M17, E1, E7, G1, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
@@ -110,7 +110,7 @@ written). Axioms is the `#print axioms` output.
 | M9 | Logarithmic potential of a bounded density | proved | no | std | 13 Dec 2026: `logPotential`, `logPotentialGrad`, `hasGradientAt_logPotential`, `continuous_logPotentialGrad`, `contDiff_logPotential`, `exists_bound_logPotential` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`); `integral_log_norm_mul_laplacian`, `integral_logPotential_mul_laplacian` (`.../InnerProductSpace/LogPotentialLaplacian.lean`); `exists_holderWith_logPotentialGrad` (`.../InnerProductSpace/LogPotentialGradHolder.lean`) |
 | M10 | Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D) | todo | — | — |  |
 | M11 | Weyl's lemma in ℝ² | proved | no | std | 13 Dec 2026: `exists_harmonicOnNhd_ae_eq_of_integral_mul_laplacian_eq_zero` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`) |
-| M12 | Removable point for bounded harmonic functions | todo | — | — |  |
+| M12 | Removable point for bounded harmonic functions | partial | no | std | 13 Dec 2026: `exists_circleMean_eq_add_mul_log`, `exists_circleMean_eq_const_of_bounded` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/CircleMean.lean`); the extension itself todo |
 | M13 | Interior gradient bound for harmonic functions | proved | no | std | 13 Dec 2026: `norm_gradient_le_of_harmonicOnNhd` (constant `2`), with `laplacian_comp_linearIsometryEquiv`, `InnerProductSpace.HarmonicAt.comp_linearIsometryEquiv` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`) |
 | M14 | Diagonal Arzelà–Ascoli on an exhaustion | proved | no | std | 13 Dec 2026: `exists_tendstoLocallyUniformlyOn_subseq` (`GLSolvability/Mathlib/Topology/UniformSpace/AscoliExhaustion.lean`) |
 | M15 | Weak derivatives of uniform limits (Note §5 (A4) bridge) | proved | no | std | 13 Dec 2026: `locallyLipschitzOn_of_tendstoLocallyUniformlyOn`, `ae_differentiableAt_of_tendstoLocallyUniformlyOn`, `tendsto_integral_fderiv_mul_of_tendstoLocallyUniformlyOn` (`GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimit.lean`) |

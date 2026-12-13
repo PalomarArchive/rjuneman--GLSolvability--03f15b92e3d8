@@ -79,6 +79,10 @@
     Poisson equation `gradient_le_of_laplacian`, `|∇u(x)| ≤ C (U/ρ + ρ G)` for `u` `C²` on
     `B(x, ρ)` with `|u| ≤ U`, `|Δu| ≤ G` (M9, M11, M13, then rescaling). Proved by `%2`; axioms
     std.
+  - M12, first part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/CircleMean.lean`):
+    the circle mean of a harmonic function on an annulus is `c₁ + c₂ log r`
+    (`exists_circleMean_eq_add_mul_log`), and constant if the function is bounded on a punctured
+    disc (`exists_circleMean_eq_const_of_bounded`). Proved by `%1`; axioms std.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -185,12 +189,13 @@
 
 ## Next
 
-- **In progress:** M12, first part
-  (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/CircleMean.lean`), pane `%1`.
+- **In progress:** M12, second part (`.../InnerProductSpace/Harmonic/RemovablePoint.lean`, with a
+  public Green identity in `.../InnerProductSpace/GreenIdentity.lean`), pane `%1`; E2
+  (`GLSolvability/Infra/Elliptic/InteriorGradient.lean`), pane `%2`.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
-  pair: M12 (second part), E2, and the mode definitions F2.
+  pair: M12 (second part) and the mode definitions F2.
 - **Cleanup:** Green's identity `∫ u Δη = ∫ Δu η` (for `u` `C²` near the support of a compactly
   supported `η`) is proved privately in `LogPotentialLaplacian.lean`, `Harmonic/Weyl.lean` and
   `Elliptic/GradientLaplace.lean`; move one public version to `GLSolvability/Mathlib/` and reuse

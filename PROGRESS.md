@@ -103,6 +103,12 @@
     `u'' + (3/r)u' − r⁻² M_k u = 0`; the four basis solutions of the paper (with `r⁻¹ log r` for
     `k = 1`), their independence, and that they span every solution on an open interval in
     `(0, ∞)` (`exists_eqOn_sum_eulerBasis`). Proved by `%1`; axioms std.
+  - F2 and F5 (`GLSolvability/Infra/Fourier/Modes.lean`): the angular modes `angularMode q j r`,
+    the mode types `ModeType` with `ModeType.sign`, the profiles (1.20), the real coefficients
+    `modeCoeff`, `modeZeroCoeff` (1.20), (1.22), and the classes `IsSingleMode`,
+    `HasModesAtLeast`, `IsFiniteAngularSum`; real against complex coefficients, the modes of a
+    single mode, continuity in `r`, and Fourier uniqueness on each circle (F5). Proved by `%2`;
+    axioms std.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -209,12 +215,12 @@
 
 ## Next
 
-- **In progress:** F2 and F5 (`GLSolvability/Infra/Fourier/Modes.lean`), pane `%2`. Being prepared:
-  informal proofs and Lean designs for M2, V1 and M10, each to be audited by a fresh subagent.
+- **In progress:** informal proofs and Lean designs for M2, V1 and M10, each to be audited by a
+  fresh subagent before dispatch.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
-  pair: M2, then V1 and M10 once audited; F3 and F5's users after F2.
+  pair: M2, then V1 and M10 once audited.
 - **Cleanup:** Green's identity is now public (`integral_mul_laplacian_eq_integral_laplacian_mul`
   in `GreenIdentity.lean`); the private copies in `LogPotentialLaplacian.lean`,
   `Harmonic/Weyl.lean` and `Elliptic/GradientLaplace.lean` (and the private Laplacian scaling

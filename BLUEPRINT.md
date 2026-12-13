@@ -771,7 +771,9 @@ at `0` from the right.
   type-2 coefficients (1.20) and (1.22), "single mode `k` of type `l`", "supported in modes ≥ 3",
   and finite angular sums.
 - **Uses:** M4
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std. Classes are relative to a set of radii `s`;
+  "supported in modes ≥ 3" is `HasModesAtLeast q 3 s`; finite angular sums carry radial
+  coefficients continuous on `s` · **Risk:** low
 
 ### F3 — Mode equations, paper (1.23)–(1.26)
 - **Lean:** `Infra/Fourier/ModeODE.lean`
@@ -794,7 +796,8 @@ at `0` from the right.
 - **Lean:** `Infra/Fourier/Modes.lean`
 - **Statement:** A continuous `q` on an annulus with every mode coefficient zero is zero.
 - **Uses:** F2, M4
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std, on each circle `sphere 0 r` (`r > 0`), so it
+  applies to annuli circle by circle · **Risk:** low
 
 ### F6 — Low-mode projections and the high-mode datum (Note §6(d), first part)
 - **Lean:** `GLSolvability.lowModeProjection` · `Infra/Fourier/LowModes.lean`

@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 82 |
+| `todo` | 80 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 26 (M1, M3, M4, M5, M6, M7, M8, M9, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, G1, K3, V5, V6, V14, V15, X5) |
+| Proved | 28 (M1, M3, M4, M5, M6, M7, M8, M9, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, F2, F5, G1, K3, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -164,10 +164,10 @@ written). Axioms is the `#print axioms` output.
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
 | F1 | Polar reduction, paper (1.14), (5.4)–(5.5) | todo | — | — |  |
-| F2 | Mode coefficients and mode classes | todo | — | — |  |
+| F2 | Mode coefficients and mode classes | proved | no | std | 13 Dec 2026: definitions `angularMode`, `ModeType`, `modeCoeff`, `modeZeroCoeff`, `IsSingleMode`, `HasModesAtLeast`, `IsFiniteAngularSum` and their basic lemmas (`GLSolvability/Infra/Fourier/Modes.lean`) |
 | F3 | Mode equations, paper (1.23)–(1.26) | todo | — | — |  |
 | F4 | Lifting radial solutions | todo | — | — |  |
-| F5 | Fourier uniqueness on the punctured plane | todo | — | — |  |
+| F5 | Fourier uniqueness on the punctured plane | proved | no | std | 13 Dec 2026: `GLSolvability.eq_zero_of_angularMode_eq_zero`, `GLSolvability.eq_zero_of_modeCoeff_eq_zero` (`GLSolvability/Infra/Fourier/Modes.lean`), on each circle |
 | F6 | Low-mode projections and the high-mode datum (Note §6(d), first part) | todo | — | — |  |
 | F7 | Translation pairings by mode | todo | — | — |  |
 | F8 | Fejér truncation (Note §6(d), second part) | todo | — | — |  |

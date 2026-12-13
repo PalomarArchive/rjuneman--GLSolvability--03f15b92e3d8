@@ -57,6 +57,10 @@
     the weak maximum principle `le_of_laplacian_add_nonneg` for `Δu + Du(b) + cu ≥ 0` with
     `c ≤ 0` on a bounded open set, and the comparison principle `le_of_laplacian_comparison`.
     Proved by `%2`; axioms std.
+  - M4 (`GLSolvability/Mathlib/Analysis/Fourier/Circle.lean`): for `2π`-periodic functions and
+    `fourierCoeffOn` on `[-π, π]`, uniqueness of coefficients (continuous case), coefficients
+    of a derivative (`i n f̂ₙ`), and differentiation of coefficients in a parameter. Proved by
+    `%1`; axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).

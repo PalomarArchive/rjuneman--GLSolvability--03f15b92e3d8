@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 96 |
+| `todo` | 95 |
 | `partial` | 1 (M1) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 11 (M3, M6, M7, M8, M16, M17, V5, V6, V14, V15, X5) |
+| Proved | 12 (M3, M4, M6, M7, M8, M16, M17, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -102,7 +102,7 @@ written). Axioms is the `#print axioms` output.
 | M1 | Linear ODE systems on an open interval | partial | no | std | 13 Dec 2026: `eqOn_of_hasDerivAt_linearODE`, `exists_hasDerivAt_linearODE` (`GLSolvability/Mathlib/Analysis/ODE/Linear.lean`); solution-space isomorphism and second-order reduction todo |
 | M2 | Weighted Volterra contraction | todo | — | — |  |
 | M3 | Second-derivative test | proved | no | std | 13 Dec 2026: `IsLocalMax.deriv_deriv_nonpos`, `IsLocalMin.deriv_deriv_nonneg` (`.../LocalExtr/SecondDeriv.lean`); `IsLocalMax.iteratedFDeriv_two_nonpos`, `IsLocalMin.iteratedFDeriv_two_nonneg`, `IsLocalMax.laplacian_nonpos`, `IsLocalMin.laplacian_nonneg` (`.../LocalExtr/Laplacian.lean`) |
-| M4 | Fourier coefficients on circles | todo | — | — |  |
+| M4 | Fourier coefficients on circles | proved | no | std | 13 Dec 2026: `eq_zero_of_fourierCoeffOn_eq_zero`, `fourierCoeffOn_deriv`, `hasDerivAt_fourierCoeffOn_of_contDiffOn` (`GLSolvability/Mathlib/Analysis/Fourier/Circle.lean`); (iii) is stated for `C¹` and is applied twice for `C²` |
 | M5 | Fejér kernel | todo | — | — |  |
 | M6 | Laplacian in polar coordinates | proved | no | std | 13 Dec 2026: `EuclideanSpace.polar`, `EuclideanSpace.norm_polar`, `hasDerivAt_comp_polar_radial`, `hasDerivAt_comp_polar_angular`, `laplacian_eq_polar` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LaplacianPolar.lean`); the product formula for radial × angular functions is left to its users |
 | M7 | One-dimensional maximum principle | proved | no | std | 13 Dec 2026: `le_max_of_secondOrder_nonneg`, `le_of_secondOrder_comparison` (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`) |

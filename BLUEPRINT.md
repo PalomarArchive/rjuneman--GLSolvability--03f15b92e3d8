@@ -240,7 +240,8 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Uses:** none
 - **Mathlib:** `fourierCoeff`, `span_fourier_closure_eq_top`,
   `hasDerivAt_integral_of_dominated_loc_of_deriv_le`
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std, with Mathlib's `fourierCoeffOn` on `[-π, π]`;
+  (iii) is stated for `C¹` and is applied twice for `C²` · **Risk:** low
 
 ### M5 — Fejér kernel
 - **Lean:** `GLSolvability/Mathlib/Analysis/Fourier/Fejer.lean`

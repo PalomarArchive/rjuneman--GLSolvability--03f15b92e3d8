@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 80 |
+| `todo` | 79 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 28 (M1, M3, M4, M5, M6, M7, M8, M9, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, F2, F5, G1, K3, V5, V6, V14, V15, X5) |
+| Proved | 29 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, F2, F5, G1, K3, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -100,7 +100,7 @@ written). Axioms is the `#print axioms` output.
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
 | M1 | Linear ODE systems on an open interval | proved | no | std | 13 Dec 2026: `eqOn_of_hasDerivAt_linearODE`, `exists_hasDerivAt_linearODE` (`GLSolvability/Mathlib/Analysis/ODE/Linear.lean`); `exists_secondOrder_linearODE`, `eqOn_of_secondOrder_linearODE` (`.../ODE/LinearSecondOrder.lean`); `exists_linearMap_linearODE`, `eqOn_sum_of_linearODE`, `eqOn_sum_of_secondOrder_linearODE` (`.../ODE/LinearSolutionSpace.lean`) |
-| M2 | Weighted Volterra contraction | todo | — | — |  |
+| M2 | Weighted contraction and linear integral equations | proved | no | std | 13 Dec 2026: `exists_fixedPoint_of_weighted_contraction`, `exists_eq_add_integral`, `continuousOn_of_eq_add_integral` (`GLSolvability/Mathlib/Analysis/ODE/Volterra.lean`); audited |
 | M3 | Second-derivative test | proved | no | std | 13 Dec 2026: `IsLocalMax.deriv_deriv_nonpos`, `IsLocalMin.deriv_deriv_nonneg` (`.../LocalExtr/SecondDeriv.lean`); `IsLocalMax.iteratedFDeriv_two_nonpos`, `IsLocalMin.iteratedFDeriv_two_nonneg`, `IsLocalMax.laplacian_nonpos`, `IsLocalMin.laplacian_nonneg` (`.../LocalExtr/Laplacian.lean`) |
 | M4 | Fourier coefficients on circles | proved | no | std | 13 Dec 2026: `eq_zero_of_fourierCoeffOn_eq_zero`, `fourierCoeffOn_deriv`, `hasDerivAt_fourierCoeffOn_of_contDiffOn` (`GLSolvability/Mathlib/Analysis/Fourier/Circle.lean`); (iii) is stated for `C¹` and is applied twice for `C²` |
 | M5 | Fejér kernel | proved | no | std | 13 Dec 2026: `fejerKernel`, `fejerMean`, `fejerKernel_nonneg`, `integral_fejerKernel`, `fourierCoeffOn_fejerMean`, `tendstoUniformly_fejerMean` (`GLSolvability/Mathlib/Analysis/Fourier/Fejer.lean`) |

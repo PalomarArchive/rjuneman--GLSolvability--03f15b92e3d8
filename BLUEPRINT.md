@@ -210,16 +210,102 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   reduction), `LinearSolutionSpace.lean` (the solution map `u₀ ↦ u` is linear and inverse to
   `u ↦ u(t₀)`; solutions in a basis of initial data) · **Risk:** med
 
-### M2 — Weighted Volterra contraction
-- **Lean:** `GLSolvability/Mathlib/Analysis/ODE/Volterra.lean`
-- **Statement:** On `[r₀,∞)` (or `(0,r₀]`), let `T u(r) = g(r) + ∫ K(r,s) u(s) ds` (integration
-  toward the endpoint). If `sup_r ∫ |K(r,s)| ω(s)/ω(r) ds ≤ 1/2` and `g/ω` is bounded, `T` has a
-  unique fixed point `u` with `|u| ≤ 2 sup|g/ω| · ω`. If `K` is `C¹` in `r`, the same holds for the
-  derivative, with an explicit bound.
+### M2 — Weighted contraction and linear integral equations
+- **Lean:** `exists_fixedPoint_of_weighted_contraction`, `exists_eq_add_integral`,
+  `continuousOn_of_eq_add_integral` · `GLSolvability/Mathlib/Analysis/ODE/Volterra.lean`
+- **Setting.** `E` is a real Banach space, `I ⊆ ℝ`, and `ω : ℝ → ℝ` is a weight with `ω > 0` on
+  `I`. A function `u : ℝ → E` lies in the *weighted ball of radius `R`* if `‖u(r)‖ ≤ R ω(r)` for
+  all `r ∈ I`. A sequence `uₙ` converges *weighted-uniformly* to `v` on `I` if for every `ε > 0`,
+  eventually `‖uₙ(r) − v(r)‖ ≤ ε ω(r)` for all `r ∈ I`.
+- **Statement (a), abstract principle.** Let `0 ≤ q < 1`. Let `C` be a set of functions
+  `ℝ → E` closed under weighted-uniform limits on `I`. Let `Φ` map `C ∩ ball(R)` into
+  `C ∩ ball(R)`, and suppose that for `u, v ∈ C ∩ ball(R)` and every `D`,
+  `‖u − v‖ ≤ D ω` on `I` implies `‖Φu − Φv‖ ≤ q D ω` on `I`. If `C ∩ ball(R)` is nonempty, then
+  `Φ` has a fixed point `u ∈ C ∩ ball(R)` on `I` (`Φu = u` on `I`). Moreover (a-posteriori
+  bound) every `v ∈ C ∩ ball(R)` with `‖Φv − v‖ ≤ δ ω` on `I` satisfies
+  `‖v − u‖ ≤ δ ω/(1 − q)` on `I`. With `δ = 0` this is uniqueness on `I`; applied to a
+  fixed point of a perturbed map it gives Lipschitz dependence on parameters. `Φ` may be
+  nonlinear.
+- **Statement (b), linear equations.** Let `I` be measurable, `g : ℝ → E` measurable on `I`
+  with `‖g‖ ≤ G ω` on `I`, and `K : ℝ → ℝ → (E →L E)` jointly a.e.-strongly measurable on
+  `I × I`, with `K(r, ·)` a.e.-strongly measurable on `I` for each `r ∈ I`. Suppose that for each
+  `r ∈ I`, `s ↦ ‖K(r, s)‖ ω(s)` is integrable on `I` and `∫_I ‖K(r, s)‖ ω(s) ds ≤ ω(r)/2`. Then
+  there is `u`, measurable on `I`, with `‖u‖ ≤ 2G ω` on `I`, such that for each `r ∈ I`,
+  `s ↦ K(r, s)u(s)` is integrable on `I` and `u(r) = g(r) + ∫_I K(r, s) u(s) ds`. Any measurable
+  `v` with `‖v‖ ≤ D ω` on `I` for some `D` that solves the same equation on `I` equals `u` on `I`.
+  Volterra equations (integration from an endpoint of `I` to `r`) are the case where `K(r, s) = 0`
+  for `s` on one side of `r`; Levinson-type equations mixing both directions are covered too.
+- **Statement (c), continuity.** Let `I` be measurable, `D ≥ 0`, `u` measurable on `I` with
+  `‖u‖ ≤ D ω` on `I`, solving `u(r) = g(r) + ∫_I K(r, s) u(s) ds` for `r ∈ I`. Suppose `g` is
+  continuous on `I`; `K(r, ·)` is a.e.-strongly measurable on `I` for `r ∈ I`; for each
+  `r₀ ∈ I` and a.e. `s ∈ I`, `r ↦ K(r, s)` is continuous within `I` at `r₀`; and for each
+  `r₀ ∈ I` there is `b` integrable on `I` with `‖K(r, s)‖ ω(s) ≤ b(s)` for a.e. `s ∈ I`, for all
+  `r ∈ I` near `r₀`. Then `u` is continuous on `I`.
 - **Uses:** none
-- **Mathlib:** `ContractingWith.fixedPoint_isFixedPt`, `BoundedContinuousFunction` completeness
-- **Proof:** Banach fixed point in the weighted sup space, then differentiate under the integral.
-- **Status:** todo · **Risk:** med
+- **Mathlib:** `AEStronglyMeasurable.integral_prod_right'`, `aestronglyMeasurable_of_tendsto_ae`,
+  `norm_integral_le_of_norm_le`, `continuousWithinAt_of_dominated`, `cauchySeq_tendsto_of_complete`
+- **Proof of (a).** Iterate `u₀ ∈ C ∩ ball(R)`, `uₙ₊₁ = Φuₙ`; all iterates lie in `C ∩ ball(R)`.
+  Since `‖u₁ − u₀‖ ≤ 2R ω`, induction gives `‖uₙ₊₁ − uₙ‖ ≤ qⁿ 2R ω` on `I` (note `R ≥ 0` when `I`
+  is nonempty, because `0 ≤ ‖u₀(r)‖ ≤ R ω(r)`; when `I` is empty everything is trivial), and
+  so `‖uₘ − uₙ‖ ≤ qⁿ 2R ω/(1 − q)` for `m ≥ n`. For each `r ∈ I` the sequence `uₙ(r)` is Cauchy
+  in `E`; let `v(r)` be its limit (and `v(r) = 0` off `I`). Letting `m → ∞`,
+  `‖uₙ − v‖ ≤ qⁿ 2R ω/(1 − q)` on `I`, so `uₙ → v` weighted-uniformly and `v ∈ C`; also
+  `‖v‖ ≤ R ω` on `I` by passing to the limit. Then `‖Φv − uₙ₊₁‖ = ‖Φv − Φuₙ‖ ≤ q qⁿ 2R ω/(1 − q)`
+  on `I`, so `Φv(r) = lim uₙ₊₁(r) = v(r)` for `r ∈ I`. A-posteriori bound: if `v ∈ C ∩ ball(R)`
+  and `‖Φv − v‖ ≤ δ ω`, then `D = sup_I ‖v − u‖/ω ≤ 2R` is finite, and
+  `‖v − u‖ ≤ ‖v − Φv‖ + ‖Φv − Φu‖ ≤ (δ + qD) ω`, so `D ≤ δ + qD`, i.e. `D ≤ δ/(1 − q)` (if `δ < 0`
+  and `I ≠ ∅` the hypothesis is impossible). Equivalently, iterate `D ↦ δ + qD` from `2R`.
+- **Proof of (b).** Apply (a) with `q = 1/2`, `R = 2G`, `u₀ = 0`,
+  `C = {u : u is a.e.-strongly measurable for volume restricted to I}`, and
+  `Φu(r) = g(r) + ∫_I K(r, s) u(s) ds`.
+  - *`C` is closed:* weighted-uniform convergence on `I` implies pointwise convergence on `I`,
+    hence a.e. convergence for the restricted measure (`I` measurable), and a.e. limits of
+    a.e.-strongly measurable functions are a.e.-strongly measurable.
+  - *Integrability:* for `u ∈ C ∩ ball(R')` and `r ∈ I`, `s ↦ K(r, s)u(s)` is a.e.-strongly
+    measurable on `I` (product of the measurable `K(r, ·)` and `u`), and
+    `‖K(r, s)u(s)‖ ≤ R' ‖K(r, s)‖ ω(s)` for `s ∈ I`, an integrable majorant.
+  - *`Φ` preserves `C`:* `(r, s) ↦ K(r, s)u(s)` is a.e.-strongly measurable on `I × I`
+    (`K` jointly measurable, `u ∘ snd` measurable), so `r ↦ ∫_I K(r, s)u(s) ds` is a.e.-strongly
+    measurable on `I` by Fubini's measurability lemma; add `g`.
+  - *`Φ` preserves the ball:* `‖Φu(r)‖ ≤ G ω(r) + 2G ∫_I ‖K(r, s)‖ ω(s) ds ≤ 2G ω(r)`
+    (`G ≥ 0` when `I` is nonempty).
+  - *Contraction:* both integrals are integrable, so
+    `‖Φu(r) − Φv(r)‖ = ‖∫_I K(r, s)(u − v)(s) ds‖ ≤ D ∫_I ‖K(r, s)‖ ω(s) ds ≤ (D/2) ω(r)`.
+
+  This gives `u`. For uniqueness, a solution `v` with `‖v‖ ≤ D ω` lies in the ball of radius
+  `R' = max(2G, D)`; (a) with radius `R'` (the same checks apply) gives a fixed point `u'`, and
+  its a-posteriori bound with `δ = 0` gives `u = u'` and `v = u'` on `I`.
+- **Proof of (c).** On `I`, `u = g + T` with `T(r) = ∫_I F(r, s) ds`, `F(r, s) = K(r, s)u(s)`.
+  For `r` near `r₀` in `I`: `F(r, ·)` is a.e.-strongly measurable on `I`; for a.e. `s ∈ I`,
+  `‖F(r, s)‖ ≤ ‖K(r, s)‖ D ω(s) ≤ D b(s)` (using `‖u(s)‖ ≤ D ω(s)` for `s ∈ I` and `D ≥ 0`);
+  and for a.e. `s ∈ I`, `r ↦ F(r, s)` is continuous within `I` at `r₀`. Dominated convergence
+  (`continuousWithinAt_of_dominated`) gives `T` continuous within `I` at `r₀`, so `u = g + T` is
+  continuous within `I` at every `r₀ ∈ I`, i.e. continuous on `I`.
+- **Downstream use** (replaces the former "derivative" clause). T2, T3, H1, H2 and V9 apply (b)
+  and (c) to the *first-order system* for `Y = (u, r u')` (or `(u, u')`) with values in
+  `E = ℝ² × ℝ²` or `ℝ × ℝ`, written by variation of constants against a fundamental matrix `Φ₀`
+  of the model system: `K(r, s) = Φ₀(r) P Φ₀(s)⁻¹ A₁(s)` on one side of the diagonal and
+  `−Φ₀(r)(1 − P)Φ₀(s)⁻¹ A₁(s)` on the other, `P` a projection. Bounds on `u'` are then part of the
+  bound on `Y`, and the ODE follows from the integral equation by the fundamental theorem of
+  calculus once (c) gives continuity. V1, whose equation is nonlinear, applies (a) with `C` the
+  functions continuous on a compact interval and `ω = 1`.
+- **Notes for the users** (from the audit of 13 Dec 2026).
+  - *Per-component envelopes.* (b) has one scalar weight. Where components need different
+    envelopes (T3: `(r⁻¹ + O(r⁻³), −r⁻³ + O(r⁻⁵))`; V9: `z = O(r⁻⁴)`, `z' = O(r⁻⁵)`), conjugate
+    by a diagonal `D(r)`: `K̃(r, s) = D(r)⁻¹ K(r, s) D(s)`, `g̃ = D⁻¹ g`.
+  - *Exponential columns at infinity* (T3, H2, V9). Use the model `u'' + u'/r − (2 + 1/(4r²))u = 0`
+    with explicit solutions `r^{−1/2} e^{±√2 r}`, leaving an `O(r⁻²)` perturbation. With
+    `e^{±√2 r}` alone, the `u'/r` term makes the kernel integral grow like `log(r/r₀)` and the
+    hypothesis `∫ ‖K‖ ω ≤ ω/2` fails.
+  - *From the integral equation back to the ODE.* Each of T2, T3, H1, H2, V9 must split the
+    kernel `Φ₀(r) P Φ₀(s)⁻¹ A₁(s)` at the diagonal, check the hypotheses of (b), (c), and
+    differentiate. A shared node for this (variation of constants with a projection, for
+    first-order systems) is planned; it will be audited before use.
+  - *V1* uses (a) with `C` the functions continuous **on** `I` (`ContinuousOn`), closed under
+    uniform limits on `I` (`TendstoUniformlyOn.continuousOn`).
+- **Status:** proved (13 Dec 2026), axioms std. Design and proof audited by a fresh subagent
+  (13 Dec 2026): no critical or major problem in M2 itself; its findings are folded in above
+  · **Risk:** med
 
 ### M3 — Second-derivative test
 - **Lean:** `GLSolvability/Mathlib/Analysis/Calculus/LocalExtr/SecondDeriv.lean`

@@ -112,6 +112,11 @@
   - Cleanup: public Laplacian lemmas
     (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Laplacian.lean`) replace private copies in
     five files, which now also use the public Green identity (275 lines fewer). By `%1`.
+  - M2 (`GLSolvability/Mathlib/Analysis/ODE/Volterra.lean`): the weighted contraction principle
+    with an a-posteriori bound (`exists_fixedPoint_of_weighted_contraction`), linear weighted
+    integral equations (`exists_eq_add_integral`) and continuity of their solutions
+    (`continuousOn_of_eq_add_integral`). Design audited by a fresh subagent; proved by `%1`
+    from the auditor's scratch proofs; axioms std.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -218,21 +223,23 @@
 
 ## Next
 
-- **In progress:** informal proofs and Lean designs for M2, V1 and M10, each to be audited by a
-  fresh subagent before dispatch.
+- **In progress:** audits of the informal proofs and Lean designs of V1 and M10 (fresh
+  subagents); their stubs are written (`Infra/Profile/LocalRegular.lean`,
+  `Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
-  pair: M2, then V1 and M10 once audited.
+  pair: V1 and M10 once audited.
 - **Shared Laplacian lemmas:** use `GLSolvability/Mathlib/Analysis/InnerProductSpace/Laplacian.lean`
   (support, continuity, translations, reflections, dilations) and `GreenIdentity.lean` instead of
   new private copies; the old copies were removed on 13 Dec 2026.
 - **Mode vectors** are `EuclideanSpace ℝ (Fin 2)` (Decision 8 in `BLUEPRINT.md`, approved
   13 Dec 2026).
-- **Not yet dispatched:** M2 (weighted Volterra contraction) and V1 (local regular solutions
-  near `0`, risk high), and M10 (Gilbarg–Trudinger Lemma 4.2 in 2D, risk high). The author
-  approved (13 Dec 2026) writing a precise Lean design and a full informal proof for each,
-  audited by a fresh subagent, then dispatching them.
+- **Not yet dispatched:** V1 (local regular solutions near `0`, risk high) and M10
+  (Gilbarg–Trudinger Lemma 4.2 in 2D). The author approved (13 Dec 2026) dispatching them once
+  their designs pass a fresh-subagent audit. Planned: a shared node turning the integral
+  equations of M2 back into ODEs (variation of constants with a projection), for T2, T3, H1,
+  H2 and V9; it needs its own audit.
 - `Solution.lean` (node X6) comes last; the bridge for Corollary V′ is already checked (see
   X5 above). It is `Challenge.lean` verbatim plus `import GLSolvability`,
   with bridges from `GLSolvability.theoremV`, etc.

@@ -10,6 +10,8 @@ node's Lean code. Last full check: **12 Dec 2026**, Lean `v4.33.1`, Mathlib `v4.
 - **Forbidden:** `axiom`, `native_decide`, `@[implemented_by]`, `@[extern]`, `unsafe`, `opaque`
   used to hide content, and `sorry` inside a definition or a statement.
 - **Unfinished proofs** use `sorry` and are listed below with status `stated`.
+- **Status values:** `stated` (statement in Lean, proof `sorry`), `todo` (no Lean yet),
+  `partial` (some of the node's declarations proved), `proved` (all proved, no `sorry`).
 - **Assumed results (explicit hypotheses):** **none**. Since the 27 November note, (P) and
   (A1)–(A4) are nodes to prove, not hypotheses. Any future assumed result needs prior author
   approval and gets its own section here.
@@ -65,7 +67,8 @@ CI checks:
 |---|---:|
 | Total | 119 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 107 |
+| `todo` | 106 |
+| `partial` | 1 (M3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
 | Proved | 0 |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
@@ -98,7 +101,7 @@ written). Axioms is the `#print axioms` output.
 |---|---|---|---|---|---|
 | M1 | Linear ODE systems on an open interval | todo | — | — |  |
 | M2 | Weighted Volterra contraction | todo | — | — |  |
-| M3 | Second-derivative test | todo | — | — |  |
+| M3 | Second-derivative test | partial | no | std | 1D part proved 13 Dec 2026: `IsLocalMax.deriv_deriv_nonpos`, `IsLocalMin.deriv_deriv_nonneg` (`GLSolvability/Mathlib/Analysis/Calculus/LocalExtr/SecondDeriv.lean`); 2D part todo |
 | M4 | Fourier coefficients on circles | todo | — | — |  |
 | M5 | Fejér kernel | todo | — | — |  |
 | M6 | Laplacian in polar coordinates | todo | — | — |  |

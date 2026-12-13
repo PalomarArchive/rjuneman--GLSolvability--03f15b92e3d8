@@ -1,4 +1,5 @@
 import GLSolvability.Example
+import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 import GLSolvability.Statements.CorollaryV
 import GLSolvability.Statements.IsVortexProfile
 import GLSolvability.Statements.LinearizedOp

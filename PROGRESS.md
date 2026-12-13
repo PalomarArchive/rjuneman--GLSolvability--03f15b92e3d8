@@ -2,6 +2,11 @@
 
 ## Done
 
+- **13 Dec 2026: formalisation started** (orchestrator Claude, Codex workers in tmux panes `%1`
+  and `%2`; protocol in `CLAUDE.md`).
+  - M3, one-dimensional part (`GLSolvability/Mathlib/Analysis/Calculus/LocalExtr/SecondDeriv.lean`):
+    `IsLocalMax.deriv_deriv_nonpos` and `IsLocalMin.deriv_deriv_nonneg`, the necessary
+    second-derivative conditions missing from Mathlib. Proved by `%1`; axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).
@@ -65,6 +70,9 @@
 
 ## Next
 
+- **In progress:** V15 (`Infra/Profile/Reflection.lean`, pane `%2`). Stubs with `sorry`, not yet
+  committed, for the profile API (`Infra/Profile/Basic.lean`), V5 (`Infra/Profile/Bounds.lean`)
+  and step 3 of V6 (`Infra/Profile/LogVariable.lean`).
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

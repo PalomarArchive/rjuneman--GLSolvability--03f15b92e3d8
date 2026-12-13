@@ -2,6 +2,7 @@ import GLSolvability.Example
 import GLSolvability.Infra.Profile.Basic
 import GLSolvability.Infra.Profile.Bounds
 import GLSolvability.Infra.Profile.LogVariable
+import GLSolvability.Infra.Profile.Positivity
 import GLSolvability.Infra.Profile.Reflection
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear

@@ -22,6 +22,10 @@
   - Step 3 of V6 (`Infra/Profile/LogVariable.lean`): `logProfile w t = w (exp t)` and
     `reflect φ T₀ t = -φ (2 T₀ - t)` are `C²` and satisfy the two equations of V15. Proved by
     `%1`; axioms std.
+  - **V6 (`Infra/Profile/Positivity.lean`): `IsVortexProfile.pos`, every profile is positive
+    on `(0, ∞)`**, the core of Corollary V′. The proof follows the audited blueprint: last zero
+    `R₀`, transversality by M17, the reflection comparison V15 in the log variable, and the
+    limit `r → ∞`. Proved by `%2`; axioms std, no `sorry` in its dependencies.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).
@@ -85,8 +89,8 @@
 
 ## Next
 
-- **In progress:** step 3 of V6 (`Infra/Profile/LogVariable.lean`, pane `%1`); V6
-  (`Infra/Profile/Positivity.lean`, written by `%2`; it waits for `LogVariable.lean`).
+- **In progress:** M1, first part (`GLSolvability/Mathlib/Analysis/ODE/Linear.lean`: uniqueness
+  and global existence for linear ODEs on an open interval), pane `%2`.
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

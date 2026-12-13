@@ -614,7 +614,7 @@ at `0` from the right.
 
     Both audits also ran random trials of V15 as stated (300 and 400) and found no
     counterexample.
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### V7 — (P2): `0 < w < 1` and `w' > 0`
 - **Lean:** `GLSolvability.IsVortexProfile.deriv_pos` · `Infra/Profile/Monotone.lean`

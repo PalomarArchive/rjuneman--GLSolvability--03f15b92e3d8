@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 104 |
+| `todo` | 103 |
 | `partial` | 1 (M3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 3 (M17, V5, V15) |
+| Proved | 4 (M17, V5, V6, V15) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -140,7 +140,7 @@ written). Axioms is the `#print axioms` output.
 | V4 | Note (S2): existence by shooting (Chen–Elliott–Qi [1]) | todo | — | — |  |
 | V5 | Any profile satisfies `|w| < 1` | proved | no | std | 13 Dec 2026: `IsVortexProfile.abs_lt_one`, `lt_one`, `neg_one_lt` (`Infra/Profile/Bounds.lean`) |
 | V15 | Reflection comparison (Hervé–Hervé [9, Prop. 3]; Chen–Elliott–Qi [1, Lemma 5.4]) | proved | no | std | 13 Dec 2026: `GLSolvability.reflection_comparison` (`Infra/Profile/Reflection.lean`) |
-| V6 | Any profile is positive (core of Corollary V′) | todo | — | — |  |
+| V6 | Any profile is positive (core of Corollary V′) | proved | no | std | 13 Dec 2026: `IsVortexProfile.pos` (`Infra/Profile/Positivity.lean`; step 3 in `Infra/Profile/LogVariable.lean`) |
 | V7 | (P2): `0 < w < 1` and `w' > 0` | todo | — | — |  |
 | V8 | (P3) without the sign: asymptotics at the origin | todo | — | — |  |
 | V9 | (P4), paper (1.4): asymptotics at infinity | todo | — | — |  |

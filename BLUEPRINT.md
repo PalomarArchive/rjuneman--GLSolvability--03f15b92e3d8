@@ -392,14 +392,74 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `α < 1`) · **Risk:** med
 
 ### M10 — Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D)
-- **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`
-- **Statement:** If, in addition, `f` is `β`-Hölder on `B(x₀,ρ)`, then `N f ∈ C²(B(x₀,ρ/2))` and
-  `Δ N f = f` there.
-- **Uses:** M9, M6
-- **Proof:** the second derivatives are a singular integral of `f(y) − f(x)` plus a boundary term
-  from the divergence theorem on a disc (in polar coordinates).
-- **Status:** todo · **Risk:** high — the hardest analytic input. No Schauder theory exists in
-  Mathlib.
+- **Lean:** `contDiffAt_logPotential_of_holderOnWith` ·
+  `GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`
+- **Statement:** Let `f : ℝ² → ℝ` be a.e.-strongly measurable with `|f| ≤ F` and
+  `support f ⊆ closedBall 0 a` (the hypotheses of M9). If `f` is `β`-Hölder on `B(x₀, ρ)` with
+  constant `C` and `β > 0`, then `N f = logPotential f` is `C²` at every `x ∈ B(x₀, ρ)` and
+  `Δ N f (x) = f(x)`.
+- **Uses:** M9
+- **Also uses:** Green's identity (`integral_mul_laplacian_eq_integral_laplacian_mul`),
+  `Laplacian.lean`; radial integrals by Mathlib's `integral_fun_norm_addHaar` (no ball-volume
+  constant is needed). The statement is stronger than the old M10 (`C²` on all of `B(x₀, ρ)`,
+  not `B(x₀, ρ/2)`); E4 and E5 apply it componentwise to `F χ`, which is bounded everywhere.
+- **Mathlib:** `hasFDerivAt_integral_of_dominated_of_fderiv_le`, `hasFDerivAt_of_tendstoUniformlyOn`,
+  `TendstoUniformlyOn` / `UniformCauchySeqOn.tendstoUniformlyOn_of_tendsto`,
+  `contDiffAt_succ_iff_hasFDerivAt`, `IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`,
+  `HolderOnWith.continuousOn`, `integral_smul_fderiv_eq_neg_fderiv_smul_of_integrable` (the
+  kernels are vector-valued), `ContDiffBump`, `Measure.eqOn_open_of_ae_eq`.
+- **Notation.** `K(z) = z/|z|²` (`K(0) = 0`), so by M9 `∇N f = G` with
+  `G(x) = (2π)⁻¹ ∫ K(x − y) f(y) dy` (`logPotentialGrad`), and `G` is continuous.
+- **Proof.**
+  0. *Reduction.* `C²` at a point and the value of `Δ` there are local, and for `x ∈ B(x₀, ρ)`
+     the function `f` is `β`-Hölder on `B(x, ρ')` with `ρ' = ρ − |x − x₀| > 0`. So it suffices to
+     show: `N f` is `C²` on `B(x₀, ρ/2)` and `Δ N f = f` there (then apply this with `x, ρ'`).
+  1. *Regularised kernels.* Fix `η ∈ C^∞(ℝ)` with `0 ≤ η ≤ 1`, `η = 0` on `(−∞, 1]` and `η = 1` on
+     `[2, ∞)`. For `ε > 0` let `k_ε(z) = η(|z|/ε) K(z)` (`k_ε = 0` on `B(0, ε)`). Then `k_ε` is
+     `C^∞` on `ℝ²`, `k_ε = K` on `|z| ≥ 2ε`, `|k_ε(z)| ≤ |z|⁻¹`, and there is `C₀` independent of
+     `ε` with `‖Dk_ε(z)‖ ≤ C₀ |z|⁻²` for `z ≠ 0` (from `‖DK(z)‖ ≤ 2|z|⁻²` and
+     `|K(z)| |Dη_ε(z)| ≤ |z|⁻¹ ‖η'‖_∞ ε⁻¹ 1_{ε ≤ |z| ≤ 2ε} ≤ 2‖η'‖_∞ |z|⁻²`). In particular `k_ε`
+     and `Dk_ε` are bounded (by `ε⁻¹` and `C₀ ε⁻²`).
+  2. *Regularised gradients.* `v_ε(x) = (2π)⁻¹ ∫ k_ε(x − y) f(y) dy` is `C¹` on `ℝ²` with
+     `Dv_ε(x) = (2π)⁻¹ ∫ Dk_ε(x − y) f(y) dy`: differentiate under the integral sign (`f` is
+     integrable, being bounded with compact support, and `Dk_ε` is bounded and continuous), and
+     `Dv_ε` is continuous by dominated convergence.
+  3. *`v_ε → G` uniformly on `ℝ²`.* `G(x) − v_ε(x) = (2π)⁻¹ ∫ (K − k_ε)(x − y) f(y) dy` and
+     `K − k_ε` vanishes off `B(0, 2ε)` with `|K − k_ε| ≤ |z|⁻¹`, so
+     `|G(x) − v_ε(x)| ≤ (2π)⁻¹ F ∫_{|z| < 2ε} |z|⁻¹ dz = 2Fε` (polar coordinates, M16).
+  4. *`Dv_ε` is uniformly Cauchy on `B(x₀, ρ/2)`.* Let `0 < ε' < ε < ρ/4` and `x ∈ B(x₀, ρ/2)`.
+     The function `d = k_ε − k_ε'` is `C^∞` with support in `closedBall 0 (2ε)`, so
+     `∫ Dd(x − y) dy = 0` (the integral of a derivative of a compactly supported `C¹` function,
+     e.g. integration by parts against the constant `1` on the support). Hence
+     `Dv_ε(x) − Dv_ε'(x) = (2π)⁻¹ ∫ Dd(x − y) (f(y) − f(x)) dy`. The integrand vanishes unless
+     `|x − y| < 2ε < ρ/2`, in which case `y ∈ B(x₀, ρ)` and `|f(y) − f(x)| ≤ C |x − y|^β`; and
+     `‖Dd(z)‖ ≤ 2C₀ |z|⁻²`. So
+     `‖Dv_ε(x) − Dv_ε'(x)‖ ≤ (2π)⁻¹ 2C₀ C ∫_{|z| < 2ε} |z|^{β−2} dz = 2C₀ C (2ε)^β / β`,
+     which tends to `0` with `ε`, uniformly in `x` (polar coordinates; `β > 0` makes
+     `r^{β−1}` integrable on `(0, 2ε)`).
+  5. *`G` is `C¹` on `B(x₀, ρ/2)`.* Take `ε_n = ρ/(8(n + 1))`. By step 4, `Dv_{ε_n}` converges
+     uniformly on `B(x₀, ρ/2)` to some `H`, continuous as a uniform limit of continuous functions;
+     by step 3, `v_{ε_n} → G` uniformly. On the open convex ball, uniform convergence of the
+     functions and of their derivatives gives `HasFDerivAt G (H x) x` for `x ∈ B(x₀, ρ/2)`
+     (`hasFDerivAt_of_tendstoUniformlyOn`). So `G` is `C¹` there.
+  6. *`N f` is `C²` on `B(x₀, ρ/2)`.* `N f` is differentiable with `fderiv (N f) x = ⟪G x, ·⟫`
+     (M9), a continuous linear image of `G`, hence `C¹` near each point of the ball; so `N f` is
+     `C²` there (`contDiffAt_succ_iff_hasFDerivAt`).
+  7. *`Δ N f = f` on `B(x₀, ρ/2)`.* Let `U = B(x₀, ρ/2)` and `φ ∈ C_c^∞` with `tsupport φ ⊆ U`.
+     Green's identity (U open, `N f` `C²` on `U`) gives `∫ N f Δφ = ∫ Δ(N f) φ`, and M9 gives
+     `∫ N f Δφ = ∫ f φ`. So `∫ φ (Δ N f − f) = 0` for all such `φ`. `Δ N f − f` is continuous on
+     `U` (`N f` is `C²` there; `f` is Hölder, hence continuous, on `U`), hence locally integrable
+     on `U`, so it vanishes a.e. on `U`
+     (`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`), hence everywhere on `U` by
+     continuity (Lebesgue measure charges every nonempty open set).
+- **Remark.** This avoids Gilbarg–Trudinger's boundary integral and divergence theorem: the only
+  integration by parts is that of step 4, for a compactly supported smooth function. No formula
+  for `D²N f` is needed: step 5 gets the derivative as a uniform limit.
+- **Audit** (fresh subagent, 13 Dec 2026): statement true, every step correct; minor fixes
+  folded in (the easy constant in step 1 is `3`, not `2`; cutoff by a fixed `ContDiffBump`
+  rescaled as `k_ε(z) = ε⁻¹ k₁(ε⁻¹ z)`; only pointwise convergence is needed in step 5; the
+  integrability of `Δ N f · φ` in step 7 is proved from continuity on `tsupport φ`).
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** med (was high)
 
 ### M11 — Weyl's lemma in ℝ²
 - **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`

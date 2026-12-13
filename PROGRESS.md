@@ -121,6 +121,12 @@
     solution on `(0, ε)` tending to `0` has `w/r → α` and `w' → α`, and two solutions with the
     same `α` agree near `0` (`Infra/Profile/LocalUniqueness.lean`). Design audited; proved by
     `%1`; axioms std. V1 stays partial until the existence half is proved.
+  - M10 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`): the
+    logarithmic potential of a bounded, compactly supported density that is Hölder on a ball
+    is `C²` there with `Δ N f = f` (Gilbarg–Trudinger Lemma 4.2 in 2D), by a cutoff of the
+    gradient kernel and a uniform Cauchy estimate; no Schauder theory. Design audited; proved
+    by `%2`; axioms std. The helper `integrableOn_closedBall_smul_comp_sub` in
+    `LogPotential.lean` is now public.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -227,9 +233,9 @@
 
 ## Next
 
-- **In progress:** M10 (`.../InnerProductSpace/LogPotentialHolder.lean`), pane `%2`; V1 Lemma B
-  (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`), pane `%1`. Both designs
-  passed fresh-subagent audits. Then: V1 existence (`Infra/Profile/LocalRegular.lean`).
+- **In progress:** V1 Lemma B (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`),
+  pane `%1`; V1 existence (`Infra/Profile/LocalRegular.lean`), pane `%2`. Both designs passed
+  a fresh-subagent audit.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current

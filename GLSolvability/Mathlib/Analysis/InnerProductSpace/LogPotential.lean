@@ -132,7 +132,7 @@ private theorem integrableOn_translated {R : ℝ} {x : Plane} (hx : x ∈ ball 0
     (reflection_embedding x) |>.mpr hk).mono_set (support_preimage_ball hx)
 
 /-- A bounded density times a locally integrable translated kernel is integrable on its disc. -/
-private theorem integrableOn_density_kernel {R : ℝ} {x : Plane} (hx : x ∈ ball 0 R)
+theorem integrableOn_closedBall_smul_comp_sub {R : ℝ} {x : Plane} (hx : x ∈ ball 0 R)
     (hk : IntegrableOn k (ball 0 (R + a)))
     (hf : AEStronglyMeasurable f volume) (hF : ∀ y, |f y| ≤ F) :
     IntegrableOn (fun y ↦ f y • k (x - y)) (closedBall 0 a) := by
@@ -155,7 +155,8 @@ private theorem norm_potential_le {R : ℝ} {x : Plane} (hx : x ∈ ball 0 R)
   calc
     _ ≤ ∫ y in closedBall 0 a, ‖f y • k (x - y)‖ := norm_integral_le_integral_norm _
     _ ≤ ∫ y in closedBall 0 a, F * ‖k (x - y)‖ := by
-      apply integral_mono (integrableOn_density_kernel hx hk hf hF).norm (hi.norm.const_mul F)
+      apply integral_mono (integrableOn_closedBall_smul_comp_sub hx hk hf hF).norm
+        (hi.norm.const_mul F)
       intro y
       change ‖f y • k (x - y)‖ ≤ _
       rw [norm_smul, Real.norm_eq_abs]
@@ -205,8 +206,8 @@ private theorem tendstoUniformlyOn_potential [CompleteSpace G] {R : ℝ}
   have he : potential (ks n) f x - potential k₀ f x =
       potential (fun z ↦ ks n z - k₀ z) f x := by
     simp only [potential_eq_setIntegral hsupp, smul_sub]
-    rw [integral_sub (integrableOn_density_kernel hx (hk n) hf hF)
-      (integrableOn_density_kernel hx hk₀ hf hF)]
+    rw [integral_sub (integrableOn_closedBall_smul_comp_sub hx (hk n) hf hF)
+      (integrableOn_closedBall_smul_comp_sub hx hk₀ hf hF)]
   rw [dist_comm, dist_eq_norm, he]
   exact (norm_potential_le hx ((hk n).sub hk₀) hf hF hsupp).trans_lt hn
 
@@ -372,7 +373,8 @@ private theorem regularized_potential {f : Plane → ℝ} {a F ε : ℝ} (hε : 
         (isCompact_closedBall (0 : Plane) (‖x‖ + 1 + a))).mono_set ball_subset_closedBall
     have hx : x ∈ ball (0 : Plane) (‖x‖ + 1) := mem_ball_zero_iff.mpr (by linarith)
     have hqint : Integrable (q x) μ := by
-      simpa only [q, μ, IntegrableOn, smul_eq_mul] using integrableOn_density_kernel hx hlog hf hF
+      simpa only [q, μ, IntegrableOn, smul_eq_mul] using
+        integrableOn_closedBall_smul_comp_sub hx hlog hf hF
     have hderiv (y z : Plane) : HasFDerivAt (q · y) (D z y) z := by
       simpa only [q, D, g, map_smul] using (hasFDerivAt_logKernel_sub hε z y).const_mul (f y)
     have hd := hasFDerivAt_integral_of_dominated_of_fderiv_le (s := univ) (x₀ := x)

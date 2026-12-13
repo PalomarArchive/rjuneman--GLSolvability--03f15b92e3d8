@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 78 |
+| `todo` | 77 |
 | `partial` | 1 (V1) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 29 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, F2, F5, G1, K3, V5, V6, V14, V15, X5) |
+| Proved | 30 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, F2, F5, G1, K3, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -108,7 +108,7 @@ written). Axioms is the `#print axioms` output.
 | M7 | One-dimensional maximum principle | proved | no | std | 13 Dec 2026: `le_max_of_secondOrder_nonneg`, `le_of_secondOrder_comparison` (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`) |
 | M8 | Weak maximum principle in ℝ² (Note §6(a)) | proved | no | std | 13 Dec 2026: `le_of_laplacian_add_nonneg`, `le_of_laplacian_comparison` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/MaximumPrinciple.lean`), for any nontrivial finite-dimensional inner product space |
 | M9 | Logarithmic potential of a bounded density | proved | no | std | 13 Dec 2026: `logPotential`, `logPotentialGrad`, `hasGradientAt_logPotential`, `continuous_logPotentialGrad`, `contDiff_logPotential`, `exists_bound_logPotential` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`); `integral_log_norm_mul_laplacian`, `integral_logPotential_mul_laplacian` (`.../InnerProductSpace/LogPotentialLaplacian.lean`); `exists_holderWith_logPotentialGrad` (`.../InnerProductSpace/LogPotentialGradHolder.lean`) |
-| M10 | Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D) | todo | — | — |  |
+| M10 | Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D) | proved | no | std | 13 Dec 2026: `contDiffAt_logPotential_of_holderOnWith` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`); audited |
 | M11 | Weyl's lemma in ℝ² | proved | no | std | 13 Dec 2026: `exists_harmonicOnNhd_ae_eq_of_integral_mul_laplacian_eq_zero` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`) |
 | M12 | Removable point for bounded harmonic functions | proved | no | std | 13 Dec 2026: `exists_circleMean_eq_add_mul_log`, `exists_circleMean_eq_const_of_bounded` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/CircleMean.lean`); `exists_harmonicOnNhd_eqOn_of_bounded` (`.../Harmonic/RemovablePoint.lean`), with Green's identity `integral_mul_laplacian_eq_integral_laplacian_mul` (`.../InnerProductSpace/GreenIdentity.lean`) |
 | M13 | Interior gradient bound for harmonic functions | proved | no | std | 13 Dec 2026: `norm_gradient_le_of_harmonicOnNhd` (constant `2`), with `laplacian_comp_linearIsometryEquiv`, `InnerProductSpace.HarmonicAt.comp_linearIsometryEquiv` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`) |

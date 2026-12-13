@@ -364,7 +364,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Uses:** none
 - **Mathlib:** `PiLp.volume_preserving_ofLp`, `MeasureTheory.volume_preserving_finTwoArrow`,
   `integral_comp_polarCoord_symm`
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### M17 — Uniqueness for second-order linear ODEs
 - **Lean:** `eqOn_zero_of_secondOrderLinear` ·

@@ -10,6 +10,7 @@ import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
 import GLSolvability.Mathlib.Analysis.ODE.Linear
 import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
+import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
 import GLSolvability.Proofs.CorollaryV
 import GLSolvability.Statements.CorollaryV
 import GLSolvability.Statements.IsVortexProfile

@@ -46,6 +46,10 @@
     `EuclideanSpace.polar r θ = (r cos θ, r sin θ)`, its norm, the radial and angular
     derivatives, and `laplacian_eq_polar` (`Δu = U_rr + U_r/r + U_θθ/r²`, any real normed
     codomain), via the rotating orthonormal frame. Proved by `%2`; axioms std.
+  - M16 (`GLSolvability/Mathlib/MeasureTheory/Integral/EuclideanPolar.lean`): integrals and
+    integrability over `EuclideanSpace ℝ (Fin 2)` in polar coordinates, and the iterated form
+    (`EuclideanSpace.integral_comp_polar`, `integrableOn_comp_polar_iff`,
+    `integral_eq_integral_polar_iterated`). Proved by `%1`; axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).
@@ -109,8 +113,8 @@
 
 ## Next
 
-- **In progress:** M16 (`GLSolvability/Mathlib/MeasureTheory/Integral/EuclideanPolar.lean`),
-  pane `%1`.
+- **In progress:** M3, several variables (`Mathlib/Analysis/Calculus/LocalExtr/Laplacian.lean`)
+  and M8 (`Mathlib/Analysis/InnerProductSpace/MaximumPrinciple.lean`), pane `%2`.
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

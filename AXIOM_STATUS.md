@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 98 |
+| `todo` | 97 |
 | `partial` | 2 (M1, M3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 8 (M6, M7, M17, V5, V6, V14, V15, X5) |
+| Proved | 9 (M6, M7, M16, M17, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -114,7 +114,7 @@ written). Axioms is the `#print axioms` output.
 | M13 | Interior gradient bound for harmonic functions | todo | — | — |  |
 | M14 | Diagonal Arzelà–Ascoli on an exhaustion | todo | — | — |  |
 | M15 | Weak derivatives of uniform limits (Note §5 (A4) bridge) | todo | — | — |  |
-| M16 | Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates | todo | — | — |  |
+| M16 | Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates | proved | no | std | 13 Dec 2026: `EuclideanSpace.integral_comp_polar`, `EuclideanSpace.integrableOn_comp_polar_iff`, `EuclideanSpace.integral_eq_integral_polar_iterated` (`GLSolvability/Mathlib/MeasureTheory/Integral/EuclideanPolar.lean`) |
 | M17 | Uniqueness for second-order linear ODEs | proved | no | std | 13 Dec 2026: `eqOn_zero_of_secondOrderLinear` (`GLSolvability/Mathlib/Analysis/ODE/SecondOrderLinear.lean`) |
 
 ### Chapter E — Elliptic toolkit

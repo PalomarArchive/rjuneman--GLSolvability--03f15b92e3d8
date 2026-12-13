@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - '**/*.lean'
+      - 'Challenge.lean.sha256'
+      - 'scripts/**'
+      - '.github/workflows/build-project.yml'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
@@ -14,6 +17,9 @@ on:
       - main
     paths:
       - '**/*.lean'
+      - 'Challenge.lean.sha256'
+      - 'scripts/**'
+      - '.github/workflows/build-project.yml'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
@@ -47,9 +53,19 @@ jobs:
           use-github-cache: false
           use-mathlib-cache: true
 
-      - name: "Check that GLSolvability.lean is up to date"
+      - name: Check that Challenge.lean is unchanged (frozen by the author on 12 Dec 2026)
         run: |
-          ~/.elan/bin/lake exe mk_all --check || echo "ERROR: please ensure that GLSolvability.lean is up to date, for instance by running lake exe mk_all"
+          sha256sum --check --strict Challenge.lean.sha256 || {
+            echo "::error::Challenge.lean is frozen and must not change (see BLUEPRINT.md, Decision 1)"
+            exit 1
+          }
+
+      - name: Check that GLSolvability.lean is up to date
+        run: |
+          ~/.elan/bin/lake exe mk_all --check || {
+            echo "::error::GLSolvability.lean is out of date: run lake exe mk_all"
+            exit 1
+          }
 
       - name: Cache build artifacts
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -60,3 +76,9 @@ jobs:
 
       - name: Build project
         run: ~/.elan/bin/lake build GLSolvability
+
+      - name: Compile Challenge.lean
+        run: ~/.elan/bin/lake env lean Challenge.lean
+
+      - name: Check GLSolvability/Statements/ against Challenge.lean
+        run: PATH="$HOME/.elan/bin:$PATH" ./scripts/check_statements.sh

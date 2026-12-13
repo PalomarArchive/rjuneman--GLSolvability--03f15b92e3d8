@@ -1,0 +1,260 @@
+# Axiom and proof-status ledger
+
+The status ledger for the nodes of `BLUEPRINT.md`. Update it in the same commit as any change to a
+node's Lean code. Last full check: **12 Dec 2026**, Lean `v4.33.1`, Mathlib `v4.33.1`.
+
+## Policy
+
+- **Allowed axioms:** `propext`, `Classical.choice`, `Quot.sound` (written "std" below). Nothing
+  else may appear in `#print axioms` for any declaration except `sorryAx` on unfinished nodes.
+- **Forbidden:** `axiom`, `native_decide`, `@[implemented_by]`, `@[extern]`, `unsafe`, `opaque`
+  used to hide content, and `sorry` inside a definition or a statement.
+- **Unfinished proofs** use `sorry` and are listed below with status `stated`.
+- **Assumed results (explicit hypotheses):** **none**. Since the 27 November note, (P) and
+  (A1)–(A4) are nodes to prove, not hypotheses. Any future assumed result needs prior author
+  approval and gets its own section here.
+
+## Frozen statement record
+
+| File | SHA-256 | State |
+|---|---|---|
+| `Challenge.lean` | `47e7de221d65cb3b80c1412f615c6587d7fc796d87d75cc4db461e64d3e71602` | **frozen** by the author, 12 Dec 2026 (BLUEPRINT.md, Decision 1); hash in `Challenge.lean.sha256`, checked by CI |
+| `notes/informal-statements.tex` | `476b607a30fb20feef43f467b1d5d747c769cd47b2aec149a70416e63371bc59` | 27 Nov 2026, author-approved specification |
+| `notes/paper.pdf` | `19479ecfa19e2b6998888f779face5da1ed56ecdceb4d2b2bbbf10bad078425e` | JFA 289 (2025) 111105 |
+
+No agent may change the definitions or the theorem statements in `Challenge.lean`, or their
+copies in `GLSolvability/Statements/` (namespace `GLSolvability`), nor add hypotheses to them.
+CI checks:
+- the hash, with `sha256sum --check Challenge.lean.sha256`;
+- the copies, with `scripts/check_statements.sh`.
+
+## Verified state (12 Dec 2026)
+
+- `lake env lean Challenge.lean`: compiles, exit 0, exactly four warnings `declaration uses
+  'sorry'`, at lines 75, 90, 143 and 155. These are the proofs of Theorem V, Corollary V′,
+  Theorem A and Theorem B.
+- `#print axioms` (scratch copy of `Challenge.lean`):
+  - `LocallyHolder`, `IsVortexProfile`, `vortex`, `linearizedOp`, `psi`, `normStar`,
+    `normStarStar` and `SatisfiesOrthogonality` use std only: no definition contains `sorry`.
+  - `isVortexProfile_exists_unique`, `exists_solution_of_orthogonal` and `exists_solution` use std
+    + `sorryAx`, from their proofs only.
+- Scratch checks, not committed:
+  - the second summand of `normStar` is `|ψ₁| / (log ‖x‖)²` (`rfl`);
+  - `(1 - w r ^ 2) * w r` is `(1 - (w r)²) * w r` (`rfl`);
+  - `⟪a, b⟫_ℝ = Re(conj a * b)` on `ℂ`;
+  - `x 0` elaborates to `x.ofLp 0`;
+  - the zero datum satisfies `LocallyHolder` and `normStarStar = 0`, so the hypotheses of Theorem
+    A on `h` are satisfiable.
+- `lake build`: builds `GLSolvability`, which contains the empty `GLSolvability/Example.lean` and
+  the twelve files of `GLSolvability/Statements/`. `#print axioms` on each of the twelve
+  `GLSolvability` copies (`LocallyHolder` … `SatisfiesOrthogonality`, `TheoremV`, `CorollaryV`,
+  `TheoremA`, `TheoremB`) gives std only.
+- `scripts/check_statements.sh` passes:
+  - the copies match `Challenge.lean` up to namespace and proofs (32 entries);
+  - `Challenge.lean` with `import GLSolvability` is exactly unchanged.
+
+  A negative test (two perturbed copies) failed as it should.
+- `lake exe mk_all --check` exits 1 when an import is missing and 0 otherwise; CI no longer masks
+  it.
+- CI (Decision 7) checks the hash, `mk_all`, the build, `lake env lean Challenge.lean` and the
+  statement check.
+
+## Counts
+
+| | Nodes |
+|---|---:|
+| Total | 119 |
+| `stated` (in `Challenge.lean`) | 12 |
+| `todo` | 107 |
+| `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
+| Proved | 0 |
+| Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
+
+## Per-node ledger
+
+Columns: `sorry` says whether the Lean declaration exists with a `sorry` proof (— means not yet
+written). Axioms is the `#print axioms` output.
+
+### Chapter S — Frozen statements
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| S1 | `LocallyHolder` (Note §1(v)) | stated | no | std | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S2 | `IsVortexProfile` (Note Def 2.1, paper (1.3)) | stated | no | std | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S3 | `vortex` (Note Def 2.2, paper (1.2)) | stated | no | std | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S4 | `linearizedOp` (paper (1.5)) | stated | no | std | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S5 | `psi` (paper (1.14)) | stated | no | std | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S6 | `normStar` (paper (1.15)) | stated | no | std | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S7 | `normStarStar` (paper (1.16)) | stated | no | std | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S8 | `SatisfiesOrthogonality` (paper (1.12), real-part form) | stated | no | std | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S9 | Theorem V statement | stated | yes | std + `sorryAx` | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S10 | Corollary V′ statement | stated | yes | std + `sorryAx` | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S11 | Theorem A statement (paper Theorem 1.1) | stated | yes | std + `sorryAx` | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S12 | Theorem B statement (paper Remark 1.2, plus a bound near the origin) | stated | yes | std + `sorryAx` | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+
+### Chapter M — General results for `GLSolvability/Mathlib/`
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| M1 | Linear ODE systems on an open interval | todo | — | — |  |
+| M2 | Weighted Volterra contraction | todo | — | — |  |
+| M3 | Second-derivative test | todo | — | — |  |
+| M4 | Fourier coefficients on circles | todo | — | — |  |
+| M5 | Fejér kernel | todo | — | — |  |
+| M6 | Laplacian in polar coordinates | todo | — | — |  |
+| M7 | One-dimensional maximum principle | todo | — | — |  |
+| M8 | Weak maximum principle in ℝ² (Note §6(a)) | todo | — | — |  |
+| M9 | Logarithmic potential of a bounded density | todo | — | — |  |
+| M10 | Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D) | todo | — | — |  |
+| M11 | Weyl's lemma in ℝ² | todo | — | — |  |
+| M12 | Removable point for bounded harmonic functions | todo | — | — |  |
+| M13 | Interior gradient bound for harmonic functions | todo | — | — |  |
+| M14 | Diagonal Arzelà–Ascoli on an exhaustion | todo | — | — |  |
+| M15 | Weak derivatives of uniform limits (Note §5 (A4) bridge) | todo | — | — |  |
+| M16 | Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates | todo | — | — |  |
+
+### Chapter E — Elliptic toolkit
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| E1 | Gradient bound for the Poisson equation | todo | — | — |  |
+| E2 | Note §5 (A3): interior gradient estimate with drift | todo | — | — |  |
+| E3 | Scaled form of (A3) | todo | — | — |  |
+| E4 | Note §5 (A4): regularity of Lipschitz distributional solutions | todo | — | — |  |
+| E5 | Removable origin for `L` | todo | — | — |  |
+| E6 | Note §6(c): elliptic compactness | todo | — | — |  |
+| E7 | Exterior-disc boundary barrier (Note §6(b)) | todo | — | — |  |
+| E8 | Note §5 (A2): finite-mode Dirichlet problems on annuli | todo | — | — |  |
+
+### Chapter V — The radial profile
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| V1 | Note (S1): local regular solutions near 0 | todo | — | — |  |
+| V2 | Symmetries of the profile ODE | todo | — | — |  |
+| V3 | Continuation and continuous dependence | todo | — | — |  |
+| V4 | Note (S2): existence by shooting (Chen–Elliott–Qi [1]) | todo | — | — |  |
+| V5 | Any profile satisfies `|w| < 1` | todo | — | — |  |
+| V15 | Reflection comparison (Hervé–Hervé [9, Prop. 3]; Chen–Elliott–Qi [1, Lemma 5.4]) | todo | — | — |  |
+| V6 | Any profile is positive (core of Corollary V′) | todo | — | — |  |
+| V7 | (P2): `0 < w < 1` and `w' > 0` | todo | — | — |  |
+| V8 | (P3) without the sign: asymptotics at the origin | todo | — | — |  |
+| V9 | (P4), paper (1.4): asymptotics at infinity | todo | — | — |  |
+| V10 | (P5): smoothness of `W` and the vortex equation | todo | — | — |  |
+| V11 | Uniqueness of the profile | todo | — | — |  |
+| V12 | Profile bounds used downstream | todo | — | — |  |
+| V13 | Theorem V | todo | — | — |  |
+| V14 | Corollary V′ | todo | — | — |  |
+
+### Chapter G — Vortex geometry, norms and pairings
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| G1 | Polar form and rotation covariance of `W` | todo | — | — |  |
+| G2 | Translation derivatives | todo | — | — |  |
+| G3 | Integrability of the real pairing (Note §3) | todo | — | — |  |
+| G4 | Norm calculus | todo | — | — |  |
+
+### Chapter F — Polar reduction and Fourier modes
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| F1 | Polar reduction, paper (1.14), (5.4)–(5.5) | todo | — | — |  |
+| F2 | Mode coefficients and mode classes | todo | — | — |  |
+| F3 | Mode equations, paper (1.23)–(1.26) | todo | — | — |  |
+| F4 | Lifting radial solutions | todo | — | — |  |
+| F5 | Fourier uniqueness on the punctured plane | todo | — | — |  |
+| F6 | Low-mode projections and the high-mode datum (Note §6(d), first part) | todo | — | — |  |
+| F7 | Translation pairings by mode | todo | — | — |  |
+| F8 | Fejér truncation (Note §6(d), second part) | todo | — | — |  |
+
+### Chapter K — The radial systems
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| K1 | Global theory of `Q_{k,σ} u = f` | todo | — | — |  |
+| K2 | Sign conjugacy (paper Corollaries 3.2 and 4.2) | todo | — | — |  |
+| K3 | Euler model systems, paper (3.13) and (4.12) | todo | — | — |  |
+| K4 | Lagrange pairing and variation of parameters | todo | — | — |  |
+| K5 | Positivity propagation (paper Lemmas 3.7, 4.7) | todo | — | — |  |
+| K6 | Energy identity for `k ≥ 2` | todo | — | — |  |
+
+### Chapter Z — Mode `k = 0`
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| Z1 | Real part, paper (2.4) | todo | — | — |  |
+| Z2 | Origin classification for (2.6) | todo | — | — |  |
+| Z3 | Decaying solution at infinity | todo | — | — |  |
+| Z4 | Nondegeneracy in mode 0 (replaces [4], [14] in Lemma 2.2) | todo | — | — |  |
+| Z5 | Paper Lemma 2.2: fundamental pair | todo | — | — |  |
+| Z6 | Green formula for (2.5), sign corrected | todo | — | — |  |
+| Z7 | Paper Proposition 2.1 | todo | — | — |  |
+
+### Chapter T — Mode `k = 1`
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| T1 | Translation solution | todo | — | — |  |
+| T2 | Paper Lemma 3.5: origin basis | todo | — | — |  |
+| T3 | Paper Lemma 3.6: infinity basis (corrected) | todo | — | — |  |
+| T4 | Paper Lemma 3.3, proved without (A1) | todo | — | — |  |
+| T5 | Paper Proposition 3.4: matched global basis | todo | — | — |  |
+| T6 | Symplectic normalization | todo | — | — |  |
+| T7 | Paper Proposition 3.8: representation formula | todo | — | — |  |
+| T8 | Estimates (3.17)–(3.19) and Remark 3.9 | todo | — | — |  |
+| T9 | Paper Proposition 3.1 (type 1) | todo | — | — |  |
+| T10 | Paper Corollary 3.2 (type 2) | todo | — | — |  |
+| T11 | Paper Remark 3.9 (no orthogonality, both types) | todo | — | — |  |
+
+### Chapter H — Modes `k ≥ 2`
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| H1 | Paper Lemma 4.5: origin basis (corrected at `k = 2`) | todo | — | — |  |
+| H2 | Paper Lemma 4.6: infinity basis | todo | — | — |  |
+| H3 | Paper Lemma 4.3, proved without (A1) | todo | — | — |  |
+| H4 | Paper Proposition 4.4: matched global basis | todo | — | — |  |
+| H5 | Symplectic normalization | todo | — | — |  |
+| H6 | Paper Proposition 4.8: representation formula | todo | — | — |  |
+| H7 | Estimates (4.16)–(4.18), both types | todo | — | — |  |
+| H8 | Paper Proposition 4.1, Corollary 4.2, Remark 4.9 at `k = 2` | todo | — | — |  |
+
+### Chapter R — Annular estimates
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| R1 | Scalar annular operators, paper (5.6) and (5.10) | todo | — | — |  |
+| R2 | Lemma 5.2, Fourier part | todo | — | — |  |
+| R3 | Paper Lemma 5.2 (finite-mode data) | todo | — | — |  |
+| R4 | Paper Lemma 5.3 (finite-mode data) | todo | — | — |  |
+| R5 | Paper Lemma 5.4 (finite-mode data) | todo | — | — |  |
+| R6 | Massless gradient bound | todo | — | — |  |
+| R7 | Massive gradient bound | todo | — | — |  |
+| R8 | Paper Proposition 5.5 (finite-mode solutions) | todo | — | — |  |
+
+### Chapter D — Disc problems and passage to the plane
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| D1 | Regular boundary map (Note §6(e)) | todo | — | — |  |
+| D2 | Finite-mode Dirichlet problem on discs (Note §6(e)) | todo | — | — |  |
+| D3 | Uniqueness on discs for high modes | todo | — | — |  |
+| D4 | Liouville theorem for the model (5.20) | todo | — | — |  |
+| D5 | Vanishing of whole-plane limits (radii `→ ∞`) | todo | — | — |  |
+| D6 | Outer vanishing (radii `→ ∞`) | todo | — | — |  |
+| D7 | Bounded-radius case | todo | — | — |  |
+| D8 | No concentration at the origin | todo | — | — |  |
+| D9 | Paper Proposition 5.6: estimate uniform in `R` and `N` | todo | — | — |  |
+| D10 | Paper Proposition 5.1 (existence part), Note §6(f) | todo | — | — |  |
+
+### Chapter X — Assembly and targets
+
+| Node | Title | Status | `sorry` | Axioms | Notes |
+|---|---|---|---|---|---|
+| X1 | Assembly of the modes | todo | — | — |  |
+| X2 | Theorem A | todo | — | — |  |
+| X3 | Theorem B | todo | — | — |  |
+| X4 | Theorem V | todo | — | — |  |
+| X5 | Corollary V′ | todo | — | — |  |
+| X6 | `Solution.lean` and comparator check | todo | — | — |  |

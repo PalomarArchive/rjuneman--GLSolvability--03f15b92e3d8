@@ -22,11 +22,16 @@ The target is Theorem 1.1 of that paper. The human author supervises; you write 
   a candidate for `Mathlib/A/B/C.lean` lives at `GLSolvability/Mathlib/A/B/C.lean`.
 - `Challenge.lean`, `Solution.lean` (top level, added later): the main theorem restated using
   only Mathlib, checked by the comparator.
-- `blueprint/` (added later): the LaTeX blueprint.
+- `BLUEPRINT.md`: the dependency map from Mathlib to the targets, the single source of truth for
+  planning (the LaTeX blueprint was retired on 12 Dec 2026). `AXIOM_STATUS.md` is the per-node
+  status ledger; `ERRATA.md` records the approved errata in the paper.
 
 ## Rules
 
-1. **Never change a statement without approval.** Do not edit anything in
+1. **Never change a statement without approval.** `Challenge.lean` was frozen by the author on
+   12 Dec 2026: no agent may modify its definitions or theorem statements (CI checks its SHA-256
+   against `Challenge.lean.sha256`). The copies in `GLSolvability/Statements/` are frozen with it
+   (CI checks them with `scripts/check_statements.sh`). Do not edit anything in
    `GLSolvability/Statements/`, `Challenge.lean` or `Solution.lean`'s statement, and do not
    change the meaning of any public definition, without asking first. If a proof seems to need
    a different statement, stop and explain why.

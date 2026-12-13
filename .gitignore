@@ -3,15 +3,6 @@
 ## Lake
 .lake/*
 .cache/*
-## Blueprint
-/.venv-blueprint/
-/blueprint/print/print.log
-/blueprint/web/
-/blueprint/src/web.paux
-/blueprint/src/web.bbl
-/blueprint/print/
-/blueprint/validation.json
-/blueprint/node-inventory.json
 ## TeX
 *.aux
 *.lof
@@ -37,3 +28,5 @@
 *.synctex.gz
 *.synctex.gz(busy)
 *.pdfsync
+## Reference papers (copyrighted; kept locally only)
+refs/

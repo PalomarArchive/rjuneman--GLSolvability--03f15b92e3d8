@@ -8,6 +8,7 @@ import GLSolvability.Infra.Profile.TheoremV
 import GLSolvability.Infra.Setup.Vortex
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.Laplacian
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimit
 import GLSolvability.Mathlib.Analysis.Fourier.Circle
 import GLSolvability.Mathlib.Analysis.Fourier.Fejer
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Gradient

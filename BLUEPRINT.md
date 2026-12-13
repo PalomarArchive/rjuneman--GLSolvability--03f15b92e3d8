@@ -366,7 +366,10 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `∫ ∂ⱼu_n · g → ∫ ∂ⱼu · g`, where `∂ⱼu` is the a.e. derivative.
 - **Uses:** none
 - **Mathlib:** `LipschitzWith.ae_differentiableAt`, `integral_lineDeriv_mul_eq`
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std, with eventual derivative bounds on each compact
+  (as in M14): `locallyLipschitzOn_of_tendstoLocallyUniformlyOn`,
+  `ae_differentiableAt_of_tendstoLocallyUniformlyOn`,
+  `tendsto_integral_fderiv_mul_of_tendstoLocallyUniformlyOn` · **Risk:** low
 
 ### M16 — Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates
 - **Lean:** `GLSolvability/Mathlib/MeasureTheory/Integral/EuclideanPolar.lean`

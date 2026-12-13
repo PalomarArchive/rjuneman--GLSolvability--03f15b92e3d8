@@ -73,6 +73,12 @@
     uniform bounds and Lipschitz constants on each compact give a locally uniformly convergent
     subsequence with a locally Lipschitz limit (no monotone exhaustion needed). Proved by `%1`;
     axioms std.
+  - M15 (`GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimit.lean`): locally uniform
+    limits of functions with locally bounded derivatives are locally Lipschitz and a.e.
+    differentiable, and `∫ ∂_w u n · g → ∫ ∂_w v · g` for continuous compactly supported `g`
+    (`locallyLipschitzOn_of_tendstoLocallyUniformlyOn`,
+    `ae_differentiableAt_of_tendstoLocallyUniformlyOn`,
+    `tendsto_integral_fderiv_mul_of_tendstoLocallyUniformlyOn`). Proved by `%1`; axioms std.
   - M7 (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`): the one-dimensional weak
     maximum principle `le_max_of_secondOrder_nonneg` and the comparison principle
     `le_of_secondOrder_comparison`, for `u'' + β u' + γ u` with `γ ≤ 0`. Proved by `%1`;
@@ -163,8 +169,8 @@
 
 ## Next
 
-- **In progress:** M15 (`GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimit.lean`),
-  pane `%1`; M11 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`), pane
+- **In progress:** M9, third part
+  (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialGradHolder.lean`), pane `%1`; M11 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`), pane
   `%2`.
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general

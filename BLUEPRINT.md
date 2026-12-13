@@ -1357,15 +1357,59 @@ at `0` from the right.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### V7 — (P2): `0 < w < 1` and `w' > 0`
-- **Lean:** `GLSolvability.IsVortexProfile.deriv_pos` · `Infra/Profile/Monotone.lean`
-- **Statement:** If `IsVortexProfile w`, then `0 < w < 1` and `w' > 0` on `(0,∞)`.
-- **Uses:** V5, V6, V8, V16, M3
-- **Proof:** `w' > 0` near `0` by V8. At a degenerate critical point (`w' = w'' = 0`) the
-  differentiated ODE gives `w''' = −2w/r³ < 0`, which needs `C³` from V16. At a critical point
-  `w'' = w(1/r² − 1 + w²)`. A local maximum at `r₁` followed by a
-  local minimum at `r₂ > r₁` would give `1 − 1/r₂² ≤ w(r₂)² < w(r₁)² ≤ 1 − 1/r₁²`, which is
-  impossible. Since `w' > 0` near `0` and `w → 1`, no critical point exists.
-- **Status:** todo · **Risk:** low
+- **Lean:** `GLSolvability.IsVortexProfile.deriv_pos`, `GLSolvability.IsVortexProfile.strictMonoOn`
+  · `Infra/Profile/Monotone.lean`
+- **Statement:** If `IsVortexProfile w`, then `w'(r) > 0` for every `r > 0`, and `w` is strictly
+  increasing on `[0, ∞)`. (With V5 and V6, `0 < w < 1` on `(0, ∞)`.)
+- **Uses:** V4, V6, V8, M3
+- **Design change** (autonomous, 13 Dec 2026). The old text used `C³` at a degenerate critical point
+  (`w' = w'' = 0`, from V16) and a local maximum followed by a local minimum. V4 part 1 already
+  proves, with `C²` only, that `w'' < 0` at the *first* critical point
+  (`SolvesProfileODE.deriv_deriv_neg_of_first_critical`, Chen–Elliott–Qi [1, Lemma 2.5]); the
+  minimum after it comes from compactness. So V7 uses V4 (part 1) and no longer V5, V16.
+- **Proof.** Write `w'` for `deriv w` and `w''` for `deriv (deriv w)`. At every `r > 0` the
+  equation (1.3) reads `w'' = −w'/r + w/r² − (1 − w²) w`; at a critical point (`w'(r) = 0`) it gives
+  `w''(r) = w(r) (1/r² − 1 + w(r)²)`. (∗)
+  1. *`w' > 0` near `0`.* By V8 (`exists_origin_bounds`) there are `α > 0`, `ρ > 0`, `C` with
+     `|w' − α| ≤ C r²` on `(0, ρ)`. So `w' > 0` on `(0, ρ']` for `ρ' = min (ρ/2) (√(α/(2|C|+1)))`
+     (any explicit positive `ρ' < ρ` with `|C| ρ'² < α` works).
+  2. *First zero.* Suppose `w'(r₀) ≤ 0` for some `r₀ > 0`; then `r₀ > ρ'`. The set
+     `E = Icc ρ' r₀ ∩ {r | w' r ≤ 0}` is closed (`w'` is continuous on `(0, ∞)`:
+     `IsVortexProfile.continuousOn_deriv`; use `ContinuousOn.preimage_isClosed_of_isClosed`),
+     bounded below and nonempty; let `T = sInf E ∈ E` (`IsClosed.csInf_mem`). Then `w'(T) ≤ 0`,
+     `T > ρ'` (since `w'(ρ') > 0`), and `w' > 0` on `(0, T)` (on `(0, ρ']` by step 1, on
+     `[ρ', T)` by minimality). Since `w'` is continuous at `T` and positive to the left of `T`,
+     `w'(T) ≥ 0` (`ge_of_tendsto` along `𝓝[<] T`, with `Ioo_mem_nhdsLT`), so
+     `w'(T) = 0`.
+  3. *`w''(T) < 0`.* Apply `SolvesProfileODE.deriv_deriv_neg_of_first_critical` (V4 part 1) with
+     `t = T + 1`, `hw.solvesProfileODE.mono`, `0 < w T` (V6, `IsVortexProfile.pos`), `w'(T) = 0` and
+     `w' > 0` on `(0, T)`: `w''(T) < 0` (and `T > 1`). By (∗) and `w(T) > 0`:
+     `w(T)² < 1 − 1/T²`. (∗∗)
+  4. *`w` dips after `T`.* `w''(T) < 0` and `w'(T) = 0`, so `w' < 0` on `(T, T + δ)` for some
+     `δ > 0` (`eventually_nhdsWithin_sign_eq_of_deriv_neg` with `f = deriv w` — despite its name
+     it gives an `𝓝 T` statement — then `deriv_neg_right_of_sign_deriv` and
+     `mem_nhdsGT_iff_exists_Ioo_subset`). Let `s = T + δ/2`; `strictAntiOn_of_deriv_neg` on
+     `Icc T s` (`interior_Icc`) gives `w(s) < w(T)`.
+  5. *`w` comes back.* `w(T) < 1` by (∗∗), and `w → 1` (`hw.tendsto_atTop`), so there is `R > s`
+     with `w(R) > w(T)`.
+  6. *Interior minimum.* `w` is continuous on `[T, R]`, so it has a minimum there at some `r₂`
+     (`IsCompact.exists_isMinOn`). Since `w(r₂) ≤ w(s) < w(T) < w(R)`, `r₂ ∈ (T, R)`, so
+     `IsLocalMin w r₂` (`IsMinOn.isLocalMin` with `Icc_mem_nhds`). Hence `w'(r₂) = 0`
+     (`IsLocalMin.deriv_eq_zero`) and `w''(r₂) ≥ 0` (M3, `IsLocalMin.deriv_deriv_nonneg`, with
+     `hw.continuousAt`). By (∗) and `w(r₂) > 0` (V6): `w(r₂)² ≥ 1 − 1/r₂²`.
+  7. *Contradiction.* `r₂ > T > 0` gives `1/r₂² < 1/T²`, so with (∗∗)
+     `w(r₂)² ≥ 1 − 1/r₂² > 1 − 1/T² > w(T)²`. But `0 < w(r₂) < w(T)` gives `w(r₂)² < w(T)²`.
+     Hence `w' > 0` on `(0, ∞)`.
+  8. *`strictMonoOn`.* `strictMonoOn_of_deriv_pos` on the convex set `Ici 0`, with
+     `hw.continuousOn` and `interior (Ici 0) = Ioi 0` (`interior_Ici`).
+- **Size:** about 150 lines.
+- **Mathlib:** `IsClosed.csInf_mem`, `ContinuousOn.preimage_isClosed_of_isClosed`, `ge_of_tendsto`,
+  `eventually_nhdsWithin_sign_eq_of_deriv_neg`, `deriv_neg_right_of_sign_deriv`,
+  `IsCompact.exists_isMinOn`, `IsMinOn.isLocalMin`, `IsLocalMin.deriv_eq_zero`,
+  `strictMonoOn_of_deriv_pos`, `strictAntiOn_of_deriv_neg`
+- **Audit** (fresh subagent, 13 Dec 2026): verdict *ready*; no critical or major finding; the
+  whole node machine-checked in scratch (std axioms). Lemma names in steps 2 and 4 corrected.
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### V8 — (P3): asymptotics at the origin, with the sign
 - **Lean:** `GLSolvability.IsVortexProfile.exists_origin_expansion`,

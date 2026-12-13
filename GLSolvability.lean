@@ -15,6 +15,7 @@ import GLSolvability.Infra.Profile.Continuation
 import GLSolvability.Infra.Profile.LocalRegular
 import GLSolvability.Infra.Profile.LocalUniqueness
 import GLSolvability.Infra.Profile.LogVariable
+import GLSolvability.Infra.Profile.Monotone
 import GLSolvability.Infra.Profile.Origin
 import GLSolvability.Infra.Profile.Positivity
 import GLSolvability.Infra.Profile.ProfileODE

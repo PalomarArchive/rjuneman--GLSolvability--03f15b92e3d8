@@ -177,6 +177,11 @@
     weak form and the vector M15, then E4). By `%2`, from the auditor's scratch proofs. The
     subsequence lemma `TendstoLocallyUniformlyOn.comp_strictMono` went to
     `GLSolvability/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean`. **E6 is proved.**
+  - V7 (`Infra/Profile/Monotone.lean`, autonomous batch 1): every profile has `w' > 0` on
+    `(0, ∞)` and is strictly increasing on `[0, ∞)`. At the first zero `T` of `w'`, `w''(T) < 0`
+    (V4's first-critical-point lemma), so `w(T)² < 1 − 1/T²`; an interior minimum `r₂ > T`
+    before `w` returns towards `1` has `w(r₂)² ≥ 1 − 1/r₂²`, a contradiction. By `%1`, from the
+    auditor's scratch proof.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -294,11 +299,9 @@
 
 ## Next
 
-- **Batch done** (13 Dec 2026): E6, V4, V10 and the new node V16, each audited by a fresh
-  subagent before dispatch, all proved. Awaiting the author's go-ahead for the next batch.
-  Ready now: V7 (`0 < w < 1`, `w' > 0` for every profile), V9 (asymptotics at infinity), F1
-  (polar reduction) and E5 (removable origin for `L`). V9 unblocks V11 (uniqueness), hence V13
-  (Theorem V); V7 and V9 together unblock V12, which unblocks E8, G2, G4, K1, Z2 and R1.
+- **Autonomous batch 1** (13 Dec 2026, under the author's standing authorization; see
+  "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
+  fresh subagent. V7 proved. Next: V11, V12 (after V7, V9), F3, F4 (after F1).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -314,6 +317,32 @@
 - `Solution.lean` (node X6) comes last; the bridge for Corollary V′ is already checked (see
   X5 above). It is `Challenge.lean` verbatim plus `import GLSolvability`,
   with bridges from `GLSolvability.theoremV`, etc.
+
+## Autonomous Decisions
+
+The author was away from about 13:00 UTC on 13 Dec 2026 and authorized me to approve my own
+designs and move from batch to batch, keeping every gate (fresh-subagent audits, full build,
+statement check, no `sorry`, standard axioms only) and pushing at the end of each batch. Every
+decision the author would normally approve is listed here for review.
+
+- **Batch choice** (batch 1): V7, V9, F1, E5, the four nodes whose dependencies were all proved.
+- **V7 redesigned.** The first zero of `w'` has `w'' < 0` by V4's first-critical-point lemma
+  (`C²` only), and an interior minimum after it gives the contradiction. Uses V4, V6, V8, M3
+  instead of V5, V6, V8, V16, M3. Adds `IsVortexProfile.strictMonoOn`.
+- **V9 redesigned and strengthened.** One barrier lemma (`abs_le_div_pow_of_massive`, maximum
+  principle M7) applied with `n = 2, 4, 6`, then a monotonicity argument for `r w'`. Uses V5, M7
+  instead of V5, M2, M18, M7. The statement adds `w = 1 − 1/(2r²) − 9/(8r⁴) + O(r⁻⁶)` and
+  `w'' = −3r⁻⁴ + O(r⁻⁶)`, which T1 needs.
+- **F1: new public definitions** `radialDeriv`, `angularDeriv` and `reducedOp β γ`
+  (`Δψ + 2β ∂_rψ + 2i r⁻² ∂_θψ − 2iγ ψ₂`), so that F3 can treat general `β`, `γ`; plus the
+  version for `ψ = φ/(iW)` and the real and imaginary parts (5.4)–(5.5).
+- **E5 redesigned.** Weak Poisson lemma + M12 give a `C¹` extension solving the equation weakly
+  across `0`; E4 makes it `C²`. Uses E4, M9, M12, V10 (M10 only through E4). New Mathlib
+  candidate `exists_contDiffOn_eqOn_of_laplacian_bounded`. The statement updates `φ` at `0`
+  (`Function.update φ 0 c`) and takes E4's form of the Hölder hypothesis.
+- **Tooling.** Lake 5.0.0 has no `LAKE_JOBS` variable (it is not among the variables Lake
+  reads), so setting it has no effect; the memory lock `flock .lake/gl-build.lock` remains the
+  guard, and full builds have stayed within memory.
 
 ## Remaining `sorry`s
 

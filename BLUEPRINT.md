@@ -658,17 +658,103 @@ chapter: smoothness and differentiability at each `r > 0`, (1.3) solved for `w''
 at `0` from the right.
 
 ### V1 — Note (S1): local regular solutions near 0
-- **Lean:** `GLSolvability.exists_regular_local_solution` · `Infra/Profile/LocalRegular.lean`
-- **Statement:** For each `α ∈ ℝ` there is a unique solution of the ODE near `0` of the form
-  `w = r a(r²)`, with `a` smooth on `(−δ, δ)` and `a(0) = α`. It depends continuously on `α`,
-  uniformly on compact sets. Every `C²` solution on `(0,δ)` that is continuous at `0` with value `0`
-  is of this form, with `α = lim w(r)/r`.
-- **Uses:** M1, M2
-- **Proof:** `a` solves `4s a'' + 8a' + (1 − s a²) a = 0`, whose indicial roots are `0` and `−1`.
-  Write `a(s) = α − (1/4) ∫₀^s ∫₀¹ u (1 − σu a(σu)²) a(σu) du dσ` and use a contraction, which also
-  works for `s < 0`. For the converse, variation of constants with `r, r⁻¹` and `w → 0` kills the
-  `r⁻¹` branch. Hervé–Hervé [9, Prop. 1].
-- **Status:** todo · **Risk:** high
+- **Lean:** `GLSolvability.SolvesProfileODE`, `IsVortexProfile.solvesProfileODE`,
+  `SolvesProfileODE.mono` (`Infra/Profile/ProfileODE.lean`);
+  `GLSolvability.exists_regular_local_solution` (`Infra/Profile/LocalRegular.lean`), with Lemma B
+  `contDiffOn_integral_mul_comp_mul` (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`);
+  `GLSolvability.exists_tendsto_div_of_solvesProfileODE`,
+  `GLSolvability.eventuallyEq_of_solvesProfileODE` (`Infra/Profile/LocalUniqueness.lean`)
+- **Statement.** `SolvesProfileODE w s` means: `w` is `C²` on `s` and
+  `w'' + w'/r − w/r² + (1 − w²) w = 0` at every `r ∈ s` (Mathlib `deriv`, as in
+  `IsVortexProfile`). A profile solves it on `(0, ∞)`.
+  - *(Existence.)* For every `A` there are `δ > 0`, functions `a α` (`α ∈ ℝ`) and `L` such that
+    for `|α| ≤ A`: `a α` is `C^∞` on `(−δ, δ)`, `a α (0) = α`, `r ↦ r a α (r²)` solves (1.3) on
+    `(0, √δ)`; `4 s a'' + 8 a' + (1 − s a²) a = 0` on `(−δ, δ)`; `(a α)'(0) = −α/8`;
+    `|a α s − α| ≤ L |α| |s|` and `|(a α)'(s)| ≤ L |α|` on `(−δ, δ)`; and for `|α|, |β| ≤ A`,
+    `s ∈ (−δ, δ)`: `|a α s − a β s| ≤ 2|α − β|` and `|(a α)'(s) − (a β)'(s)| ≤ L |α − β|`.
+  - *(Limit.)* If `w` solves (1.3) on `(0, ε)` and `w(r) → 0` as `r ↓ 0`, then `w(r)/r → α` and
+    `w'(r) → α` for some `α`.
+  - *(Uniqueness.)* If `w₁, w₂` solve (1.3) on `(0, ε)` and `wᵢ(r)/r → α` for both, they agree on
+    some `(0, ε')`.
+  Together: every solution vanishing at `0` coincides near `0` with the regular solution of
+  `α = lim w/r` (the regular solution has `w/r = a α (r²) → α`).
+- **Uses:** M2
+- **Notes for users.** The germ of `a α` at `0` does not depend on `A` or `δ` (by the uniqueness
+  statement); V3 defines `w_α` as the maximal continuation of that germ. `(a α)'(0) = −α/8` is
+  the coefficient `β = −α/8` of `w = αr + βr³ + …` used in T2 and H1 (via V8).
+- **Proof.**
+  0. *Two reformulations.* For `w = r v` on `(0, ε)`,
+     `w'' + w'/r − w/r² = r v'' + 3 v' = r⁻² (r³ v')'`, so (1.3) is `(r³ v')' = r² f` with
+     `f = −(1 − w²) w`. For `w(r) = r a(r²)`, `s = r²`, the same computation gives
+     `w'' + w'/r − w/r² + (1 − w²)w = r [4 s a'' + 8 a' + (1 − s a²) a]_{s = r²}`, and
+     `4 s a'' + 8 a' = (4/s)(s² a')'` for `s ≠ 0`.
+  1. *Fixed-point problem.* Let `N(t, x) = (1 − t x²) x`, `S[F](σ) = ∫₀¹ u F(σu) du`, and
+     `Φ_α(a)(s) = α − (1/4) ∫₀^s S[N(·, a(·))](σ) dσ`. Given `A`, put `R = |A| + 1` and choose
+     `δ ∈ (0, 1]` with `(δ/8) R (1 + δR²) ≤ 1` and `(δ/8)(1 + 3δR²) ≤ 1/2`. Let `I = [−δ, δ]`,
+     `ω = 1`, and `C` the functions continuous on `I` (closed under uniform limits on `I`).
+     For `a ∈ C` with `|a| ≤ R` on `I` and `|α| ≤ A`:
+     - `σ ↦ S[N(·, a)](σ)` is continuous on `I` (for `σ ∈ I`, `σu ∈ I`; `N` continuous), so
+       `Φ_α(a)` is continuous (indeed `C¹`) on `I`, and depends only on `a|_I`;
+     - `|S[F](σ)| ≤ (1/2) sup_I |F|` and `|N(t, x)| ≤ R(1 + δR²)` for `|t| ≤ δ`, `|x| ≤ R`, so
+       `|Φ_α(a)(s)| ≤ A + (δ/8) R(1 + δR²) ≤ R` on `I`;
+     - `|∂ₓ N(t, x)| = |1 − 3t x²| ≤ 1 + 3δR²` there, so `|Φ_α(a) − Φ_α(b)| ≤
+       (δ/8)(1 + 3δR²) sup_I |a − b| ≤ (1/2) sup_I |a − b|` on `I`.
+     M2 (a) with `q = 1/2` and `u₀ = 0` gives a fixed point `a α ∈ C`, `|a α| ≤ R` on `I`,
+     unique there. (For `|α| > A` set `a α = 0`; nothing is claimed.)
+  2. *Lipschitz in `α`.* `a α − a β = (α − β) + (Φ_α(a α) − α) − (Φ_β(a β) − β)`, and the last two
+     terms differ by at most `(1/2) sup_I |a α − a β|` (the same estimate as above), so
+     `sup_I |a α − a β| ≤ 2|α − β|` (in Lean: the a-posteriori bound of M2 (a), since
+     `‖Φ_α(a β) − a β‖ = |α − β|`; no `sSup` needed). Since `Φ_0(0) = 0`, `a 0 = 0`, so
+     `|a α| ≤ 2|α|` and, as `N(t, 0) = 0`, `|N(t, a α(t))| ≤ (1 + 3δR²) 2|α|`. Hence
+     `|a α s − α| ≤ (1/4)|s|(1/2)(1 + 3δR²) 2|α| = L |α| |s|` with `L = (1 + 3δR²)/4`. An explicit
+     admissible choice is `δ = 1/(R(1 + 3R²))`.
+  3. *Smoothness.* `a = a α` satisfies `a = Φ_α(a)` on `I`, so on `J = (−δ, δ)` it is
+     differentiable with `a' = −(1/4) S[N(·, a)]` (fundamental theorem of calculus).
+     *Lemma B:* for every `k ∈ ℕ` and every continuous `φ` on `[0, 1]`, if `F` is `C^k` on `J`
+     then `σ ↦ ∫₀¹ φ(u) F(σu) du` is `C^k` on `J`, with derivative `∫₀¹ u φ(u) F'(σu) du` when
+     `k ≥ 1` (induction on `k` for all `φ` at once; differentiate under the integral sign on
+     compact subintervals of `J`, where `F'` is bounded). Then `a ∈ C^k(J)` implies
+     `N(·, a) ∈ C^k(J)`, hence `a' ∈ C^k(J)` by Lemma B, hence `a ∈ C^{k+1}(J)`; so `a ∈ C^∞(J)`.
+     Also `|a α' − a β'| ≤ (1/4)(1/2)(1 + 3δR²) · 2|α − β| = L |α − β|` and `|a α'| ≤ L |α|` on `J`;
+     and `a'(0) = −(1/4) ∫₀¹ u N(0, α) du = −α/8`.
+     (Lean: Lemma B is `contDiffOn_integral_mul_comp_mul`, for `n : ℕ∞`; its induction must
+     generalise over both `φ` and `F`.)
+  4. *The equation.* For `s ∈ J`, `s² S[F](s) = ∫₀^s t F(t) dt` (substitute `t = su`; both sides
+     vanish at `s = 0`). So `s² a'(s) = −(1/4) ∫₀^s t N(t, a(t)) dt` and
+     `(s² a')' = −(s/4) N(s, a(s))` on `J`. For `s ≠ 0` this is
+     `4 s a'' + 8 a' + (1 − s a²) a = 0`; at `s = 0` it reads `8 a'(0) + α = 0`, true by step 3. By step 0, `w(r) = r a(r²)` solves (1.3) on `(0, √δ)`,
+     and `w` is `C^∞` (hence `C²`) there.
+  5. *Limit.* Let `w` solve (1.3) on `(0, ε)` with `w → 0`. Put `v = w/r`, `B = r³ v'` and
+     `f = −(1 − w²) w`, so `B' = r² f` on `(0, ε)` by step 0. Fix `r₀ ∈ (0, ε)` with `|w| ≤ 1` on
+     `(0, r₀]`; then `|f| ≤ |w| ≤ 1` there and `f → 0`. Hence `B(r) = B(r₀) − ∫_r^{r₀} t² f`
+     converges, as `r ↓ 0`, to `B₀ = B(r₀) − ∫₀^{r₀} t² f`.
+     *Claim `B₀ = 0`.* Otherwise there is `r₁ ∈ (0, r₀]` with `|B| ≥ |B₀|/2` and `B` of constant
+     sign on `(0, r₁]`, so `|v'(r)| ≥ |B₀|/(2r³)` with constant sign, and
+     `|v(r)| ≥ (|B₀|/4)(r⁻² − r₁⁻²) − |v(r₁)|`. Then `|w(r)| = r|v(r)| → ∞` as `r ↓ 0`, a
+     contradiction.
+     So `B(r) = ∫₀^r t² f`, and `|v'(r)| ≤ r⁻³ ∫₀^r t² |f| ≤ (1/3) sup_{(0, r]} |f|`. Thus `v'` is
+     bounded on `(0, r₀]` and tends to `0`; `v` is Lipschitz there, so `v(r) → α` for some `α`;
+     and `w' = v + r v' → α`.
+  6. *Uniqueness.* Let `w₁, w₂` be as in the statement. Then `wᵢ = r (wᵢ/r) → 0`. Put
+     `d = w₁ − w₂`, `v_d = d/r → 0`, `f_d = f₁ − f₂ = −d (1 − w₁² − w₁w₂ − w₂²)`. Fix `r₀` with
+     `|wᵢ| ≤ 1` on `(0, r₀]`, so `|f_d| ≤ 4|d| = 4 r |v_d|` there. By linearity
+     `(r³ v_d')' = r² f_d`, and the argument of step 5 (with `d → 0`, `f_d` bounded) gives
+     `r³ v_d'(r) = ∫₀^r t² f_d`. Let `m(r) = sup_{(0, r]} |v_d|` (finite: `v_d` is continuous on
+     `(0, r₀]` and tends to `0`). For `t ≤ r ≤ r₀`, `|v_d'(t)| ≤ t⁻³ ∫₀^t 4τ³ m(r) dτ = t m(r)`, and
+     since `v_d → 0`, `|v_d(t)| ≤ ∫₀^t |v_d'| ≤ t² m(r)/2 ≤ r² m(r)/2`. So `m(r) ≤ (r²/2) m(r)`,
+     hence `m(r) = 0` for `r < min(r₀, 1)`, i.e. `w₁ = w₂` on `(0, min(r₀, 1))`. (In Lean, avoid
+     `sSup`: any bound `M` of `|v_d|` on `(0, r]` improves to `(r²/2) M`, hence to `(r²/2)ⁿ M`.
+     The constant `4` may be replaced by `2`.)
+  7. *Lemma C* (shared by steps 5 and 6). If `w` is `C²` on `(0, ε)`, `B = r² w' − r w`
+     (`= r³ (w/r)'`) has derivative `r² g` on `(0, ε)` with `g` continuous and bounded on
+     `(0, r₀]`, and `w → 0` at `0`, then `B(r) = ∫₀^r t² g` on `(0, r₀]`. For `B₀ = 0` reduce to
+     `B₀ > 0` by `(w, g) ↦ (−w, −g)`; then `h(r) = w/r + (B₀/4) r⁻²` is monotone near `0`, so
+     `w(r) ≤ r h(r₁) − B₀/(4r) → −∞`. For `v → α` write `v(r) = v(r₀) − ∫_r^{r₀} B/t³`.
+- **Audit** (fresh subagent, 13 Dec 2026): no false statement and no mathematical error; the two
+  additions to the existence statement (`a'(0) = −α/8` with the ODE for `a`, and the bounds
+  uniform in `α`) and the Lean advice above come from it.
+- **Status:** proved (13 Dec 2026), axioms std: existence by `%2`, Lemma B and the converse
+  by `%1` · **Risk:** high (was)
 
 ### V2 — Symmetries of the profile ODE
 - **Lean:** `Infra/Profile/LocalRegular.lean`

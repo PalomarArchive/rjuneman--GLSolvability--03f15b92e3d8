@@ -120,7 +120,7 @@
   - V1 setup and converse half: `SolvesProfileODE` (`Infra/Profile/ProfileODE.lean`); every
     solution on `(0, ε)` tending to `0` has `w/r → α` and `w' → α`, and two solutions with the
     same `α` agree near `0` (`Infra/Profile/LocalUniqueness.lean`). Design audited; proved by
-    `%1`; axioms std. V1 stays partial until the existence half is proved.
+    `%1`; axioms std.
   - M10 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`): the
     logarithmic potential of a bounded, compactly supported density that is Hölder on a ball
     is `C²` there with `Δ N f = f` (Gilbarg–Trudinger Lemma 4.2 in 2D), by a cutoff of the
@@ -130,6 +130,10 @@
   - V1 Lemma B (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`): averages
     along rays `σ ↦ ∫₀¹ φ(u) F(σu) du` preserve `C^n` on open star-shaped sets
     (`contDiffOn_integral_mul_comp_mul`; Mathlib has no parametric `ContDiff` lemma). By `%1`.
+  - V1 existence (`Infra/Profile/LocalRegular.lean`): for `|α| ≤ A` the profile equation has a
+    solution `w = r a(r²)` near `0` with `a` smooth, `a(0) = α`, `a'(0) = −α/8`, bounds uniform
+    in `α` and Lipschitz dependence on `α` (`exists_regular_local_solution`), by the weighted
+    contraction of M2 and Lemma B. By `%2`; axioms std. **V1 is proved.**
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -236,12 +240,13 @@
 
 ## Next
 
-- **In progress:** V1 existence (`Infra/Profile/LocalRegular.lean`), pane `%2`; its design
-  passed a fresh-subagent audit.
+- **Batch done** (13 Dec 2026): M2, M10 and V1, each audited by a fresh subagent before
+  dispatch. Awaiting the author's go-ahead for the next batch. Newly unblocked: E4 (by M10)
+  and V2 (by V1); V3 and V8 follow V2.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current
-  pair: V1 existence and Lemma B, then V2, V3 and V8.
+  batch: proposed E4, V2, V3, V8 and the variation-of-constants node.
 - **Shared Laplacian lemmas:** use `GLSolvability/Mathlib/Analysis/InnerProductSpace/Laplacian.lean`
   (support, continuity, translations, reflections, dilations) and `GreenIdentity.lean` instead of
   new private copies; the old copies were removed on 13 Dec 2026.

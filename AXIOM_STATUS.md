@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 87 |
+| `todo` | 86 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 21 (M1, M3, M4, M5, M6, M7, M8, M9, M11, M13, M14, M15, M16, M17, E7, G1, V5, V6, V14, V15, X5) |
+| Proved | 22 (M1, M3, M4, M5, M6, M7, M8, M9, M11, M13, M14, M15, M16, M17, E1, E7, G1, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -121,7 +121,7 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| E1 | Gradient bound for the Poisson equation | todo | — | — |  |
+| E1 | Gradient bound for the Poisson equation | proved | no | std | 13 Dec 2026: `GLSolvability.gradient_le_of_laplacian` (`GLSolvability/Infra/Elliptic/GradientLaplace.lean`), stated with `|Δu| ≤ G` |
 | E2 | Note §5 (A3): interior gradient estimate with drift | todo | — | — |  |
 | E3 | Scaled form of (A3) | todo | — | — |  |
 | E4 | Note §5 (A4): regularity of Lipschitz distributional solutions | todo | — | — |  |

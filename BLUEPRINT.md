@@ -412,7 +412,8 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Proof:** Prove the case `ρ = 1`, `x = 0` and rescale, since M9's constant `C_a` is not scale
   invariant. Then `u − N[g 1_{B_{1/2}}]` is distributionally harmonic by M9, hence harmonic by M11.
   Apply M13 to it and M9 to the potential.
-- **Status:** todo · **Risk:** med
+- **Status:** proved (13 Dec 2026), axioms std, stated with `|Δu| ≤ G` on `B(x, ρ)` (for
+  `u ∈ C²` the hypothesis "`Δu = g` bounded and continuous" says exactly this) · **Risk:** med
 
 ### E2 — Note §5 (A3): interior gradient estimate with drift
 - **Lean:** `GLSolvability.interior_gradient_estimate` · `Infra/Elliptic/InteriorGradient.lean`

@@ -64,6 +64,44 @@ The target is Theorem 1.1 of that paper. The human author supervises; you write 
 - Refer to the paper's numbering in docstrings, e.g. "Lemma 3.5 of the paper".
 - Prefer existing Mathlib results to new ones; search before proving.
 
+## Driving the Codex workers (tmux)
+
+The orchestrator (Claude, pane `%0`) dispatches blueprint nodes to Codex workers in tmux panes
+and verifies and commits their work. Workers never commit.
+
+- **Panes.** `%1`: Codex, low reasoning effort, for routine setup, elementary inequalities and
+  boilerplate lemmas. `%2`: Codex, medium effort, for the deeper ODE and analysis nodes. Check with
+  `tmux list-panes -a -F '#{pane_id} #{pane_current_command}'` at the start of each session.
+- **Send a task.** Write the full task to `dispatch/<pane>-<node>.md` (git-ignored), then send a
+  one-line prompt pointing to it (a newline in the prompt would submit it early):
+
+  ```sh
+  tmux send-keys -t %1 -l "Read dispatch/p1-M3.md and do the task." && sleep 0.3 && tmux send-keys -t %1 Enter
+  ```
+- **Monitor.** `tmux capture-pane -p -t %1 | tail -n 30`.
+- **Task contents.** Every task names:
+  - the only files the worker may create or edit;
+  - the exact theorem signatures, already in a stub file that compiles with `sorry`;
+  - the rules: CLAUDE.md, no `sorry`/`axiom`/`native_decide`, keep signatures unchanged;
+  - the verification command;
+  - the line to print when finished (`DONE <node>` or `BLOCKED <node>: <reason>`).
+- **Disjoint files.** Never let two workers touch the same `.lean` file at the same time. Workers
+  must not edit `Challenge.lean`, `GLSolvability/Statements/`, `GLSolvability.lean`, the lake
+  files, `BLUEPRINT.md`, `AXIOM_STATUS.md`, `PROGRESS.md` or `CLAUDE.md`, and must not run
+  `lake exe mk_all`.
+- **Memory (8 GB).** Run every heavy Lean command through one lock, so two never run at once:
+  `flock .lake/gl-build.lock lake env lean <file>`, or
+  `flock .lake/gl-build.lock lake build <Module>`. A file importing all of Mathlib peaks at about
+  5.6 GB resident.
+- **Verify, then commit, then reassign.** When a worker reports `DONE`:
+  - check that the stub's signatures are unchanged;
+  - run `lake build <Module>` with no `sorry` warnings;
+  - check that `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`;
+  - run `lake exe mk_all`, `lake build` and `./scripts/check_statements.sh`;
+  - update `PROGRESS.md` and `AXIOM_STATUS.md`;
+  - make one commit for the node;
+  - only then assign that worker its next node.
+
 ## Useful commands
 
 - `lake exe cache get`: download precompiled Mathlib.

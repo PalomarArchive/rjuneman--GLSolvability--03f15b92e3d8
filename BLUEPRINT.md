@@ -251,7 +251,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `(F_N * g)^_j = (1 − |j|/(N+1)) ĝ_j` for `|j| ≤ N` (zero otherwise).
 - **Uses:** M4
 - **Mathlib:** none (Fejér is not in Mathlib)
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### M6 — Laplacian in polar coordinates
 - **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/LaplacianPolar.lean`

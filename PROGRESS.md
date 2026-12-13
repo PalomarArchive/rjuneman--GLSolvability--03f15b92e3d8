@@ -65,6 +65,10 @@
     `fourierCoeffOn` on `[-π, π]`, uniqueness of coefficients (continuous case), coefficients
     of a derivative (`i n f̂ₙ`), and differentiation of coefficients in a parameter. Proved by
     `%1`; axioms std.
+  - M5 (`GLSolvability/Mathlib/Analysis/Fourier/Fejer.lean`): the Fejér kernel `fejerKernel` and
+    means `fejerMean`; nonnegativity, mean one, the coefficients `(1 - |n|/(N+1)) ĝₙ` of a
+    Fejér mean, and uniform convergence for continuous periodic functions. Proved by `%2`;
+    axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).
@@ -128,8 +132,7 @@
 
 ## Next
 
-- **In progress:** M4 (`GLSolvability/Mathlib/Analysis/Fourier/Circle.lean`), pane `%1`;
-  M5 (`GLSolvability/Mathlib/Analysis/Fourier/Fejer.lean`), pane `%2`.
+- **In progress:** M1, third part (`GLSolvability/Mathlib/Analysis/ODE/LinearSolutionSpace.lean`), pane `%1`.
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

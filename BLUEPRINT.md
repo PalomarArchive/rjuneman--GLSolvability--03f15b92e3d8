@@ -369,7 +369,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   Lipschitz in the state with constant `1 + sup |p| + sup |q|`.
 - **Note:** added on 13 Dec 2026 for step 2 of V6. It is the uniqueness half of M1 in the scalar
   second-order case, and M1 may reuse it.
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ---
 

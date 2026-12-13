@@ -16,6 +16,9 @@
   - V5 (`Infra/Profile/Bounds.lean`): `IsVortexProfile.abs_lt_one` (`|w| < 1` on `(0, ∞)`),
     with `lt_one` and `neg_one_lt`, by M3 at an interior maximum or minimum. Proved by `%1`;
     axioms std.
+  - M17 (`GLSolvability/Mathlib/Analysis/ODE/SecondOrderLinear.lean`):
+    `eqOn_zero_of_secondOrderLinear`, uniqueness for `y'' + p y' + q y = 0` with zero data,
+    from `ODE_solution_unique_of_mem_Icc_right`. Proved by `%2`; axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).
@@ -79,8 +82,8 @@
 
 ## Next
 
-- **In progress:** step 3 of V6 (`Infra/Profile/LogVariable.lean`, pane `%1`); M17 and V6
-  (`Mathlib/Analysis/ODE/SecondOrderLinear.lean`, `Infra/Profile/Positivity.lean`, pane `%2`).
+- **In progress:** step 3 of V6 (`Infra/Profile/LogVariable.lean`, pane `%1`); V6
+  (`Infra/Profile/Positivity.lean`, written by `%2`; it waits for `LogVariable.lean`).
 - **Set up the worker panes, then formalise the blueprint modules** (once the author gives the
   go-ahead). The nodes with no unproved dependencies can start in parallel: chapter M (general
   results for `GLSolvability/Mathlib/`), V5 and V15 (then V6), and E1–E4. Each file is first

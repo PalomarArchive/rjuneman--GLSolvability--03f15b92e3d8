@@ -85,6 +85,9 @@ and verifies and commits their work. Workers never commit.
   - the rules: CLAUDE.md, no `sorry`/`axiom`/`native_decide`, keep signatures unchanged;
   - the verification command;
   - the line to print when finished (`DONE <node>` or `BLOCKED <node>: <reason>`).
+- **New files only.** Give workers new (uncommitted) files. The orchestrator's checks build the
+  working tree, so a committed file with `sorry`s in progress would spoil the checks for every
+  other commit: put extensions of a committed module in a new file that imports it.
 - **Disjoint files.** Never let two workers touch the same `.lean` file at the same time. Workers
   must not edit `Challenge.lean`, `GLSolvability/Statements/`, `GLSolvability.lean`, the lake
   files, `BLUEPRINT.md`, `AXIOM_STATUS.md`, `PROGRESS.md` or `CLAUDE.md`, and must not run
@@ -97,7 +100,9 @@ and verifies and commits their work. Workers never commit.
   - check that the stub's signatures are unchanged;
   - run `lake build <Module>` with no `sorry` warnings;
   - check that `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`;
-  - run `lake exe mk_all`, `lake build` and `./scripts/check_statements.sh`;
+  - regenerate `GLSolvability.lean` from the git index only, so that unfinished stubs in the
+    working tree are not imported (`lake exe mk_all` would add them), then run `lake build` and
+    `./scripts/check_statements.sh`;
   - update `PROGRESS.md` and `AXIOM_STATUS.md`;
   - make one commit for the node;
   - only then assign that worker its next node.

@@ -9,6 +9,7 @@ import GLSolvability.Infra.Profile.Basic
 import GLSolvability.Infra.Profile.Bounds
 import GLSolvability.Infra.Profile.LogVariable
 import GLSolvability.Infra.Profile.Positivity
+import GLSolvability.Infra.Profile.ProfileODE
 import GLSolvability.Infra.Profile.Reflection
 import GLSolvability.Infra.Profile.TheoremV
 import GLSolvability.Infra.Setup.Vortex

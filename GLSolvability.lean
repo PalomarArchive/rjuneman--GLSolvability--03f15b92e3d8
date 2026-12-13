@@ -3,6 +3,7 @@ import GLSolvability.Infra.Elliptic.Barrier
 import GLSolvability.Infra.Elliptic.GradientLaplace
 import GLSolvability.Infra.Elliptic.InteriorGradient
 import GLSolvability.Infra.Elliptic.InteriorGradientScaled
+import GLSolvability.Infra.Elliptic.Regularity
 import GLSolvability.Infra.Fourier.Modes
 import GLSolvability.Infra.ModeSystem.Euler
 import GLSolvability.Infra.Profile.Basic
@@ -37,6 +38,7 @@ import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialHolder
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
 import GLSolvability.Mathlib.Analysis.ODE.Linear
 import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder
 import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
@@ -44,6 +46,7 @@ import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
 import GLSolvability.Mathlib.Analysis.ODE.Volterra
 import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
+import GLSolvability.Mathlib.Topology.MetricSpace.Holder
 import GLSolvability.Mathlib.Topology.UniformSpace.AscoliExhaustion
 import GLSolvability.Proofs.CorollaryV
 import GLSolvability.Statements.CorollaryV

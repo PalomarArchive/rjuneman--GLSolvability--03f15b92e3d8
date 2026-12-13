@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 74 |
+| `todo` | 73 |
 | `partial` | 1 (V3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 33 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, F2, F5, G1, K3, V1, V2, V5, V6, V8, V14, V15, X5) |
+| Proved | 34 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E4, E7, F2, F5, G1, K3, V1, V2, V5, V6, V8, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -124,7 +124,7 @@ written). Axioms is the `#print axioms` output.
 | E1 | Gradient bound for the Poisson equation | proved | no | std | 13 Dec 2026: `GLSolvability.gradient_le_of_laplacian` (`GLSolvability/Infra/Elliptic/GradientLaplace.lean`), stated with `|Δu| ≤ G` |
 | E2 | Note §5 (A3): interior gradient estimate with drift | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate` (`GLSolvability/Infra/Elliptic/InteriorGradient.lean`), for `u` valued in any finite-dimensional real inner product space |
 | E3 | Scaled form of (A3) | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate_scaled` (`GLSolvability/Infra/Elliptic/InteriorGradientScaled.lean`) |
-| E4 | Note §5 (A4): regularity of Lipschitz distributional solutions | todo | — | — |  |
+| E4 | Note §5 (A4): regularity of Lipschitz weak solutions | proved | no | std | 13 Dec 2026: `contDiffOn_of_weak_solution` (`Infra/Elliptic/Regularity.lean`), with `exists_harmonicOnNhd_eqOn_add_logPotential` (`.../InnerProductSpace/WeakPoisson.lean`) and Hölder helpers (`GLSolvability/Mathlib/Topology/MetricSpace/Holder.lean`); audited |
 | E5 | Removable origin for `L` | todo | — | — |  |
 | E6 | Note §6(c): elliptic compactness | todo | — | — |  |
 | E7 | Exterior-disc boundary barrier (Note §6(b)) | proved | no | std | 13 Dec 2026: `GLSolvability.boundary_distance_barrier` (`GLSolvability/Infra/Elliptic/Barrier.lean`), with an exponential barrier on the shrunken disc |

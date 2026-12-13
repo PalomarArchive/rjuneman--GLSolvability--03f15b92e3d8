@@ -583,15 +583,75 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Uses:** E2
 - **Status:** proved (13 Dec 2026), axioms std, with `K = K(F, Λ)` as in E2 · **Risk:** low
 
-### E4 — Note §5 (A4): regularity of Lipschitz distributional solutions
-- **Lean:** `GLSolvability.distributional_regularity` · `Infra/Elliptic/Regularity.lean`
-- **Statement:** On open `Ω ⊂ ℝ²`, let `Bⱼ, Q, f` be locally Hölder and `u : Ω → ℝᵐ` locally
-  Lipschitz (`m ≤ 2`) with `∫ u·Δη + ∑ⱼ (Bⱼ ∂ⱼu)·η + (Qu)·η = ∫ f·η` for all
-  `η ∈ C_c^∞(Ω; ℝᵐ)`, using a.e. derivatives. Then `u ∈ C²(Ω)` and the equation holds pointwise.
+### E4 — Note §5 (A4): regularity of Lipschitz weak solutions
+- **Lean:** `GLSolvability.contDiffOn_of_weak_solution` · `Infra/Elliptic/Regularity.lean`
+- **Statement:** Let `Ω ⊆ ℝ²` be open and `F` a finite-dimensional real inner product space (`ℝ`
+  or `ℂ ≅ ℝ²` in the paper). Let `u : ℝ² → F` be locally Lipschitz on `Ω` (each `x ∈ Ω` has a
+  neighbourhood on which `u` is Lipschitz), and `Bⱼ, Q : ℝ² → (F →L[ℝ] F)` (`j = 1, 2`),
+  `f : ℝ² → F` Hölder near each point of `Ω` (some exponent `> 0`, which may vary). Suppose that
+  for every `η ∈ C_c^∞(ℝ²; ℝ)` with `tsupport η ⊆ Ω`,
+  `∫ (Δη · u + η · (∑ⱼ Bⱼ ∂ⱼu + Q u)) = ∫ η · f`, where `∂ⱼu(x) = Du(x) eⱼ` (`fderiv`; it is the
+  a.e. derivative, and `0` where `u` is not differentiable). Then `u ∈ C²(Ω)` and
+  `Δu + ∑ⱼ Bⱼ ∂ⱼu + Q u = f` at every point of `Ω`.
+- **Design note.** The old text asked for `m ≤ 2` components; any finite-dimensional `F` works, as
+  in E2. The drift term uses the a.e. derivative, because E6 produces a locally Lipschitz limit
+  and passes to the limit in `∫ ∂ⱼuₙ · g` with M15 (proved for exactly this). Scalar test functions
+  with vector-valued integrals are equivalent to vector-valued test functions.
 - **Uses:** M9, M10, M11
-- **Proof:** Locally `Δu = F := f − B·∇u − Qu ∈ L^∞` distributionally. By M11 and M9,
-  `u = harmonic + N[Fχ] ∈ C^{1,α}`. Then `F` is Hölder, and M10 gives `u ∈ C²`.
-- **Status:** todo · **Risk:** med
+- **Proof.** Fix `x₀ ∈ Ω`. Choose `r > 0` with `closedBall x₀ r ⊆ Ω` and inside the neighbourhoods
+  where `u` is `L`-Lipschitz and `Bⱼ, Q, f` are Hölder; lower all exponents to a common
+  `β ∈ (0, 1/2]` (`HolderOnWith.of_le`, valid on bounded sets). Let `S = ball x₀ r` (open, as in
+  E1). Fix an orthonormal basis `(eᵢ)` of `F` and write `uᵢ = ⟪eᵢ, u⟫`.
+  1. *A bounded right-hand side.* Put `G = f − ∑ⱼ Bⱼ ∂ⱼu − Q u`. On `S`, `‖Du‖ ≤ L` at every point
+     (`norm_fderiv_le_of_lipschitzOn`, which also covers points where `u` is not differentiable),
+     and `Bⱼ, Q, f, u` are bounded on `closedBall x₀ r` (continuous on a compact set); so `G` is
+     bounded on `S`. Measurability: `(measurable_fderiv ℝ u).aestronglyMeasurable` with
+     `apply_continuousLinearMap` and `aestronglyMeasurable_comp₂` (`F` has no `MeasurableSpace`);
+     for functions that are junk outside `Ω`, write `η • w = η • Ω.indicator w`
+     (`aestronglyMeasurable_indicator_iff`). The weak equation gives `∫ uᵢ Δη = ∫ ⟪eᵢ, G⟫ η` for
+     test functions supported in `S` (pair with `innerSL ℝ eᵢ`,
+     `integral_comp_comm`).
+  2. *Weak Poisson lemma* (new shared lemma, `WeakPoisson.lean`). If `U ⊆ S` with `U` open and `S`
+     bounded and measurable, `v` is continuous on `U`, `g` is bounded and a.e.-strongly measurable
+     on `S`, and `∫ v Δη = ∫ g η` for tests in `U`, then `v = H + N(1_S g)` on `U` with `H` smooth
+     and harmonic on `U`. Proof: by M9, `∫ N(1_S g) Δη = ∫ 1_S g η = ∫ g η`, so `v − N(1_S g)` is
+     weakly harmonic on `U`; M11 gives a smooth harmonic `H` equal to it a.e. on `U`, hence
+     everywhere on `U` by continuity (`ae_restrict_iff'`, `Measure.eqOn_open_of_ae_eq`). Apply it
+     with `U = S`, `v = uᵢ`, `g = ⟪eᵢ, G⟫`: `uᵢ = Hᵢ + N gᵢ` on `S`, where `gᵢ = 1_S ⟪eᵢ, G⟫`.
+  3. *`Du` is Hölder near `x₀`.* So `uᵢ` is `C¹` on `S` with `∇uᵢ = ∇Hᵢ + ∇N gᵢ`. `∇N gᵢ` is
+     `β`-Hölder on `ℝ²` (M9, `exists_holderWith_logPotentialGrad`), and `∇Hᵢ` is Lipschitz on the
+     convex compact `closedBall x₀ (r/2)` (`Convex.lipschitzOnWith_of_nnnorm_fderiv_le`, second
+     derivatives bounded there), hence `β`-Hölder on `ball x₀ (r/2)`. So `Du` is bounded and
+     `β`-Hölder on `ball x₀ (r/2)`, and `∂ⱼu` is the classical derivative there.
+  4. *`G` is Hölder near `x₀`.* `u` is Lipschitz, hence `β`-Hölder, on the bounded ball. Sums of
+     `β`-Hölder maps on a set, and `x ↦ T(x) v(x)` for bounded `β`-Hölder `T` and `v` (constant
+     `C_T M_v + M_T C_v`), are `β`-Hölder. Mathlib has `HolderWith.add` but no `HolderOnWith.add`
+     and no product lemma: add them (via `HolderWith.restrict_iff` or a `holderOnWith_of_dist_le`
+     helper) in `GLSolvability/Mathlib/Topology/MetricSpace/Holder.lean`. So each `⟪eᵢ, G⟫` is
+     `β`-Hölder on `ball x₀ (r/2)`.
+  5. *`u ∈ C²` near `x₀`.* `gᵢ` is bounded, measurable, supported in `closedBall 0 (‖x₀‖ + r)`, and
+     on `ball x₀ (r/2)` equal to `⟪eᵢ, G⟫`, so `β`-Hölder there (transfer the Hölder bound to the
+     indicator by hand). M10 gives `N gᵢ ∈ C²` on `ball x₀ (r/2)` with `Δ N gᵢ = ⟪eᵢ, G⟫` there.
+     With step 2, `uᵢ = Hᵢ + N gᵢ` is `C²` there and `Δuᵢ = ⟪eᵢ, G⟫` (`ΔHᵢ = 0`).
+  6. *Conclusion.* `u = ∑ᵢ uᵢ eᵢ` is `C²` at `x₀` (`b.repr`, `contDiffAt_euclidean`), and
+     `Δu = ∑ᵢ (Δuᵢ) eᵢ = G` there (`ContDiffAt.laplacian_CLM_comp_left` with `innerSL ℝ eᵢ`). With
+     the classical `∂ⱼu` this is `Δu + ∑ⱼ Bⱼ ∂ⱼu + Q u = f` at `x₀`.
+- **Files.** `GLSolvability/Mathlib/Topology/MetricSpace/Holder.lean` (Hölder helpers, ~100 lines),
+  `GLSolvability/Mathlib/Analysis/InnerProductSpace/WeakPoisson.lean` (step 2, ~60 lines, stated
+  on an open `U ⊆ S` so that E5 can use it on a punctured disc), `Infra/Elliptic/Regularity.lean`
+  (~350 lines).
+- **Mathlib:** `norm_fderiv_le_of_lipschitzOn`, `measurable_fderiv`, `Measure.eqOn_open_of_ae_eq`,
+  `HolderOnWith.of_le`, `HolderWith.restrict_iff`, `Convex.lipschitzOnWith_of_nnnorm_fderiv_le`,
+  `stdOrthonormalBasis`, `contDiffAt_euclidean`, `ContDiffAt.laplacian_CLM_comp_left`; project: M9
+  (`integral_logPotential_mul_laplacian`, `hasGradientAt_logPotential`,
+  `exists_holderWith_logPotentialGrad`), M10 (`contDiffAt_logPotential_of_holderOnWith`), M11
+  (`exists_harmonicOnNhd_ae_eq_of_integral_mul_laplacian_eq_zero`), `Laplacian.lean`.
+- **Audit** (fresh subagent, 13 Dec 2026): statement true, no critical or major problem in E4;
+  the proof above incorporates its simplifications (one weak-Poisson step instead of two) and
+  lemma corrections. For E6: turning M15 (real-valued) into the vector-valued `hweak` needs about
+  100 lines of glue (componentwise expansion, a globally continuous weight, `fderiv ⟪eᵢ, u⟫ =
+  ⟪eᵢ, fderiv u ·⟫` a.e., a componentwise Green identity); budget it in E6.
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** med
 
 ### E5 — Removable origin for `L`
 - **Lean:** `GLSolvability.linearizedOp_removable_origin` · `Infra/Elliptic/RemovableOrigin.lean`
@@ -612,6 +672,10 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `u_n ∈ C²(Ω_n)`, `P_n u_n = f_n`, and the `u_n` are locally uniformly bounded. Then a
   subsequence converges locally uniformly to some `u ∈ C²(Ω)` with `Pu = f`.
 - **Uses:** E3, E4, M14, M15
+- **Note** (E4 audit): E4 takes the weak form for `F`-valued `u`, while M15 is real-valued.
+  Turning M15's output into E4's `hweak` needs about 100 lines of glue (componentwise
+  expansion, a globally continuous weight, `fderiv ⟪eᵢ, u⟫ = ⟪eᵢ, fderiv u ·⟫` a.e., a
+  componentwise Green identity); budget it in E6.
 - **Status:** todo · **Risk:** med
 
 ### E7 — Exterior-disc boundary barrier (Note §6(b))

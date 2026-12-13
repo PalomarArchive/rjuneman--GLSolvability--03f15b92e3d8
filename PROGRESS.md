@@ -142,6 +142,12 @@
   - V3 part 1 (`Infra/Profile/Truncated.lean`): the profile equation with the nonlinearity
     truncated outside `|w| ≤ 2` (11-Lipschitz), its first-order field (Lipschitz for `r ≥ a > 0`)
     and uniqueness on open intervals of `(0, ∞)`. By `%1`. V3 stays partial.
+  - E4 (`Infra/Elliptic/Regularity.lean`): a locally Lipschitz weak solution of
+    `Δu + ∑ Bⱼ ∂ⱼu + Q u = f` with locally Hölder `B, Q, f` is `C²` and a classical solution.
+    Shared pieces: `exists_harmonicOnNhd_eqOn_add_logPotential`
+    (`GLSolvability/Mathlib/Analysis/InnerProductSpace/WeakPoisson.lean`: weak Poisson with a
+    bounded right-hand side is harmonic plus a logarithmic potential, for E5 too) and Hölder
+    algebra (`GLSolvability/Mathlib/Topology/MetricSpace/Holder.lean`). By `%2`.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),

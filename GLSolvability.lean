@@ -16,6 +16,7 @@ import GLSolvability.Infra.Profile.ProfileODE
 import GLSolvability.Infra.Profile.Reflection
 import GLSolvability.Infra.Profile.Symmetry
 import GLSolvability.Infra.Profile.TheoremV
+import GLSolvability.Infra.Profile.Truncated
 import GLSolvability.Infra.Setup.Vortex
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.Laplacian
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv

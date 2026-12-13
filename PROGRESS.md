@@ -139,6 +139,9 @@
   - V8 (`Infra/Profile/Origin.lean`): every profile is `w = r a(r²)` near `0` with `a` smooth,
     `a(0) = α > 0` (sign from V6), `a'(0) = −α/8`; expansions of `w, w', w''` and
     `w'/w = 1/r − r/4 + O(r³)`. By `%1`, from the auditor's scratch proofs.
+  - V3 part 1 (`Infra/Profile/Truncated.lean`): the profile equation with the nonlinearity
+    truncated outside `|w| ≤ 2` (11-Lipschitz), its first-order field (Lipschitz for `r ≥ a > 0`)
+    and uniqueness on open intervals of `(0, ∞)`. By `%1`. V3 stays partial.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -246,10 +249,10 @@
 ## Next
 
 - **Current batch** (approved 13 Dec 2026): E4, V2, V3, V8 and the new node M18, each audited
-  by a fresh subagent before dispatch. In progress: E4 (`%2`), V3 part 1 `Truncated.lean`
-  (`%1`). Queued: V3 global existence (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`),
-  V3 part 2 (`Infra/Profile/Continuation.lean`), M18
-  (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`).
+  by a fresh subagent before dispatch. In progress: V3 global existence
+  (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`, `%2`), M18
+  (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, `%1`). Queued: V3 part 2
+  (`Infra/Profile/Continuation.lean`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current

@@ -425,7 +425,9 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Uses:** E1
 - **Proof:** Apply E1 to `Δu = f − B·∇u − Qu` on the discs `B(x, ε d(x))`, with the weighted
   seminorm `sup d(x)|∇u(x)|` on `B_{1−δ}`. Absorb with `ε = ε(Λ)` and let `δ → 0`.
-- **Status:** todo · **Risk:** med
+- **Status:** proved (13 Dec 2026), axioms std, for `u` valued in any finite-dimensional real
+  inner product space `F` (so `ℝ` and `ℂ ≅ ℝ²`), with `K = K(F, Λ)`; no continuity of the
+  coefficients is needed, and `δ = 1/2` replaces the limit `δ → 0` · **Risk:** med
 
 ### E3 — Scaled form of (A3)
 - **Lean:** `GLSolvability.interior_gradient_estimate_scaled` · `Infra/Elliptic/InteriorGradient.lean`

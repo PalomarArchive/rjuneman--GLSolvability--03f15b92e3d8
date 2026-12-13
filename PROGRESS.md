@@ -83,6 +83,11 @@
     the circle mean of a harmonic function on an annulus is `c₁ + c₂ log r`
     (`exists_circleMean_eq_add_mul_log`), and constant if the function is bounded on a punctured
     disc (`exists_circleMean_eq_const_of_bounded`). Proved by `%1`; axioms std.
+  - E2 (`GLSolvability/Infra/Elliptic/InteriorGradient.lean`, Note §5 (A3)): the interior gradient
+    estimate with drift `interior_gradient_estimate`, `‖∇u(0)‖ ≤ K(F, Λ)(U + G)` for
+    `Δu + ∑ⱼ Bⱼ ∂ⱼu + Qu = f` on the unit disc, for `u` valued in any finite-dimensional inner
+    product space `F` (E1 componentwise and absorption in a weighted seminorm). Proved by `%2`;
+    axioms std.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
@@ -190,8 +195,7 @@
 ## Next
 
 - **In progress:** M12, second part (`.../InnerProductSpace/Harmonic/RemovablePoint.lean`, with a
-  public Green identity in `.../InnerProductSpace/GreenIdentity.lean`), pane `%1`; E2
-  (`GLSolvability/Infra/Elliptic/InteriorGradient.lean`), pane `%2`.
+  public Green identity in `.../InnerProductSpace/GreenIdentity.lean`), pane `%1`.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current

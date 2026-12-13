@@ -205,7 +205,10 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `ODE_solution_unique_of_mem_Icc_right`, `norm_le_gronwallBound_of_norm_deriv_right_le`
 - **Proof:** Picard–Lindelöf on compact subintervals (linear growth gives a uniform Lipschitz
   constant), then glue by uniqueness.
-- **Status:** todo · **Risk:** med
+- **Status:** partial — uniqueness and global existence are proved (13 Dec 2026):
+  `eqOn_of_hasDerivAt_linearODE`, `exists_hasDerivAt_linearODE`, for any Banach space and
+  `A : ℝ → E →L[ℝ] E`. The solution-space isomorphism and the second-order reduction are
+  todo. · **Risk:** med
 
 ### M2 — Weighted Volterra contraction
 - **Lean:** `GLSolvability/Mathlib/Analysis/ODE/Volterra.lean`

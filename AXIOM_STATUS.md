@@ -67,8 +67,8 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 101 |
-| `partial` | 1 (M3) |
+| `todo` | 100 |
+| `partial` | 2 (M1, M3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
 | Proved | 6 (M17, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
@@ -99,7 +99,7 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| M1 | Linear ODE systems on an open interval | todo | — | — |  |
+| M1 | Linear ODE systems on an open interval | partial | no | std | 13 Dec 2026: `eqOn_of_hasDerivAt_linearODE`, `exists_hasDerivAt_linearODE` (`GLSolvability/Mathlib/Analysis/ODE/Linear.lean`); solution-space isomorphism and second-order reduction todo |
 | M2 | Weighted Volterra contraction | todo | — | — |  |
 | M3 | Second-derivative test | partial | no | std | 1D part proved 13 Dec 2026: `IsLocalMax.deriv_deriv_nonpos`, `IsLocalMin.deriv_deriv_nonneg` (`GLSolvability/Mathlib/Analysis/Calculus/LocalExtr/SecondDeriv.lean`); 2D part todo |
 | M4 | Fourier coefficients on circles | todo | — | — |  |

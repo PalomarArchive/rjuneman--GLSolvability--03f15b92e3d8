@@ -1,4 +1,5 @@
 import GLSolvability.Example
+import GLSolvability.Infra.Profile.Basic
 import GLSolvability.Infra.Profile.Reflection
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 import GLSolvability.Statements.CorollaryV

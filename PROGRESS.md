@@ -10,6 +10,9 @@
   - V15 (`Infra/Profile/Reflection.lean`): `GLSolvability.reflection_comparison`, the
     Hervé–Hervé reflection comparison, following the blueprint (Wronskian, sign of `β'(T₀)`,
     ratio limit, first crossing). Proved by `%2`; axioms std.
+  - Profile API (`Infra/Profile/Basic.lean`): `C²` and differentiability at each `r > 0`,
+    continuity of `w'` and `w''` on `(0, ∞)`, (1.3) solved for `w''`, continuity at `0`.
+    Proved by `%1`; axioms std.
 - **13 Dec 2026:** the author approved the batch below, including the namespace change in
   Decision 5. It was committed in three local commits (not pushed).
 - **12 Dec 2026: author decisions 1–7 implemented** (see `BLUEPRINT.md` §3).

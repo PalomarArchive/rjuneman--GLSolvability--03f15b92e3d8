@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 91 |
+| `todo` | 90 |
 | `partial` | 1 (M9) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 16 (M1, M3, M4, M5, M6, M7, M8, M13, M16, M17, G1, V5, V6, V14, V15, X5) |
+| Proved | 17 (M1, M3, M4, M5, M6, M7, M8, M13, M14, M16, M17, G1, V5, V6, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -112,7 +112,7 @@ written). Axioms is the `#print axioms` output.
 | M11 | Weyl's lemma in ℝ² | todo | — | — |  |
 | M12 | Removable point for bounded harmonic functions | todo | — | — |  |
 | M13 | Interior gradient bound for harmonic functions | proved | no | std | 13 Dec 2026: `norm_gradient_le_of_harmonicOnNhd` (constant `2`), with `laplacian_comp_linearIsometryEquiv`, `InnerProductSpace.HarmonicAt.comp_linearIsometryEquiv` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`) |
-| M14 | Diagonal Arzelà–Ascoli on an exhaustion | todo | — | — |  |
+| M14 | Diagonal Arzelà–Ascoli on an exhaustion | proved | no | std | 13 Dec 2026: `exists_tendstoLocallyUniformlyOn_subseq` (`GLSolvability/Mathlib/Topology/UniformSpace/AscoliExhaustion.lean`) |
 | M15 | Weak derivatives of uniform limits (Note §5 (A4) bridge) | todo | — | — |  |
 | M16 | Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates | proved | no | std | 13 Dec 2026: `EuclideanSpace.integral_comp_polar`, `EuclideanSpace.integrableOn_comp_polar_iff`, `EuclideanSpace.integral_eq_integral_polar_iterated` (`GLSolvability/Mathlib/MeasureTheory/Integral/EuclideanPolar.lean`) |
 | M17 | Uniqueness for second-order linear ODEs | proved | no | std | 13 Dec 2026: `eqOn_zero_of_secondOrderLinear` (`GLSolvability/Mathlib/Analysis/ODE/SecondOrderLinear.lean`) |

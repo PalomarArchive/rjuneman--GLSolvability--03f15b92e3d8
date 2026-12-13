@@ -64,6 +64,11 @@
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
     and invariance of the Laplacian and of harmonicity under linear isometry equivalences.
     Proved by `%1`; axioms std.
+  - M14 (`GLSolvability/Mathlib/Topology/UniformSpace/AscoliExhaustion.lean`): a diagonal
+    Arzelà–Ascoli theorem on an open set (`exists_tendstoLocallyUniformlyOn_subseq`): eventual
+    uniform bounds and Lipschitz constants on each compact give a locally uniformly convergent
+    subsequence with a locally Lipschitz limit (no monotone exhaustion needed). Proved by `%1`;
+    axioms std.
   - M7 (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`): the one-dimensional weak
     maximum principle `le_max_of_secondOrder_nonneg` and the comparison principle
     `le_of_secondOrder_comparison`, for `u'' + β u' + γ u` with `γ ≤ 0`. Proved by `%1`;

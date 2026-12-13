@@ -21,6 +21,7 @@ import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
 import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
 import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
+import GLSolvability.Mathlib.Topology.UniformSpace.AscoliExhaustion
 import GLSolvability.Proofs.CorollaryV
 import GLSolvability.Statements.CorollaryV
 import GLSolvability.Statements.IsVortexProfile

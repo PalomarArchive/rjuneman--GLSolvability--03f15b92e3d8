@@ -353,7 +353,10 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   locally uniformly on `Ω`.
 - **Uses:** none
 - **Mathlib:** `arzela_ascoli`, `CompactExhaustion`
-- **Status:** todo · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std: `exists_tendstoLocallyUniformlyOn_subseq`, for
+  total functions `u n : E → F` with eventual bounds and Lipschitz constants on each compact
+  `K ⊆ Ω` (so the sets `Ω_n` of E6 need not be monotone); the limit is Lipschitz on each compact
+  · **Risk:** low
 
 ### M15 — Weak derivatives of uniform limits (Note §5 (A4) bridge)
 - **Lean:** `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimit.lean`

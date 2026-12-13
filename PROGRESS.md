@@ -153,6 +153,9 @@
   - V16 (`Infra/Profile/Bootstrap.lean`, new node): a `C²` solution of (1.3) on an open set
     of positive radii is `C^∞` there, and `w'''` is given by differentiating the equation;
     vortex profiles are `C^∞` on `(0, ∞)`. Used by V7, V10, V12. By `%1`.
+  - V10 (`Infra/Profile/Smooth.lean`): the vortex `W` is `C^∞` on `ℝ²` (near `0` it is
+    `a(|x|²)(x₁ + ix₂)` by V8) and solves `ΔW + (1 − |W|²)W = 0` on all of `ℝ²` (polar Laplacian
+    off `0`, continuity at `0`). By `%1`, from the auditor's scratch proofs.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -271,8 +274,8 @@
 ## Next
 
 - **Current batch** (approved 13 Dec 2026): E6, V4, V10 and the new node V16, each audited by a
-  fresh subagent before dispatch. V16 is proved; V10 is proved and being committed; V4 and E6
-  are in audit. Files: V4 `Infra/Profile/ShootingBounds.lean`, `Infra/Profile/Shooting.lean`;
+  fresh subagent before dispatch. V16 and V10 are proved; V4 and E6 are in audit. Files: V4
+  `Infra/Profile/ShootingBounds.lean`, `Infra/Profile/Shooting.lean`;
   E6 `Infra/Elliptic/CompactnessAux.lean`, `Infra/Elliptic/Compactness.lean`,
   `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see

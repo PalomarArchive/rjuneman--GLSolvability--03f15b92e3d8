@@ -1261,11 +1261,57 @@ at `0` from the right.
 - **Status:** todo · **Risk:** med
 
 ### V10 — (P5): smoothness of `W` and the vortex equation
-- **Lean:** `GLSolvability.IsVortexProfile.contDiff_vortex` · `Infra/Profile/Smooth.lean`
-- **Statement:** `w ∈ C^∞(0,∞)` by bootstrapping the ODE, `W ∈ C^∞(ℝ²; ℂ)` (near `0`,
-  `W = (x₁ + ix₂) a(|x|²)`), and `ΔW + (1 − |W|²)W = 0` on `ℝ²`.
-- **Uses:** V1, V8, M6, S2, S3
-- **Status:** todo · **Risk:** med
+- **Lean:** `GLSolvability.IsVortexProfile.contDiff_vortex`,
+  `GLSolvability.IsVortexProfile.laplacian_vortex` · `Infra/Profile/Smooth.lean`
+- **Statement:** If `IsVortexProfile w` and `W = vortex w`, then
+  (a) `W ∈ C^∞(ℝ²; ℂ)`;
+  (b) `ΔW(x) + (1 − |W(x)|²) W(x) = 0` for every `x ∈ ℝ²`, with Mathlib's Laplacian (as in
+      `linearizedOp`: the real scalar `1 − ‖W x‖²` cast to `ℂ`).
+  (`w ∈ C^∞(0, ∞)` is V16 (c).)
+- **Uses:** V8, V16, M6, G1, S2, S3
+- **Proof.**
+  1. *Off the origin.* For `x ≠ 0`, `vortex w =ᶠ[𝓝 x] fun y ↦ (w ‖y‖ / ‖y‖ : ℝ) • (y₀ + y₁ i)`
+     (unfold the `if`: `{y ≠ 0}` is open; `(a : ℂ) * z / (b : ℂ) = ((a / b : ℝ) : ℂ) * z`). Here
+     `‖·‖` is `C^∞` at `y ≠ 0` (`contDiffAt_norm`), `w` is `C^∞` at `‖x‖ > 0` (V16 (c), open set),
+     the real quotient is `C^∞` since `‖x‖ ≠ 0`, `Complex.ofRealCLM` and the coordinate maps
+     `y ↦ (y i : ℂ)` are continuous linear, and products of `ℂ`-valued `C^∞` maps are `C^∞`
+     (`ContDiffAt.mul`, `ℂ` as a normed `ℝ`-algebra). So `vortex w` is `C^∞` at `x`
+     (`ContDiffAt.congr_of_eventuallyEq`).
+  2. *Near the origin.* V8 (`IsVortexProfile.exists_origin_expansion`) gives `δ > 0` and `a`,
+     `C^∞` on `(−δ, δ)`, with `w r = r a(r²)` for `r ∈ [0, √δ)`. For `‖y‖ < √δ`:
+     `vortex w y = (a(‖y‖²) : ℂ) * (y₀ + y₁ i)` (for `y ≠ 0`, `w‖y‖/‖y‖ = a(‖y‖²)`; for `y = 0` both
+     sides are `0`). `y ↦ ‖y‖²` is `C^∞` (`contDiff_norm_sq`) with values in `[0, δ) ⊆ (−δ, δ)`,
+     so the right side is `C^∞` at every `y` with `‖y‖ < √δ`, in particular at `0`. With step 1 and
+     `contDiff_iff_contDiffAt`, (a) follows.
+  3. *The equation off the origin.* For `x ≠ 0` there are `r > 0`, `θ` with
+     `EuclideanSpace.polar r θ = x` (`θ = Complex.arg (x₀ + x₁ i)`, `r = ‖x₀ + x₁ i‖`, with
+     `Complex.norm_mul_cos_arg`, `Complex.norm_mul_sin_arg`; the pattern is already used in
+     `Infra/Fourier/Modes.lean`); state it as `∃ r θ, 0 < r ∧ polar r θ = x` and substitute. By M6
+     (`laplacian_eq_polar`, needs `ContDiffAt ℝ 2`), `ΔW(x) = U_rr + r⁻¹ U_r + r⁻² U_θθ` with `U(s,
+     φ) = W(polar s φ)`. By G1 (`vortex_polar`), `U(s, θ) = w(s) e^{iθ}` for `s > 0` (eventually
+     near `r`) and `U(r, φ) = w(r) e^{iφ}` for all `φ`. So `U_r = w'(r) e^{iθ}`, `U_rr = w''(r)
+     e^{iθ}` (the first derivatives agree near `r`), `U_θθ = −w(r) e^{iθ}`, and `ΔW(x) = (w'' +
+     w'/r − w/r²)(r) e^{iθ} = −(1 − w(r)²) w(r) e^{iθ}` by (1.3). Since `W(x) = w(r) e^{iθ}` and
+     `‖W(x)‖ = |w(r)|` (compute directly: `norm_mul`, `Complex.norm_real`,
+     `Complex.norm_exp_ofReal_mul_I`), this is `−(1 − ‖W x‖²) W x`.
+  4. *At the origin.* `x ↦ ΔW(x) + (1 − ‖W x‖²) W x` is continuous (`ContDiff.continuous_laplacian`
+     from (a); `W` continuous) and vanishes on the dense set `{0}ᶜ` (`dense_compl_singleton`), so
+     it vanishes everywhere (`Continuous.ext_on` with the zero function).
+- **Mathlib:** `contDiffAt_norm`, `contDiff_norm_sq`, `contDiff_iff_contDiffAt`,
+  `ContDiffAt.congr_of_eventuallyEq`, `ContDiffOn.contDiffAt`, `Filter.EventuallyEq.deriv_eq`,
+  `dense_compl_singleton`, `Continuous.ext_on`; project: `laplacian_eq_polar` (M6), `vortex_polar`
+  (G1), `ContDiff.continuous_laplacian` (`Laplacian.lean`)
+- **Lean notes** (audit). `contDiffAt_norm ℝ hx`, `contDiff_norm_sq ℝ` take `ℝ` explicitly; write
+  `((deriv w s : ℝ) : ℂ)`; `y ↦ y₀ + y₁ i` is `Complex.orthonormalBasisOneI.repr.symm`
+  (`LinearIsometryEquiv.contDiff`); `HasDerivAt.ofReal_comp`; `2 ≤ ∞` by
+  `WithTop.coe_le_coe.mpr le_top`; finish step 3 with `Complex.real_smul` and
+  `linear_combination`.
+- **Notes for G2** (audit). G2 will want step 1 as a public lemma
+  (`vortex w =ᶠ[𝓝 x] fun y ↦ ((w ‖y‖ / ‖y‖ : ℝ) : ℂ) * (y₀ + y₁ i)` for `x ≠ 0`); add it there.
+- **Audit** (fresh subagent, 13 Dec 2026): both statements true; proved in scratch (about 170
+  lines, std axioms). Fixes folded in: no dependence on V14 (the norm is computed directly), the
+  polar-angle lemma names, Lean notes. Blueprint: add V16, V7 should use V16 instead of V10.
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### V11 — Uniqueness of the profile
 - **Lean:** `GLSolvability.IsVortexProfile.eqOn_Ici` · `Infra/Profile/Uniqueness.lean`

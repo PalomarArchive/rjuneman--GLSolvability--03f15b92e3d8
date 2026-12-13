@@ -150,6 +150,9 @@
     `W 0 = 0`, `W (−α) = −W α`, uniform bounds near `0`, continuous dependence on `α`. By `%2`.
     **V3 is proved.** Design change for the author's review: V3 truncates the nonlinearity
     outside `|w| ≤ 2` instead of using maximal intervals (V4 only needs `0 < w ≤ 1`).
+  - V16 (`Infra/Profile/Bootstrap.lean`, new node): a `C²` solution of (1.3) on an open set
+    of positive radii is `C^∞` there, and `w'''` is given by differentiating the equation;
+    vortex profiles are `C^∞` on `(0, ∞)`. Used by V7, V10, V12. By `%1`.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -267,10 +270,11 @@
 
 ## Next
 
-- **Batch done** (13 Dec 2026): E4, V2, V3, V8 and the new node M18, each audited by a fresh
-  subagent before dispatch, all proved. Awaiting the author's go-ahead for the next batch.
-  Newly unblocked: E6 (elliptic compactness; budget about 100 lines of glue from M15), V4
-  (shooting; needs `C³` for solutions of (1.3), see V3's notes) and V10 (smoothness of `W`).
+- **Current batch** (approved 13 Dec 2026): E6, V4, V10 and the new node V16, each audited by a
+  fresh subagent before dispatch. V16 is proved; V10 is proved and being committed; V4 and E6
+  are in audit. Files: V4 `Infra/Profile/ShootingBounds.lean`, `Infra/Profile/Shooting.lean`;
+  E6 `Infra/Elliptic/CompactnessAux.lean`, `Infra/Elliptic/Compactness.lean`,
+  `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.

@@ -1087,6 +1087,47 @@ at `0` from the right.
   argument.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
+
+### V16 — Bootstrap regularity for the profile equation
+- **Lean:** `GLSolvability.SolvesProfileODE.contDiffOn_infty`,
+  `GLSolvability.SolvesProfileODE.deriv_deriv_deriv`,
+  `GLSolvability.IsVortexProfile.contDiffOn_infty` · `Infra/Profile/Bootstrap.lean`
+- **Why** (13 Dec 2026). V10 needs `w ∈ C^∞(0, ∞)`, and V7 needs `C³` at a degenerate critical
+  point (`w' = w'' = 0`, where the differentiated equation gives `w''' = −2w/r³`). The author
+  approved a small `C³` lemma for V4 on 13 Dec 2026; since V7 and V10 need it too, it is a node of
+  its own, so that they do not depend on the shooting argument. (V4's design turned out not to
+  need it: see V4.)
+- **Statement.** Let `s ⊆ (0, ∞)` be open and `w` a solution of (1.3) on `s`
+  (`SolvesProfileODE w s`: `C²` on `s` and the equation at every point of `s`).
+  (a) `w` is `C^∞` on `s`.
+  (b) At every `r ∈ s`,
+      `w'''(r) = −w''(r)/r + 2w'(r)/r² − 2w(r)/r³ − (1 − 3w(r)²) w'(r)`.
+  (c) A vortex profile is `C^∞` on `(0, ∞)`.
+- **Uses:** none
+- **Also uses:** the predicate `SolvesProfileODE` (V1) and S2.
+- **Proof.**
+  (a) Let `g(r) = −(1/r) w'(r) + (1/r²) w(r) − (1 − w(r)²) w(r)`; the equation says
+      `w'' = g` on `s`. By induction on `n : ℕ`, `w` is `C^{n+2}` on `s`: if so, `w'` is
+      `C^{n+1}` on `s` (`ContDiffOn.deriv_of_isOpen`), `r ↦ 1/r` is smooth on `s ⊆ (0, ∞)`, so `g`
+      is `C^{n+1}` on `s`, hence `w'' = g` is (`ContDiffOn.congr`), so `w'` is `C^{n+2}` and `w`
+      is `C^{n+3}` (`contDiffOn_succ_iff_deriv_of_isOpen` twice: `w`, `w'` are differentiable on
+      `s` since they are `C¹`). Conclude with `contDiffOn_infty`.
+  (b) `deriv (deriv w) =ᶠ[𝓝 r] g` since `s` is open (`Filter.EventuallyEq.deriv_eq`); `w` and
+      `w'` are differentiable at `r` (from (a), or `C²`), so `g` has derivative
+      `(1/r²) w' − (1/r) w'' − (2/r³) w + (1/r²) w' − (1 − 3w²) w'` at `r` (product and
+      quotient rules; `w''` appears from differentiating `−(1/r) w'`), which is the stated form
+      (`field_simp; ring`).
+  (c) (a) with `s = Ioi 0` and `IsVortexProfile.solvesProfileODE`.
+- **Mathlib:** `contDiffOn_infty`, `contDiffOn_succ_iff_deriv_of_isOpen`,
+  `ContDiffOn.deriv_of_isOpen`, `ContDiffOn.congr`, `Filter.EventuallyEq.deriv_eq`,
+  `HasDerivAt.mul`, `HasDerivAt.inv`
+- **Lean notes** (audit). Inside `SolvesProfileODE.contDiffOn_infty` write
+  `_root_.contDiffOn_infty` (the bare name is the theorem being proved). Induct on
+  `ContDiffOn ℝ (n + 2 : ℕ) w s`; the `ω` side condition of `contDiffOn_succ_iff_deriv_of_isOpen`
+  closes by `simp`. For `w²` use `(hasDerivAt_pow 2 (w r)).comp r hd`.
+- **Audit** (fresh subagent, 13 Dec 2026): all statements true; proved in scratch (about 90 lines,
+  std axioms); only Lean-level fixes, folded in above.
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 ### V6 — Any profile is positive (core of Corollary V′)
 - **Lean:** `GLSolvability.IsVortexProfile.pos` · `Infra/Profile/Positivity.lean`; step 3 in
   `Infra/Profile/LogVariable.lean` (`logProfile`, `reflect` and their equations)
@@ -1145,9 +1186,9 @@ at `0` from the right.
 ### V7 — (P2): `0 < w < 1` and `w' > 0`
 - **Lean:** `GLSolvability.IsVortexProfile.deriv_pos` · `Infra/Profile/Monotone.lean`
 - **Statement:** If `IsVortexProfile w`, then `0 < w < 1` and `w' > 0` on `(0,∞)`.
-- **Uses:** V5, V6, V8, V10, M3
+- **Uses:** V5, V6, V8, V16, M3
 - **Proof:** `w' > 0` near `0` by V8. At a degenerate critical point (`w' = w'' = 0`) the
-  differentiated ODE gives `w''' = −2w/r³ < 0`, which needs `C³` from V10. At a critical point
+  differentiated ODE gives `w''' = −2w/r³ < 0`, which needs `C³` from V16. At a critical point
   `w'' = w(1/r² − 1 + w²)`. A local maximum at `r₁` followed by a
   local minimum at `r₂ > r₁` would give `1 − 1/r₂² ≤ w(r₂)² < w(r₁)² ≤ 1 − 1/r₁²`, which is
   impossible. Since `w' > 0` near `0` and `w → 1`, no critical point exists.
@@ -1242,7 +1283,7 @@ at `0` from the right.
   and `w'' = −(3α/4) r + O(r³)`, are now in V8.) `w ≍ r` on `(0,2]` and `w ≍ 1` on
   `[2,∞)`. `w'/w = 1/r + O(r)` at `0` and `O(r⁻³)` at `∞`. `1 − w² ≍ r⁻²` at `∞`. The derivatives
   of `w'/w` obey matching bounds.
-- **Uses:** V6, V7, V8, V9, V10
+- **Uses:** V6, V7, V8, V9, V10, V16
 - **Status:** todo · **Risk:** low
 
 ### V13 — Theorem V

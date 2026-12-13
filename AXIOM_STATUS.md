@@ -65,12 +65,12 @@ CI checks:
 
 | | Nodes |
 |---|---:|
-| Total | 121 |
+| Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
 | `todo` | 73 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 36 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E7, F2, F5, G1, K3, V1, V2, V3, V5, V6, V8, V14, V15, X5) |
+| Proved | 37 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E7, F2, F5, G1, K3, V1, V2, V3, V5, V6, V8, V14, V15, V16, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -141,6 +141,7 @@ written). Axioms is the `#print axioms` output.
 | V4 | Note (S2): existence by shooting (Chen–Elliott–Qi [1]) | todo | — | — |  |
 | V5 | Any profile satisfies `|w| < 1` | proved | no | std | 13 Dec 2026: `IsVortexProfile.abs_lt_one`, `lt_one`, `neg_one_lt` (`Infra/Profile/Bounds.lean`) |
 | V15 | Reflection comparison (Hervé–Hervé [9, Prop. 3]; Chen–Elliott–Qi [1, Lemma 5.4]) | proved | no | std | 13 Dec 2026: `GLSolvability.reflection_comparison` (`Infra/Profile/Reflection.lean`) |
+| V16 | Bootstrap regularity for the profile equation | proved | no | std | 13 Dec 2026: `SolvesProfileODE.contDiffOn_infty`, `SolvesProfileODE.deriv_deriv_deriv`, `IsVortexProfile.contDiffOn_infty` (`Infra/Profile/Bootstrap.lean`); new node, audited |
 | V6 | Any profile is positive (core of Corollary V′) | proved | no | std | 13 Dec 2026: `IsVortexProfile.pos` (`Infra/Profile/Positivity.lean`; step 3 in `Infra/Profile/LogVariable.lean`) |
 | V7 | (P2): `0 < w < 1` and `w' > 0` | todo | — | — |  |
 | V8 | (P3): asymptotics at the origin, with the sign | proved | no | std | 13 Dec 2026: `IsVortexProfile.exists_origin_expansion`, `IsVortexProfile.exists_origin_bounds` (`Infra/Profile/Origin.lean`); audited |

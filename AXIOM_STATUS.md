@@ -68,9 +68,9 @@ CI checks:
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
 | `todo` | 71 |
-| `partial` | 1 (V4) |
+| `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 38 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E7, F2, F5, G1, K3, V1, V2, V3, V5, V6, V8, V10, V14, V15, V16, X5) |
+| Proved | 39 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E7, F2, F5, G1, K3, V1, V2, V3, V4, V5, V6, V8, V10, V14, V15, V16, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -138,7 +138,7 @@ written). Axioms is the `#print axioms` output.
 | V1 | Note (S1): local regular solutions near 0 | proved | no | std | 13 Dec 2026: design audited; `exists_regular_local_solution` (`Infra/Profile/LocalRegular.lean`), Lemma B `contDiffOn_integral_mul_comp_mul` (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`), `SolvesProfileODE` (`Infra/Profile/ProfileODE.lean`), `exists_tendsto_div_of_solvesProfileODE`, `eventuallyEq_of_solvesProfileODE` (`Infra/Profile/LocalUniqueness.lean`) |
 | V2 | Symmetries of the profile ODE | proved | no | std | 13 Dec 2026: `SolvesProfileODE.neg`, `solvesProfileODE_zero`, `eqOn_zero_of_solvesProfileODE`, `eqOn_neg_of_solvesProfileODE` (`Infra/Profile/Symmetry.lean`); audited |
 | V3 | The shooting family: continuation and continuous dependence | proved | no | std | 13 Dec 2026: `exists_shootingFamily` (`Infra/Profile/Continuation.lean`), with the truncated equation (`Infra/Profile/Truncated.lean`) and global existence (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`); design change (truncation instead of maximal intervals) audited |
-| V4 | Note (S2): existence by shooting (Chen–Elliott–Qi [1]) | partial | no | std | 13 Dec 2026: design audited (comparison bounds instead of Bessel functions); `Infra/Profile/ShootingBounds.lean` proved (six ODE lemmas); `Shooting.lean` in progress |
+| V4 | Note (S2): existence by shooting (Chen–Elliott–Qi [1]) | proved | no | std | 13 Dec 2026: `exists_isVortexProfile` (`Infra/Profile/Shooting.lean`), with the comparison lemmas of `Infra/Profile/ShootingBounds.lean`; no Bessel functions, no implicit function theorem; audited |
 | V5 | Any profile satisfies `|w| < 1` | proved | no | std | 13 Dec 2026: `IsVortexProfile.abs_lt_one`, `lt_one`, `neg_one_lt` (`Infra/Profile/Bounds.lean`) |
 | V15 | Reflection comparison (Hervé–Hervé [9, Prop. 3]; Chen–Elliott–Qi [1, Lemma 5.4]) | proved | no | std | 13 Dec 2026: `GLSolvability.reflection_comparison` (`Infra/Profile/Reflection.lean`) |
 | V16 | Bootstrap regularity for the profile equation | proved | no | std | 13 Dec 2026: `SolvesProfileODE.contDiffOn_infty`, `SolvesProfileODE.deriv_deriv_deriv`, `IsVortexProfile.contDiffOn_infty` (`Infra/Profile/Bootstrap.lean`); new node, audited |

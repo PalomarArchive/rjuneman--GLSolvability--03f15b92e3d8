@@ -1017,9 +1017,9 @@ at `0` from the right.
 - **Mathlib:** `ODE_solution_unique_of_mem_Icc_right`, `ODE_solution_unique_of_mem_Icc`,
   `dist_le_of_trajectories_ODE`, `intervalIntegral.integral_hasDerivAt_right`,
   `TendstoUniformlyOn.continuousOn`, `contDiffOn_succ_iff_deriv_of_isOpen`, `HasDerivAt.prodMk`
-- **Notes for V4** (audit). Openness of `B` needs `w''(T) < 0` at the first critical point; the
-  degenerate case `w' = w'' = 0` needs `C³` (`w''' = −2w/T³`), from bootstrapping the ODE (V10's
-  smoothness argument, or a lemma `SolvesProfileODE → ContDiffOn 3` for V4).
+- **Notes for V4** (audit). Openness needs `w''(T) < 0` at the first critical point. The audit
+  expected the degenerate case `w' = w'' = 0` to need `C³`; V4 avoids it with the `C²` argument of
+  Chen–Elliott–Qi [1, Lemma 2.5] (V4, step 4), so V4 does not use V16.
 - **Audit** (fresh subagent, 13 Dec 2026): all statements true (Lipschitz identity and constant
   proved in scratch); design adequate for V4; Mathlib has no global existence theorem, so step 3
   via M2 is right. Its fixes (no V2 import, shared field API, the clamping of both arguments,
@@ -1027,19 +1027,103 @@ at `0` from the right.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** med
 
 ### V4 — Note (S2): existence by shooting (Chen–Elliott–Qi [1])
-- **Lean:** `GLSolvability.exists_isVortexProfile` · `Infra/Profile/Shooting.lean`
-- **Statement:** There is `α* > 0` such that `w_{α*}` exists on `(0,∞)`, satisfies `0 < w < 1` and
-  `w' > 0`, and `w → 1`. In particular `IsVortexProfile w_{α*}` holds.
-- **Uses:** V1, V2, V3
-- **Note** (13 Dec 2026): `w_α` is `W α` from V3 (`exists_shootingFamily`), defined on all of
-  `(0, ∞)`; it solves (1.3) wherever `|W α| ≤ 2`, in particular while `0 < W α ≤ 1`. See V3's
-  notes for V4 (the `C³` needed for openness of `B`).
-- **Proof:** Define the two sets by which event happens first. Let `A` be the set of `α > 0` for
-  which `w_α` reaches `1` before `w_α'` vanishes, and `B` the set for which `w_α'` vanishes while
-  `0 < w_α < 1`. Both sets are open and nonempty, and they are disjoint. Any `α* ∉ A ∪ B` gives a
-  bounded increasing solution whose limit `L` satisfies `(1 − L²)L = 0`, so `L = 1`.
-- **Status:** todo · **Risk:** high — showing `B ≠ ∅` (small `α`) and `A ≠ ∅` (large `α`) needs
-  explicit comparison functions, because Mathlib has no Bessel functions.
+- **Lean:** `GLSolvability.exists_isVortexProfile` · `Infra/Profile/Shooting.lean`; the ODE
+  comparison lemmas `SolvesProfileODE.shooting_bounds`, `.false_of_two_le_slope`,
+  `.false_of_slope_le`, `.deriv_deriv_neg_of_first_critical`, `.deriv_pos_of_first_eq_one`,
+  `.tendsto_one_of_deriv_pos` · `Infra/Profile/ShootingBounds.lean`
+- **Statement:** There is `w` with `IsVortexProfile w` and `0 < w < 1`, `w' > 0` on `(0, ∞)`.
+- **Uses:** V3
+- **Design** (13 Dec 2026). [1, §2] uses three tools Mathlib lacks: Bessel functions (small
+  slopes oscillate), differentiability in `α` with a maximum principle for `∂_α w` (large slopes),
+  and the implicit function theorem (openness). The proof below replaces them with comparison
+  bounds from (1.3) alone and with the continuous dependence of V3. It needs `w ∈ C²` only, not
+  the `C³` lemma (now V16).
+- **Notation.** `W` is the family of V3. For `α > 0`, `w = W α` solves the truncated equation on
+  `(0, ∞)`, hence (1.3) on every interval where `|w| ≤ 2`
+  (`SolvesTruncatedProfileODE.solvesProfileODE` with `.mono`); near `0`,
+  `|w − αr| ≤ Lα r³` and `|w' − α| ≤ Lα r²` on `(0, ρ)` (V3, uniform bounds with `A = α`).
+  Write `(H)` for "`0 < w`, `w < 1` and `w' > 0` on `(0, t)`".
+- **Proof.**
+  1. *Comparison bounds* (`shooting_bounds`; hypotheses `0 < w < 1` on `(0, t)` and the bounds
+     near `0`). Let `φ = r² w' − r w`. On `(0, t)`, `φ' = r² w'' + r w' − w = −r²(1 − w²) w ≤ 0`
+     by (1.3), and `|φ(r)| ≤ r²|w' − α| + r|w − αr| ≤ 2C r⁴ → 0`. So `φ ≤ 0`
+     (`antitoneOn_of_deriv_nonpos` on `Ioc 0 r`, then `le_of_tendsto` as the left end tends to
+     `0`): `r w' ≤ w`. Then `(w/r)' = φ/r³ ≤ 0` and `w/r → α`, so `w ≤ αr`. Next
+     `ψ = φ + α r⁴/4` has `ψ' = −r²(1 − w²)w + α r³ ≥ −r² w + α r³ ≥ 0` (as `0 < w ≤ αr`) and
+     `ψ(0+) = 0`, so `φ ≥ −α r⁴/4`; then `χ = w/r − α + α r²/8` has `χ' = φ/r³ + αr/4 ≥ 0` and
+     `χ(0+) = 0`, so `w ≥ αr − αr³/8`.
+  2. *Large slopes* (`false_of_two_le_slope`): with `t > 1`, step 1 at `r = 1` gives
+     `w(1) ≥ 7α/8 ≥ 7/4 > 1`, contradicting `w(1) < 1`.
+  3. *Small slopes* (`false_of_slope_le`; `(H)` with `t > 3`, `α ≤ 1/6`). By step 1, `w ≤ αr ≤ 1/2`
+     on `(0, 3]` and `2 w'(2) ≤ w(2)`. On `[2, 3]`, `(r w')' = r w'' + w' = r w (1/r² − 1 + w²)`
+     (by (1.3)) `≤ r w (1/4 − 1 + 1/4) = −r w/2 ≤ −r w(2)/2` (`w` increasing). Integrating
+     (or monotonicity of `r w'(r) + w(2) r²/4`): `3 w'(3) ≤ 2 w'(2) − (5/4) w(2) ≤ −w(2)/4 < 0`,
+     contradicting `w'(3) > 0`.
+  4. *First critical point* (`deriv_deriv_neg_of_first_critical`, [1, Lemma 2.5]). `w''(T) ≤ 0`:
+     otherwise `w'` would be negative just left of `T` (`w'(T) = 0` and `(w')'(T) > 0`). By (1.3),
+     `w''(T) = w(T)(1/T² − 1 + w(T)²)`. If `w''(T) = 0`, then `g = w² + 1/r² − 1` has `g(T) = 0`
+     and `g'(T) = 2 w w' − 2/T³ = −2/T³ < 0`, so `g > 0` on some `(T − δ, T)`, where also `w > 0`;
+     there `(r w')' = r w g > 0`, so `T w'(T) > (T − δ) w'(T − δ) > 0`, contradicting `w'(T) = 0`.
+     So `w''(T) < 0`; then `1/T² − 1 + w(T)² < 0` gives `T > 1`.
+  5. *First time `w = 1`* (`deriv_pos_of_first_eq_one`, [1, Lemma 2.6]). `w'(T) ≥ 0` since
+     `w < 1 = w(T)` on the left. If `w'(T) = 0`, (1.3) gives `w''(T) = 1/T² > 0`, so `w' < 0` just
+     left of `T` and `w > w(T) = 1` there (mean value theorem), a contradiction.
+  6. *Limit* (`tendsto_one_of_deriv_pos`, [1, Lemma 2.3]). `w` increases and is bounded by `1`, so
+     `w → b ∈ (0, 1]` (`tendsto_atTop_ciSup` after restricting to `(0, ∞)`, or by hand). If
+     `b < 1`: for `r ≥ R₀` large, `1/r² − 1 + w² ≤ −(1 − b²)/2` and `w ≥ w(1) > 0`, so
+     `(r w')' ≤ −c r` with `c = w(1)(1 − b²)/2 > 0`, and `r w'(r) ≤ R₀ w'(R₀) − c(r² − R₀²)/2`
+     becomes negative, contradicting `w' > 0`. So `b = 1`.
+  7. *Exit time.* For `α > 0` let `E = {r > 0 : w'(r) ≤ 0 ∨ w(r) ≥ 1}`. Near `0`, `w' > 0` and
+     `w < 1` (bounds of V3), so `E ∩ (0, ρ') = ∅` for some `ρ' > 0`. If `E ≠ ∅`, `T = inf E ≥ ρ'`
+     lies in `E` (`E ∩ [ρ', ∞)` is closed: `w`, `w'` are continuous on `(0, ∞)`), and `(H)` holds
+     with `t = T` (`w > 0` as `w` increases from `w(0+) = 0`). By continuity `w'(T) ≥ 0` and
+     `w(T) ≤ 1`, so `w'(T) = 0` or `w(T) = 1`, and not both (step 5). On `(0, T]`, `|w| ≤ 1`, so
+     steps 4–5 apply on `(0, t')` for some `t' > T` with `|w| ≤ 2` there.
+     - *Turning set* `A`: `α > 0` with `T < ∞`, `w'(T) = 0`, `w(T) < 1`.
+     - *Overshooting set* `B`: `α > 0` with `T < ∞`, `w(T) = 1`, `w'(T) > 0`.
+     - *Good set* `G`: `α > 0` with `E = ∅`, i.e. `(H)` on `(0, ∞)`.
+     These partition `(0, ∞)`. It is convenient to characterise `A` and `B` by witnesses:
+     `α ∈ A` iff `∃ z > 0, w'(z) = 0, w' > 0 on (0, z), w < 1 on (0, z]`; `α ∈ B` iff
+     `∃ z > 0, w(z) = 1, w' > 0 on (0, z], w < 1 on (0, z)`; disjointness is then immediate.
+  8. *`A` is open.* Let `α₀ ∈ A` with witness `z`. By step 4, `w''(z) < 0`, so `w' < 0` on
+     `(z, z₁]` for some `z₁ > z` (`eventually_nhdsWithin_sign_eq_of_deriv_neg` for `w'` at `z`).
+     Then `w` increases on `(0, z]` and decreases on `[z, z₁]`, so `w ≤ w(z) < 1` on `(0, z₁]`
+     and `w'(z₁) < 0`. Let `ε > 0` be less than `−w'(z₁)` and `1 − w(z)`. By V3 (continuous
+     dependence with `r₁ = z₁`) there is `η`, which we shrink to `η ≤ α₀` so that `α > 0`, such
+     that `|α − α₀| < η` gives
+     `|W α − W α₀| ≤ ε/2`, `|(W α)' − (W α₀)'| ≤ ε/2` on `(0, z₁]`. For such `α > 0`:
+     `(W α)'(z₁) < 0` and `W α < 1` on `(0, z₁]`, so the exit time of `α` is `≤ z₁` with
+     `w(T) < 1`: `α ∈ A`.
+  9. *`B` is open.* Let `α₀ ∈ B` with witness `z`; `w'(z) > 0`, so `w(z₁) > 1` and `w' > 0` on
+     `(0, z₁]` for some `z₁ > z`. Moreover `m = inf_{(0, z₁]} w' > 0` (`w' ≥ α₀/2` on `(0, ρ'')`
+     by the V3 bounds with `C = L α₀`, taking `L r² ≤ 1/2`; compactness of `[ρ'', z₁]`). Continuous
+     dependence with `ε < min(m, w(z₁) − 1)` gives, for `α` near `α₀`, `(W α)' > 0` on `(0, z₁]` and
+     `W α(z₁) > 1`; the exit time is `≤ z₁` with `w' > 0` there: `α ∈ B`.
+  10. *Nonempty.* `1/6 ∈ A`: the exit time exists with `T ≤ 3` (otherwise `(H)` holds on `(0, T)`
+      with `T > 3`, or on `(0, 4)` if there is no exit time, contradicting step 3), and `w(T) ≤ αT
+      ≤ 1/2 < 1` (step 1 on `(0, T)`, continuity), so the solution turns. `2 ∈ B`: if `T > 1` or `E
+      = ∅`, `(H)` holds on `(0, t)` with `t > 1`, contradicting step 2; so `T ≤ 1`, and a turn at
+      `T ≤ 1` is impossible by step 4.
+  11. *Conclusion.* `(0, ∞)` is preconnected (`isPreconnected_Ioi`), `A`, `B` are open, disjoint
+      and nonempty, and `A ∪ B ⊆ (0, ∞)`; so `A ∪ B ≠ (0, ∞)` and some `α* ∈ G`. For `w = W α*`:
+      `(H)` on `(0, ∞)`, so `w` solves (1.3) on `(0, ∞)`; `w(0) = 0`, `w` is continuous from the
+      right at `0` (V3), hence `ContinuousOn w (Ici 0)`; `C²` on `(0, ∞)`; and `w → 1` by step 6.
+      This is `IsVortexProfile w`, with `0 < w < 1` and `w' > 0`.
+- **Mathlib:** `antitoneOn_of_deriv_nonpos`, `monotoneOn_of_deriv_nonneg`,
+  `strictMonoOn_of_deriv_pos`, `le_of_tendsto` (with `nhdsWithin_le_nhds (s := Iio T)`),
+  `IsClosed.csInf_mem`, `ContinuousOn.preimage_isClosed_of_isClosed`, `isPreconnected_Ioi` with
+  `IsPreconnected.subset_or_subset`, `IsCompact.exists_isMinOn`, `tendsto_atTop_ciSup` (applied to
+  `x ↦ w (max x 1)`), and from `Mathlib/Analysis/Calculus/DerivativeTest.lean`:
+  `eventually_nhdsWithin_sign_eq_of_deriv_pos` / `_neg`, `isLocalMin_of_deriv_deriv_pos` (step 5)
+- **Lean structure** (audit). Exit lemma: if `w'(z) ≤ 0` or `w(z) ≥ 1` at some `z > 0`, then `w`
+  turns or overshoots at some `T ∈ (0, z]` (closed set `Icc (ρ'/2) z ∩` preimage, `csInf_mem`);
+  trichotomy, both openness proofs and nonemptiness all follow from it. Keep the turn/overshoot
+  predicates, the exit lemma and the openness lemmas private in `Shooting.lean`.
+- **Audit** (fresh subagent, 13 Dec 2026): verdict *ready*; no critical or major finding; all six
+  `ShootingBounds` lemmas and the assembly of `exists_isVortexProfile` machine-checked in scratch
+  (std axioms). Wording fixes in steps 8–10 folded in. V4 does not need V16 (step 4 is `C²`).
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** med (was high: no Bessel functions
+  needed)
 
 ### V5 — Any profile satisfies `|w| < 1`
 - **Lean:** `Infra/Profile/Bounds.lean`

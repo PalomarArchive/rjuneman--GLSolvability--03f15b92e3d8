@@ -17,6 +17,7 @@ import GLSolvability.Infra.Profile.Origin
 import GLSolvability.Infra.Profile.Positivity
 import GLSolvability.Infra.Profile.ProfileODE
 import GLSolvability.Infra.Profile.Reflection
+import GLSolvability.Infra.Profile.Shooting
 import GLSolvability.Infra.Profile.ShootingBounds
 import GLSolvability.Infra.Profile.Smooth
 import GLSolvability.Infra.Profile.Symmetry

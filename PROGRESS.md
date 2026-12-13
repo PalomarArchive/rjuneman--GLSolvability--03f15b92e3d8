@@ -160,7 +160,12 @@
     `0 < w < 1` (`αr − αr³/8 ≤ w ≤ αr`, `rw' ≤ w`), slopes `≥ 2` reach `1` before `r = 1`,
     slopes `≤ 1/6` turn before `r = 3`, the first critical point has `w'' < 0` and `T > 1`, the
     first time `w = 1` has `w' > 0`, increasing solutions below `1` tend to `1`. By `%1`, from
-    the auditor's scratch proofs. V4 stays partial.
+    the auditor's scratch proofs.
+  - V4 part 2 (`Infra/Profile/Shooting.lean`, `exists_isVortexProfile`): there is a vortex profile
+    with `0 < w < 1` and `w' > 0`. The slopes that turn below `1` and those that overshoot `1`
+    form disjoint open sets (continuous dependence, V3), both nonempty, so some slope does
+    neither, and its solution increases to `1`. By `%2`, from the auditor's scratch proofs.
+    **V4 is proved**; with V11 (uniqueness) it gives Theorem V (V13).
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -279,8 +284,7 @@
 ## Next
 
 - **Current batch** (approved 13 Dec 2026): E6, V4, V10 and the new node V16, each audited by a
-  fresh subagent before dispatch. V16 and V10 are proved; V4 part 1 is proved and part 2 is in
-  progress (`%2`); E6 is in audit. Files: V4
+  fresh subagent before dispatch. V16, V10 and V4 are proved; E6 is in audit. Files: V4
   `Infra/Profile/ShootingBounds.lean`, `Infra/Profile/Shooting.lean`;
   E6 `Infra/Elliptic/CompactnessAux.lean`, `Infra/Elliptic/Compactness.lean`,
   `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`.

@@ -10,6 +10,7 @@ import GLSolvability.Infra.Profile.Bounds
 import GLSolvability.Infra.Profile.LocalRegular
 import GLSolvability.Infra.Profile.LocalUniqueness
 import GLSolvability.Infra.Profile.LogVariable
+import GLSolvability.Infra.Profile.Origin
 import GLSolvability.Infra.Profile.Positivity
 import GLSolvability.Infra.Profile.ProfileODE
 import GLSolvability.Infra.Profile.Reflection

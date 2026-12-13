@@ -136,6 +136,9 @@
     contraction of M2 and Lemma B. By `%2`; axioms std. **V1 is proved.**
   - V2 (`Infra/Profile/Symmetry.lean`): the profile equation is odd; near `0` the solution with
     `w/r → 0` is `0` and the one with `w/r → −α` is minus the one with `α`. By `%1`.
+  - V8 (`Infra/Profile/Origin.lean`): every profile is `w = r a(r²)` near `0` with `a` smooth,
+    `a(0) = α > 0` (sign from V6), `a'(0) = −α/8`; expansions of `w, w', w''` and
+    `w'/w = 1/r − r/4 + O(r³)`. By `%1`, from the auditor's scratch proofs.
   - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),

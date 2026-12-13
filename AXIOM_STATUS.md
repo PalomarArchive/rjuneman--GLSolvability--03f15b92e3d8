@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 76 |
+| `todo` | 75 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 32 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, F2, F5, G1, K3, V1, V2, V5, V6, V14, V15, X5) |
+| Proved | 33 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E7, F2, F5, G1, K3, V1, V2, V5, V6, V8, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -142,7 +142,7 @@ written). Axioms is the `#print axioms` output.
 | V15 | Reflection comparison (Hervé–Hervé [9, Prop. 3]; Chen–Elliott–Qi [1, Lemma 5.4]) | proved | no | std | 13 Dec 2026: `GLSolvability.reflection_comparison` (`Infra/Profile/Reflection.lean`) |
 | V6 | Any profile is positive (core of Corollary V′) | proved | no | std | 13 Dec 2026: `IsVortexProfile.pos` (`Infra/Profile/Positivity.lean`; step 3 in `Infra/Profile/LogVariable.lean`) |
 | V7 | (P2): `0 < w < 1` and `w' > 0` | todo | — | — |  |
-| V8 | (P3) without the sign: asymptotics at the origin | todo | — | — |  |
+| V8 | (P3): asymptotics at the origin, with the sign | proved | no | std | 13 Dec 2026: `IsVortexProfile.exists_origin_expansion`, `IsVortexProfile.exists_origin_bounds` (`Infra/Profile/Origin.lean`); audited |
 | V9 | (P4), paper (1.4): asymptotics at infinity | todo | — | — |  |
 | V10 | (P5): smoothness of `W` and the vortex equation | todo | — | — |  |
 | V11 | Uniqueness of the profile | todo | — | — |  |

@@ -10,7 +10,7 @@ import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 # Bounds for vortex profiles
 
 Node V5 of `BLUEPRINT.md`: every profile satisfies `|w| < 1` on `(0, ∞)`. Node V12 (bounds used
-downstream) will be added here later.
+downstream) goes in `Estimates.lean`, since it uses V6, whose file imports this one.
 
 The proof is by the maximum principle. If `w ≥ 1` somewhere, `w` has an interior maximum `r₁`
 with `w(r₁) ≥ 1`, where `w'(r₁) = 0`, so the equation gives `w''(r₁) = w (1/r₁² - 1 + w²) > 0`,

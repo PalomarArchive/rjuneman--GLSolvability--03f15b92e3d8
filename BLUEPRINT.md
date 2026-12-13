@@ -914,13 +914,61 @@ at `0` from the right.
   impossible. Since `w' > 0` near `0` and `w → 1`, no critical point exists.
 - **Status:** todo · **Risk:** low
 
-### V8 — (P3) without the sign: asymptotics at the origin
-- **Lean:** `Infra/Profile/Origin.lean`
-- **Statement:** For every profile there is `α ≠ 0` with `w = αr + O(r³)` and `w' = α + O(r²)` as
-  `r ↓ 0`. Moreover `w(r) = r a(r²)` with `a` smooth. The sign `α > 0` is in V12, after V6.
-- **Uses:** V1, V2
-- **Proof:** By V1, `w = w_α`. If `α = 0` then `w ≡ 0` (V2), contradicting `w → 1`.
-- **Status:** todo · **Risk:** low
+### V8 — (P3): asymptotics at the origin, with the sign
+- **Lean:** `GLSolvability.IsVortexProfile.exists_origin_expansion`,
+  `GLSolvability.IsVortexProfile.exists_origin_bounds` · `Infra/Profile/Origin.lean`
+- **Statement:** For every profile `w` there is `α > 0` with `w(r)/r → α` as `r ↓ 0`, and, with
+  `β = −α/8` (the coefficient of `r³` used by T2 and H1):
+  (a) `w(r) = r a(r²)` on `[0, √δ)` for some `δ > 0` and some `a`, `C^∞` on `(−δ, δ)`, with
+  `a(0) = α`, `a'(0) = β` and `4 s a'' + 8 a' + (1 − s a²) a = 0` on `(−δ, δ)`;
+  (b) as `r ↓ 0`: `w = αr + O(r³)`, `w' = α + O(r²)`, `w = αr + βr³ + O(r⁵)` and
+  `w' = α + 3βr² + O(r⁴)`, `w'' = 6βr + O(r³) = −(3α/4) r + O(r³)` and
+  `w'/w = 1/r + 2(β/α) r + O(r³) = 1/r − r/4 + O(r³)` (one `ρ > 0` and one constant `C` for all
+  six bounds on `(0, ρ)`). The last two are what T2, H1 (`2w'/w − 2/r = −r/2 + O(r³)`) and T1
+  use.
+  The sign `α > 0` comes from V6, which is proved and does not use V8. (Previously the sign was
+  deferred to V12; that part of V12 is now V8.)
+- **Uses:** V1, V2, V6
+- **Proof:**
+  1. *`w/r` has a limit.* `w` solves (1.3) on `(0, ∞)` (`IsVortexProfile.solvesProfileODE`), hence
+     on `(0, 1)` (`SolvesProfileODE.mono`), and `w → 0` as `r ↓ 0` (`tendsto_nhdsWithin_zero`
+     gives `𝓝[≥] 0`; restrict to `𝓝[>] 0`). The converse half of V1
+     (`exists_tendsto_div_of_solvesProfileODE`) gives `α` with `w/r → α`.
+  2. *Sign.* `w > 0` on `(0, ∞)` (V6, `IsVortexProfile.pos`), so `w(r)/r > 0` and `α ≥ 0`
+     (`ge_of_tendsto`). If `α = 0`, V2 (b) gives `w = 0` on some `(0, ε')`, contradicting `w > 0`.
+     So `α > 0`.
+  3. *Representation.* Apply V1 existence (`exists_regular_local_solution`) with `A = α`; take
+     `δ₀, a = a_α, L`. Then `w_reg(r) = r a(r²)` solves (1.3) on `(0, √δ₀)`, and
+     `w_reg(r)/r = a(r²) → a(0) = α` (`a` is continuous at `0`). The uniqueness half of V1 gives
+     `ε' > 0` with `w = w_reg` on `(0, ε')`. With `δ = min(δ₀, ε'²)`, `(0, √δ) ⊆ (0, ε')` and
+     `(−δ, δ) ⊆ (−δ₀, δ₀)`; the properties of `a` restrict (`a` itself is unchanged). The common
+     interval for the uniqueness step is `(0, √δ₀)`. At `r = 0`: `w(0) = 0 = 0 · a(0)`.
+  4. *Bounds.* `a''` is continuous on `(−δ, δ)` (`ContDiffOn.deriv_of_isOpen`,
+     `continuousOn_deriv_of_isOpen`), so `|a''| ≤ M` on `Icc 0 (δ/2)` for some `M ≥ 0`
+     (`IsCompact.exists_bound_of_continuousOn`, then `max M₀ 0`; no supremum). For
+     `0 ≤ s ≤ δ/2`: `|a'(s) − β| ≤ M s` (`Convex.norm_image_sub_le_of_norm_deriv_le`) and
+     `|a(s) − α − β s| ≤ M s²/2` (`image_norm_le_of_norm_deriv_right_le_deriv_boundary` with
+     `B(t) = M t²/2`); also `|a(s) − α| ≤ (|β| + M δ) s` and
+     `|a'(s)| ≤ |β| + M δ`. On the open interval `(0, √δ)` we have `w = w_reg`, hence
+     `w'(r) = a(r²) + 2 r² a'(r²)` (chain rule and `Filter.EventuallyEq.deriv_eq`). With `s = r²`,
+     `ρ = √(δ/2)`:
+     - `w − αr = r (a(s) − α)`, `w' − α = (a(s) − α) + 2s a'(s)`: `O(r³)`, `O(r²)`;
+     - `w − αr − βr³ = r (a(s) − α − βs)`: at most `(M/2) r⁵`;
+     - `w' − α − 3βr² = (a(s) − α − βs) + 2s (a'(s) − β)`: at most `(5M/2) r⁴`;
+     - `w''`: by the ODE (`IsVortexProfile.deriv_deriv_eq`), `w'' = w/r² − w'/r − (1 − w²) w`, and
+       `w − r w' = −2βr³ + O(r⁵)`, `(1 − w²) w = αr + O(r³)`, so `w'' = (−2β − α) r + O(r³)
+       = −(3α/4) r + O(r³)`;
+     - `w'/w`: `r w' − w + (r²/4) w = (2β + α/4) r³ + O(r⁵) = O(r⁵)` (as `β = −α/8`), and
+       `r w ≥ α r²/2` once `C r² ≤ α/2`; dividing gives `w'/w − (1/r − r/4) = O(r³)`. Shrink `ρ`
+       accordingly.
+     Lean tip: in `hda.hasDerivAt.comp r hp` with inner function `r ^ 2`, pass
+     `(h := fun r ↦ r ^ 2)` explicitly (otherwise it unifies with `Real.mul (npowRec 1 r)`).
+- **Planning notes** (audit). V12's file cannot be `Bounds.lean` (V6's `Positivity.lean` imports
+  it, and V12 uses V6 and V8): use `Infra/Profile/Estimates.lean`. V10 should list V8 in its Uses
+  (`W = (x₁ + ix₂) a(|x|²)` at `x = 0`).
+- **Audit** (fresh subagent, 13 Dec 2026): all statements true (proved in scratch, std axioms);
+  no cycle (V6 uses V5, V15, M17). The `w''` and `w'/w` bounds were added on its advice.
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### V9 — (P4), paper (1.4): asymptotics at infinity
 - **Lean:** `Infra/Profile/Infinity.lean`
@@ -936,7 +984,7 @@ at `0` from the right.
 - **Lean:** `GLSolvability.IsVortexProfile.contDiff_vortex` · `Infra/Profile/Smooth.lean`
 - **Statement:** `w ∈ C^∞(0,∞)` by bootstrapping the ODE, `W ∈ C^∞(ℝ²; ℂ)` (near `0`,
   `W = (x₁ + ix₂) a(|x|²)`), and `ΔW + (1 − |W|²)W = 0` on `ℝ²`.
-- **Uses:** V1, M6, S2, S3
+- **Uses:** V1, V8, M6, S2, S3
 - **Status:** todo · **Risk:** med
 
 ### V11 — Uniqueness of the profile
@@ -949,8 +997,10 @@ at `0` from the right.
 - **Status:** todo · **Risk:** med
 
 ### V12 — Profile bounds used downstream
-- **Lean:** `Infra/Profile/Bounds.lean`
-- **Statement:** (P3) with sign: the `α` of V8 is positive. `w ≍ r` on `(0,2]` and `w ≍ 1` on
+- **Lean:** `Infra/Profile/Estimates.lean` (not `Bounds.lean`: V6's `Positivity.lean` imports
+  `Bounds.lean`, and V12 uses V6 and V8)
+- **Statement:** (The sign `α > 0` and the expansions at `0`, including `w'/w = 1/r − r/4 + O(r³)`
+  and `w'' = −(3α/4) r + O(r³)`, are now in V8.) `w ≍ r` on `(0,2]` and `w ≍ 1` on
   `[2,∞)`. `w'/w = 1/r + O(r)` at `0` and `O(r⁻³)` at `∞`. `1 − w² ≍ r⁻²` at `∞`. The derivatives
   of `w'/w` obey matching bounds.
 - **Uses:** V6, V7, V8, V9, V10

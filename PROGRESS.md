@@ -145,6 +145,11 @@
   - V3 global existence (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`): a field on
     `[t₀, ∞) × E`, continuous, `K`-Lipschitz in the state with `‖F t 0‖ ≤ M`, has a solution on
     all of `[t₀, ∞)` (weighted contraction of M2). By `%2`. V3 stays partial (the family).
+  - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
+    constants with a projection `P` (the `P`-part integrated from the left, the rest from the
+    right), the split kernel in M2's integral-equation form, the step from the integral
+    equation back to the ODE, and fundamental matrices from a basis of solutions. Shared by
+    T2, T3, H1, H2, V9, Z2, Z3. By `%1`, from the auditor's scratch proofs.
   - E4 (`Infra/Elliptic/Regularity.lean`): a locally Lipschitz weak solution of
     `Δu + ∑ Bⱼ ∂ⱼu + Q u = f` with locally Hölder `B, Q, f` is `C²` and a classical solution.
     Shared pieces: `exists_harmonicOnNhd_eqOn_add_logPotential`
@@ -258,8 +263,8 @@
 ## Next
 
 - **Current batch** (approved 13 Dec 2026): E4, V2, V3, V8 and the new node M18, each audited
-  by a fresh subagent before dispatch. In progress: V3 part 2 (`Infra/Profile/Continuation.lean`,
-  `%2`), M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, `%1`).
+  by a fresh subagent before dispatch. In progress: V3, the shooting family
+  (`Infra/Profile/Continuation.lean`, `%2`). Everything else in the batch is proved.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own. Next after the current

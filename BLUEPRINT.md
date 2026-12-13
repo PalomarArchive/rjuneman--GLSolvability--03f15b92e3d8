@@ -549,6 +549,79 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   second-order case, and M1 may reuse it.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
+### M18 — Variation of constants with a projection
+- **Lean:** `variationOfConstants`, `hasDerivAt_variationOfConstants`, `splitKernel`,
+  `integral_splitKernel_apply`, `hasDerivAt_of_eq_add_integral_splitKernel`,
+  `aestronglyMeasurable_splitKernel`, `ae_continuousWithinAt_splitKernel`, `splitKernel_eq_comp`,
+  `columnsCLM` (with `_apply`, `hasDerivAt_`, `continuousOn_`, `isInvertible_`),
+  `continuousOn_inverse` ·
+  `GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`
+- **Why** (M2 audit, 13 Dec 2026). T2, T3, H1, H2, V9, Z2 and Z3 each build solutions of a
+  perturbed linear system `Y' = A Y + B Y + g` from the weighted integral equation of M2 (b) with a
+  kernel split at the diagonal, and each must then show that the solution of the integral equation
+  solves the ODE. This node does that once.
+- **Statement.** `E, E'` Banach spaces; `Φ : ℝ → (E' →L E)`, `Ψ : ℝ → (E →L E')`,
+  `A, B : ℝ → (E →L E)`, `P : E' →L E'`, `I ⊆ ℝ`.
+  `VoC_I(h)(r) = Φ(r) (∫_{I ∩ (−∞, r)} P Ψ(s) h(s) ds − ∫_{I ∩ (r, ∞)} (1 − P) Ψ(s) h(s) ds)`.
+  (a) If `I` is a neighbourhood of `r`, `Φ'(r) = A(r) Φ(r)`, `Φ(r) Ψ(r) = 1`, `s ↦ Ψ(s) h(s)` is
+      continuous on `I`, `P Ψ h` is integrable on `I ∩ (−∞, r)` and `(1 − P) Ψ h` on
+      `I ∩ (r, ∞)`, then `Y = VoC_I(h)` has `Y'(r) = A(r) Y(r) + h(r)`.
+  (b) With the split kernel `K(r, s) = Φ(r) P Ψ(s) B(s)` for `s < r` and
+      `−Φ(r) (1 − P) Ψ(s) B(s)` for `s ≥ r`: if `I` is measurable and the two pieces of
+      `Ψ B u` are integrable as in (a), then `∫_I K(r, s) u(s) ds = VoC_I(B u)(r)`.
+  (b′) **Combination.** If `u = g + ∫_I K(·, s) u(s) ds` on `I` with absolutely convergent
+      integrals, `I` is a neighbourhood of `r`, `Ψ Φ = 1` on `I` and `Φ(r) Ψ(r) = 1`,
+      `Φ' = A Φ` and `g' = A g + g₀` at `r`, and `Ψ, B, u` are continuous on `I`, then
+      `u'(r) = A(r) u(r) + B(r) u(r) + g₀`. (Covers `g = Φ c` and forced problems.)
+  (c) If `I` is measurable and `Φ, Ψ, B` are continuous on `I`, then `K` is a.e.-strongly
+      measurable for `vol|_I ⊗ vol|_I` and each `K(r, ·)` for `vol|_I` (hypotheses `hK`, `hKr`
+      of M2 (b)); and `∀ r₀ ∈ I, ∀ᵐ s ∂ vol|_I, r ↦ K(r, s)` is continuous within `I` at `r₀`
+      (hypothesis `hKc` of M2 (c)). Transport: if `s < r ↔ s < ρ` and `Ψ(ρ) Φ(ρ) = 1`, then
+      `K(r, s) = Φ(r) Ψ(ρ) K(ρ, s)`, which with continuity of `Φ` gives the domination `hKd`.
+  (d) `columnsCLM y r : (ι → ℝ) →L E`, `c ↦ ∑ c_i y_i(r)`: if every column solves `y' = A y`,
+      then `Φ' = A Φ`; continuous columns give a continuous `Φ`; linearly independent columns,
+      `card ι = dim E`, give an invertible `Φ(r)` (for K3: every `r > 0`). If `Φ` is continuous on
+      `I` and invertible at each point, `r ↦ Φ(r)⁻¹` (`ContinuousLinearMap.inverse`) is continuous
+      on `I`; the identities are Mathlib's `IsInvertible.self_comp_inverse`, `inverse_comp_self`.
+  *How users combine them:* with `Φ` built from a basis of homogeneous solutions (e.g. K3 in
+  first-order form) and `Ψ = Φ⁻¹` (by (d)), a solution of `u = Φ c + VoC_I(g) + ∫_I K(·, s) u(s) ds`
+  from M2 (b), (c) (hypotheses from (c)) satisfies `u = Φ c + VoC_I(B u + g)` by (b) and linearity,
+  hence `u' = (A + B) u + g` at interior points of `I` by (a).
+- **Uses:** none
+- **Proof.**
+  (a) For `ρ` near `r`, `Y(ρ) = Φ(ρ) (c + G(ρ))` with
+      `G(ρ) = ∫_{I ∩ (−∞, ρ)} f₁ − ∫_{I ∩ (ρ, ∞)} f₂`, `f₁ = P Ψ h`, `f₂ = (1 − P) Ψ h`. Choose
+      `ε > 0` with `[r − ε, r + ε] ⊆ I`. For `|ρ − r| < ε`:
+      `∫_{I ∩ (−∞, ρ)} f₁ = ∫_{I ∩ (−∞, r − ε)} f₁ + ∫_{r−ε}^{ρ} f₁` and
+      `∫_{I ∩ (ρ, ∞)} f₂ = ∫_{I ∩ (r + ε, ∞)} f₂ + ∫_{ρ}^{r+ε} f₂` (the integrands are continuous on
+      `[r − ε, r + ε]`, hence integrable there; the boundary points are null). By the FTC
+      (`intervalIntegral.integral_hasDerivAt_right`, continuity at `r`), `G'(r) = f₁(r) + f₂(r)
+      = Ψ(r) h(r)`. The product rule for `ρ ↦ Φ(ρ) v(ρ)` (`HasDerivAt.clm_apply`) gives
+      `Y'(r) = Φ'(r)(c + G(r)) + Φ(r) Ψ(r) h(r) = A(r) Y(r) + h(r)`.
+  (b) Split `I = (I ∩ (−∞, r)) ∪ (I ∩ [r, ∞))` (`setIntegral_union`); on the first piece
+      `K(r, s) u(s) = Φ(r) (P Ψ(s) B(s) u(s))`, on the second `−Φ(r) ((1 − P) Ψ(s) B(s) u(s))`, and
+      `I ∩ [r, ∞)` differs from `I ∩ (r, ∞)` by a null set. Pull `Φ(r)` out of the integrals
+      (`ContinuousLinearMap.integral_comp_comm`).
+  (c) `vol|_I ⊗ vol|_I = (vol ⊗ vol)|_{I × I}` (`Measure.prod_restrict`). On `I × I` each branch of
+      `K` is continuous (composition of continuous maps), and the sets `{s < r}`, `{s ≥ r}` are
+      measurable, so `K` is a.e.-strongly measurable (`ContinuousOn.aestronglyMeasurable` and a
+      piecewise argument). Same for `K(r, ·)`. For `s ≠ r₀`, the branch of `K(r, s)` is constant for
+      `r` near `r₀`, and `Φ` is continuous within `I` at `r₀`.
+  (b′) Left inverse: `Ψ(ρ) K(ρ, s) = ± (P or 1 − P) Ψ(s) B(s)`, so the integrability of `K(ρ, ·) u`
+      on `I` gives that of the two pieces (scratch proof in the audit); (b) at every `ρ` near `r`
+      gives `u =ᶠ g + VoC(B u)`; add the derivatives ((a) and `hg`) and use `congr_of_eventuallyEq`.
+  (d) Columns: `ContinuousLinearEquiv.piRing`, `hasDerivAt_pi`; invertibility from linear
+      independence and the dimension count (`LinearIndependent` gives injectivity, finite
+      dimension gives bijectivity). Inverse:
+      `ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse` (`n = 0`) composed with `Φ` (within
+      `I`).
+- **Audit** (fresh subagent, 13 Dec 2026): all statements true (proved in scratch:
+  `audit-M18-b..e.lean`, std axioms). It asked for the combination lemma, the column builder and
+  the transport identity; all are included above. Possible later additions if V9/Z3 need them:
+  the converse (a solution of `Y' = A Y + h` is `Φ c + VoC(h)`, from (a) and M1), and
+  `ContinuousOn (VoC g₀) I`.
+- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
+
 ---
 
 ## Chapter E — Elliptic toolkit (layer 2, `Infra/Elliptic/`)
@@ -1038,7 +1111,7 @@ at `0` from the right.
 - **Lean:** `Infra/Profile/Infinity.lean`
 - **Statement:** `w = 1 − 1/(2r²) + O(r⁻⁴)` and `w' = r⁻³ + O(r⁻⁵)` as `r → ∞`, for every
   profile.
-- **Uses:** V5, M2, M7
+- **Uses:** V5, M2, M18, M7
 - **Proof:** `v = 1 − w` solves a massive equation `v'' + v'/r − 2v = −1/(2r²)·(…) + O(v²)`. Use a
   barrier (M7) for `v = O(r⁻²)`, then a Volterra correction (M2), then read `w'` off the ODE as in
   [9, §4].
@@ -1266,13 +1339,13 @@ at `0` from the right.
 - **Lean:** `Infra/ModeZero/Origin.lean`
 - **Statement:** Near `0`, the solutions of `(pz')' = 2pw²z` are spanned by `1 + O(r²)` and
   `r⁻² + O(|log r|)`, with derivative bounds. Bounded solutions are multiples of the first.
-- **Uses:** M1, M2, V8, V12
+- **Uses:** M1, M2, M18, V8, V12
 - **Status:** todo · **Risk:** med
 
 ### Z3 — Decaying solution at infinity
 - **Lean:** `Infra/ModeZero/Decay.lean`
 - **Statement:** There is a solution `z₂,₀ ≍ r^{−1/2}e^{−√2 r}`, with derivative, as `r → ∞`.
-- **Uses:** M1, M2, V9, V12
+- **Uses:** M1, M2, M18, V9, V12
 - **Status:** todo · **Risk:** med
 
 ### Z4 — Nondegeneracy in mode 0 (replaces [4], [14] in Lemma 2.2)
@@ -1321,7 +1394,7 @@ at `0` from the right.
 ### T2 — Paper Lemma 3.5: origin basis
 - **Lean:** `Infra/ModeOne/Origin.lean`
 - **Statement:** As printed in (3.12), together with derivative bounds.
-- **Uses:** K3, M2, K1, V8, V12
+- **Uses:** K3, M2, M18, K1, V8, V12
 - **Proof:** Volterra perturbation (M2) of the Euler basis (K3).
 - **Why (3.12) has no resonance** (Decision 4, approved 12 Dec 2026). Near `0`,
   `w = r a(r²)` with `β = −α/8` (V8, (1.3)). So (3.9) reads
@@ -1358,7 +1431,7 @@ at `0` from the right.
   `r^{−5/2}e^{−√2r}(1 + O(r⁻¹)), r^{−1/2}e^{−√2r}(1 + O(r⁻¹))`. The growing columns are
   **`(r + O(r⁻¹ log r), −r⁻¹ + O(r⁻³ log r))`** (corrected) and the exponentially growing column.
   All come with derivative bounds.
-- **Uses:** T1, M2, K1, V9, V12
+- **Uses:** T1, M2, M18, K1, V9, V12
 - **Proof:** Substituting `(r, −r⁻¹)` leaves the residual `4r⁻³ + O(r⁻⁵)` in the first equation.
   Since `r⁻¹` lies in the kernel of the Euler operator `E = ∂² + r⁻¹∂ − r⁻²` and
   `E[r⁻¹ log r] = −2r⁻³`, the correction is `2r⁻¹ log r`, not `O(r⁻¹)` (erratum E-1, approved
@@ -1431,7 +1504,7 @@ at `0` from the right.
 - **Lean:** `Infra/HigherModes/Origin.lean`
 - **Statement:** As printed in (4.11), with derivative bounds, except that for **`k = 2`** the
   first column is `(r⁻² + O(|log r|), −r⁻² + O(|log r|))`.
-- **Uses:** K3, M2, K1, V8, V12
+- **Uses:** K3, M2, M18, K1, V8, V12
 - **Proof:** Write `w = αr + βr³ + …`. From (1.3), `β = −α/8 ≠ 0`, so
   `2w'/w − 2/r = 4(β/α)r + O(r³) = −r/2 + O(r³)`. The resulting forcing `≍ r⁻²` in the `(1,−1)` direction meets
   the indicial root `0` of `λ² + 2λ` when `k = 2` (erratum E-2, approved 12 Dec 2026; derivation in
@@ -1443,7 +1516,7 @@ at `0` from the right.
 - **Lean:** `Infra/HigherModes/Infinity.lean`
 - **Statement:** As printed in (4.13), for fixed `k`, with derivative bounds. There is no
   resonance for `k ≥ 2`, since `E_k[r^{k−2}] = (4 − 4k)r^{k−4} ≠ 0`.
-- **Uses:** M2, K1, V9, V12
+- **Uses:** M2, M18, K1, V9, V12
 - **Status:** todo · **Risk:** high
 
 ### H3 — Paper Lemma 4.3, proved without (A1)
@@ -1839,3 +1912,17 @@ edited files.
     - the limit step at `τ` in V15, step 3;
     - the source of `w'(R₀) ≥ 0`;
     - precise wording of the numerical check.
+
+**13 Dec 2026, design audits before dispatch.** Each node below got a Lean-oriented design and
+then a fresh-subagent audit (no file edits; scratch Lean proofs of the riskiest steps). All
+verdicts were "ready after listed fixes"; no statement was false. The fixes are folded into each
+node's text, which ends with an **Audit** bullet.
+
+- *First batch:* M2 (uniqueness replaced by an a-posteriori bound), V1, M10.
+- *Second batch:* E4, V2, V8, V3 and the new node M18. Changes to the plan:
+  - V8 now carries the sign `α > 0` (from V6), `a'(0) = −α/8` and the expansions of `w''` and
+    `w'/w`; V12 loses its sign clause and moves to `Estimates.lean` (import cycle with V6).
+  - V3 truncates the nonlinearity outside `|w| ≤ 2` and gets global existence from M2 through a
+    general lemma (`GlobalExistence.lean`); it no longer uses V2.
+  - M18 is new, shared by T2, T3, H1, H2, V9, Z2 and Z3 (added to their Uses).
+  - E6 notes about 100 lines of glue from M15 (real-valued) to E4 (vector-valued).

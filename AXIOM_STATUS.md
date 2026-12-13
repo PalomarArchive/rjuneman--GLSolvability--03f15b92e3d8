@@ -65,12 +65,12 @@ CI checks:
 
 | | Nodes |
 |---|---:|
-| Total | 120 |
+| Total | 121 |
 | `stated` (in `Challenge.lean`) | 12 |
 | `todo` | 73 |
 | `partial` | 1 (V3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 34 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, E1, E2, E3, E4, E7, F2, F5, G1, K3, V1, V2, V5, V6, V8, V14, V15, X5) |
+| Proved | 35 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E7, F2, F5, G1, K3, V1, V2, V5, V6, V8, V14, V15, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -116,6 +116,7 @@ written). Axioms is the `#print axioms` output.
 | M15 | Weak derivatives of uniform limits (Note §5 (A4) bridge) | proved | no | std | 13 Dec 2026: `locallyLipschitzOn_of_tendstoLocallyUniformlyOn`, `ae_differentiableAt_of_tendstoLocallyUniformlyOn`, `tendsto_integral_fderiv_mul_of_tendstoLocallyUniformlyOn` (`GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimit.lean`) |
 | M16 | Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates | proved | no | std | 13 Dec 2026: `EuclideanSpace.integral_comp_polar`, `EuclideanSpace.integrableOn_comp_polar_iff`, `EuclideanSpace.integral_eq_integral_polar_iterated` (`GLSolvability/Mathlib/MeasureTheory/Integral/EuclideanPolar.lean`) |
 | M17 | Uniqueness for second-order linear ODEs | proved | no | std | 13 Dec 2026: `eqOn_zero_of_secondOrderLinear` (`GLSolvability/Mathlib/Analysis/ODE/SecondOrderLinear.lean`) |
+| M18 | Variation of constants with a projection | proved | no | std | 13 Dec 2026: `hasDerivAt_variationOfConstants`, `hasDerivAt_of_eq_add_integral_splitKernel`, the split kernel and `columnsCLM` lemmas (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`); new node, audited |
 
 ### Chapter E — Elliptic toolkit
 

@@ -65,9 +65,9 @@ CI checks:
 
 | | Nodes |
 |---|---:|
-| Total | 119 |
+| Total | 120 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 105 |
+| `todo` | 106 |
 | `partial` | 1 (M3) |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
 | Proved | 1 (V15) |
@@ -115,6 +115,7 @@ written). Axioms is the `#print axioms` output.
 | M14 | Diagonal Arzelà–Ascoli on an exhaustion | todo | — | — |  |
 | M15 | Weak derivatives of uniform limits (Note §5 (A4) bridge) | todo | — | — |  |
 | M16 | Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates | todo | — | — |  |
+| M17 | Uniqueness for second-order linear ODEs | todo | — | — | added 13 Dec 2026 for V6 |
 
 ### Chapter E — Elliptic toolkit
 

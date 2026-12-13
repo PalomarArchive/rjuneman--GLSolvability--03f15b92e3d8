@@ -355,6 +355,22 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `integral_comp_polarCoord_symm`
 - **Status:** todo · **Risk:** low
 
+### M17 — Uniqueness for second-order linear ODEs
+- **Lean:** `eqOn_zero_of_secondOrderLinear` ·
+  `GLSolvability/Mathlib/Analysis/ODE/SecondOrderLinear.lean`
+- **Statement:** Let `p`, `q`, `y`, `y'` be continuous on `[a, b]`, with right derivatives
+  `y' = (y)'` and `(y')' = −(p y' + q y)` on `[a, b)`. If `y(a) = y'(a) = 0`, then `y = 0` on
+  `[a, b]`.
+- **Uses:** none
+- **Mathlib:** `ODE_solution_unique_of_mem_Icc_right`, `IsCompact.exists_bound_of_continuousOn`,
+  `HasDerivWithinAt.prodMk`
+- **Proof:** apply `ODE_solution_unique_of_mem_Icc_right` to the system
+  `(y, y')' = (y', −(p y' + q y))` on `ℝ × ℝ` and to the zero solution. The right-hand side is
+  Lipschitz in the state with constant `1 + sup |p| + sup |q|`.
+- **Note:** added on 13 Dec 2026 for step 2 of V6. It is the uniqueness half of M1 in the scalar
+  second-order case, and M1 may reuse it.
+- **Status:** todo · **Risk:** low
+
 ---
 
 ## Chapter E — Elliptic toolkit (layer 2, `Infra/Elliptic/`)
@@ -454,6 +470,10 @@ This chapter proves Theorem V, Corollary V′ and (P2)–(P5) for **every** `w` 
 `IsVortexProfile w`. No result of the paper covers it; the paper cites [1, 9]. Copies of both are
 in `refs/` (git-ignored): `refs/chen-elliott-qi.pdf` ([1]) and `refs/herve-herve.pdf` ([9]).
 
+The auxiliary file `Infra/Profile/Basic.lean` holds the elementary API used by every node of the
+chapter: smoothness and differentiability at each `r > 0`, (1.3) solved for `w''`, and continuity
+at `0` from the right.
+
 ### V1 — Note (S1): local regular solutions near 0
 - **Lean:** `GLSolvability.exists_regular_local_solution` · `Infra/Profile/LocalRegular.lean`
 - **Statement:** For each `α ∈ ℝ` there is a unique solution of the ODE near `0` of the form
@@ -542,9 +562,10 @@ in `refs/` (git-ignored): `refs/chen-elliott-qi.pdf` ([1]) and `refs/herve-herve
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### V6 — Any profile is positive (core of Corollary V′)
-- **Lean:** `GLSolvability.IsVortexProfile.pos` · `Infra/Profile/Positivity.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.pos` · `Infra/Profile/Positivity.lean`; step 3 in
+  `Infra/Profile/LogVariable.lean` (`logProfile`, `reflect` and their equations)
 - **Statement:** If `IsVortexProfile w`, then `w(r) > 0` for every `r > 0`.
-- **Uses:** V5, V15
+- **Uses:** V5, V15, M17
 - **Mathlib:** `ContinuousOn.preimage_isClosed_of_isClosed`, `IsClosed.csSup_mem`,
   `intermediate_value_Ioo`, `ODE_solution_unique_of_mem_Icc_right`, `HasDerivAt.comp`,
   `Real.hasDerivAt_exp`, `contDiffOn_succ_iff_deriv_of_isOpen`, `ContDiffOn.deriv_of_isOpen`,
@@ -564,7 +585,8 @@ in `refs/` (git-ignored): `refs/chen-elliott-qi.pdf` ([1]) and `refs/herve-herve
      - On that interval the field `Y ↦ A(r)Y` is Lipschitz with constant
        `K = 2 + 1/R₀² + 1/R₀`. Here `|w| < 1` (V5) and `R₀ > 0` bound the entries of `A`.
      - `ODE_solution_unique_of_mem_Icc_right` then gives `w = 0` on `[R₀, R₀ + 1]`, contradicting
-       `w > 0` on `(R₀, ∞)`.
+       `w > 0` on `(R₀, ∞)`. In Lean this step is M17, with `p = 1/r` and
+       `q = 1 − 1/r² − w²`, whose Lipschitz constant comes from compactness instead of V5.
 
      So `w'(R₀) ≠ 0`. The right difference quotients `w(r)/(r − R₀)` are positive, so their limit
      `w'(R₀)` is `≥ 0`. Hence `w'(R₀) > 0`.
@@ -578,8 +600,9 @@ in `refs/` (git-ignored): `refs/chen-elliott-qi.pdf` ([1]) and `refs/herve-herve
      `w(r) < −w(R₀²/r)` for every `r > R₀`.
   5. *Contradiction.* As `r → ∞`, `w(r) → 1` and `w(R₀²/r) → w(0) = 0`, by continuity of `w` at
      `0` within `[0, ∞)`. So `1 ≤ 0`.
-  - *Dependencies.* The proof uses only `IsVortexProfile`, V5 and V15. It needs no expansion at
-    `0` or `∞`, no shooting theory and no general linear-ODE theory (M1). So it cannot form a
+  - *Dependencies.* The proof uses only `IsVortexProfile`, V5, V15 and M17 (a corollary of
+    `ODE_solution_unique_of_mem_Icc_right`). It needs no expansion at `0` or `∞`, no shooting
+    theory and no general linear-ODE theory (M1). So it cannot form a
     cycle with the rest of chapter V; V7, V8, V11 and V12 come after it.
   - *Sources.* In [1], problem (1.2) assumes `u ≥ 0`, and the proof of Lemma 3.2 uses it. But §5
     of [1] is sign-free: Lemma 5.4, together with the first paragraph of the proof of Theorem 5.2

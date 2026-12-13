@@ -49,7 +49,7 @@
      - compiles `Challenge.lean`;
      - runs `scripts/check_statements.sh`.
 
-  `BLUEPRINT.md` now has 119 nodes, the graph is acyclic, and no node is blocked. `AXIOM_STATUS.md`
+  `BLUEPRINT.md` then had 119 nodes, the graph is acyclic, and no node is blocked. `AXIOM_STATUS.md`
   is the per-node ledger. Copies of the cited references are in `refs/`, which is git-ignored.
 - **12 Dec 2026: status review.** `BLUEPRINT.md` (dependency map) and `AXIOM_STATUS.md` (ledger)
   were written for the 27 November note.

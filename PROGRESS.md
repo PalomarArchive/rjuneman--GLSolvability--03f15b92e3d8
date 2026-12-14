@@ -402,8 +402,9 @@
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
 - **Autonomous batch 4** (14 Dec 2026): K1, R1, K2, F3, K6, T1, K4, D4, K5, E8 part 1; all
   proved and pushed.
-- **Autonomous batch 5** (14 Dec 2026): E8 part 2 (annulus), Z2, Z3, R6, R7, G3, F6, F8. Proved
-  so far: G3, R6, R7, E8, F8, Z2, Z3.
+- **Autonomous batch 5** (14 Dec 2026): G3, R6, R7, E8 part 2, F8, Z2, Z3; all proved and pushed.
+- **Autonomous batch 6** (14 Dec 2026): F6 (moved from batch 5; in audit), R2, R3, R4, R5, Z4 (in
+  audit), then T2, T3, H1, H2.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -448,7 +449,11 @@ decision the author would normally approve is listed here for review.
 - **Batch choice** (batch 2): V11, V12, V13, X4, the nodes unblocked by batch 1. F4 was planned
   for batch 2 and moved to batch 3 to push batch 2 while its audit runs.
 - **Batch choice** (batch 3): F4, G2, G4, Z1. (Batch 4): K1, F3, R1, then K2, K6, T1, K4, K5,
-  D4, E8 as each became ready. (Batch 5): E8 part 2, the Z chapter, R6, R7, G3, F6, F8.
+  D4, E8 as each became ready. (Batch 5): E8 part 2, Z2, Z3, R6, R7, G3, F8; closed before F6
+  finished, to push after a usage-limit pause. (Batch 6): F6, R2–R5, Z4, then the T and H bases.
+- **R3, R4, R5 strengthened**: stated for every `v ∈ C²(A) ∩ C(Ā)` (R4, R5: no finite-mode
+  hypothesis; R3: none on the inner data), since their proofs are maximum-principle arguments;
+  explicit constants (`1`, `π²/3`).
 - **F4 designed for a general `reducedOp β γ`** on any open `I ⊆ (0, ∞)`, in M1's ODE form,
   with new definitions `modeCoupling` (blueprint convention 4's `M_{k,σ}`), `angularPower`
   (`e^{ikθ}` without an angle function), `modeLift`, `modeZeroLift`; after the audit, an API

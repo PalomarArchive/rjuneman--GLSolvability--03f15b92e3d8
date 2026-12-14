@@ -942,16 +942,107 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   the constant still depends only on `Λ` and `c₀`. · **Risk:** low
 
 ### E8 — Note §5 (A2): finite-mode Dirichlet problems on annuli
-- **Lean:** `GLSolvability.annulus_dirichlet_finite_mode` · `Infra/Elliptic/AnnulusDirichlet.lean`
+- **Lean:** part 1 `eqOn_of_dirichlet_secondOrder`, `exists_dirichlet_secondOrder` ·
+  `Mathlib/Analysis/ODE/Dirichlet.lean`; part 2 `GLSolvability.IsAnnularModeSolution`
+  (definition), `angularMode_eq_of_finiteSum`, `angularMode_ofReal_neg`,
+  `annularScalarOp_sub`, `IsVortexProfile.eqOn_annulus_of_annularScalarOp`,
+  `IsVortexProfile.exists_annulus_dirichlet`, `IsVortexProfile.eqOn_of_isAnnularModeSolution` ·
+  `Infra/Elliptic/AnnulusDirichlet.lean`
 - **Statement:** Let `0 < ρ < R`, and let `D₀ = Δ + 2(w'/w)∂_r` and `D₂ = D₀ − 2w²`. Suppose the
   forcing and the data on both circles are finite angular Fourier sums, with radial coefficients
   continuous on `[ρ, R]`. Then each Dirichlet problem has a unique solution in `C²(A_{ρ,R}) ∩ C(Ā_{ρ,R})`,
   and it is a finite angular sum.
-- **Uses:** M1, M7, M8, M6, V12
+- **Uses:** M1, M7, M8, R1, F2, F4, V12
 - **Proof:** Mode `k` is a two-point boundary value problem with zero-order coefficient `≤ 0`. M7
   gives uniqueness and linear shooting (M1) gives existence. M6 reassembles the solution, and M8
   gives uniqueness in `C²(A) ∩ C(Ā)`.
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 14 Dec 2026). Stated for R1's `annularScalarOp w m` with any `m ≥ 0`
+  (`m = 0, 2` are `D₀`, `D₂`), so R2–R8 reuse R1's operator. "Finite angular sum" is F2's
+  `IsFiniteAngularSum` (complex coefficients, modes `|j| ≤ N`) of the real function cast to `ℂ`;
+  the data on a circle is a finite angular sum on `{ρ}` or `{R}`. The conclusion also says that
+  each angular mode of the solution solves the radial equation with the same mode of the forcing
+  (`IsAnnularModeSolution`), which R2 needs for its mode bounds. Split into two files: part 1 is
+  the general one-dimensional Dirichlet problem (a Mathlib candidate), part 2 the annulus. M6 enters
+  through R1's polar form `annularScalarOp_polar`, so the Uses list R1 instead of M6.
+- **Part 1 (E8a): the one-dimensional Dirichlet problem** · `Mathlib/Analysis/ODE/Dirichlet.lean`
+  (`eqOn_of_dirichlet_secondOrder`, `exists_dirichlet_secondOrder`). For `p`, `q`, `f` continuous
+  on `[a, b]` and `q ≤ 0`, `c'' + p c' + q c = f` on `(a, b)` with `c(a) = α`, `c(b) = β`
+  (complex values, real coefficients) has exactly one solution continuous on `[a, b]`.
+  1. *Uniqueness.* `e = c − d` solves the homogeneous equation with `e(a) = e(b) = 0`. Apply M7
+     `le_max_of_secondOrder_nonneg` (`β := p`, `γ := q`) to each of `Re e`, `−Re e`, `Im e`, `−Im e`
+     (the equation holds for each, with `= 0`): each is `≤ max 0 (max 0 0) = 0`. M7's hypotheses
+     are stated with `deriv`: on the open `(a, b)`, `deriv u = Re e'` near `t`
+     (`HasDerivAt.deriv`, `Filter.EventuallyEq.deriv_eq`), and `Complex.reCLM`/`imCLM` transport
+     `HasDerivAt` (`HasDerivAt.real_of_complex`-style, or `reCLM.hasFDerivAt.comp_hasDerivAt`).
+  2. *Existence (shooting).* Extend `p`, `q`, `f` to `ℝ` by `p̃ t = p (max a (min b t))`
+     (continuous;
+     `ContinuousOn.comp_continuous`). M1 `exists_secondOrder_linearODE` on `I = univ` with
+     `B t = p̃ t • id`, `C t = q̃ t • id` (`ContinuousLinearMap.smulRight` or
+     `p̃ t • ContinuousLinearMap.id ℝ ℂ`) gives `y` (homogeneous, `y a = 0`, `y' a = 1`) and `z`
+     (forcing `f̃`, `z a = α`, `z' a = 0`). `y b ≠ 0`: otherwise step 1 gives `y = 0` on `[a, b]`,
+     so `y' = 0` on `(a, b)` (`HasDerivAt.unique` with a locally zero function) and, by continuity
+     of
+     `y'` at `a` (it is differentiable), `y' a = 0 ≠ 1`. Take
+     `c = z + ((β − z b) / y b) • y`, `c' = z' + ((β − z b) / y b) • y'`.
+  - Audit (fresh subagent, 14 Dec 2026): *ready*; both statements true and machine-checked in
+    scratch (std axioms). Simpler: if `y b = 0` then `y = 0` on `[a, b]`, and
+    `(uniqueDiffOn_Icc hab a _).eq_deriv` contradicts `y' a = 1`. A helper for any
+    `ℓ : ℂ →L[ℝ] ℝ` (`ℓ ∘ e ≤ 0`) gives uniqueness with `ℓ = ±reCLM, ±imCLM`. Lean: root
+    `neg_apply`, `smul_apply`; `.congr_deriv` then `simp only [map_sub, map_neg, map_smul]`.
+  - Size about 130 lines. Uses M1, M7.
+- **Part 2: the annulus** (`Infra/Elliptic/AnnulusDirichlet.lean`).
+  1. *Modes of a finite sum* (`angularMode_eq_of_finiteSum`): `angularMode q j r` is
+     `fourierCoeffOn` of `θ ↦ ∑ c_k e^{ikθ}` on `[−π, π]`; linearity
+     (`fourierCoeffOn` of a finite sum) and orthonormality of `e^{ikθ}` on `[−π, π]`
+     (`fourierCoeffOn_eq_integral`, `integral_exp_mul_complex`, or the `fourier` basis of
+     `AddCircle (2π)`: `fourierCoeff_toLp`/`orthonormal_fourier`); F2's `modeCoeff_modeProfile`
+     does a similar computation.
+  2. *Conjugate symmetry* (`angularMode_ofReal_neg`): `conj ∫ e^{−ijθ} v = ∫ e^{ijθ} v` for real
+     `v` (`integral_conj`, `Complex.conj_ofReal`, `Complex.exp_conj`).
+  3. *Uniqueness* (`eqOn_annulus_of_annularScalarOp`). `e = u − v` is continuous on the closed
+     annulus, `C²` in the open annulus `Ω = {x | ‖x‖ ∈ Ioo ρ R}` (open: preimage under the norm),
+     and `annularScalarOp w m e = 0` there (`InnerProductSpace.laplacian_sub` or linearity of
+     `Δ` for `C²` functions, `fderiv_sub`). Apply M8 `le_of_laplacian_add_nonneg` on `Ω` to `e` and
+     `−e` with `b = annularDrift w`, `‖b‖ ≤ 2/ρ` (R1 `norm_annularDrift_le`),
+     `c x = −(m w(‖x‖)²) ∈ [−m, 0]` (`w² ≤ 1`: `abs_lt_one`, `apply_zero` at `0` is not needed since
+     `ρ > 0`), `M = 0`: `frontier Ω ⊆ {‖x‖ = ρ} ∪ {‖x‖ = R}` (frontier ⊆ closure \ Ω, closure ⊆ the
+     closed annulus, which is closed) and `closure Ω ⊆ {‖x‖ ∈ Icc ρ R}`. So `e = 0` on `Ω`, and on
+     the circles by `h₁`, `h₂`.
+  4. *Existence.* Let `cf`, `c₁`, `c₂` be the coefficients given by `hf`, `hg₁`, `hg₂`. For each
+     `|j| ≤ N` solve (part 1) on `[ρ, R]` with `p r = r⁻¹ + 2w'/w`, `q r = −(j²/r² + m w²)` (`≤ 0`,
+     continuous on `[ρ, R]` since `ρ > 0`: V12 `contDiffOn_logDeriv`, V6), forcing `cf j`, data
+     `c₁ j ρ`, `c₂ j R`; call the solution `a j`. Realness: `conj ∘ a (−j)` solves the problem with
+     forcing `conj (cf (−j))` and data `conj (c₁ (−j) ρ)`, `conj (c₂ (−j) R)`, which equal
+     `cf j`, `c₁ j ρ`, `c₂ j R` (steps 1, 2 applied to the real `f`, `g₁`, `g₂`: both are the
+     `j`-th mode); so `a (−j) = conj ∘ a j` on `[ρ, R]` (part 1 uniqueness).
+     Set `V x = ∑_{|j| ≤ N} a j ‖x‖ · E_j x` with `E_j x = angularPower j x` for `j ≥ 0` and its
+     conjugate for `j < 0` (F4; `E_j (polar r θ) = e^{ijθ}` for `r > 0`), and `v x = (V x).re`.
+     - `V` is real on the closed annulus (reindex `j ↦ −j`), so `(v x : ℂ) = V x` there; hence
+       `IsFiniteAngularSum` with coefficients `a j` (continuous on `[ρ, R]`), the boundary values
+       (`a j ρ = c₁ j ρ`: `v (polar ρ θ) = (g₁ (polar ρ θ) : ℂ).re`), and the modes
+       `angularMode v j r = a j r` (`|j| ≤ N`) or `0` (step 1), each solving the radial equation
+       (`IsAnnularModeSolution`, the zero function for `|j| > N`; and `angularMode f j = cf j` on
+       `[ρ, R]` by step 1).
+     - `C²` in `Ω`: `a j` is `C²` on `(ρ, R)` (`contDiffOn_two_of_hasDerivAt`: `a j'' ` is
+       continuous there), the norm is smooth off `0`, `E_j` is smooth off `0` (a polynomial times
+       `‖x‖⁻ʲ`), and `re` is linear.
+     - The equation: at `x = polar r θ` (every `x ≠ 0` has this form), R1 `annularScalarOp_polar`
+       reduces `D_m v` to one-variable derivatives of `s ↦ v (polar s θ) = Re ∑ a j s e^{ijθ}` and
+       `φ ↦ v (polar r φ) = Re ∑ a j r e^{ijφ}`; these give
+       `Re ∑ (a j'' + (1/r + 2w'/w) a j' − (j²/r² + m w²) a j) e^{ijθ} = Re ∑ cf j r e^{ijθ}
+       = f (polar r θ)`.
+  - Size about 450 lines.
+  - *Audit* (fresh subagent, 14 Dec 2026): ready; all statements true as written and proved in
+    scratch (522 lines, standard axioms). Added `annularScalarOp_sub` (linearity of `D_m`; for
+    the uniqueness proof, R3 and R8) and `eqOn_of_isAnnularModeSolution` (uniqueness for the mode
+    equations, from part 1; for R2 and R8). The angular factor is easiest as
+    `e^{ijθ} = ((x₀ + i x₁)/‖x‖)^j` with an integer power (smooth off `0`: split `j = n` or
+    `j = −n`). R8 should take its angular-derivative forcing explicitly (finite-sum form on the
+    closed range `[ρ, R]`) and identify modes with `eqOn_of_isAnnularModeSolution`.
+- **Size:** about 580 lines in two files.
+- **Mathlib:** `fourierCoeffOn_eq_integral`, `integral_conj`, `Complex.exp_conj`,
+  `InnerProductSpace.laplacian_sub`, `IsOpen.preimage`, `closure_minimal`, `frontier_subset_closure`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ---
 

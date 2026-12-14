@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 46 |
+| `todo` | 45 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 64 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D4, E1, E2, E3, E4, E5, E6, E7, F1, F2, F3, F4, F5, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R6, R7, T1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1) |
+| Proved | 65 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D4, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R6, R7, T1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -129,7 +129,7 @@ written). Axioms is the `#print axioms` output.
 | E5 | Removable origin for `L` | proved | no | std | 14 Dec 2026: `linearizedOp_removable_origin`, `linearizedOp_removable_origin_of_locallyHolder` (`Infra/Elliptic/RemovableOrigin.lean`), with `exists_contDiffOn_eqOn_of_laplacian_bounded` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/RemovablePoisson.lean`); redesigned via E4, audited |
 | E6 | Note §6(c): elliptic compactness | proved | no | std | 13 Dec 2026: `elliptic_compactness` (`Infra/Elliptic/Compactness.lean`), with `Infra/Elliptic/CompactnessAux.lean`, `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean` and `GLSolvability/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean`; audited |
 | E7 | Exterior-disc boundary barrier (Note §6(b)) | proved | no | std | 13 Dec 2026: `GLSolvability.boundary_distance_barrier` (`GLSolvability/Infra/Elliptic/Barrier.lean`), with an exponential barrier on the shrunken disc |
-| E8 | Note §5 (A2): finite-mode Dirichlet problems on annuli | todo | — | — | 14 Dec 2026: part 1 proved (`eqOn_of_dirichlet_secondOrder`, `exists_dirichlet_secondOrder`, `Mathlib/Analysis/ODE/Dirichlet.lean`); part 2 (annulus) in progress |
+| E8 | Note §5 (A2): finite-mode Dirichlet problems on annuli | proved | no | std | 14 Dec 2026: part 1 `Mathlib/Analysis/ODE/Dirichlet.lean`; part 2 `Infra/Elliptic/AnnulusDirichlet.lean` (`IsAnnularModeSolution`, uniqueness, existence as a finite angular sum, mode equations); audited |
 
 ### Chapter V — The radial profile
 

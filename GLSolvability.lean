@@ -1,6 +1,7 @@
 import GLSolvability.Example
 import GLSolvability.Infra.Annulus.Gradient
 import GLSolvability.Infra.Annulus.Operators
+import GLSolvability.Infra.Elliptic.AnnulusDirichlet
 import GLSolvability.Infra.Elliptic.Barrier
 import GLSolvability.Infra.Elliptic.Compactness
 import GLSolvability.Infra.Elliptic.CompactnessAux

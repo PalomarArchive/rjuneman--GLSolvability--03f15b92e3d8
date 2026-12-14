@@ -45,6 +45,7 @@ import GLSolvability.Infra.Profile.Truncated
 import GLSolvability.Infra.Profile.Uniqueness
 import GLSolvability.Infra.Setup.Holder
 import GLSolvability.Infra.Setup.Norms
+import GLSolvability.Infra.Setup.Pairing
 import GLSolvability.Infra.Setup.PartialVortex
 import GLSolvability.Infra.Setup.Vortex
 import GLSolvability.Mathlib.Analysis.Calculus.ContDiff.Deriv

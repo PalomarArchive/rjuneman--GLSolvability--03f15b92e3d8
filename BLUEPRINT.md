@@ -1857,11 +1857,50 @@ at `0` from the right.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### G3 — Integrability of the real pairing (Note §3)
-- **Lean:** `Infra/Setup/Pairing.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.inner_fderiv_vortex_single_zero_polar`, `_one_polar`,
+  `IsVortexProfile.exists_abs_inner_fderiv_vortex_le`,
+  `IsVortexProfile.integrable_inner_fderiv_vortex`,
+  `IsVortexProfile.exists_abs_integral_inner_fderiv_vortex_le`,
+  `IsVortexProfile.satisfiesOrthogonality_iff` · `Infra/Setup/Pairing.lean`
 - **Statement:** For measurable `h` with `‖h‖_** < ∞`, `Re(h ∂ⱼW̄) ∈ L¹(ℝ²)` and
   `|⟨h, ∂ⱼW⟩| ≤ C‖h‖_**`.
-- **Uses:** G2, G4, S8, M16
-- **Status:** todo · **Risk:** low
+- **Uses:** G2, G4, S8, V10, V12
+- **Design** (autonomous, 14 Dec 2026). The integrand is exactly S8's
+  `⟪h x, fderiv ℝ (vortex w) x (EuclideanSpace.single j 1)⟫_ℝ`. A pointwise majorant
+  `C H (1 + |x|)⁻³` (public: F7 reuses it), integrability for a.e.-strongly-measurable `h`, the
+  bound on the integral (no measurability needed: the integral of a non-integrable function is
+  `0`), and the reduction of S8 to the vanishing of the two integrals. M16 is not needed:
+  Mathlib's `integrable_one_add_norm` (`(1 + |x|)^{−s}` is integrable for `s > 2`) suffices;
+  V10 gives the smoothness of `W`.
+- **Proof.**
+  1. *Near the origin* (`|x| ≤ 2`): `|⟪a, b⟫| ≤ |a| |b|`; `|h x| ≤ H` (G4
+     `norm_le_of_normStarStar`); `‖fderiv ℝ (vortex w) x‖ ≤ C₀` on the closed ball (`vortex w` is
+     `C¹`, V10; `IsCompact.exists_bound_of_continuousOn` for `x ↦ fderiv`), and
+     `‖single j 1‖ = 1`; `(1 + |x|)⁻³ ≥ 3⁻³`.
+  2. *Away from it* (`|x| ≥ 2`): `x = polar r θ` with `r = |x|` (via `Complex.arg` of
+     `x 0 + x 1 * I`). G2 `fderiv_vortex_single_zero/one`: `∂ⱼW = iW φ` with
+     `φ = (∓ sin θ / r or cos θ / r) − i (w'/w)(cos θ or sin θ)`; `h = iW ψ` with `ψ = psi w h x`
+     (`W ≠ 0`, `psi`'s definition). Then
+     `⟪iWψ, iWφ⟫_ℝ = |W|² ⟪ψ, φ⟫_ℝ = w² (ψ₁φ₁ + ψ₂φ₂)` (`Complex.inner`, `|W| = w`), and
+     `|ψ₁| ≤ H r⁻²`, `|ψ₂| ≤ H` (G4 `abs_re/abs_im_psi_le_of_normStarStar`), `|φ₁| ≤ r⁻¹`,
+     `|φ₂| ≤ C r⁻³` (V12 `exists_logDeriv_bounds`), `w ≤ 1`; so `≤ 2CH r⁻³ ≤ 16 C H (1 + r)⁻³`.
+  3. *Integrability.* `Integrable.mono'` with majorant `C H (1 + ‖x‖)^(−3)`
+     (`integrable_one_add_norm` with `finrank ℝ ℝ² = 2 < 3`), measurability of the integrand from
+     `hm` and continuity of `fderiv ℝ (vortex w) · (single j 1)` (`Continuous.inner`,
+     `AEStronglyMeasurable.inner`).
+  4. *Integral bound.* `norm_integral_le_of_norm_le` with the same majorant; `C = C₁ ∫ (1 + ‖x‖)⁻³`.
+  5. *S8.* `SatisfiesOrthogonality` unfolds to `∀ j, Integrable … ∧ ∫ … = 0`; step 3 supplies the
+     integrability.
+- **Audit** (fresh subagent, 14 Dec 2026): ready; all statements true as written and proved in
+  scratch (270 lines, standard axioms). Added the two polar identities
+  `⟪h, ∂ⱼW⟫_ℝ = w²(ψ₁φ₁ + ψ₂φ₂)` at `polar r θ` as public lemmas for F7. Polar representation of
+  a point: `EuclideanSpace.exists_polar` (committed); `‖single j 1‖ = 1` by `simp`
+  (`EuclideanSpace.norm_single` is deprecated). Measurability of locally Hölder data for F7:
+  `LocallyHolder.continuous` (committed, `Infra/Setup/Holder.lean`).
+- **Size:** about 250 lines.
+- **Mathlib:** `integrable_one_add_norm`, `Integrable.mono'`, `norm_integral_le_of_norm_le`,
+  `real_inner_le_norm`, `Complex.inner`, `IsCompact.exists_bound_of_continuousOn`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### G4 — Norm calculus
 - **Lean:** `GLSolvability.psi_add`, `psi_sub`, `psi_smul`, `normStar_add_le`, `normStar_smul`,

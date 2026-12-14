@@ -242,6 +242,10 @@
     homogeneous solutions, spanning by any four independent ones, the divergence form
     `(p u')' = p f + (w²/r) M u`, extension from subintervals, linearity. By `%1`, from the
     auditor's scratch proof.
+  - R1 (`Infra/Annulus/Operators.lean`, autonomous batch 4): the scalar annular operators
+    `D_m v = Δv + b·∇v − m w² v` ((5.6), (5.10); `m = 0, 2`) with drift `b = 2(w'/w)x/r`:
+    `r|b| < 2`, `|b| ≤ 2/ρ` on `r ≥ ρ`, `|b| ≤ C/r³` on `r ≥ 1`, `−2w² ∈ [−2, 0]`, the
+    bridges `Re/Im reducedOp = D₀ψ₁ ∓ …` ((5.4), (5.5)) and the polar form. By `%2`.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -364,8 +368,8 @@
   fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
-- **Autonomous batch 4** (14 Dec 2026): K1, F3, R1, K2 (designs written and audited).
-  K1 proved. Next: K2, Z2, Z3, E8.
+- **Autonomous batch 4** (14 Dec 2026): K1, F3, R1, K2, K6, T1, K4 (designs written; all but
+  T1, K4 audited). K1, R1 proved. Next: K2, Z2, Z3, E8.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -422,6 +426,10 @@ decision the author would normally approve is listed here for review.
 - **K1 stated on any open interval** `I ⊆ (0, ∞)` (D2 and E8 work on `(0, R)` and annuli), with
   `IsModeSolution` unfolding to F4's hypothesis (so K1 uses F4); mode `0` is `k = 0`. After the
   audit: spanning by any four independent solutions, divergence form, extension.
+- **R1 extended** after the audit: the bridges hold at every `x` (no `x ≠ 0`), plus
+  `|b| ≤ 2/ρ` on `r ≥ ρ` (for M8, E3, E7) and the polar form of `D_m` (for E8, R2, R4, R5).
+- **Blueprint repair** (commit 004374b): the G4 commit had dropped the chapter F heading;
+  restored. Node replacement now stops at a rule or chapter heading.
 - **G2 restated** at `x = polar r θ`, in `fderiv` and `ψ` forms; the `O(r⁻¹)`, `O(r⁻³)` remark is
   left to V12, so G2 uses G1, M6, V10, V14 (not V12).
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form

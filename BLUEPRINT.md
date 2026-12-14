@@ -2558,11 +2558,45 @@ at `0` from the right.
 All constants are independent of `ρ` and `R` and of the number of modes.
 
 ### R1 — Scalar annular operators, paper (5.6) and (5.10)
-- **Lean:** `GLSolvability.annularScalarOp` · `Infra/Annulus/Operators.lean`
+- **Lean:** `GLSolvability.annularDrift`, `annularScalarOp` (definitions);
+  `IsVortexProfile.mul_norm_annularDrift_lt`, `IsVortexProfile.exists_norm_annularDrift_le`,
+  `IsVortexProfile.norm_annularDrift`, `IsVortexProfile.norm_annularDrift_le`,
+  `IsVortexProfile.annularPotential_mem_Icc`, `annularScalarOp_polar`,
+  `reducedOp_re_eq_annularScalarOp`,
+  `reducedOp_im_eq_annularScalarOp` · `Infra/Annulus/Operators.lean`
 - **Statement:** Definitions of `D₀` and `D₂` with Cartesian drift `b = 2(w'/w)x/r`. Bounds:
   `r|b| ≤ C` for all `r`, `|b| ≤ C r⁻³` for `r ≥ 1`, and `D₂`'s potential lies in `[−2, 0]`.
-- **Uses:** V12
-- **Status:** todo · **Risk:** low
+- **Uses:** F1, V5, V12
+- **Design** (autonomous, 14 Dec 2026).
+  - `annularScalarOp w m v x = Δv x + Dv(x)(b x) + (−m w(|x|)²) v x`, exactly the form of M8
+    (`Δ u x + fderiv ℝ u x (b x) + c x * u x`); `D₀` is `m = 0`, `D₂` is `m = 2`. E8 should use
+    these definitions too (its `D₀ = Δ + 2(w'/w)∂_r` is the same operator).
+  - `r|b| ≤ C` is stated sharply as `r|b| < 2` (V12 `0 < w'/w < 1/r`).
+  - Added the bridge to F1 ((5.4)–(5.5)): `Re(reducedOp ψ) = D₀ψ₁ − 2r⁻² Im ∂_θψ` and
+    `Im(reducedOp ψ) = D₂ψ₂ + 2r⁻² Re ∂_θψ` off the origin for `C²` `ψ` (hence R1 uses F1).
+- **Proof.**
+  1. *Drift.* `‖b x‖ = 2 (w'/w)(r)` for `x ≠ 0` (`norm_smul`, `w'/w > 0` by V12 `logDeriv_pos`,
+     `‖x‖ / ‖x‖ = 1`), so `r‖b‖ = 2r(w'/w) < 2` (V12 `logDeriv_lt_inv`). For `r ≥ 1`, V12
+     `exists_logDeriv_bounds` gives `|w'/w| ≤ C r⁻³`, so `‖b‖ ≤ 2C r⁻³`.
+  2. *Potential.* `0 ≤ w(r)² ≤ 1` for all `r ≥ 0` (`w 0 = 0`, V5 `abs_lt_one` or `lt_one` and
+     V6 `pos` for `r > 0`; `‖x‖ ≥ 0`).
+  3. *Bridge.* The Laplacian commutes with the continuous linear map `reCLM`
+     (`ContDiffAt.laplacian_CLM_comp_left`), so
+     `Δ(Re ψ) = Re(Δψ)`; `fderiv (Re ∘ ψ) x v = Re (fderiv ψ x v)` (`fderiv_comp`, `reCLM`); and
+     `Dψ(x)(b x) = 2(w'/w) Dψ(x)(r⁻¹ x) = 2(w'/w) radialDeriv ψ x` (`map_smul`, `smul_smul`).
+     Then F1 `reducedOp_re` / `reducedOp_im` and `ring`. Same for `Im` with `imCLM`.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready with fixes*; all statements true and
+  machine-checked in scratch (std axioms); M8 applies to `annularScalarOp` directly with
+  `c x = −m w(|x|)²` (checked).
+- **Audit fixes.** The bridge lemmas hold at every `x` (Lean's conventions at `0`), so their
+  unused `x ≠ 0` hypothesis is dropped. Added `norm_annularDrift` (`|b| = 2w'/w`),
+  `norm_annularDrift_le` (`|b| ≤ 2/ρ` on `|x| ≥ ρ`; M8, E3, E7 need it) and the polar form
+  `annularScalarOp_polar` (E8's mode reassembly, R2, the barriers of R4/R5). For R6/R7: E3 takes
+  the drift as `∑ j, B j y (fderiv ℝ u y (single j 1))`; the conversion belongs there.
+- **Size:** about 160 lines.
+- **Mathlib:** `norm_smul`, `Complex.reCLM`, `Complex.imCLM`, `fderiv_comp`,
+  `ContDiffAt.laplacian_CLM_comp_left`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### R2 — Lemma 5.2, Fourier part
 - **Lean:** `Infra/Annulus/FourierBound.lean`

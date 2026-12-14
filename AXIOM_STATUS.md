@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 57 |
+| `todo` | 56 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 53 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F4, F5, G1, G2, G4, K1, K3, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1) |
+| Proved | 54 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F4, F5, G1, G2, G4, K1, K3, R1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -230,7 +230,7 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| R1 | Scalar annular operators, paper (5.6) and (5.10) | todo | — | — |  |
+| R1 | Scalar annular operators, paper (5.6) and (5.10) | proved | no | std | 14 Dec 2026: `annularDrift`, `annularScalarOp` (definitions), drift bounds, potential in `[−2, 0]`, bridges to `reducedOp`, polar form (`Infra/Annulus/Operators.lean`); audited |
 | R2 | Lemma 5.2, Fourier part | todo | — | — |  |
 | R3 | Paper Lemma 5.2 (finite-mode data) | todo | — | — |  |
 | R4 | Paper Lemma 5.3 (finite-mode data) | todo | — | — |  |

@@ -1864,16 +1864,67 @@ at `0` from the right.
 - **Status:** todo · **Risk:** low
 
 ### G4 — Norm calculus
-- **Lean:** `Infra/Setup/Norms.lean`
+- **Lean:** `GLSolvability.psi_add`, `psi_sub`, `psi_smul`, `normStar_add_le`, `normStar_smul`,
+  `normStarStar_add_le`, `normStarStar_smul`, `normStar_le_of_bounds`, `normStarStar_le_of_bounds`,
+  `norm_le_of_normStarStar`, `abs_re_psi_le_of_normStarStar`, `abs_im_psi_le_of_normStarStar`,
+  `IsVortexProfile.norm_le_of_normStarStar`, `IsVortexProfile.exists_norm_psi_le_of_normStarStar` ·
+  `Infra/Setup/Norms.lean`
 - **Statement:** Subadditivity and homogeneity of `normStar` and `normStarStar`, and linearity of
   `psi`. Pointwise consequences of `H = ‖h‖_** < ∞`: `|h| ≤ H` on `B̄₂`; `|h₁|, |h₂| ≤ CH/r` on
   `0 < r ≤ 2`; `|h₁| ≤ H r⁻²` and `|h₂| ≤ H` on `r ≥ 2`; `|h| ≤ H` on `ℝ²`.
-- **Uses:** S5, S6, S7, V12
-- **Status:** todo · **Risk:** low
-
----
-
-## Chapter F — Polar reduction and Fourier modes (layer 3, `Infra/Fourier/`)
+- **Uses:** S5, S6, S7, V5, V12, V14
+- **Design** (autonomous, 14 Dec 2026).
+  - Homogeneity is for **real** scalars (`c • φ`, `c : ℝ`): the norms treat `ψ₁` and `ψ₂`
+    separately, so they are not complex-homogeneous.
+  - Added *bounds into the norms* (`normStar_le_of_bounds`, `normStarStar_le_of_bounds`), the
+    form in which Z7, T9–T11, H8, X1 and F6 prove `‖φ‖_* ≤ C‖h‖_**` and `‖h⁰‖_** ≤ C₀‖h‖_**`.
+    They need no sign hypotheses: the conclusion is `ofReal A + ofReal B + ofReal D`.
+  - The pointwise consequences take `normStarStar w h ≠ ∞` and use `H = (normStarStar w h).toReal`.
+    `|h₁|, |h₂| ≤ CH/r` on `0 < r ≤ 2` is stated as `|h/(iW)| ≤ CH/r` (`C` from `w` only).
+- **Proof.**
+  1. *`psi`.* `psi w φ x = φ x / (i W x)`: `add_div`, `sub_div`, `mul_div_assoc` (`Pi.add_apply`,
+     `Pi.smul_apply`, `smul_eq_mul`).
+  2. *Subadditivity.* Each of the three suprema is subadditive: for `iSup₂` of a sum, bound each
+     term by `le_iSup₂` and use `iSup₂_le`, `add_le_add`. Termwise: `‖a + b‖ₑ ≤ ‖a‖ₑ + ‖b‖ₑ`
+     (`enorm_add_le`); `ofReal (|(a + b).re| / L) ≤ ofReal (|a.re| / L) + ofReal (|b.re| / L)`
+     (`Complex.add_re`, `abs_add_le`, `add_div`, `ENNReal.ofReal_add` for nonnegative terms,
+     `ENNReal.ofReal_le_ofReal`; `L = log² r ≥ 0`); likewise `r² |·|`. Then regroup the six terms
+     (`add_add_add_comm`, `add_le_add`).
+  3. *Homogeneity.* `psi w (c • φ) = (c : ℂ) • psi w φ`; `‖(c : ℂ) z‖ₑ = ofReal |c| * ‖z‖ₑ`
+     (`enorm_smul`, `Real.enorm_eq_ofReal_abs`); `((c : ℂ) z).re = c z.re`, `.im = c z.im`
+     (`Complex.re_ofReal_mul`); `ofReal (|c| t) = ofReal |c| * ofReal t` (`ENNReal.ofReal_mul`);
+     pull the constant out of each supremum (`ENNReal.mul_iSup`) and out of the sum (`mul_add`).
+  4. *Bounds into the norms.* Each supremum is `≤` the corresponding `ofReal` bound
+     (`iSup₂_le`; `‖z‖ₑ = ofReal ‖z‖` by `ofReal_norm_eq_enorm` and `ENNReal.ofReal_le_ofReal`;
+     for the `log` term, `|ψ₁| / log² r ≤ B` from `hB` when `log² r > 0`, i.e. `r ≥ 2 > 1`;
+     `div_le_iff₀`); then `add_le_add`.
+  5. *Bounds from the norm.* With `S₁, S₂, S₃` the three suprema, `S₁ + S₂ + S₃ = ‖h‖_** ≠ ∞`, so
+     each `Sᵢ ≠ ∞` and `Sᵢ.toReal ≤ H` (`ENNReal.toReal_mono`, `le_add_right`). A term of a
+     supremum is `≤` it (`le_iSup₂`), and `toReal` (`ENNReal.toReal_mono`,
+     `ENNReal.toReal_ofReal`, `toReal_enorm`) gives `‖h x‖ ≤ S₁.toReal`, `r² |h₁| ≤ S₂.toReal`,
+     `|h₂| ≤ S₃.toReal`.
+  6. *`|h| ≤ H` on `ℝ²` (profile).* `r ≤ 2`: step 5. `r ≥ 2`: `h x = (i W x) ψ` (`W x ≠ 0`, V14
+     `vortex_ne_zero`; `div_mul_cancel₀`), `‖i W x‖ = w r < 1` (V14 `norm_vortex_eq`, V5 `lt_one`),
+     so `|h| ≤ |ψ| ≤ |ψ₁| + |ψ₂|` (`Complex.norm_le_abs_re_add_abs_im`)
+     `≤ S₂.toReal / r² + S₃.toReal ≤ S₂.toReal + S₃.toReal ≤ H` (`r² ≥ 4 ≥ 1`;
+     `ENNReal.toReal_add`).
+  7. *`|ψ| ≤ CH/r` on `0 < r ≤ 2`.* V12 `exists_bound_min`: `w ≥ c min(r, 1) ≥ c r / 2` for
+     `0 < r ≤ 2`. `|ψ| = |h| / w(r) ≤ H · 2/(c r)` (`norm_div`, `norm_mul`, V14 `norm_vortex_eq`,
+     step 5). Take `C = 2/c`.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; all statements true as written
+  (real homogeneity is necessary: `c = i` would fail; `0 · ∞ = 0` handles `c = 0`) and
+  machine-checked in scratch (std axioms).
+- **Audit fixes.** Added `normStar_sub_le`, `normStarStar_sub_le` (F6's remainder),
+  `IsVortexProfile.enorm_le_normStarStar` (no finiteness hypothesis; D5) and the relative forms
+  `normStar_le_mul_of_bounds`, `normStarStar_le_mul_of_bounds`. Step 6 must use the second and
+  third suprema separately (the two public lemmas only give `5H/4`); work in `ℝ≥0∞`. Inside the
+  profile lemmas write `_root_.GLSolvability.norm_le_of_normStarStar` (name clash).
+  `ofReal_norm` (not the deprecated `ofReal_norm_eq_enorm`); `ENNReal.ofReal_add_le`.
+- **Size:** about 300 lines.
+- **Mathlib:** `iSup₂_le`, `le_iSup₂`, `ENNReal.mul_iSup`, `ENNReal.ofReal_add`,
+  `ENNReal.ofReal_mul`, `ENNReal.toReal_mono`, `ENNReal.toReal_add`, `enorm_add_le`,
+  `Complex.norm_le_abs_re_add_abs_im`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### F1 — Polar reduction, paper (1.14), (5.4)–(5.5)
 - **Lean:** `GLSolvability.radialDeriv`, `GLSolvability.angularDeriv`, `GLSolvability.reducedOp`

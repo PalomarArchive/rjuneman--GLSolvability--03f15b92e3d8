@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 60 |
+| `todo` | 59 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 50 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F4, F5, G1, G2, K3, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5) |
+| Proved | 51 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F4, F5, G1, G2, G4, K3, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -159,7 +159,7 @@ written). Axioms is the `#print axioms` output.
 | G1 | Polar form and rotation covariance of `W` | proved | no | std | 13 Dec 2026: `vortex_polar`, `vortex_planeRotation`, `vortex_planeReflection` (`GLSolvability/Infra/Setup/Vortex.lean`), with `EuclideanSpace.planeRotation`, `EuclideanSpace.planeReflection` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/PlaneRotation.lean`); `W ≠ 0` off the origin is `IsVortexProfile.vortex_ne_zero` (V14) |
 | G2 | Translation derivatives | proved | no | std | 14 Dec 2026: `fderiv_vortex_single_zero/one`, `psi_fderiv_vortex_single_zero/one` (`Infra/Setup/PartialVortex.lean`); audited |
 | G3 | Integrability of the real pairing (Note §3) | todo | — | — |  |
-| G4 | Norm calculus | todo | — | — |  |
+| G4 | Norm calculus | proved | no | std | 14 Dec 2026: 19 lemmas in `Infra/Setup/Norms.lean` (linearity of `psi`, subadditivity and real homogeneity of both norms, bounds into and from the norms); audited |
 
 ### Chapter F — Polar reduction and Fourier modes
 

@@ -227,6 +227,11 @@
     `L(iW · lift u) = iW · lift f`. Plus bounds, continuity and identification of the lift
     with single-mode data, and the Mathlib candidate `contDiffOn_two_of_hasDerivAt`. By
     `%2`, from the auditor's scratch proofs.
+  - G4 (`Infra/Setup/Norms.lean`, autonomous batch 3): norm calculus. `psi` is linear; `‖·‖_*`
+    and `‖·‖_**` are subadditive and homogeneous under real scalars; pointwise bounds bound
+    the norms (`normStar_le_of_bounds`, relative forms `…_le_mul_of_bounds`); and from
+    `H = ‖h‖_** < ∞`: `|h| ≤ H` everywhere, `|h₁| ≤ H r⁻²`, `|h₂| ≤ H` on `r ≥ 2`,
+    `|h/(iW)| ≤ CH/r` on `0 < r ≤ 2`. By `%1`, from the auditor's scratch proofs.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -349,7 +354,7 @@
   fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1 (designs written and audited).
-  G2, F4 proved. Next: K1 (after F4), F3, R1, Z2, Z3.
+  G2, F4, G4 proved. Next: K1 (after F4), F3, R1, Z2, Z3.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -398,6 +403,9 @@ decision the author would normally approve is listed here for review.
   with new definitions `modeCoupling` (blueprint convention 4's `M_{k,σ}`), `angularPower`
   (`e^{ikθ}` without an angle function), `modeLift`, `modeZeroLift`; after the audit, an API
   (bounds, `modeLift_eq_of_polar`, continuity, `psi_iW_mul`) for the six consumers.
+- **G4 extended.** Bounds *into* the norms (`normStar_le_of_bounds`, `normStarStar_le_of_bounds`
+  and relative forms) and `sub` forms added for the consumers; homogeneity is for real scalars
+  only (the norms are not complex-homogeneous).
 - **G2 restated** at `x = polar r θ`, in `fderiv` and `ψ` forms; the `O(r⁻¹)`, `O(r⁻³)` remark is
   left to V12, so G2 uses G1, M6, V10, V14 (not V12).
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form

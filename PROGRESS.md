@@ -261,6 +261,12 @@
     the type-1 mode-1 system (3.9) on `(0, ∞)` (`IsModeSolution w 1 1`); `z₁₁ = (r⁻¹,
     −r⁻¹ + O(r))` at `0`, `(r⁻¹, −r⁻³ + O(r⁻⁵))` at `∞`, with derivatives; `|z₁₁| ≤ C/r`,
     `|z₁₁'| ≤ C/r²`; `z₂ < 0 < −z₂ < z₁`. By `%1`.
+  - K4 (`Infra/ModeSystem/Lagrange.lean`, autonomous batch 4): the Lagrange pairing
+    `ω(u, v) = w²r(u·v' − u'·v)` (derivative `p(u·g − f·v)`, constant on homogeneous
+    solutions, nondegenerate, bilinear algebra, limits at the ends); for a symplectic basis
+    (`ω(z₀, z₁) = ω(z₂, z₃) = −1`, cross pairings `0`) and any antiderivatives `aᵢ' = p f·zᵢ`,
+    `a₁z₀ − a₀z₁ + a₃z₂ − a₂z₃` solves `Q u = f`, and every solution is this plus a
+    combination of the `zᵢ`; rescaling to a symplectic basis. By `%2`.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -384,7 +390,7 @@
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
 - **Autonomous batch 4** (14 Dec 2026): K1, F3, R1, K2, K6, T1, K4 (designs written; all but
-  T1, K4 audited). K1, R1, K2, F3, K6, T1 proved. Next: K2, Z2, Z3, E8.
+  T1, K4 audited). K1, R1, K2, F3, K6, T1, K4 proved. Next: K2, Z2, Z3, E8.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -451,6 +457,9 @@ decision the author would normally approve is listed here for review.
   F4, V6 (not V12). Added a Dirichlet form on `(0, R)` for D3 and `ModeType.sign_sq`.
 - **T1 uses V12, F4, K1** (not V8, V9, V10: V12 already carries the asymptotics of `w'/w`);
   added the sign facts and the global envelopes for T4, T5, T8.
+- **K4 by an ODE argument, not Cramer's rule:** with K1's spanning, the symplectic
+  normalisation gives the two pointwise identities the variation-of-parameters formula needs.
+  Antiderivatives are hypotheses (`aᵢ' = p f·zᵢ`), so T7 and H6 choose the endpoints.
 - **G2 restated** at `x = polar r θ`, in `fderiv` and `ψ` forms; the `O(r⁻¹)`, `O(r⁻³)` remark is
   left to V12, so G2 uses G1, M6, V10, V14 (not V12).
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form

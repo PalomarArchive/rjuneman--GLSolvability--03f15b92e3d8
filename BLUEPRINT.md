@@ -2319,15 +2319,77 @@ at `0` from the right.
   interval in `(0, ∞)` is a combination of the basis, derivatives included) · **Risk:** low
 
 ### K4 — Lagrange pairing and variation of parameters
-- **Lean:** `Infra/ModeSystem/Lagrange.lean`
+- **Lean:** `GLSolvability.lagrangePairing`, `IsSymplecticBasis`, `variationOfParameters`
+  (definitions); `inner_modeCoupling_comm`, `IsModeSolution.hasDerivAt_lagrangePairing`,
+  `IsVortexProfile.lagrangePairing_eq`, `IsVortexProfile.eqOn_zero_of_lagrangePairing`,
+  `IsSymplecticBasis.eq_zero_of_eqOn`, `lagrangePairing_comm`, `_self`, `_smul_left`,
+  `_smul_right`, `_sum_left`, `_sum_right`, `IsVortexProfile.lagrangePairing_eq_of_tendsto`,
+  `IsVortexProfile.eqOn_zero_of_lagrangePairing_basis`, `IsVortexProfile.lagrangePairing_ne_zero`,
+  `isSymplecticBasis_smul`,
+  `IsVortexProfile.isModeSolution_variationOfParameters`,
+  `IsVortexProfile.exists_eqOn_variationOfParameters_add` · `Infra/ModeSystem/Lagrange.lean`
 - **Statement:** For homogeneous solutions of `Q_{k,σ}u = 0`, `ω(u,v) = p(u·v' − u'·v)` is constant
   and nondegenerate. Suppose `ω(z₁,z₂) = ω(z₃,z₄) = −1` and `ω(zᵢ,zⱼ) = 0` for
   `{i,j} ∈ {{1,3},{1,4},{2,3},{2,4}}`. Then
   `u = z₁∫pf·z₂ − z₂∫pf·z₁ + z₃∫pf·z₄ − z₄∫pf·z₃` solves `Q u = f` for any choice of antiderivatives
   (endpoints `0`, `r` or `∞` where integrable), and every solution has this form. This replaces the
   paper's Cramer's-rule computation in Proposition 3.8.
-- **Uses:** K1
-- **Status:** todo · **Risk:** low
+- **Uses:** K1, F4
+- **Design** (autonomous, 14 Dec 2026). Indices are `Fin 4` (`z₀, …, z₃` for the paper's
+  `z₁, …, z₄`). "Any choice of antiderivatives" is a hypothesis `aᵢ' = p f·zᵢ` on `I`
+  (`HasDerivAt`), which covers every endpoint choice; the normalisation `IsSymplecticBasis` is
+  required at one point `r₀ ∈ I` only (constancy propagates it). Nondegeneracy is stated as
+  "pairing to zero with every homogeneous solution at `r₀` forces `u = 0`", plus independence of a
+  symplectic basis (the hypothesis K1 `exists_eqOn_sum_of_isModeSolution` needs).
+- **Proof.**
+  1. *Symmetry.* `⟪Mu, v⟫ = ⟪u, Mv⟫` from F4 `modeCoupling_apply` (`PiLp.inner_apply`,
+     `Fin.sum_univ_two`; `ring`).
+  2. *Derivative.* `ω = ⟪u, p v'⟫ − ⟪p u', v⟫`; K1 `hasDerivAt_weight_smul` gives
+     `(p u')' = p f + (w²/r) M u`, `(p v')' = p g + (w²/r) M v`; `HasDerivAt.inner` twice:
+     `ω' = ⟪u', p v'⟫ + ⟪u, p g + (w²/r)Mv⟫ − ⟪p f + (w²/r)Mu, v⟫ − ⟪p u', v'⟫ = p(⟪u, g⟫ − ⟪f, v⟫)`
+     by step 1 (`real_inner_comm`, `inner_smul_left/right`).
+  3. *Constancy.* Derivative `0` on the open interval `I` (convex: `Set.OrdConnected` on `ℝ`),
+     so constant (`IsOpen.is_const_of_deriv_eq_zero` / `Convex.is_const_of_fderivWithin_eq_zero`
+     or `constant_of_derivWithin_zero` on `[r, s] ⊆ I`).
+  4. *Nondegeneracy.* For `e ∈ ℝ²` take (K1 `exists_isModeSolution`) the homogeneous `v` with
+     `v(r₀) = 0`, `v'(r₀) = e`: `ω = −p ⟪u'(r₀), 0⟫ + p⟪u(r₀), e⟫`, so `⟪u(r₀), e⟫ = 0` for all
+     `e` (`p(r₀) > 0`), `u(r₀) = 0`; with `v(r₀) = e`, `v'(r₀) = 0`, `u'(r₀) = 0`. K1 uniqueness
+     against `IsModeSolution.zero`.
+  5. *Independence.* If `∑ cᵢ zᵢ = 0` on `I` then `∑ cᵢ zᵢ' = 0` on `I` (derivatives of an
+     eventually-zero function, `HasDerivAt.unique`); `ω` is linear in its first argument, so
+     `∑ᵢ cᵢ ω(zᵢ, zⱼ)(r₀) = 0` for each `j`; by the normalisation and antisymmetry
+     (`ω(v, u) = −ω(u, v)`), `j = 1, 0, 3, 2` give `c₀ = c₁ = c₂ = c₃ = 0`.
+  6. *Two identities at every `r ∈ I`* (the heart of the proof). For a homogeneous `y`, K1
+     spanning (with step 5) gives `y = ∑ cᵢ zᵢ`; pairing with `zⱼ` at `r` (constancy, step 3)
+     identifies `c₀ = −ω(y, z₁)`, `c₁ = ω(y, z₀)`, `c₂ = −ω(y, z₃)`, `c₃ = ω(y, z₂)`. Take `y`
+     with `y(r) = 0`, `p(r) y'(r) = e`: then `ω(y, zⱼ)(r) = −⟪e, zⱼ(r)⟫`, and evaluating `y` and
+     `y'` at `r` gives, for all `e`,
+     `A e := ⟪e, z₁⟫z₀ − ⟪e, z₀⟫z₁ + ⟪e, z₃⟫z₂ − ⟪e, z₂⟫z₃ = 0` and
+     `p (⟪e, z₁⟫z₀' − ⟪e, z₀⟫z₁' + ⟪e, z₃⟫z₂' − ⟪e, z₂⟫z₃') = e` (all at `r`).
+     (Equivalently `Φ Ω⁻¹ Φᵀ = J⁻¹` for the 4×4 matrix `Φ = [z; p z']`; the ODE route avoids
+     matrices.)
+  7. *Variation of parameters.* `u = a₁z₀ − a₀z₁ + a₃z₂ − a₂z₃` has derivative
+     `(a₁z₀' − …) + p A f = variationOfParameters z' a` (step 6, first identity, with `e = f`);
+     and that has derivative `p(⟪f, z₁⟫z₀' − …) + ∑ ±aᵢ zⱼ''`, where `zⱼ'' = −(1/r + 2β)zⱼ' +
+     r⁻² M zⱼ` (K1 definition), so it equals `f − (1/r + 2β)u' + r⁻² M u` (step 6, second
+     identity; linearity of `M`). This is `IsModeSolution … f`.
+  8. *Completeness.* `v − u` is homogeneous (`IsModeSolution.sub`); K1
+     `exists_eqOn_sum_of_isModeSolution` with step 5.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; all statements true and
+  machine-checked in scratch (std axioms); the signs of `variationOfParameters` against
+  `IsSymplecticBasis` re-derived (`Φ Ω⁻¹ Φᵀ = J⁻¹` applied to `(e, 0)` gives the two identities
+  of step 6). T7 and H6 supply the antiderivatives (`∫₀ʳ`, `−∫ᵣ^∞`) through `ha`.
+- **Audit fixes.** Independence renamed `IsSymplecticBasis.eq_zero_of_eqOn` without the unused
+  `hw`, `hI₀`. Added the pairing algebra (`comm`, `self`, `smul`, `sum`) and, for T6 and H5,
+  `lagrangePairing_eq_of_tendsto` (evaluate at `0` or `∞`), `eqOn_zero_of_lagrangePairing_basis`,
+  `lagrangePairing_ne_zero` and `isSymplecticBasis_smul` (rescaling). Lean: `.inner ℝ`;
+  constancy by `hI.is_const_of_deriv_eq_zero hIc.isPreconnected`; step 6 as a helper on
+  `variationOfParameters z (fun i _ ↦ ⟪e, z i r⟫) r`, closed by `module`; step 7 by
+  `linear_combination (norm := module)`.
+- **Size:** about 380 lines.
+- **Mathlib:** `HasDerivAt.inner`, `inner_smul_left`, `inner_smul_right`, `real_inner_comm`,
+  `IsOpen.is_const_of_deriv_eq_zero`, `HasDerivAt.unique`, `Finset.sum_apply`, `Fin.sum_univ_four`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ### K5 — Positivity propagation (paper Lemmas 3.7, 4.7)
 - **Lean:** `Infra/ModeSystem/Positivity.lean`

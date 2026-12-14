@@ -1731,14 +1731,68 @@ at `0` from the right.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### V12 — Profile bounds used downstream
-- **Lean:** `Infra/Profile/Estimates.lean` (not `Bounds.lean`: V6's `Positivity.lean` imports
-  `Bounds.lean`, and V12 uses V6 and V8)
+- **Lean:** `GLSolvability.IsVortexProfile.mul_deriv_lt`, `IsVortexProfile.logDeriv_pos`,
+  `IsVortexProfile.logDeriv_lt_inv`, `IsVortexProfile.exists_bound_min`,
+  `IsVortexProfile.exists_one_sub_sq_bound`, `IsVortexProfile.contDiffOn_logDeriv`,
+  `IsVortexProfile.deriv_logDeriv_eq`, `IsVortexProfile.exists_logDeriv_bounds`,
+  `IsVortexProfile.exists_sharp_infinity` · `Infra/Profile/Estimates.lean` (not `Bounds.lean`:
+  V6's `Positivity.lean` imports `Bounds.lean`, and V12 uses V6 and V8)
 - **Statement:** (The sign `α > 0` and the expansions at `0`, including `w'/w = 1/r − r/4 + O(r³)`
-  and `w'' = −(3α/4) r + O(r³)`, are now in V8.) `w ≍ r` on `(0,2]` and `w ≍ 1` on
-  `[2,∞)`. `w'/w = 1/r + O(r)` at `0` and `O(r⁻³)` at `∞`. `1 − w² ≍ r⁻²` at `∞`. The derivatives
-  of `w'/w` obey matching bounds.
-- **Uses:** V6, V7, V8, V9, V10, V16
-- **Status:** todo · **Risk:** low
+  and `w'' = −(3α/4) r + O(r³)`, are in V8.) For every profile, on `(0, ∞)`:
+  (a) `r w' < w`, so with V7 `0 < r w'/w < 1`;
+  (b) `c min(r, 1) ≤ w ≤ C min(r, 1)` with `c > 0`;
+  (c) `c min(1, r⁻²) ≤ 1 − w² ≤ C min(1, r⁻²)` with `c > 0`;
+  (d) `w'/w` is `C^∞`;
+  (e) on `(0, 1]`: `|w'/w − 1/r| ≤ C r` and `|(w'/w)' + 1/r²| ≤ C`; on `[1, ∞)`: `|w'/w| ≤ C r⁻³`
+      and `|(w'/w)'| ≤ C r⁻⁴`;
+  (f) `0 < w'/w < 1/r` (from (a), V6, V7), and the Riccati equation
+      `(w'/w)' = 1/r² − (w'/w)/r − (1 − w²) − (w'/w)²` (from (1.3));
+  (g) on `[1, ∞)`: `|1 − w² − r⁻²| ≤ C r⁻⁴`, `|w'/w − r⁻³| ≤ C r⁻⁵` and
+      `|(w'/w)' + 3r⁻⁴| ≤ C r⁻⁶` (for T1, T3, H2).
+- **Uses:** V6, V7, V8, V9, V16
+- **Design** (autonomous, 13 Dec 2026). Statements fixed for the consumers: R1 (`r|b| ≤ C`, from
+  (a); `|b| ≤ C r⁻³`, from (e); the potential `−2w² ∈ [−2, 0]`), K1 and E8 (continuity of the
+  coefficients, from (d)), G2 and T1 (`w'/w` and its derivative at `∞`, from (e)), norms (`w ≍ r`
+  near `0`, `w ≍ 1` at `∞`, from (b)). V10 is no longer needed (only V16's smoothness of `w`).
+- **Proof.**
+  (a) `φ = r²w' − rw` is differentiable on `(0, ∞)` with `φ' = r²w'' + rw' − w = −r²(1 − w²)w < 0`
+      (by (1.3); `0 < w < 1` by V5, V6). By V8 (`exists_origin_bounds`, first two clauses),
+      `|φ| ≤ r²|w' − α| + r|w − αr| ≤ 2C r⁴ → 0` as `r → 0⁺`. `φ` is strictly antitone on
+      `Ioi 0` (`strictAntiOn_of_deriv_neg`), so for `0 < s < r`, `φ(r) < φ(s)`; letting `s → 0⁺`,
+      `φ(r) ≤ 0`, and strictly: `φ(r) < φ(r/2) ≤ 0`. Divide by `r`.
+  (b) By (a), `(w/r)' = (rw' − w)/r² < 0`, so `w/r` is antitone on `(0, ∞)`, with limit `α` at
+      `0⁺` (V8), so `w ≤ α r`; also `w < 1` (V5). So `w ≤ max α 1 · min r 1`. For `r ≤ 1`,
+      `w(r)/r ≥ w(1)`; for `r ≥ 1`, `w(r) ≥ w(1)` (V7, `strictMonoOn`). So `c = w(1) > 0` (V6).
+  (c) Upper: `1 − w² ≤ 1`; by V9, `1 − w = 1/(2r²) + O(r⁻⁴)`, so `1 − w² ≤ 2(1 − w) ≤ C₁/r²` for
+      `r ≥ R`; on `[1, R]`, `1 − w² ≤ 1 ≤ R²/r²`. Lower: for `r ≤ 1`, `1 − w(r)² ≥ 1 − w(1)² > 0`
+      (V7); for `r ≥ R'` (V9), `1 − w² ≥ 1 − w ≥ 1/(4r²)`; on `[1, R']`,
+      `1 − w(r)² ≥ 1 − w(R')² ≥ (1 − w(R')²)/r²`.
+  (d) `w` is `C^∞` on `Ioi 0` (V16, `IsVortexProfile.contDiffOn_infty`), so `deriv w` is
+      (`ContDiffOn.deriv_of_isOpen`), and `w > 0` there: `ContDiffOn.div`.
+  (e) Write `a = w'/w`. *On `(0, ρ)`* (V8, `ρ ≤ 1`): `|a − 1/r| ≤ r/4 + C r³ ≤ (1/4 + C) r`. For
+      the derivative, `a' = w''/w − a²` (from (d), or `deriv_div`); with V8's clauses
+      `|w'' + 3αr/4| ≤ C r³`, `|w − αr| ≤ C r³` and `|a − (1/r − r/4)| ≤ C r³`, one gets
+      `a' = −1/r² − 1/4 + O(r²)` (`w''/w = −3/4 + O(r²)`, `a² = 1/r² − 1/2 + O(r²)`), so
+      `|a' + 1/r²| ≤ C'` on `(0, ρ')`. *On `[ρ', 1]`*: `a − 1/r` and `a' + 1/r²` are continuous,
+      hence bounded by some `M` (`IsCompact.exists_bound_of_continuousOn`), and `M ≤ (M/ρ') r`.
+      *On `[1, ∞)`*: by V9, for `r ≥ R`, `|w'| ≤ (1 + C)/r³`, `|w''| ≤ (3 + C)/r⁴`, `w ≥ 1/2`, so
+      `|a| ≤ 2(1 + C)/r³` and `|a'| ≤ |w''|/w + a² ≤ C''/r⁴`; on `[1, R]` by compactness, with
+      `M ≤ M R⁴/r⁴`. Take `C` the largest constant.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; all statements machine-checked in
+  scratch (std axioms). Major finding: T1 (`−w'/w = −r⁻³ + O(r⁻⁵)` with derivatives), T3
+  (residual `4r⁻³ + O(r⁻⁵)`) and H2 need sharper asymptotics than (c) and (e); hence (g), proved
+  from V9 and (b). Minor: export (f) (T1, R1); simpler route for (e) below.
+- **Audit fixes.** (e) by the Riccati identity: with `e = a − 1/r`,
+  `a' + 1/r² = −3e/r − e² − (1 − w²)`, so the derivative bound on `(0, 1]` follows from the first
+  bound (V8's last clause, with `min ρ 1` and `|C|`); `0 < a < 1/r` covers `[ρ, 1]` and `[1, R]`
+  directly (no compactness); at infinity `|a'| ≤ |w''|/w + a²` with V9 and `w ≥ c` from (b).
+  (c) at infinity needs `R'` with `r² ≥ 4|C|`. (g): split into one lemma per clause (the
+  auditor's single block needed `maxHeartbeats 1000000`). Ascribe `HasDerivAt` types explicitly
+  (`.mul`/`.div` give function-level products); replace large `nlinarith` calls by `calc`.
+- **Size:** about 600 lines.
+- **Mathlib:** `strictAntiOn_of_deriv_neg`, `ContDiffOn.deriv_of_isOpen`, `ContDiffOn.div`,
+  `HasDerivAt.div`, `HasDerivAt.congr_deriv`, `ge_of_tendsto`, `squeeze_zero_norm'`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### V13 — Theorem V
 - **Lean:** `GLSolvability.isVortexProfile_exists_unique` · `Infra/Profile/ExistsUnique.lean`

@@ -211,6 +211,12 @@
     `import GLSolvability.Proofs.TheoremV` closes `GLChallenge.isVortexProfile_exists_unique`
     from `GLSolvability.theoremV` (converting `IsVortexProfile` field by field); `#print axioms`
     shows only `propext`, `Classical.choice` and `Quot.sound` (14 Dec 2026).
+  - V12 (`Infra/Profile/Estimates.lean`, autonomous batch 2): profile bounds used downstream:
+    `r w' < w`, `0 < w'/w < 1/r`, `w ≍ min(r, 1)`, `1 − w² ≍ min(1, r⁻²)`, `w'/w` smooth with the
+    Riccati equation `(w'/w)' = 1/r² − (w'/w)/r − (1 − w²) − (w'/w)²`, bounds for `w'/w` and
+    `(w'/w)'` near `0` and at infinity, and the sharp forms `1 − w² = r⁻² + O(r⁻⁴)`,
+    `w'/w = r⁻³ + O(r⁻⁵)`, `(w'/w)' = −3r⁻⁴ + O(r⁻⁶)`. By `%2`, from the auditor's scratch
+    proofs.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -331,8 +337,9 @@
 - **Autonomous batch 1** (13 Dec 2026, under the author's standing authorization; see
   "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
   fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
-- **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V), F4.
-  Proved: V11, V13, X4. Next: F3 and the mode-system chapter K.
+- **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
+- **Autonomous batch 3** (14 Dec 2026): F4, G2, G4 (designs written, fresh-subagent audits
+  running). Next: K1 (after F4), F3, R1, Z2, Z3.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -374,10 +381,15 @@ decision the author would normally approve is listed here for review.
   (`Function.update φ 0 c`) and takes E4's form of the Hölder hypothesis. After the audit, a global
   form `linearizedOp_removable_origin_of_locallyHolder` (`LocallyHolder h`, hypotheses on
   `ℝ² \ {0}`, conclusion on `ℝ²`) was added for the six consumers.
-- **Batch choice** (batch 2): V11, V12, V13, X4, F4, the nodes unblocked by batch 1.
+- **Batch choice** (batch 2): V11, V12, V13, X4, the nodes unblocked by batch 1. F4 was planned
+  for batch 2 and moved to batch 3 to push batch 2 while its audit runs.
+- **Batch choice** (batch 3): F4, G2, G4.
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form
   (`F' ≥ 0` for `F = r(a₁ − a₂)(w₁² − w₂²)`, `F → 0` at both ends): no integrals. Uses V6, V8,
   V9 (V5 dropped after the audit).
+- **V12 strengthened.** After the audit (major finding: T1, T3, H2 need sharper asymptotics),
+  `exists_sharp_infinity` was added, and `logDeriv_pos`, `logDeriv_lt_inv` and the Riccati
+  equation `deriv_logDeriv_eq` were made public for T1 and R1. Uses V6, V7, V8, V9, V16.
 - **V13 and X4 written by the orchestrator**, not dispatched: each is a few lines of glue over V4
   and V11 with no design choice, checked by the kernel and by the bridge to `Challenge.lean`;
   no subagent audit (the audit gate applies to dispatched designs). V13 lives in a new file

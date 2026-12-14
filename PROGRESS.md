@@ -253,6 +253,10 @@
     `reducedOp β γ ψ = g` with `ψ` `C²` on the annulus over an open `I ⊆ (0, ∞)`, every mode
     coefficient of `ψ` solves the radial system with sign `l.sign`, drift `1/r + 2β` and
     right-hand side the coefficient of `g` (K1's `IsModeSolution` form for `L`). By `%2`.
+  - K6 (`Infra/ModeSystem/Energy.lean`, autonomous batch 4): for `k ≥ 2`, `σ² = 1`, `M_{k,σ}`
+    is positive definite, and a homogeneous solution with `w²r u·u' → 0` at `0` and either
+    `u(R) = 0` (or `u → 0` at `R⁻` on `(0, R)`) or `w²r u·u' → 0` at `∞` vanishes (energy
+    identity in pointwise form: `F = p u·u'` is monotone). By `%1`.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -376,7 +380,7 @@
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
 - **Autonomous batch 4** (14 Dec 2026): K1, F3, R1, K2, K6, T1, K4 (designs written; all but
-  T1, K4 audited). K1, R1, K2, F3 proved. Next: K2, Z2, Z3, E8.
+  T1, K4 audited). K1, R1, K2, F3, K6 proved. Next: K2, Z2, Z3, E8.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -439,6 +443,8 @@ decision the author would normally approve is listed here for review.
   restored. Node replacement now stops at a rule or chapter heading.
 - **F3 proved without M4** (the auditor's route: differentiation under the real integral, since
   M4's complex coefficients need `k ≥ 1`); `C²` of the coefficients moved to K1.
+- **K6 in pointwise form** (no integrals): `F = p u·u'` is monotone with limits `0`. Uses K1,
+  F4, V6 (not V12). Added a Dirichlet form on `(0, R)` for D3 and `ModeType.sign_sq`.
 - **G2 restated** at `x = polar r θ`, in `fderiv` and `ψ` forms; the `O(r⁻¹)`, `O(r⁻³)` remark is
   left to V12, so G2 uses G1, M6, V10, V14 (not V12).
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form

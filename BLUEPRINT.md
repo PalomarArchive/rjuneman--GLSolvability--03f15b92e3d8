@@ -2339,12 +2339,53 @@ at `0` from the right.
 - **Status:** todo · **Risk:** low
 
 ### K6 — Energy identity for `k ≥ 2`
-- **Lean:** `Infra/ModeSystem/Energy.lean`
+- **Lean:** `GLSolvability.ModeType.sign_sq`, `GLSolvability.inner_modeCoupling_pos`,
+  `IsVortexProfile.eqOn_zero_of_isModeSolution_dirichlet`,
+  `IsVortexProfile.eqOn_zero_of_isModeSolution_decay`,
+  `IsVortexProfile.eqOn_zero_of_isModeSolution_dirichlet_Ioo` · `Infra/ModeSystem/Energy.lean`
 - **Statement:** For `k ≥ 2`, `M_{k,σ}` is positive definite for `r > 0`. Let `u` be a homogeneous
   solution with `p u·u' → 0` at `0`, and either `u(R) = 0` or `p u·u' → 0` at `∞`. Then
   `∫ w²r|u'|² + (w²/r) u·Mu = 0`, so `u = 0`.
-- **Uses:** K1, V12
-- **Status:** todo · **Risk:** low
+- **Uses:** K1, F4, V6
+- **Design** (autonomous, 14 Dec 2026). Pointwise form (as V11): no integrals. Solutions are
+  taken on `(0, ∞)`; a solution on `(0, R)` continuous up to `R` extends (K1
+  `exists_isModeSolution_extend`), which is how D3 applies the Dirichlet form. `σ² = 1` covers
+  both types (`ModeType.sign_sq`). Uses V6 (`w > 0`) and F4 (`modeCoupling_apply`), not V12.
+- **Proof.**
+  1. *Positivity of `M`.* `⟪v, Mv⟫ = k²v₁² + 4σk v₁v₂ + (k² + 2m)v₂²` (F4 `modeCoupling_apply`,
+     `EuclideanSpace.inner_eq_star_dotProduct` or `PiLp.inner_apply`, `Fin.sum_univ_two`)
+     `= k²(v₁ + 2σv₂/k)² + (k² − 4σ² + 2m)v₂²` for `k > 0`; with `σ² = 1`, `k ≥ 2`, `m > 0` the
+     second coefficient is `≥ 2m > 0`, and `v ≠ 0` makes the sum positive (if `v₂ = 0` then
+     `v₁ ≠ 0`). `nlinarith` with these hints, or `positivity` after the decomposition.
+  2. *`F' ≥ 0`.* `F(r) = p(r)⟪u r, u' r⟫` with `p = w²r`. K1 `hasDerivAt_weight_smul` gives
+     `(p u')' = (w²/r) M u` (`f = 0`); with `HasDerivAt.inner` (`u` has derivative `u'`),
+     `F' = ⟪u', p u'⟫ + ⟪u, (w²/r) M u⟫ = p‖u'‖² + (w²/r)⟪u, Mu⟫ ≥ 0` on `(0, ∞)`
+     (`m = w²r² > 0` by V6). So `F` is monotone on `(0, ∞)` (`monotoneOn_of_deriv_nonneg` on
+     `Ioi 0`, convex, interior `Ioi 0`).
+  3. *`F ≡ 0`.* Dirichlet: `F(R) = 0` (`u R = 0`). For `0 < r ≤ R`: `F(t) ≤ F(r) ≤ F(R) = 0` for
+     `t < r`, and `F(t) → 0` as `t → 0⁺`, so `F(r) ≥ 0` (`ge_of_tendsto` along `𝓝[>] 0`, i.e.
+     `le_of_tendsto`), hence `F = 0` on `(0, R]`. Decay: for every `r > 0`, `F(r) ≤ F(t) → 0`
+     (`atTop`) and `F(r) ≥ 0` likewise, so `F = 0` on `(0, ∞)`. (In this Mathlib `le_of_tendsto`
+     gives `0 ≤ F(r)` at `0⁺` and `ge_of_tendsto` gives `F(r) ≤ 0` at `∞`.)
+  4. *`u = 0`.* On the open interval `(0, R)` (resp. `(0, ∞)`) `F` is locally constant, so its
+     derivative vanishes (`HasDerivAt.unique` against `hasDerivAt_const`, as in V11); both terms of
+     step 2 are `≥ 0`, so `⟪u, Mu⟫ = 0` and `u = 0` there by step 1. Pick `r₀` in the interval:
+     `u r₀ = 0` and `u' r₀ = 0` (`u' = deriv u` and `u = 0` near `r₀`, or `‖u'‖² = 0` from the
+     same step), so K1 `isModeSolution_unique` with the zero solution (`IsModeSolution.zero`)
+     gives `u = 0` on `(0, ∞)`.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; all statements true and
+  machine-checked in scratch (std axioms). The weighted hypothesis `w² r u·u' → 0` is the right
+  one (for `k = 2` the regular solution has `r|u||u'| ↛ 0`; `w = O(r)` fixes it).
+- **Audit fixes.** Added `eqOn_zero_of_isModeSolution_dirichlet_Ioo` (solutions on `(0, R)`
+  with `u → 0` at `R⁻`; D3 needs no extension) and `ModeType.sign_sq`. Uses are K1, F4, V6.
+  Lean: `HasDerivAt.inner ℝ`; write `F = ⟪u, (w²r)•u'⟫` (`inner_smul_right`), `congr_deriv` with
+  `real_inner_self_eq_norm_sq`; `monotoneOn_of_hasDerivWithinAt_nonneg (f' := …)`; the quadratic
+  form by `simp only [PiLp.inner_apply, Fin.sum_univ_two, RCLike.inner_apply, conj_trivial, …]`
+  and `linear_combination (-4 * v 1 ^ 2) * hσ`; `Ioo_mem_nhdsGT`, `Ioo_mem_nhdsLT`.
+- **Size:** about 190 lines.
+- **Mathlib:** `HasDerivAt.inner`, `monotoneOn_of_deriv_nonneg`, `le_of_tendsto`,
+  `ge_of_tendsto`, `HasDerivAt.unique`, `EuclideanSpace.inner_eq_star_dotProduct`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ---
 

@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 54 |
+| `todo` | 53 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 56 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F3, F4, F5, G1, G2, G4, K1, K2, K3, R1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1) |
+| Proved | 57 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F3, F4, F5, G1, G2, G4, K1, K2, K3, K6, R1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -183,7 +183,7 @@ written). Axioms is the `#print axioms` output.
 | K3 | Euler model systems, paper (3.13) and (4.12) | proved | no | std | 13 Dec 2026: `GLSolvability.exists_eqOn_sum_eulerBasis` and companions (`GLSolvability/Infra/ModeSystem/Euler.lean`) |
 | K4 | Lagrange pairing and variation of parameters | todo | — | — |  |
 | K5 | Positivity propagation (paper Lemmas 3.7, 4.7) | todo | — | — |  |
-| K6 | Energy identity for `k ≥ 2` | todo | — | — |  |
+| K6 | Energy identity for `k ≥ 2` | proved | no | std | 14 Dec 2026: `inner_modeCoupling_pos`, `eqOn_zero_of_isModeSolution_dirichlet` (and `_Ioo`), `eqOn_zero_of_isModeSolution_decay` (`Infra/ModeSystem/Energy.lean`); pointwise form; audited |
 
 ### Chapter Z — Mode `k = 0`
 

@@ -1970,12 +1970,105 @@ at `0` from the right.
 - **Status:** todo · **Risk:** med
 
 ### F4 — Lifting radial solutions
-- **Lean:** `Infra/Fourier/Lift.lean`
+- **Lean:** `GLSolvability.modeCoupling`, `angularPower`, `modeLift`, `modeZeroLift` (definitions);
+  `modeCoupling_apply`, `modeLift_polar`, `modeZeroLift_polar`, `reducedOp_modeLift`,
+  `reducedOp_modeZeroLift`, `linearizedOp_iW_modeLift`, `linearizedOp_iW_modeZeroLift`;
+  API: `norm_angularPower_le_one`, `abs_re_modeLift_le`, `abs_im_modeLift_le`, `norm_modeLift_le`,
+  `norm_modeZeroLift_le`, `modeLift_eq_of_polar`, `continuousOn_modeLift`, `psi_iW_mul`,
+  `hasDerivAt_euclidean_pair` ·
+  `Infra/Fourier/Lift.lean`; `contDiffOn_two_of_hasDerivAt` ·
+  `GLSolvability/Mathlib/Analysis/Calculus/ContDiff/Deriv.lean` (Mathlib candidate)
 - **Statement:** If `(u₁,u₂) ∈ C²(0,∞)` solves (1.23) with right-hand side the mode-`k` type-`l`
   coefficients of `h/(iW)`, then `φ = iW(u₁ cos kθ + iu₂ sin kθ)` (respectively type 2), or the
   mode-0 analogue, lies in `C²(ℝ² \ {0})` and solves `Lφ = h^l_k` there.
-- **Uses:** F1, F2, M6
-- **Status:** todo · **Risk:** low
+- **Uses:** F1, F2, M6, V10, V14
+- **Design** (autonomous, 14 Dec 2026).
+  - *General operator.* The lift is proved for F1's `reducedOp β γ` (continuous `β`, `γ` on an
+    open `I ⊆ (0, ∞)`), then specialised to `L` (`β = w'/w`, `γ = w²`) by F1's
+    `linearizedOp_iW_mul`. The right-hand side is any `f` continuous on `I`; F6 will define
+    `h^l_k` as `iW · modeLift k l (coefficients of h/(iW))`.
+  - *ODE form.* The hypothesis is M1's solution form,
+    `HasDerivAt u (u' r) r ∧ HasDerivAt u' (f r − (1/r + 2β) • u' r + r⁻² • M (u r)) r` on `I`,
+    with `M = modeCoupling k σ (γ(r) r²) = [[k², 2σk], [2σk, k² + 2γr²]]` and `σ = l.sign`. This is
+    `u'' + (1/r + 2β)u' − r⁻² M u = f`, i.e. (1.23) of the paper for `L` (blueprint convention 4).
+    Mode `0` is the same system with `k = 0` (where `σ` plays no role: `σ = 1` is fixed).
+  - *Lift without an angle.* `angularPower k x = ((x₀ + i x₁)/|x|)^k` is `e^{ikθ}` at
+    `x = r e^{iθ}`;
+    `modeLift k .one u x = u₁(|x|) Re(e^{ikθ}) + i u₂(|x|) Im(e^{ikθ})`, and `.two` swaps `Re`/`Im`.
+    `modeZeroLift u x = u₁(|x|) + i u₂(|x|)`. These are visibly smooth off `0`.
+  - *New Mathlib candidate* `contDiffOn_two_of_hasDerivAt`: on an open `s ⊆ ℝ`,
+    `u' = Du`, `u'' = Du'` with `u''` continuous ⟹ `u ∈ C²(s)`.
+- **Proof.**
+  1. *`contDiffOn_two_of_hasDerivAt`.* `contDiffOn_succ_iff_deriv_of_isOpen` twice: `u'` is
+     differentiable on `s` with `deriv u' = u''` continuous, so `u' ∈ C¹(s)`
+     (`contDiffOn_one_iff_deriv_of_isOpen`, or the same lemma at `n = 0` with
+     `contDiffOn_zero.mpr`); `deriv u = u'` on `s` (`ContDiffOn.congr`), so `u ∈ C²(s)`.
+  2. *`modeCoupling_apply`.* `Matrix.toEuclideanCLM_toLp` (as for `eulerCoupling` in
+     `Infra/ModeSystem/Euler.lean`), `ext i; fin_cases i; simp [Matrix.mulVec, dotProduct,
+     Fin.sum_univ_two]; ring`.
+  3. *`modeLift_polar`.* `polar r θ = !₂[r cos θ, r sin θ]` and `‖polar r θ‖ = r`
+     (`EuclideanSpace.norm_polar`, `abs_of_pos`). Then `(r cos θ + r sin θ · i)/r = e^{iθ}`
+     (`Complex.exp_mul_I`, `r ≠ 0`), `(e^{iθ})^k = e^{ikθ}` (`← Complex.exp_nat_mul`), whose real
+     and imaginary parts are `cos kθ`, `sin kθ` (`Complex.exp_ofReal_mul_I_re`, `_im`, after
+     rewriting `k θ i` as `((kθ : ℝ) : ℂ) i`). `modeZeroLift_polar` is `‖polar r θ‖ = r`.
+  4. *Regularity of `u`.* From `hu`, `u'' r := f r − (1/r + 2β r) • u' r + r⁻² • M_r (u r)` is
+     continuous on `I`: `u`, `u'` are continuous on `I` (differentiable), `β`, `γ`, `f` are, `r⁻¹`
+     and `(r²)⁻¹` are on `I ⊆ (0, ∞)`, and `modeCoupling_apply` writes `M_r (u r)` with continuous
+     entries. By step 1, `u ∈ C²(I)`, so `u` is `ContDiffAt ℝ 2` at each point of `I` (open).
+  5. *`ContDiffAt` of the lifts at `x` with `|x| ∈ I` (so `x ≠ 0`).* `y ↦ ‖y‖` is smooth near `x`
+     (`contDiffAt_norm`), so `y ↦ u(‖y‖) i` is `C²` near `x` (`ContDiffAt.comp`, components by
+     `EuclideanSpace.proj`); `y ↦ (y₀ : ℂ) + (y₁ : ℂ) i` is a continuous linear map composed with
+     `ofRealCLM`, `‖y‖` cast is smooth and nonzero, so `angularPower k` is smooth near `x`
+     (`ContDiffAt.div`, `.pow`), and so are its real and imaginary parts (`Complex.reCLM`,
+     `imCLM`). Products and casts (`Complex.ofRealCLM`) finish.
+  6. *`reducedOp` of the lift.* Write `x = polar r θ` with `r = ‖x‖ > 0` (θ = `arg(x₀ + x₁ i)`;
+     F1's private `exists_polar_of_ne_zero` shows how). By F1's `reducedOp_polar` (`C²` from
+     step 5):
+     `reducedOp β γ ψ (polar r θ) = Ψ_rr + (1/r + 2β)Ψ_r + r⁻²Ψ_θθ + 2i r⁻²Ψ_θ − 2iγ Im Ψ`.
+     - *Radial.* `s ↦ ψ(polar s θ)` agrees near `r` with `s ↦ modeProfile k l (u s) θ`
+       (step 3, `Ioi_mem_nhds`), which is a continuous linear map of `u s`; so its first and
+       second derivatives at `r` are `modeProfile k l (u' r) θ` and `modeProfile k l (u'' r) θ`
+       (`Filter.EventuallyEq.deriv_eq`, `Filter.EventuallyEq.deriv` for the derivative function).
+     - *Angular.* `φ ↦ ψ(polar r φ) = modeProfile k l (u r) φ` for all `φ` (step 3); for type 1,
+       `(a cos kφ + i b sin kφ)' = −k a sin kφ + i k b cos kφ` and the second derivative is
+       `−k²(a cos kφ + i b sin kφ)` (type 2 likewise).
+     - *Algebra.* With `P = modeProfile k l · θ` (real-linear), `u'' = f − (1/r + 2β)u' + r⁻²Mu`
+       gives `Ψ_rr + (1/r + 2β)Ψ_r = P(f) + r⁻² P(Mu)`, and for type 1
+       `P(Mu) − k²P(u) + 2iΨ_θ = 2i m u₂ sin kθ` with `m = γ r²`, which cancels
+       `r² · 2iγ Im Ψ = 2iγ r² u₂ sin kθ`. Type 2: `σ = −1` and `2i m u₂ cos kθ`. Mode 0: `k = 0`
+       and `2i m u₂`. Close by `Complex.ext` and `simp [modeProfile, modeCoupling_apply]`,
+       `field_simp`, `ring`; the result is `P(f) = modeLift k l f (polar r θ)` (step 3).
+  7. *For `L`.* `β = w'/w` and `γ = w²` are continuous on `I ⊆ (0, ∞)` (`hw.contDiffOn_infty`
+     gives `w ∈ C^∞(0, ∞)`, hence `deriv w` continuous there; `hw.pos`). `vortex w` is smooth
+     (`hw.contDiff_vortex`), so `iW · modeLift k l u` is `C²` at `x` (step 5); F1's
+     `linearizedOp_iW_mul` (`x ≠ 0`) and step 6 give `L(iWψ) = iW · reducedOp … ψ = iW · lift f`.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready with fixes*; all statements true as
+  written (signs re-derived for both types and mode 0, and checked end to end against the frozen
+  `linearizedOp`); everything machine-checked in scratch (std axioms). M1's output converts to
+  `hu` by one `simpa [sub_eq_add_neg]`.
+- **Audit fixes.**
+  - *Major (API):* added the bounds `norm_modeLift_le` etc. (E5 needs boundedness near `0`, every
+    consumer needs sup bounds), `modeLift_eq_of_polar` (identifies `iW · lift f` with the datum),
+    `continuousOn_modeLift` (D2), `psi_iW_mul`, `hasDerivAt_euclidean_pair` (Z1/Z6 give scalar
+    solutions). A public `EuclideanSpace.exists_polar_of_ne_zero` (now private in F1 and V10) is
+    left for a later M6 addition.
+  - Step 1: `contDiffOn_succ_iff_deriv_of_isOpen` at `n = 0` with `contDiffOn_zero` (there is no
+    `contDiffOn_one_iff_deriv_of_isOpen`); the `n = ω` conjunct is `by simp`.
+  - Step 2: `ext i; fin_cases i <;> simp [modeCoupling, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_two]` (`toEuclideanCLM_toLp` only fires on `toLp _ x`).
+  - Step 4: `modeCoupling k σ m = modeCoupling k σ 0 + m • modeCoupling 0 0 1` and
+    `ContinuousOn.clm_apply` (do not `simp_rw` with it: it loops).
+  - Step 5: `.mul (hn.fun_inv hne)` instead of `ContDiffAt.div`; `Complex.ofRealCLM.contDiff.comp`;
+    `contDiffAt_norm ℝ hx`; `contDiffAt_const (c := Complex.I)`.
+  - Step 6: `cases l`, unfold `ModeType.sign`, rewrite the components of `u''`, then an explicit
+    `simp only [Complex.add_re, …]` and `field_simp; ring` (plain `simp` turns real casts of
+    `cos` into `Complex.cos` and breaks `ring`).
+  - Step 7: `hw.continuousOn_deriv` suffices (no V16).
+- **Size:** about 500 lines (`Lift.lean`) and 25 lines (Mathlib candidate).
+- **Mathlib:** `contDiffOn_succ_iff_deriv_of_isOpen`, `Matrix.toEuclideanCLM_toLp`,
+  `contDiffAt_norm`, `ContDiffAt.div`, `Complex.exp_nat_mul`, `Complex.exp_ofReal_mul_I_re`,
+  `Filter.EventuallyEq.deriv_eq`, `HasDerivAt.unique`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### F5 — Fourier uniqueness on the punctured plane
 - **Lean:** `Infra/Fourier/Modes.lean`

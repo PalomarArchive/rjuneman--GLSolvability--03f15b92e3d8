@@ -7,6 +7,7 @@ import GLSolvability.Infra.Elliptic.InteriorGradient
 import GLSolvability.Infra.Elliptic.InteriorGradientScaled
 import GLSolvability.Infra.Elliptic.Regularity
 import GLSolvability.Infra.Elliptic.RemovableOrigin
+import GLSolvability.Infra.Fourier.Lift
 import GLSolvability.Infra.Fourier.Modes
 import GLSolvability.Infra.Fourier.Reduction
 import GLSolvability.Infra.ModeSystem.Euler
@@ -34,6 +35,7 @@ import GLSolvability.Infra.Profile.Truncated
 import GLSolvability.Infra.Profile.Uniqueness
 import GLSolvability.Infra.Setup.PartialVortex
 import GLSolvability.Infra.Setup.Vortex
+import GLSolvability.Mathlib.Analysis.Calculus.ContDiff.Deriv
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.Laplacian
 import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 import GLSolvability.Mathlib.Analysis.Calculus.ParametricIntegral

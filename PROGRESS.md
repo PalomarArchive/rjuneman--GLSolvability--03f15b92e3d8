@@ -220,6 +220,13 @@
   - G2 (`Infra/Setup/PartialVortex.lean`, autonomous batch 3): at `x = r e^{iθ}`, `r > 0`,
     `∂₁W = iW(−r⁻¹ sin θ − i(w'/w) cos θ)` and `∂₂W = iW(r⁻¹ cos θ − i(w'/w) sin θ)`, and the
     same for `∂ⱼW/(iW)`. By `%1`, from the auditor's scratch proof.
+  - F4 (`Infra/Fourier/Lift.lean`, autonomous batch 3): a solution `u` on an open
+    `I ⊆ (0, ∞)` of `u'' + (1/r + 2β)u' − r⁻² M u = f`, `M = [[k², 2σk], [2σk, k² + 2γr²]]`
+    (`modeCoupling`), lifts to `modeLift k l u` (`u₁ cos kθ + i u₂ sin kθ`, type 2 swapped;
+    `modeZeroLift` for mode 0), which is `C²` with `reducedOp β γ (lift u) = lift f`; for `L`,
+    `L(iW · lift u) = iW · lift f`. Plus bounds, continuity and identification of the lift
+    with single-mode data, and the Mathlib candidate `contDiffOn_two_of_hasDerivAt`. By
+    `%2`, from the auditor's scratch proofs.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -342,7 +349,7 @@
   fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1 (designs written and audited).
-  G2 proved. Next: K1 (after F4), F3, R1, Z2, Z3.
+  G2, F4 proved. Next: K1 (after F4), F3, R1, Z2, Z3.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -387,6 +394,10 @@ decision the author would normally approve is listed here for review.
 - **Batch choice** (batch 2): V11, V12, V13, X4, the nodes unblocked by batch 1. F4 was planned
   for batch 2 and moved to batch 3 to push batch 2 while its audit runs.
 - **Batch choice** (batch 3): F4, G2, G4, Z1.
+- **F4 designed for a general `reducedOp β γ`** on any open `I ⊆ (0, ∞)`, in M1's ODE form,
+  with new definitions `modeCoupling` (blueprint convention 4's `M_{k,σ}`), `angularPower`
+  (`e^{ikθ}` without an angle function), `modeLift`, `modeZeroLift`; after the audit, an API
+  (bounds, `modeLift_eq_of_polar`, continuity, `psi_iW_mul`) for the six consumers.
 - **G2 restated** at `x = polar r θ`, in `fderiv` and `ψ` forms; the `O(r⁻¹)`, `O(r⁻³)` remark is
   left to V12, so G2 uses G1, M6, V10, V14 (not V12).
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form

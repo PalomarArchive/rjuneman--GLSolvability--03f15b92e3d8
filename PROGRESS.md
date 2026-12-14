@@ -194,6 +194,11 @@
     Poisson + M12 give a `C¹` extension solving the equation weakly across `0`
     (`GLSolvability/Mathlib/Analysis/InnerProductSpace/RemovablePoisson.lean`, a Mathlib
     candidate); E4 makes it classical. By `%2`, from the auditor's scratch proofs.
+  - V9 (`Infra/Profile/Infinity.lean`, autonomous batch 1): for every profile, on `[R, ∞)`,
+    `w = 1 − 1/(2r²) + O(r⁻⁴)`, `w = 1 − 1/(2r²) − 9/(8r⁴) + O(r⁻⁶)`, `w' = r⁻³ + O(r⁻⁵)` and
+    `w'' = −3r⁻⁴ + O(r⁻⁶)`. A barrier lemma for `u'' + u'/r − c u` with `c ≥ 1`
+    (`abs_le_div_pow_of_massive`, from M7) applied to `1 − w` and its corrections, then a
+    monotonicity argument for `r w'`. By `%2`, from the auditor's scratch proofs.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -313,7 +318,9 @@
 
 - **Autonomous batch 1** (13 Dec 2026, under the author's standing authorization; see
   "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
-  fresh subagent. V7, F1, E5 proved. Next: V11, V12 (after V7, V9), F3, F4 (after F1).
+  fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
+- **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V), F4. Next: F3 and the
+  mode-system chapter K.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.

@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 67 |
+| `todo` | 66 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 43 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F5, G1, K3, V1, V2, V3, V4, V5, V6, V7, V8, V10, V14, V15, V16, X5) |
+| Proved | 44 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F5, G1, K3, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V14, V15, V16, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -145,7 +145,7 @@ written). Axioms is the `#print axioms` output.
 | V6 | Any profile is positive (core of Corollary V′) | proved | no | std | 13 Dec 2026: `IsVortexProfile.pos` (`Infra/Profile/Positivity.lean`; step 3 in `Infra/Profile/LogVariable.lean`) |
 | V7 | (P2): `0 < w < 1` and `w' > 0` | proved | no | std | 13 Dec 2026: `IsVortexProfile.deriv_pos`, `IsVortexProfile.strictMonoOn` (`Infra/Profile/Monotone.lean`); redesigned (first critical point via V4), audited |
 | V8 | (P3): asymptotics at the origin, with the sign | proved | no | std | 13 Dec 2026: `IsVortexProfile.exists_origin_expansion`, `IsVortexProfile.exists_origin_bounds` (`Infra/Profile/Origin.lean`); audited |
-| V9 | (P4), paper (1.4): asymptotics at infinity | todo | — | — |  |
+| V9 | (P4), paper (1.4): asymptotics at infinity | proved | no | std | 14 Dec 2026: `abs_le_div_pow_of_massive` (barrier lemma), `IsVortexProfile.exists_infinity_bounds` (`Infra/Profile/Infinity.lean`); redesigned, strengthened (`9/(8r⁴)` term, `w''`), audited |
 | V10 | (P5): smoothness of `W` and the vortex equation | proved | no | std | 13 Dec 2026: `IsVortexProfile.contDiff_vortex`, `IsVortexProfile.laplacian_vortex` (`Infra/Profile/Smooth.lean`); audited |
 | V11 | Uniqueness of the profile | todo | — | — |  |
 | V12 | Profile bounds used downstream | todo | — | — |  |

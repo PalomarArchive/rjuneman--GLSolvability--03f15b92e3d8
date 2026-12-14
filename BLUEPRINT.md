@@ -1550,14 +1550,87 @@ at `0` from the right.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### V9 — (P4), paper (1.4): asymptotics at infinity
-- **Lean:** `Infra/Profile/Infinity.lean`
-- **Statement:** `w = 1 − 1/(2r²) + O(r⁻⁴)` and `w' = r⁻³ + O(r⁻⁵)` as `r → ∞`, for every
-  profile.
-- **Uses:** V5, M2, M18, M7
-- **Proof:** `v = 1 − w` solves a massive equation `v'' + v'/r − 2v = −1/(2r²)·(…) + O(v²)`. Use a
-  barrier (M7) for `v = O(r⁻²)`, then a Volterra correction (M2), then read `w'` off the ODE as in
-  [9, §4].
-- **Status:** todo · **Risk:** med
+- **Lean:** `GLSolvability.abs_le_div_pow_of_massive`,
+  `GLSolvability.IsVortexProfile.exists_infinity_bounds` · `Infra/Profile/Infinity.lean`
+- **Statement:** For every profile, as `r → ∞`: `w = 1 − 1/(2r²) + O(r⁻⁴)`, more precisely
+  `w = 1 − 1/(2r²) − 9/(8r⁴) + O(r⁻⁶)`; `w' = r⁻³ + O(r⁻⁵)`; `w'' = −3r⁻⁴ + O(r⁻⁶)`. In Lean:
+  `∃ R C, 0 < R ∧ ∀ r ≥ R, |w − (1 − 1/(2r²))| ≤ C/r⁴ ∧ |w − (1 − 1/(2r²) − 9/(8r⁴))| ≤ C/r⁶ ∧
+  |w' − 1/r³| ≤ C/r⁵ ∧ |w'' + 3/r⁴| ≤ C/r⁶`.
+- **Uses:** V5, M7
+- **Design change** (autonomous, 13 Dec 2026). The old plan (barrier, then a Volterra correction
+  with M2/M18, then `w'` "as in [9, §4]") is replaced by three applications of one barrier lemma
+  and a monotonicity argument for `r v'`; M2 and M18 are not needed. The `r⁻⁴` term of `w` and the
+  bound for `w''` are added because T1 needs `(w'/w)' = −3r⁻⁴ + O(r⁻⁶)` ("with derivatives").
+- **Proof.** Let `v = 1 − w`. By V5, `0 < v` on `(0, ∞)`; `v → 0`. For `r > 0`, (1.3) becomes
+  `v'' + v'/r − c v = −1/r²`, with `c = 2 − 3v + v² + 1/r²` (expand
+  `(1 − (1 − v)²)(1 − v) = 2v − 3v² + v³`). (E)
+  Write `L u = u'' + u'/r − c u`. `c` is continuous on `(0, ∞)`, and `c ≥ w(1 + w) ≥ 10/9 ≥ 1`
+  once `w ≥ 2/3`, which holds on `[R₀, ∞)` for some `R₀ > 0` (`w → 1`). For `n : ℕ`,
+  `(r⁻ⁿ)'' + (r⁻ⁿ)'/r = n² r⁻ⁿ⁻²`.
+  1. *Barrier lemma* (`abs_le_div_pow_of_massive`). Hypotheses as in the stub; let
+     `B = max (2K) (Rⁿ |u(R)|)` and `z = B r⁻ⁿ`. On `[R, ∞)`, `2n² ≤ R² ≤ r²` and `c ≥ 1` give
+     `L z = B r⁻ⁿ (n²/r² − c) ≤ −B r⁻ⁿ/2 ≤ −K r⁻ⁿ`, so `L(u − z) ≥ −K r⁻ⁿ + K r⁻ⁿ ≥ 0` and
+     likewise `L(−u − z) ≥ 0`. Fix `r ≥ R` and `ε > 0`; pick `R' > r` with `|u(R')| < ε` (`hlim`).
+     On `[R, R']` apply M7 (`le_max_of_secondOrder_nonneg` with `β = 1/r`, `γ = −c`, both
+     continuous on `Icc R R'` since `R > 0`) to `u − z`: `u − z ≤ max 0 (max (u(R) − z(R))
+     (u(R') − z(R')))` on `[R, R']`, with `u(R) − z(R) ≤ 0` (as `B ≥ Rⁿ|u(R)|`) and
+     `u(R') − z(R') ≤ u(R') < ε`. So `u(r) − z(r) ≤ ε` for every `ε > 0`, hence `u ≤ z`; the same
+     for `−u`. (`u − z` and `−u − z` are continuous on `Icc R R'` and twice differentiable on
+     `Ioo R R'`; `deriv` of `B / r ^ n` by `HasDerivAt` and `Filter.EventuallyEq.deriv_eq`.)
+  2. *`v = O(r⁻²)`.* Apply step 1 to `u = v`, `n = 2`, `K = 1`, on `[R₁, ∞)` with
+     `R₁ = max R₀ 3` (`2·2² ≤ 9`): `|v| ≤ A/r²`. (`v` is `C²` on `(0, ∞)`; `deriv v = −deriv w`,
+     `deriv (deriv v) = −deriv (deriv w)` on `(0, ∞)` by `deriv_const_sub` and eventual equality.)
+  3. *`e = v − 1/(2r²) = O(r⁻⁴)`.* `L(1/(2r²)) = 2/r⁴ − c/(2r²)`, so by (E)
+     `L e = (c − 2)/(2r²) − 2/r⁴`. Since `c − 2 = −3v + v² + 1/r²` and `|v| ≤ A/r²`, `r ≥ 1`:
+     `|c − 2| ≤ (3A + A² + 1)/r²` and `|L e| ≤ K₂/r⁴` with `K₂ = (3A + A² + 1)/2 + 2`. Step 1 with
+     `n = 4` on `[R₂, ∞)`, `R₂ = max R₁ 6` (`2·4² ≤ 36`): `|e| ≤ B₂/r⁴`. `e → 0` since `v → 0`.
+  4. *`e₂ = v − 1/(2r²) − 9/(8r⁴) = O(r⁻⁶)`.* `L(9/(8r⁴)) = 18/r⁶ − 9c/(8r⁴)`. With
+     `δ = c − 2 = −1/(2r²) − 3e + v²` (substitute `v = 1/(2r²) + e`):
+     `L e₂ = δ/(2r²) − 2/r⁴ − 18/r⁶ + 9c/(8r⁴) = (−3e + v²)/(2r²) + 9δ/(8r⁴) − 18/r⁶`
+     (the `r⁻⁴` terms cancel: `−1/(4r⁴) − 2/r⁴ + 9/(4r⁴) = 0`). With `|e| ≤ B₂/r⁴`, `|v| ≤ A/r²`
+     and `|δ| ≤ (3A + A² + 1)/r²`: `|L e₂| ≤ K₃/r⁶`. Step 1 with `n = 6` on `[R₃, ∞)`,
+     `R₃ = max R₂ 9` (`2·6² ≤ 81`): `|e₂| ≤ B₃/r⁶`. This gives the first two bounds for `w`
+     (`|w − (1 − 1/(2r²))| = |e| ≤ 9/(8r⁴) + B₃/r⁶`).
+  5. *`w' = r⁻³ + O(r⁻⁵)`.* Let `q(r) = r v'(r)`. By (E), `q' = v' + r v'' = r (c v − 1/r²)`, and
+     `c v − 1/r² − 2/r⁴ = 2e₂ − 3 e (v + 1/(2r²)) + v³ + e/r²` (expand `c v = 2v − 3v² + v³ + v/r²`
+     with `v = 1/(2r²) + 9/(8r⁴) + e₂`, `v² − 1/(4r⁴) = e (v + 1/(2r²))`), so
+     `|q' − 2/r³| ≤ K₄/r⁵` on `[R₃, ∞)`. Then `g₊ = q + 1/r² + K₄/(4r⁴)` is antitone and
+     `g₋ = q + 1/r² − K₄/(4r⁴)` is monotone on `[R₃, ∞)` (`antitoneOn_of_deriv_nonpos`,
+     `monotoneOn_of_deriv_nonneg` on `Ici R₃`). Fix `r ≥ R₃`.
+     - If `g₊(r) = −ε < 0`: for `t ≥ r`, `q(t) ≤ g₊(t) ≤ −ε`, so `v'(t) ≤ −ε/t`, so
+       `t ↦ v(t) + ε log t` is antitone on `[r, ∞)` and `v(t) ≤ v(r) − ε log (t/r) < 0` for large
+       `t`, contradicting `v > 0`.
+     - If `g₋(r) = ε > 0`: for `t ≥ r`, `q(t) ≥ ε − 1/t² ≥ ε/2` once `t² ≥ 2/ε`, so
+       `t ↦ v(t) − (ε/2) log t` is monotone there and `v → ∞`, contradicting `v → 0`.
+     So `|q(r) + 1/r²| ≤ K₄/(4r⁴)`, that is `|v'(r) + 1/r³| ≤ K₄/(4r⁵)`; and `w' = −v'`.
+  6. *`w''`.* By (1.3), `w'' = −w'/r + w/r² − (1 − w²) w`. Substituting `w = 1 − v`,
+     `v = 1/(2r²) + 9/(8r⁴) + e₂` and `w' = 1/r³ + d` with `|d| ≤ K₅/r⁵` gives
+     `w'' + 3/r⁴ = O(r⁻⁶)`: using `(1 − w²) w = 1/r² + (3/2)/r⁴ + O(r⁻⁶)` and
+     `w/r² = 1/r² − 1/(2r⁴) + O(r⁻⁶)`, the `r⁻²` terms cancel and at order `r⁻⁴`
+     `−1 − 1/2 − 3/2 + 3 = 0`; `d/r = O(r⁻⁶)`.
+  Take `R = R₃` and `C` the largest of the constants (with `r ≥ 1`, so `r⁻ᵏ ≤ r⁻ʲ` for `k ≥ j`).
+- **Lean notes.** Keep the algebra in steps 3–6 as explicit identities proved by `field_simp; ring`
+  followed by `abs` estimates (`abs_add`, `abs_mul`, `pow_le_pow_left`), rather than `nlinarith` on
+  the whole expression. A private lemma for `deriv` and `deriv ∘ deriv` of `a / r ^ n` on `Ioi 0`
+  serves steps 1, 3 and 4.
+- **Audit fixes** (fresh subagent, 14 Dec 2026).
+  - `c ≥ 1` follows directly from `v < 1/3` (`2 − 3v ≥ 1`, `v² ≥ 0`, `r⁻² ≥ 0`); the same bound
+    serves step 5's second contradiction.
+  - Step 6: `w'' + 3/r⁴ = −X − (w' − 1/r³)/r` with `X = c v − 1/r² − 2/r⁴` already bounded in
+    step 5 (`linear_combination` from (E)); no new expansion.
+  - Lean: scaled variables `x = v r²`, `y = e r⁴`, `z = e₂ r⁶`, introduced opaquely; forcing
+    terms as `P/rᵏ` by `field_simp; ring`, bounded by `linarith` (avoid `nlinarith` with `set`).
+    Put step 5 in its own lemma (heartbeats). `HasDerivAt.fun_div`/`fun_add`/`fun_mul`,
+    `deriv.fun_neg`, `abs_add_le`.
+  - Downstream caveat: V9 gives no `w'''` asymptotics; differentiating (1.3) with V16 gives only
+    `w''' = O(r⁻⁵)`.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; no critical or major finding; both
+  statements machine-checked in scratch (std axioms, default heartbeats).
+- **Size:** about 600 lines.
+- **Mathlib:** `le_max_of_secondOrder_nonneg` (M7), `antitoneOn_of_deriv_nonpos`,
+  `monotoneOn_of_deriv_nonneg`, `Real.tendsto_log_atTop`, `Filter.EventuallyEq.deriv_eq`,
+  `deriv_const_sub`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ### V10 — (P5): smoothness of `W` and the vortex equation
 - **Lean:** `GLSolvability.IsVortexProfile.contDiff_vortex`,

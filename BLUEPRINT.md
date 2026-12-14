@@ -2909,11 +2909,49 @@ Lemmas 5.2–5.4 take general bounded data, which this route never needs.
 - **Status:** todo · **Risk:** low
 
 ### D4 — Liouville theorem for the model (5.20)
-- **Lean:** `Infra/HighModes/Liouville.lean`
+- **Lean:** `GLSolvability.eq_zero_of_bounded_euler`, `eq_zero_of_reducedOp_model_eq_zero` ·
+  `Infra/HighModes/Liouville.lean`
 - **Statement:** A bounded `q ∈ C²(ℝ² \ {0})` with modes `≥ 3` solving
   `Δq + (2/r)∂_r q + (2i/r²)∂_θ q = 0` is zero.
 - **Uses:** K3, F3, F5, K2
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 14 Dec 2026). The model operator is `reducedOp (fun r ↦ r⁻¹) 0`
+  (`β = 1/r`, `γ = 0`); "modes `≥ 3`" is `HasModesAtLeast q 3 (Ioi 0)` (F2's official form). The
+  ODE half is a separate public lemma (bounded Euler solutions vanish for `k ≥ 3`), which D-chapter
+  arguments can reuse.
+- **Proof.**
+  1. *Bounded Euler solutions.* K3 `exists_eqOn_sum_eulerBasis` (`k ≥ 1`) writes
+     `u = c₀ r^{−k}(1,−1) + c₁ r^{k−2}(1,−1) + c₂ r^k(1,1) + c₃ r^{−k−2}(1,1)` on `(0, ∞)` (unfold
+     `eulerBasis` for `k ≥ 2`). Then `u₀ + u₁ = 2(c₂ r^k + c₃ r^{−k−2})` and
+     `u₀ − u₁ = 2(c₀ r^{−k} + c₁ r^{k−2})` are bounded by `2M` on `(0, ∞)`. Helper: if
+     `|a r^p + b r^{−s}| ≤ B` on `(0, ∞)` with `p, s > 0` (here `p = k, s = k + 2` and
+     `p = k − 2 ≥ 1, s = k`), then `a = b = 0`: as `r → ∞`, `|a| r^p ≤ B + |b| r^{−s} ≤ B + |b|`
+     for `r ≥ 1` forces `a = 0` (take `r` large); then `|b| r^{−s} ≤ B` near `0` forces `b = 0`.
+     (Use `zpow` or `rpow` as `eulerBasis` does.)
+  2. *Mode coefficients.* For `k ≥ 1` and each type `l`, F3 `hasDerivAt_modeCoeff_of_reducedOp`
+     with `I = Ioi 0`, `β = r⁻¹`, `γ = 0`, `g = 0` (`hψ` from `hq`, since `‖x‖ > 0 ↔ x ≠ 0`) gives
+     `u = modeCoeff q k l`, `u' = modeCoeff (radialDeriv q) k l` with
+     `u'' = 0 − (r⁻¹ + 2r⁻¹)u' + r⁻² M_{k,σ}(0) u` (`modeCoeff 0 k l r = 0`: integral of `0`).
+     For type 1, `modeCoupling k 1 0 = eulerCoupling k` (`ext`, `modeCoupling_apply`), so
+     `IsEulerSolution k (Ioi 0) u u'` (`r⁻¹ + 2r⁻¹ = 3/r`). For type 2 (`σ = −1`), K2
+     `signFlip_modeCoupling` makes `J u` an Euler solution.
+  3. *Bounds.* `‖modeCoeff q k l r‖ ≤ 4M`: each component is `π⁻¹∫_{−π}^{π}` of a function bounded
+     by `M` (`intervalIntegral.norm_integral_le_of_norm_le_const`, `|cos|, |sin| ≤ 1`), and
+     `‖v‖ ≤ |v₀| + |v₁|`. `J` is an isometry (K2 `norm_signFlip`).
+  4. *Vanishing.* For `k ≥ 3`, steps 1–3 give `modeCoeff q k l r = 0`. For `k ∈ {1, 2}` and for
+     mode `0`, `hmodes` (`angularMode q j r = 0` for `|j| < 3`) with F2
+     `modeCoeff_eq_angularMode` (continuity of `q` on `sphere 0 r` from `hq`) and
+     `modeZeroCoeff_eq_angularMode`. F5 `eq_zero_of_modeCoeff_eq_zero` on the circle of radius
+     `‖x‖` gives `q x = 0`.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; both statements true and
+  machine-checked in scratch (std axioms). `k ≥ 3` is sharp (`e^{−2iθ}` and constants solve
+  the model). Adequate for D8: E6's limit gives `hq` and `hM`.
+- **Notes for D8 (glue not yet in the repo).** A lemma turning E6's operator
+  `Δv + ∑ⱼ Bⱼ ∂ⱼv + Qv` into `reducedOp β γ` (also for D5, D7, D10), and one saying that
+  `HasModesAtLeast` passes to locally uniform limits on `ℝ² \ {0}` and to dilations.
+- **Size:** about 235 lines.
+- **Mathlib:** `intervalIntegral.norm_integral_le_of_norm_le_const`, `tendsto_pow_atTop`,
+  `ContDiffAt.continuousAt`, `ContinuousAt.continuousWithinAt`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### D5 — Vanishing of whole-plane limits (radii `→ ∞`)
 - **Lean:** `Infra/HighModes/Contradiction.lean`

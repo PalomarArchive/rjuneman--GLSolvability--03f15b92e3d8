@@ -267,6 +267,10 @@
     (`ω(z₀, z₁) = ω(z₂, z₃) = −1`, cross pairings `0`) and any antiderivatives `aᵢ' = p f·zᵢ`,
     `a₁z₀ − a₀z₁ + a₃z₂ − a₂z₃` solves `Q u = f`, and every solution is this plus a
     combination of the `zᵢ`; rescaling to a symplectic basis. By `%2`.
+  - D4 (`Infra/HighModes/Liouville.lean`, autonomous batch 4): bounded Euler solutions vanish
+    for `k ≥ 3`, and a bounded `q ∈ C²(ℝ² \ {0})` with modes `≥ 3` solving the model (5.20)
+    (`reducedOp (fun r ↦ r⁻¹) 0 q = 0`) vanishes. By `%1`. Note for D8: the glue from E6's
+    operator form to `reducedOp`, and `HasModesAtLeast` under limits, are not yet written.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -390,7 +394,8 @@
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
 - **Autonomous batch 4** (14 Dec 2026): K1, F3, R1, K2, K6, T1, K4 (designs written; all but
-  T1, K4 audited). K1, R1, K2, F3, K6, T1, K4 proved. Next: K2, Z2, Z3, E8.
+  T1, K4 audited), then K5, D4, E8 (E8 in two parts: E8a, the 1-D Dirichlet problem, and the
+  annulus). K1, R1, K2, F3, K6, T1, K4, D4 proved. Next: K2, Z2, Z3, E8.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.

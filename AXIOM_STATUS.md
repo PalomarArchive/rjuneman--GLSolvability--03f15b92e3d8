@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 51 |
+| `todo` | 50 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 59 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F3, F4, F5, G1, G2, G4, K1, K2, K3, K4, K6, R1, T1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1) |
+| Proved | 60 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D4, E1, E2, E3, E4, E5, E6, E7, F1, F2, F3, F4, F5, G1, G2, G4, K1, K2, K3, K4, K6, R1, T1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -246,7 +246,7 @@ written). Axioms is the `#print axioms` output.
 | D1 | Regular boundary map (Note §6(e)) | todo | — | — |  |
 | D2 | Finite-mode Dirichlet problem on discs (Note §6(e)) | todo | — | — |  |
 | D3 | Uniqueness on discs for high modes | todo | — | — |  |
-| D4 | Liouville theorem for the model (5.20) | todo | — | — |  |
+| D4 | Liouville theorem for the model (5.20) | proved | no | std | 14 Dec 2026: `eq_zero_of_bounded_euler`, `eq_zero_of_reducedOp_model_eq_zero` (`Infra/HighModes/Liouville.lean`); audited |
 | D5 | Vanishing of whole-plane limits (radii `→ ∞`) | todo | — | — |  |
 | D6 | Outer vanishing (radii `→ ∞`) | todo | — | — |  |
 | D7 | Bounded-radius case | todo | — | — |  |

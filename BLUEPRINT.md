@@ -2164,11 +2164,62 @@ at `0` from the right.
 ## Chapter K — The radial systems (layer 4, `Infra/ModeSystem/`)
 
 ### K1 — Global theory of `Q_{k,σ} u = f`
-- **Lean:** `Infra/ModeSystem/Basic.lean`
+- **Lean:** `GLSolvability.IsModeSolution` (definition); `IsModeSolution.zero`, `.mono`, `.add`,
+  `.sub`, `.smul`, `.contDiffOn`, `.hasDerivAt_weight_smul`,
+  `IsVortexProfile.exists_isModeSolution`, `IsVortexProfile.isModeSolution_unique`,
+  `IsVortexProfile.exists_modeBasis`, `IsVortexProfile.exists_eqOn_sum_of_isModeSolution`,
+  `IsVortexProfile.exists_isModeSolution_extend` ·
+  `Infra/ModeSystem/Basic.lean`
 - **Statement:** For continuous `f` on `(0,∞)`, solutions exist globally and are unique given
   `(u,u')(r₀)`. The homogeneous space is 4-dimensional. Likewise for the scalar mode-0 equations.
-- **Uses:** M1, V12
-- **Status:** todo · **Risk:** low
+- **Uses:** M1, F4, V12
+- **Design** (autonomous, 14 Dec 2026).
+  - `IsModeSolution w k σ I f u u'` is M1's first-order form of
+    `u'' + (1/r + 2w'/w)u' − r⁻² M_{k,σ} u = f` with `M_{k,σ} = modeCoupling k σ (w²r²)` (F4), and
+    unfolds to the hypothesis of F4's `linearizedOp_iW_modeLift` (with `σ = l.sign`). Hence K1
+    uses F4.
+  - Mode `0` is `k = 0` (any `σ`): the system splits into (1.25)–(1.26), so no separate scalar
+    statements are needed.
+  - Stated on any open interval `I ⊆ (0, ∞)` (`IsOpen`, `OrdConnected`), not only `(0, ∞)`: D2 and
+    E8 work on `(0, R)` and annuli.
+  - "4-dimensional" is stated as: four homogeneous solutions, every homogeneous solution a
+    combination of them (derivatives included), with unique coefficients.
+- **Proof.**
+  1. *Reduction to M1.* With `B t = (t⁻¹ + 2 w'(t)/w(t)) • id` and
+     `C t = −(t²)⁻¹ • modeCoupling k σ (w(t)² t²)`, `IsModeSolution` is M1's
+     `HasDerivAt u' (f t − B t (u' t) − C t (u t)) t` (`sub_eq_add_neg`, `neg_smul`). `B`, `C` are
+     continuous on `I ⊆ (0, ∞)`: `w'/w` by V12 `contDiffOn_logDeriv`, `w` by `hw.contDiffOn`,
+     `modeCoupling k σ m = modeCoupling k σ 0 + m • modeCoupling 0 0 1` (prove by `ext`; do not
+     `simp_rw` with it).
+  2. *Existence* is `exists_secondOrder_linearODE`; *uniqueness* of `u` is
+     `eqOn_of_secondOrder_linearODE`; for `u'`, at `r ∈ I` (open) `u =ᶠ[𝓝 r] v`, so
+     `u' r = deriv u r = deriv v r = v' r` (`HasDerivAt.deriv`, `Filter.EventuallyEq.deriv_eq`).
+  3. *Regularity:* F4's `contDiffOn_two_of_hasDerivAt`; `u''` is continuous on `I` since `f`, `B`,
+     `C`, `u`, `u'` are (`HasDerivAt.continuousAt`).
+  4. *Basis.* Let `b` be a basis of `ℝ² × ℝ²` indexed by `Fin 4` (e.g. `(EuclideanSpace.basisFun
+     (Fin 2) ℝ).toBasis.prod …` reindexed by `finSumFinEquiv`, or `Pi.basisFun` through a linear
+     equivalence), `r₀ ∈ I`, `z i` the solution with data `b i` (step 2, `f = 0`). Every
+     homogeneous solution is `∑ (b.repr (u r₀, u' r₀) i) • z i` by
+     `eqOn_sum_of_secondOrder_linearODE` (derivative: step 2's argument). If `∑ cᵢ zᵢ = 0` on `I`,
+     its derivative `∑ cᵢ z'ᵢ` vanishes on `I` (step 2), so `∑ cᵢ b i = 0` at `r₀` and `c = 0`
+     (`b.linearIndependent`, `Fintype.linearIndependent_iff`).
+  5. *Linearity, `mono`:* `HasDerivAt.add`, `.sub`, `.const_smul`, `map_add`, `map_sub`,
+     `map_smul` of `modeCoupling`, then `module` or `simp [smul_add, smul_sub]; abel`.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready with fixes*; all statements true as
+  written and machine-checked in scratch (std axioms); `IsModeSolution w k l.sign` feeds F4's
+  `linearizedOp_iW_modeLift` with no conversion (use `σ = 1` for mode 0).
+- **Audit fixes.** Added (all proved in scratch): `exists_eqOn_sum_of_isModeSolution` (any four
+  independent solutions span; T4, T5, H4, D1), `hasDerivAt_weight_smul` (divergence form
+  `(p u')' = p f + (w²/r) M u`, `p = w²r`; K4, K6), `IsModeSolution.zero`,
+  `exists_isModeSolution_extend` (T2, T3, H1, H2). `contDiffOn` renamed into the
+  `IsModeSolution` namespace (dot notation). Lean notes: F4's `modeCoupling_eq_add_smul` is
+  private (reprove it); use `HasDerivAt.congr_deriv`, not `convert … using 1`, in `ℝ²`;
+  `_root_.smul_apply`; basis by `Module.finBasisOfFinrankEq ℝ _ (by simp [Module.finrank_prod])`.
+- **Size:** about 300 lines.
+- **Mathlib:** `exists_secondOrder_linearODE`, `eqOn_of_secondOrder_linearODE`,
+  `eqOn_sum_of_secondOrder_linearODE` (M1), `contDiffOn_two_of_hasDerivAt` (F4),
+  `Filter.EventuallyEq.deriv_eq`, `Module.Basis.prod`, `Fintype.linearIndependent_iff`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### K2 — Sign conjugacy (paper Corollaries 3.2 and 4.2)
 - **Lean:** `Infra/ModeSystem/Conjugacy.lean`

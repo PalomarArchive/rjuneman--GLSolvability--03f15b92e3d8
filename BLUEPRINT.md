@@ -1741,9 +1741,12 @@ at `0` from the right.
 - **Status:** todo · **Risk:** low
 
 ### V13 — Theorem V
-- **Lean:** `Infra/Profile/TheoremV.lean`
+- **Lean:** `GLSolvability.isVortexProfile_exists_unique` · `Infra/Profile/ExistsUnique.lean`
+  (not `TheoremV.lean`, which holds V14 and is imported by fewer files)
+- **Statement:** A profile exists, and any two profiles agree on `[0,∞)`.
 - **Uses:** V4, V11
-- **Status:** todo · **Risk:** low
+- **Proof:** V4's `exists_isVortexProfile` and V11's `IsVortexProfile.eqOn_Ici`.
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### V14 — Corollary V′
 - **Lean:** `Infra/Profile/TheoremV.lean`

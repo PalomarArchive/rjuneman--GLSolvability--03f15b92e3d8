@@ -14,6 +14,7 @@ import GLSolvability.Infra.Profile.Basic
 import GLSolvability.Infra.Profile.Bootstrap
 import GLSolvability.Infra.Profile.Bounds
 import GLSolvability.Infra.Profile.Continuation
+import GLSolvability.Infra.Profile.ExistsUnique
 import GLSolvability.Infra.Profile.Infinity
 import GLSolvability.Infra.Profile.LocalRegular
 import GLSolvability.Infra.Profile.LocalUniqueness

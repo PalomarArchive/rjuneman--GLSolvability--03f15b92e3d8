@@ -203,6 +203,9 @@
     With `aᵢ = wᵢ'/wᵢ`, `F = r(a₁ − a₂)(w₁² − w₂²)` has
     `F' = r(w₁² − w₂²)² + r(a₁ − a₂)²(w₁² + w₂²) ≥ 0` and tends to `0` at both ends (V8, V9),
     so `F ≡ 0` and `w₁² = w₂²`. By `%1`, from the auditor's scratch proof.
+  - V13 (`Infra/Profile/ExistsUnique.lean`, autonomous batch 2): Theorem V,
+    `isVortexProfile_exists_unique`, from V4 (existence) and V11 (uniqueness). Glue, written
+    by the orchestrator.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -323,8 +326,8 @@
 - **Autonomous batch 1** (13 Dec 2026, under the author's standing authorization; see
   "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
   fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
-- **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V), F4. V11 proved. Next: F3 and
-  the mode-system chapter K.
+- **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V), F4.
+  Proved: V11, V13. Next: F3 and the mode-system chapter K.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.

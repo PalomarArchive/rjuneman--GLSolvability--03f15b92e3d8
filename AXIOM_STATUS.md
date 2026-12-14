@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 65 |
+| `todo` | 64 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 45 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F5, G1, K3, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V14, V15, V16, X5) |
+| Proved | 46 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F5, G1, K3, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V13, V14, V15, V16, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -149,7 +149,7 @@ written). Axioms is the `#print axioms` output.
 | V10 | (P5): smoothness of `W` and the vortex equation | proved | no | std | 13 Dec 2026: `IsVortexProfile.contDiff_vortex`, `IsVortexProfile.laplacian_vortex` (`Infra/Profile/Smooth.lean`); audited |
 | V11 | Uniqueness of the profile | proved | no | std | 14 Dec 2026: `IsVortexProfile.eqOn_Ici` (`Infra/Profile/Uniqueness.lean`); pointwise Picone identity, audited |
 | V12 | Profile bounds used downstream | todo | — | — |  |
-| V13 | Theorem V | todo | — | — |  |
+| V13 | Theorem V | proved | no | std | 14 Dec 2026: `isVortexProfile_exists_unique` (`Infra/Profile/ExistsUnique.lean`) |
 | V14 | Corollary V′ | proved | no | std | 13 Dec 2026: `norm_vortex`, `IsVortexProfile.norm_vortex_eq`, `IsVortexProfile.vortex_ne_zero` (`Infra/Profile/TheoremV.lean`) |
 
 ### Chapter G — Vortex geometry, norms and pairings

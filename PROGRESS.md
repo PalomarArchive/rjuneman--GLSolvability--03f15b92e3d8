@@ -188,6 +188,12 @@
     of the reduced operator. New definitions `radialDeriv`, `angularDeriv`, `reducedOp β γ`.
     Proof by a polar product rule for `Δ` and V10's `ΔW`. By `%1`, from the auditor's scratch
     proofs.
+  - E5 (autonomous batch 1): removable origin for `L`. If `φ` is `C²` and bounded on a punctured
+    disc, `h` Hölder and `Lφ = h` off `0`, then `φ` with a suitable value at `0` is `C²` with
+    `Lφ = h` on the disc (`Infra/Elliptic/RemovableOrigin.lean`, local and global forms). Weak
+    Poisson + M12 give a `C¹` extension solving the equation weakly across `0`
+    (`GLSolvability/Mathlib/Analysis/InnerProductSpace/RemovablePoisson.lean`, a Mathlib
+    candidate); E4 makes it classical. By `%2`, from the auditor's scratch proofs.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -307,7 +313,7 @@
 
 - **Autonomous batch 1** (13 Dec 2026, under the author's standing authorization; see
   "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
-  fresh subagent. V7, F1 proved. Next: V11, V12 (after V7, V9), F3, F4 (after F1).
+  fresh subagent. V7, F1, E5 proved. Next: V11, V12 (after V7, V9), F3, F4 (after F1).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -346,7 +352,9 @@ decision the author would normally approve is listed here for review.
 - **E5 redesigned.** Weak Poisson lemma + M12 give a `C¹` extension solving the equation weakly
   across `0`; E4 makes it `C²`. Uses E4, M9, M12, V10 (M10 only through E4). New Mathlib
   candidate `exists_contDiffOn_eqOn_of_laplacian_bounded`. The statement updates `φ` at `0`
-  (`Function.update φ 0 c`) and takes E4's form of the Hölder hypothesis.
+  (`Function.update φ 0 c`) and takes E4's form of the Hölder hypothesis. After the audit, a global
+  form `linearizedOp_removable_origin_of_locallyHolder` (`LocallyHolder h`, hypotheses on
+  `ℝ² \ {0}`, conclusion on `ℝ²`) was added for the six consumers.
 - **Tooling.** Lake 5.0.0 has no `LAKE_JOBS` variable (it is not among the variables Lake
   reads), so setting it has no effect; the memory lock `flock .lake/gl-build.lock` remains the
   guard, and full builds have stayed within memory.

@@ -6,6 +6,7 @@ import GLSolvability.Infra.Elliptic.GradientLaplace
 import GLSolvability.Infra.Elliptic.InteriorGradient
 import GLSolvability.Infra.Elliptic.InteriorGradientScaled
 import GLSolvability.Infra.Elliptic.Regularity
+import GLSolvability.Infra.Elliptic.RemovableOrigin
 import GLSolvability.Infra.Fourier.Modes
 import GLSolvability.Infra.Fourier.Reduction
 import GLSolvability.Infra.ModeSystem.Euler
@@ -48,6 +49,7 @@ import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialHolder
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.RemovablePoisson
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
 import GLSolvability.Mathlib.Analysis.ODE.GlobalExistence
 import GLSolvability.Mathlib.Analysis.ODE.Linear

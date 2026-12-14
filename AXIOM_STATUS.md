@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 68 |
+| `todo` | 67 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 42 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E6, E7, F1, F2, F5, G1, K3, V1, V2, V3, V4, V5, V6, V7, V8, V10, V14, V15, V16, X5) |
+| Proved | 43 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E5, E6, E7, F1, F2, F5, G1, K3, V1, V2, V3, V4, V5, V6, V7, V8, V10, V14, V15, V16, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -126,7 +126,7 @@ written). Axioms is the `#print axioms` output.
 | E2 | Note §5 (A3): interior gradient estimate with drift | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate` (`GLSolvability/Infra/Elliptic/InteriorGradient.lean`), for `u` valued in any finite-dimensional real inner product space |
 | E3 | Scaled form of (A3) | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate_scaled` (`GLSolvability/Infra/Elliptic/InteriorGradientScaled.lean`) |
 | E4 | Note §5 (A4): regularity of Lipschitz weak solutions | proved | no | std | 13 Dec 2026: `contDiffOn_of_weak_solution` (`Infra/Elliptic/Regularity.lean`), with `exists_harmonicOnNhd_eqOn_add_logPotential` (`.../InnerProductSpace/WeakPoisson.lean`) and Hölder helpers (`GLSolvability/Mathlib/Topology/MetricSpace/Holder.lean`); audited |
-| E5 | Removable origin for `L` | todo | — | — |  |
+| E5 | Removable origin for `L` | proved | no | std | 14 Dec 2026: `linearizedOp_removable_origin`, `linearizedOp_removable_origin_of_locallyHolder` (`Infra/Elliptic/RemovableOrigin.lean`), with `exists_contDiffOn_eqOn_of_laplacian_bounded` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/RemovablePoisson.lean`); redesigned via E4, audited |
 | E6 | Note §6(c): elliptic compactness | proved | no | std | 13 Dec 2026: `elliptic_compactness` (`Infra/Elliptic/Compactness.lean`), with `Infra/Elliptic/CompactnessAux.lean`, `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean` and `GLSolvability/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean`; audited |
 | E7 | Exterior-disc boundary barrier (Note §6(b)) | proved | no | std | 13 Dec 2026: `GLSolvability.boundary_distance_barrier` (`GLSolvability/Infra/Elliptic/Barrier.lean`), with an exponential barrier on the shrunken disc |
 | E8 | Note §5 (A2): finite-mode Dirichlet problems on annuli | todo | — | — |  |

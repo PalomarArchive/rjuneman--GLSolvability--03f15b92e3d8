@@ -727,14 +727,96 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** med
 
 ### E5 — Removable origin for `L`
-- **Lean:** `GLSolvability.linearizedOp_removable_origin` · `Infra/Elliptic/RemovableOrigin.lean`
-- **Statement:** If `φ ∈ C²(B_a \ {0}; ℂ)` is bounded, `Lφ = h` on `B_a \ {0}`, and `h` is
-  locally Hölder on `B_a`, then `φ` extends uniquely to `C²(B_a)` with `Lφ = h` on `B_a`.
-- **Uses:** M9, M10, M12, V10, S4
-- **Proof:** Write `Δφ = g`, where `g` is bounded on the punctured disc and locally Hölder off `0`.
-  Then `φ − N[gχ]` is bounded and harmonic off `0`, so it extends by M12. Hence `φ ∈ C¹`, so `g` is
-  Hölder near `0`, and M10 gives `C²`.
-- **Status:** todo · **Risk:** med
+- **Lean:** `exists_contDiffOn_eqOn_of_laplacian_bounded` ·
+  `GLSolvability/Mathlib/Analysis/InnerProductSpace/RemovablePoisson.lean` (Mathlib candidate);
+  `GLSolvability.linearizedOp_removable_origin`,
+  `GLSolvability.linearizedOp_removable_origin_of_locallyHolder` ·
+  `Infra/Elliptic/RemovableOrigin.lean`
+- **Statement:** If `φ` is `C²` and bounded on `B_a \ {0}`, `h` is Hölder near each point of
+  `B_a`, and `Lφ = h` on `B_a \ {0}`, then for some `c ∈ ℂ` the function `φ` updated to `c` at `0`
+  (`Function.update φ 0 c`) is `C²` on `B_a` and satisfies `Lφ = h` on `B_a`. (`c` is unique: it is
+  the limit of `φ` at `0`.) The Hölder hypothesis has E4's form
+  `∀ x ∈ B_a, ∃ U ∈ 𝓝 x, ∃ C β, 0 < β ∧ HolderOnWith C β h U`; `LocallyHolder h` implies it.
+- **Uses:** E4, M9, M12, V10
+- **Also uses:** S4 (the definition `linearizedOp`).
+- **Design change** (autonomous, 13 Dec 2026). The old proof (`φ − N[gχ]` harmonic off `0` by M10,
+  then M12, then M10 again at `0`) needs `g = Δφ` Hölder off `0` and a Hölder algebra for `g`. E4
+  (proved) already contains the weak Poisson lemma (stated on an open `U ⊆ S` "so that E5 can use it
+  on a punctured disc") and the upgrade from Lipschitz weak solutions to `C²`. So: weak Poisson +
+  M12 give a `C¹` extension that solves the equation weakly across `0`, and E4 makes it classical.
+  M10 is used only through E4.
+- **Proof.**
+  *Part 1, real-valued* (`exists_contDiffOn_eqOn_of_laplacian_bounded`). If `a ≤ 0`, `ball 0 a = ∅`:
+  take `v = u` (the test function vanishes). Let `a > 0`, `B = ball 0 a`, `U = B \ {0}` (open).
+  1. *Weak equation on `U`.* For `η` smooth with compact support in `U`, Green's identity
+     (`integral_mul_laplacian_eq_integral_laplacian_mul`, `GreenIdentity.lean`, on the open set `U`;
+     `η` is `C²`) and `hΔ` give `∫ u Δη = ∫ Δu η = ∫ g η` (`integral_congr` on `tsupport η ⊆ U`:
+     off `tsupport η` both integrands vanish).
+  2. *Weak Poisson.* Let `g' = {0}ᶜ.indicator g` (equal to `g` on `U`, bounded by `max G 0` on
+     `B`, a.e.-strongly measurable on `B`: continuous on `U`, and `{0}` is null). Apply
+     `exists_harmonicOnNhd_eqOn_add_logPotential` with `U ⊆ S := B`, `v = u` (continuous on `U`):
+     `u = H + N(1_B g')` on `U`, `H` smooth and harmonic on `U`. (The weak equation for `g'` equals
+     that for `g`, since `g' = g` a.e.)
+  3. *Removable point.* `N(1_B g')` is `C¹` on `ℝ²` (M9, `contDiff_logPotential`), so bounded on the
+     compact `closedBall 0 a`; with `|u| ≤ M` on `U`, `H` is bounded on `U`. M12
+     (`exists_harmonicOnNhd_eqOn_of_bounded`) gives `H̃` harmonic on `B` with `H̃ = H` on `U`.
+  4. *Extension.* `v = H̃ + N(1_B g')`: `C¹` on `B` (`HarmonicOnNhd.contDiffOn` gives `C²`), and
+     `v = u` on `U`.
+  5. *Weak equation on `B`.* For `η` smooth with compact support in `B`:
+     `∫ H̃ Δη = ∫ ΔH̃ η = 0` (Green on `B`; `ΔH̃ = 0`), and `∫ N(1_B g') Δη = ∫ 1_B g' η`
+     (M9, `integral_logPotential_mul_laplacian`, with `η` `C²`) `= ∫ g η` (on `tsupport η ⊆ B`,
+     `1_B g' = g` off `0`, a null set). Integrability: both integrands are continuous with compact
+     support. So `∫ v Δη = ∫ g η`.
+  *Part 2, `L`* (`linearizedOp_removable_origin`). Assume `a > 0` (else `ball 0 a = ∅`). Let
+  `Q x : ℂ →L[ℝ] ℂ`, `Q x z = (1 − ‖W x‖²) z − 2 ⟪W x, z⟫_ℝ W x`
+  (`(1 − ‖W x‖²) • ContinuousLinearMap.id ℝ ℂ − 2 • (innerSL ℝ (W x)).smulRight (W x)`), so
+  `linearizedOp w φ x = Δφ x + Q x (φ x)`. `Q` is `C^∞` (V10), hence locally Lipschitz, hence
+  Hölder with exponent `1` near each point (`ContDiffAt.exists_lipschitzOnWith`,
+  `LipschitzOnWith.holderOnWith`).
+  6. *Smaller disc.* Let `a' = a/2`, `B' = ball 0 a'`. On `closedBall 0 a'` (compact), `h` and `W`
+     are continuous, hence bounded; `‖φ‖ ≤ M`. So `G := h − Qφ` is continuous and bounded on
+     `B' \ {0}`, and `Δφ = G` there (`heq`).
+  7. *Components.* Apply part 1 on `B'` to `u = Re ∘ φ`, `g = Re ∘ G` and to `Im`: `Re ∘ φ` is `C²`
+     off `0` with `Δ(Re ∘ φ) = Re (Δφ)` (`ContDiffAt.laplacian_CLM_comp_left` with
+     `Complex.reCLM`, `Complex.imCLM`). Get `v₁`, `v₂`; set `φ̃ = v₁ + v₂ I`. Then `φ̃` is `C¹` on
+     `B'` (so locally Lipschitz: `ContDiffAt.exists_lipschitzOnWith`) and `φ̃ = φ` on `B' \ {0}`.
+  8. *Weak form for E4.* For `η` smooth with compact support in `B'`:
+     `∫ Δη • φ̃ = ∫ η • G` (real and imaginary parts from part 1: `integral_re`, `integral_im` or
+     `Complex.ext`), and `G = h − Qφ̃` off `0` (a null set), so
+     `∫ (Δη • φ̃ + η • Q φ̃) = ∫ η • h` (integrands continuous with compact support), which is E4's
+     `hweak` with `B = 0` (the sum `∑ j, 0 = 0`).
+  9. *E4.* `contDiffOn_of_weak_solution` on `Ω = B'` (with `F = ℂ`, `B = 0`, `Q`, `f = h`; `hh` for
+     points of `B'`): `φ̃` is `C²` on `B'` and `Δφ̃ + Q φ̃ = h` there.
+  10. *Assemble.* `c = φ̃ 0`. `Function.update φ 0 c = φ̃` on `B'`, a neighbourhood of `0`, so it is
+      `C²` at `0` and `linearizedOp` agrees at `0` (`laplacian_congr_nhds`). At `x ∈ B_a \ {0}`,
+      `Function.update φ 0 c =ᶠ[𝓝 x] φ` (`{0}ᶜ` is open), so `hφ` and `heq` transfer. Conclude
+      with `ContDiffOn` from `ContDiffAt` at each point of the open ball.
+- **Global form** (added after the audit). `linearizedOp_removable_origin_of_locallyHolder`:
+  `φ` `C²` on `ℝ² \ {0}`, bounded on some `ball 0 a \ {0}`, `LocallyHolder h`, `Lφ = h` off `0`
+  ⟹ `update φ 0 c` is `C²` on `ℝ²` with `Lφ = h` everywhere. From the local form with
+  `U = closedBall x 1` for the Hölder hypothesis, `ContDiffOn` on the open ball at `0`, and
+  `update φ 0 c =ᶠ[𝓝 x] φ` at `x ≠ 0`. Six consumers (Z7, T9, T10, T11, H8, D2) use this form.
+- **Audit fixes** (fresh subagent, 13–14 Dec 2026).
+  - *Step 2:* apply the weak Poisson lemma with `S := U = ball 0 a \ {0}` (open, measurable,
+    bounded) and `k = U.indicator g`; no `g'` and no `a ≤ 0` split in part 1
+    (`hg.aestronglyMeasurable hU.measurableSet`).
+  - *Step 8:* compare with `Gt = h − Q φ̃` (continuous on `B'`), equal to `G` a.e., so all
+    integrands are continuous with compact support; recombine with `Complex.ext`,
+    `integral_re`, `integral_im`.
+  - *Q* is private in `RemovableOrigin.lean` (with `linearizedOp = Δ + Q` and `ContDiff`); make it
+    public in a shared file if D5/E8 need it.
+  - Names: `InnerProductSpace.laplacian_congr_nhds … |>.self_of_nhds`; `sdiff_subset`,
+    `sdiff_subset_sdiff_left`, root `zero_apply` (the `Set.`/`ContinuousLinearMap.` forms are
+    deprecated).
+- **Audit** (fresh subagent, 13–14 Dec 2026): verdict *ready*; no critical or major finding;
+  both local statements machine-checked in scratch (std axioms).
+- **Size:** part 1 about 95 lines; part 2 about 250 lines.
+- **Mathlib:** `exists_harmonicOnNhd_eqOn_add_logPotential` (E4's weak Poisson lemma),
+  `exists_harmonicOnNhd_eqOn_of_bounded` (M12), `contDiff_logPotential`,
+  `integral_logPotential_mul_laplacian` (M9), `integral_mul_laplacian_eq_integral_laplacian_mul`,
+  `contDiffOn_of_weak_solution` (E4), `laplacian_congr_nhds`, `ContDiffAt.laplacian_CLM_comp_left`,
+  `ContDiffAt.exists_lipschitzOnWith`, `LipschitzOnWith.holderOnWith`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ### E6 — Note §6(c): elliptic compactness
 - **Lean:** `GLSolvability.elliptic_compactness` · `Infra/Elliptic/Compactness.lean`; ingredients

@@ -232,6 +232,10 @@
     the norms (`normStar_le_of_bounds`, relative forms `…_le_mul_of_bounds`); and from
     `H = ‖h‖_** < ∞`: `|h| ≤ H` everywhere, `|h₁| ≤ H r⁻²`, `|h₂| ≤ H` on `r ≥ 2`,
     `|h/(iW)| ≤ CH/r` on `0 < r ≤ 2`. By `%1`, from the auditor's scratch proofs.
+  - Z1 (`Infra/ModeZero/Real.lean`, autonomous batch 3): mode 0, real part ((2.4)).
+    `ψ(r) = ∫₀^r p⁻¹∫₀^s p f` (`p = w²r`) solves `ψ'' + (1/r + 2w'/w)ψ' = f` on `(0, ∞)`, and
+    if `|f| ≤ A/r` on `(0, 2]`, `|f| ≤ A/r²` on `[2, ∞)`, then `|ψ| ≤ CAr` on `(0, 1]` and
+    `|ψ| ≤ CA(1 + log² r)` on `[1, ∞)`. By `%2`, from the auditor's scratch proof.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -353,8 +357,9 @@
   "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
   fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
-- **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1 (designs written and audited).
-  G2, F4, G4 proved. Next: K1 (after F4), F3, R1, Z2, Z3.
+- **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
+- **Autonomous batch 4** (14 Dec 2026): K1, F3, R1 (designs written, fresh-subagent audits
+  running). Next: K2, Z2, Z3, E8.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -398,7 +403,7 @@ decision the author would normally approve is listed here for review.
   `ℝ² \ {0}`, conclusion on `ℝ²`) was added for the six consumers.
 - **Batch choice** (batch 2): V11, V12, V13, X4, the nodes unblocked by batch 1. F4 was planned
   for batch 2 and moved to batch 3 to push batch 2 while its audit runs.
-- **Batch choice** (batch 3): F4, G2, G4, Z1.
+- **Batch choice** (batch 3): F4, G2, G4, Z1. (Batch 4): K1, F3, R1.
 - **F4 designed for a general `reducedOp β γ`** on any open `I ⊆ (0, ∞)`, in M1's ODE form,
   with new definitions `modeCoupling` (blueprint convention 4's `M_{k,σ}`), `angularPower`
   (`e^{ikθ}` without an angle function), `modeLift`, `modeZeroLift`; after the audit, an API
@@ -406,6 +411,8 @@ decision the author would normally approve is listed here for review.
 - **G4 extended.** Bounds *into* the norms (`normStar_le_of_bounds`, `normStarStar_le_of_bounds`
   and relative forms) and `sub` forms added for the consumers; homogeneity is for real scalars
   only (the norms are not complex-homogeneous).
+- **Z1 stated for an abstract right-hand side** `f` with the bounds `‖h‖_**` gives (`A = CH`),
+  so Z1 uses V5, V6, V7 and not G4; Z7 combines Z1 with G4.
 - **G2 restated** at `x = polar r θ`, in `fderiv` and `ψ` forms; the `O(r⁻¹)`, `O(r⁻³)` remark is
   left to V12, so G2 uses G1, M6, V10, V14 (not V12).
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form

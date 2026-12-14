@@ -2221,11 +2221,56 @@ at `0` from the right.
 ## Chapter Z — Mode `k = 0` (layer 5, `Infra/ModeZero/`, paper §2)
 
 ### Z1 — Real part, paper (2.4)
-- **Lean:** `Infra/ModeZero/Real.lean`
+- **Lean:** `GLSolvability.modeZeroFlux`, `modeZeroRealSol` (definitions);
+  `IsVortexProfile.hasDerivAt_modeZeroRealSol`, `IsVortexProfile.exists_modeZeroRealSol_bound` ·
+  `Infra/ModeZero/Real.lean`
 - **Statement:** `ψ₁⁰(r) = ∫₀^r p(s)⁻¹ ∫₀^s p h₁⁰` solves `(pψ')' = p h₁⁰`, with `|ψ₁⁰| ≤ CHr` on
   `(0,1]` and `|ψ₁⁰| ≤ CH(1 + log² r)` on `[1,∞)`.
-- **Uses:** V12, G4
-- **Status:** todo · **Risk:** low
+- **Uses:** V5, V6, V7
+- **Design** (autonomous, 14 Dec 2026). An ODE lemma for an abstract right-hand side `f`
+  continuous on `(0, ∞)` with `|f| ≤ A/r` on `(0, 2]` and `|f| ≤ A/r²` on `[2, ∞)`: these are the
+  bounds G4 gives for `h₁⁰` with `A = CH`, so Z7 applies Z1 with `f = h₁⁰` and G4, and Z1 itself no
+  longer uses G4. The equation is stated in F4's form: `ψ' = p⁻¹∫₀^r p f` and
+  `(p⁻¹∫₀^r p f)' = f − (1/r + 2w'/w) p⁻¹∫₀^r p f`. Constants depend only on `w`.
+- **Proof.** Let `g(t) = w(t)² t f(t)` and `F(s) = ∫₀^s g` (`modeZeroFlux`), `p(s) = w(s)² s`.
+  Let `0 < c ≤ C` with `c min(s, 1) ≤ w(s) ≤ C min(s, 1)` (V12 `exists_bound_min`); `w < 1` (V5).
+  1. *Integrability.* `|g(t)| ≤ w² A ≤ A` on `(0, 1]` and `g` is continuous on `(0, ∞)`; so `g` is
+     interval integrable on `[0, s]` for every `s ≥ 0` (bounded and a.e.-strongly measurable on
+     `Ioc 0 1`, continuous on `[1, s]`; `IntervalIntegrable.trans`). FTC
+     (`intervalIntegral.integral_hasDerivAt_right`, `g` continuous at `r > 0`):
+     `HasDerivAt F (g r) r`.
+  2. *Near `0`.* For `0 < s ≤ 1`: `|F(s)| ≤ ∫₀^s C² t² A dt = C² A s³/3` (`w ≤ C t`,
+     `intervalIntegral.norm_integral_le_of_norm_le`), and `p(s) ≥ c² s³`, so
+     `|p⁻¹ F| ≤ C² A/(3c²)` on `(0, 1]`. The outer integrand `p⁻¹F` is continuous on `(0, ∞)`
+     (`p > 0`, `F` differentiable) and bounded near `0`, hence interval integrable on `[0, r]`;
+     FTC gives `HasDerivAt ψ (p(r)⁻¹ F(r)) r`.
+  3. *Second derivative.* `p` is differentiable at `r > 0` (`hw` gives `w` differentiable), with
+     `p' = 2ww'r + w²`, so `p'/p = 2w'/w + 1/r`; the product rule (`HasDerivAt.inv`, `.mul`)
+     gives `(p⁻¹F)' = −(p'/p²) F + p⁻¹ g = f − (1/r + 2w'/w)(p⁻¹F)` (`field_simp; ring`,
+     `w r ≠ 0` by `hw.pos`).
+  4. *Bounds.* `A ≥ 0` (from `|f 1| ≤ A`). On `(0, 1]`: `|ψ(r)| ≤ r · C² A/(3c²)` (step 2).
+     For `s ≥ 1`: `|F(s)| ≤ ∫₀² |g| + ∫₂^s A/t ≤ 2A + A log s` (on `(0, 2]`, `|g| ≤ t·A/t = A`;
+     on `[2, s]`, `|g| ≤ t · A/t² = A/t`; `integral_inv`, `log(s/2) ≤ log s`; for `s ≤ 2` just
+     `2A`), and `p(s) ≥ c² s`, so `|p⁻¹F| ≤ (2A + A log s)/(c² s)`. Hence for `r ≥ 1`,
+     `|ψ(r)| ≤ |ψ(1)| + (2A log r + A log² r/2)/c²` (`integral_log_div` or
+     `∫₁^r log s / s = log² r / 2` by FTC), and `log r ≤ 1 + log² r` gives
+     `|ψ(r)| ≤ C' A (1 + log² r)`. Take `C` the larger constant.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; both statements machine-checked in
+  scratch (std axioms); adequate for Z7 (F4's first component at `k = 0` is exactly Z1's
+  equation; E5 needs only boundedness near `0`).
+- **Audit fixes.** Simpler route: monotonicity of `w` (V7) instead of V12's constants:
+  `|F(s)| ≤ A w(s)² s` (`norm_integral_le_of_norm_le_const`), so `|p⁻¹F| ≤ A` on `(0, 2]`, and
+  `p(s) ≥ w(1)² s` for `s ≥ 1`; large-`r` bounds by
+  `image_norm_le_of_norm_deriv_right_le_deriv_boundary'` with comparison functions
+  `A(1 + 2 log s)` and `A + A(log x + log² x)/w(1)²` (no integrals computed). There is no
+  `integral_log_div`. Integrability on `Ioc 0 1`: `ContinuousOn.aestronglyMeasurable` and
+  `HasFiniteIntegral.restrict_of_bounded`, then `IntervalIntegrable.trans`. Uses V5, V6, V7
+  (V12 only through the import).
+- **Size:** about 260 lines.
+- **Mathlib:** `intervalIntegral.integral_hasDerivAt_right`,
+  `intervalIntegral.norm_integral_le_of_norm_le`, `IntervalIntegrable.trans`, `integral_inv`,
+  `HasDerivAt.inv`, `HasDerivAt.mul`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### Z2 — Origin classification for (2.6)
 - **Lean:** `Infra/ModeZero/Origin.lean`

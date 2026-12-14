@@ -2741,11 +2741,65 @@ at `0` from the right.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### Z2 — Origin classification for (2.6)
-- **Lean:** `Infra/ModeZero/Origin.lean`
+- **Lean:** `GLSolvability.IsModeZeroSolution` (definition); `isModeZeroSolution_iff`,
+  `IsModeZeroSolution.lincomb`, `IsVortexProfile.isModeZeroSolution_unique`,
+  `IsVortexProfile.exists_isModeZeroSolution_extend`, `IsVortexProfile.isModeZeroSolution_mul`,
+  `IsVortexProfile.exists_modeZero_regular_quarter`, `IsVortexProfile.exists_modeZero_regular` ·
+  `Infra/ModeZero/Origin.lean`; `IsVortexProfile.exists_modeZero_singular`,
+  `IsVortexProfile.exists_eqOn_add_smul`, `IsVortexProfile.exists_eqOn_smul_of_bounded` ·
+  `Infra/ModeZero/OriginSingular.lean`
 - **Statement:** Near `0`, the solutions of `(pz')' = 2pw²z` are spanned by `1 + O(r²)` and
   `r⁻² + O(|log r|)`, with derivative bounds. Bounded solutions are multiples of the first.
-- **Uses:** M1, M2, M18, V8, V12
-- **Status:** todo · **Risk:** med
+- **Uses:** M2, Z1, K1, F4, V5, V7, V8, V12
+- **Design** (autonomous, 14 Dec 2026). A scalar predicate `IsModeZeroSolution` for (2.6) in
+  first-order form, with a bridge to K1's mode-`0` system (second component), so K1's existence,
+  uniqueness and extension apply. Solutions are global (`Ioi 0`) with the asymptotics on some
+  `(0, δ]`. "Bounded solutions are multiples of the first" is stated against any solution `z₁` with
+  `z₁ → 1` at `0⁺` (which is then the regular one). The regular solution uses Z1's operator, so Z1
+  joins the Uses; M18 is not needed for a scalar Volterra equation.
+- **Proof.**
+  1. *Bridge.* `modeCoupling 0 1 m v = (0, 2m v₁)` (F4 `modeCoupling_apply`), and
+     `(r²)⁻¹ · 2w²r² = 2w²` for `r > 0`; compare components (`EuclideanSpace` ext, `fin_cases`), and
+     the first component is the zero solution.
+  2. *Regular solution.* Fix `δ ∈ (0, 1]` small. For `z` continuous on `(0, δ]` with `|z| ≤ 2`, set
+     `Φ z = 1 + T(2w² · z(min · δ))` (`T = modeZeroRealSol w`, Z1). By V8/V12
+     (`w ≤ Cr` on `(0, 1]`), `|2w² z(min r δ)| ≤ 4C² r²`, so Z1's identity
+     `p (T f)' = ∫₀^r p f` and `p ≥ c r³` give
+     `|(T f)'| ≤ C' r³ ‖f‖` and `|T f| ≤ C' r⁴ ‖f‖` with `‖f‖ = sup |f|/r²` on `(0, δ]` (direct
+     estimate from the definition `modeZeroRealSol w f r = ∫₀^r (w² s)⁻¹ ∫₀^s w² t f`, or Z1
+     `exists_modeZeroRealSol_bound` with `A ≍ δ³`). For `δ` small `Φ` is a contraction on
+     `{z : |z| ≤ 2 on (0, δ]}` (M2 `exists_fixedPoint_of_weighted_contraction`, `ω = 1`, class:
+     continuous on `Ioc 0 δ`), and the fixed point satisfies `z = 1 + T(2w²z)` on `(0, δ]`; Z1
+     `hasDerivAt_modeZeroRealSol` gives (2.6) on `(0, δ)` with `z' = (T f)'`, and the bounds
+     `|z − 1| ≤ C r⁴ ≤ C r²`, `|z'| ≤ C r³ ≤ C r`. Extend to `(0, ∞)` with K1
+     `exists_isModeSolution_extend` through the bridge (data at `δ/2`), keeping the values on
+     `(0, δ)`; shrink `δ`.
+  3. *Singular solution.* With `z₁` regular and `z₁ ≥ 1/2` on `(0, δ]`, set
+     `z₂ = 2α² z₁ ∫_r^δ (p z₁²)⁻¹` on `(0, δ)` (`α` from V8: `w = αr + O(r³)`, so
+     `p = α²r³(1 + O(r²))`, V8 `exists_origin_bounds`). Then `(p z₂')' = 2pw²z₂` by direct
+     differentiation (`p (z₁' z₂ − z₁ z₂') = 2α²` constant, the reduction-of-order identity), and
+     `∫_r^δ ds/(α² s³ (1 + O(s²))) = (2α²)⁻¹ r⁻² + O(|log r|)` gives the asymptotics; the
+     derivative `z₂' = z₁' ∫ − 2α²/(p z₁)` gives `−2r⁻³ + O(r⁻¹)`. Extend by K1.
+  4. *Bounded solutions.* `z₁` (any solution with `z₁ → 1`) and the singular `z₂` of step 3 are
+     independent; with the regular `z_reg` of step 2 they span
+     (K1 `exists_eqOn_sum_of_isModeSolution` through the bridge, two-dimensional for the second
+     component: use the basis
+     `{(0, z_reg), (0, z₂), (z_a, 0), (z_b, 0)}` or argue directly with M1 uniqueness from data at a
+     point). Write `z₁ = a z_reg + b z₂`: `z₁ → 1` forces `b = 0` (else `|z₁| ≥ |b| r⁻²/2` near
+     `0`), so `z₁ = a z_reg`, `a = 1`. Likewise `z = c z_reg + d z₂` with `d = 0` by boundedness.
+- **Audit** (fresh subagent, 14 Dec 2026): ready; all statements true as written and proved in
+  scratch (858 lines, standard axioms). Changes: (i) Z4 needs the span, so
+  `exists_eqOn_add_smul` (any `z₁ → 1`, `r² z₂ → 1`) was added; (ii) the scalar helpers
+  `IsModeZeroSolution.lincomb`, `isModeZeroSolution_unique`, `exists_isModeZeroSolution_extend`
+  and the reduction of order `isModeZeroSolution_mul` (Z5's Wronskian) are public; (iii) split
+  into two files, with `exists_modeZero_regular_quarter` (explicit constants on `(0, 1/4]`) as the
+  interface. Simpler regular route: `w` increasing gives `|p⁻¹∫₀^s p f| ≤ s sup|f|`, so
+  `|T f| ≤ r² sup|f|` and M2 applies on `(0, 1/2]` with `ω = 1` (no V8 smallness). Step 3 typo:
+  `z₂' = 2α²(z₁'G − (p z₁)⁻¹)`. Uses corrected (M18 and M1 not used directly; F4, V5, V7 used).
+- **Size:** about 340 + 500 lines in two files.
+- **Mathlib:** `intervalIntegral.integral_comp_mul_deriv`, `integral_rpow`, `Real.log`,
+  `intervalIntegral.integral_hasDerivAt_left`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ### Z3 — Decaying solution at infinity
 - **Lean:** `Infra/ModeZero/Decay.lean`

@@ -23,6 +23,8 @@ import GLSolvability.Infra.ModeSystem.Energy
 import GLSolvability.Infra.ModeSystem.Euler
 import GLSolvability.Infra.ModeSystem.Lagrange
 import GLSolvability.Infra.ModeSystem.Positivity
+import GLSolvability.Infra.ModeZero.Origin
+import GLSolvability.Infra.ModeZero.OriginSingular
 import GLSolvability.Infra.ModeZero.Real
 import GLSolvability.Infra.Profile.Basic
 import GLSolvability.Infra.Profile.Bootstrap

@@ -403,7 +403,7 @@
 - **Autonomous batch 4** (14 Dec 2026): K1, R1, K2, F3, K6, T1, K4, D4, K5, E8 part 1; all
   proved and pushed.
 - **Autonomous batch 5** (14 Dec 2026): E8 part 2 (annulus), Z2, Z3, R6, R7, G3, F6, F8. Proved
-  so far: G3, R6, R7, E8, F8.
+  so far: G3, R6, R7, E8, F8, Z2.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -507,6 +507,11 @@ decision the author would normally approve is listed here for review.
   modes `0` in Lean), so it takes `Continuous H`. **G3** gained the two polar pairing identities
   for F7. **R6/R7**: the barrier case is `d < s/2` (the design's `d < s` was off by a factor).
   **E8 part 2** gained `annularScalarOp_sub` and `eqOn_of_isAnnularModeSolution`.
+- **Z2 split into two files** (`Origin.lean`: the predicate, scalar calculus, regular solution;
+  `OriginSingular.lean`: singular solution and span) with the new interface
+  `exists_modeZero_regular_quarter`; added the span lemma `exists_eqOn_add_smul` (Z4 needs it)
+  and public helpers (combinations, uniqueness, extension, reduction of order for Z5).
+  **Z3** follows the audit's route `z = y/(w√r)`, which removes the first-order term.
 - **Tooling.** Lake 5.0.0 has no `LAKE_JOBS` variable (it is not among the variables Lake
   reads), so setting it has no effect; the memory lock `flock .lake/gl-build.lock` remains the
   guard, and full builds have stayed within memory.

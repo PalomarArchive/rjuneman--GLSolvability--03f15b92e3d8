@@ -2493,11 +2493,53 @@ at `0` from the right.
 ## Chapter T — Mode `k = 1` (layer 5, `Infra/ModeOne/`, paper §3)
 
 ### T1 — Translation solution
-- **Lean:** `Infra/ModeOne/Translation.lean`
+- **Lean:** `GLSolvability.translationSol`, `translationSolDeriv` (definitions);
+  `translationSol_apply_zero/one`, `translationSolDeriv_apply_zero/one`,
+  `IsVortexProfile.isModeSolution_translationSol`, `IsVortexProfile.translationSol_apply_one_neg`,
+  `IsVortexProfile.exists_translationSol_origin`, `IsVortexProfile.exists_translationSol_infinity`,
+  `IsVortexProfile.exists_norm_translationSol_le` · `Infra/ModeOne/Translation.lean`
 - **Statement:** `z₁₁ = (1/r, −w'/w)` solves (3.9). It is `(r⁻¹, −r⁻¹ + O(r))` at `0` and
   `(r⁻¹, −r⁻³ + O(r⁻⁵))` at `∞`, with derivatives.
-- **Uses:** V8, V9, V10, V12, K1
-- **Status:** todo · **Risk:** low
+- **Uses:** V12, F4, K1
+- **Design** (autonomous, 14 Dec 2026). `z₁₁` and its derivative are explicit definitions;
+  (3.9) is `IsModeSolution w 1 1 (Ioi 0) 0` (type 1: `ModeType.one.sign = 1` by `rfl`). V12
+  already carries the asymptotics of `β = w'/w` and `β'` (it used V8, V9), so the Uses shrink to
+  V12, F4 and K1. Added: the sign facts `z₂ < 0 < −z₂ < z₁` (V12 `logDeriv_pos`,
+  `logDeriv_lt_inv`) and the global envelopes `|z| ≤ C/r`, `|z'| ≤ C/r²`, which T4, T5
+  and T8 use.
+- **Proof.**
+  1. The `apply` lemmas: `rfl`/`simp [translationSol]` (as F4's `modeCoupling_apply`).
+  2. *Derivatives.* `z₁ = r⁻¹` has derivative `−(r²)⁻¹` (`hasDerivAt_inv`). `β` is smooth on
+     `(0, ∞)` (V12 `contDiffOn_logDeriv`), so `HasDerivAt β (deriv β r) r` and
+     `HasDerivAt (deriv β) (deriv (deriv β) r) r`; with `β' = 1/r² − β/r − (1 − w²) − β²`
+     (V12 `deriv_logDeriv_eq`, valid on the open set `Ioi 0`, so `deriv β` agrees with this
+     formula near `r`: `Filter.EventuallyEq.deriv_eq`) and `w' = βw` (`w > 0`),
+     `β'' = −β'/r + β/r² − 2/r³ + 2w²β − 2ββ'`. Assemble the pair with
+     `hasDerivAt_euclidean_pair` (F4) or `EuclideanSpace`'s `hasDerivAt_pi`-style lemma used in K1.
+  3. *The equation.* With `M_{1,1}(m)v = (v₁ + 2v₂, 2v₁ + (1 + 2m)v₂)` (F4 `modeCoupling_apply`),
+     `m = w²r²`: component 1 is `2/r³ − (1/r + 2β)/r² − (1/r − 2β)/r² = 0`; component 2 is
+     `−β'' − (1/r + 2β)β' − (2/r − (1 + 2w²r²)β)/r² = 0` after substituting `β''` from step 2
+     (`field_simp; ring`). Compare with `ext i; fin_cases i`.
+  4. *Signs.* `z₂ = −β < 0` and `−z₂ = β < 1/r = z₁` (V12).
+  5. *Origin.* V12 `exists_logDeriv_bounds` (on `(0, 1]`): `|β − 1/r| ≤ Cr`, `|β' + 1/r²| ≤ C`;
+     rewrite `1/r = r⁻¹`.
+  6. *Infinity.* V12 `exists_sharp_infinity`: `|β − 1/r³| ≤ C/r⁵`, `|β' + 3/r⁴| ≤ C/r⁶`.
+  7. *Envelopes.* `‖v‖ ≤ |v₀| + |v₁|` (`EuclideanSpace.norm_eq`, `Real.sqrt_le_left`-type bound,
+     or `norm_le_of_forall` style via `PiLp.norm_eq_of_L2`). On `(0, 1]`: `|z₂| ≤ 1/r` (step 4) so
+     `‖z‖ ≤ 2/r`; `|z₂'| ≤ 1/r² + C ≤ (1 + C)/r²`. On `[1, ∞)`: `|z₂| ≤ C/r³ ≤ C/r`,
+     `|z₂'| ≤ C/r⁴ ≤ C/r²` (V12 `exists_logDeriv_bounds`). Take the maximum of the constants.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; all statements true and
+  machine-checked in scratch (std axioms); enough for T3–T8 (T4's `z₁₁ ≠ 0` is
+  `translationSol_apply_zero`; T8's bounds on `(0, 1/2]` come from the envelopes).
+- **Audit notes.** Step 2 needs no formula for `β''`: prove `deriv β =ᶠ[𝓝 r] F` with
+  `F s = 1/s² − β s/s − (1 − w s²) − β s²` (V12 `deriv_logDeriv_eq` on `Ioi 0`), build
+  `HasDerivAt F`, then `congr_of_eventuallyEq`, `congr_deriv`, `ext i; fin_cases i; simp
+  [modeCoupling_apply, …]; field_simp; ring` (`β'` cancels). For F7: write `ζ` as
+  `!₂[r⁻¹, -(deriv w r / w r)]`, the body of `translationSol`, so T9 matches it by `rfl`.
+- **Size:** about 150 lines.
+- **Mathlib:** `hasDerivAt_inv`, `ContDiffOn.contDiffAt`, `ContDiffAt.differentiableAt`,
+  `Filter.EventuallyEq.deriv_eq`, `EuclideanSpace.norm_eq`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### T2 — Paper Lemma 3.5: origin basis
 - **Lean:** `Infra/ModeOne/Origin.lean`

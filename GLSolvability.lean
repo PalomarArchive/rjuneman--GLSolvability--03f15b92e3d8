@@ -69,6 +69,7 @@ import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.RemovablePoisson
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
+import GLSolvability.Mathlib.Analysis.ODE.Dirichlet
 import GLSolvability.Mathlib.Analysis.ODE.GlobalExistence
 import GLSolvability.Mathlib.Analysis.ODE.Linear
 import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder

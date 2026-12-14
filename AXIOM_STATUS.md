@@ -129,7 +129,7 @@ written). Axioms is the `#print axioms` output.
 | E5 | Removable origin for `L` | proved | no | std | 14 Dec 2026: `linearizedOp_removable_origin`, `linearizedOp_removable_origin_of_locallyHolder` (`Infra/Elliptic/RemovableOrigin.lean`), with `exists_contDiffOn_eqOn_of_laplacian_bounded` (`GLSolvability/Mathlib/Analysis/InnerProductSpace/RemovablePoisson.lean`); redesigned via E4, audited |
 | E6 | Note §6(c): elliptic compactness | proved | no | std | 13 Dec 2026: `elliptic_compactness` (`Infra/Elliptic/Compactness.lean`), with `Infra/Elliptic/CompactnessAux.lean`, `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean` and `GLSolvability/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean`; audited |
 | E7 | Exterior-disc boundary barrier (Note §6(b)) | proved | no | std | 13 Dec 2026: `GLSolvability.boundary_distance_barrier` (`GLSolvability/Infra/Elliptic/Barrier.lean`), with an exponential barrier on the shrunken disc |
-| E8 | Note §5 (A2): finite-mode Dirichlet problems on annuli | todo | — | — |  |
+| E8 | Note §5 (A2): finite-mode Dirichlet problems on annuli | todo | — | — | 14 Dec 2026: part 1 proved (`eqOn_of_dirichlet_secondOrder`, `exists_dirichlet_secondOrder`, `Mathlib/Analysis/ODE/Dirichlet.lean`); part 2 (annulus) in progress |
 
 ### Chapter V — The radial profile
 

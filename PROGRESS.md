@@ -274,6 +274,10 @@
   - K5 (`Infra/ModeSystem/Positivity.lean`, autonomous batch 4): for `k ≥ 1`, `σ = +1`, a
     homogeneous solution with both components tending to `0` and positive near one end is
     positive on `(0, ∞)`; none decays at both ends while positive near one. By `%1`.
+  - E8, part 1 (`Mathlib/Analysis/ODE/Dirichlet.lean`, autonomous batch 4): the two-point
+    problem `c'' + p c' + q c = f`, `c(a) = α`, `c(b) = β` (`p`, `q`, `f` continuous on
+    `[a, b]`, `q ≤ 0`, complex values) has exactly one solution continuous on `[a, b]` (M7
+    for uniqueness, shooting with M1 for existence). By `%2`. Part 2 (the annulus) next.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -396,9 +400,9 @@
   fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
-- **Autonomous batch 4** (14 Dec 2026): K1, F3, R1, K2, K6, T1, K4 (designs written; all but
-  T1, K4 audited), then K5, D4, E8 (E8 in two parts: E8a, the 1-D Dirichlet problem, and the
-  annulus). K1, R1, K2, F3, K6, T1, K4, D4, K5 proved. Next: K2, Z2, Z3, E8.
+- **Autonomous batch 4** (14 Dec 2026): K1, R1, K2, F3, K6, T1, K4, D4, K5, E8 part 1; all
+  proved and pushed.
+- **Autonomous batch 5** (14 Dec 2026): E8 part 2 (annulus), Z2, Z3, R6, R7, G3, F6, F8.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -442,7 +446,8 @@ decision the author would normally approve is listed here for review.
   `ℝ² \ {0}`, conclusion on `ℝ²`) was added for the six consumers.
 - **Batch choice** (batch 2): V11, V12, V13, X4, the nodes unblocked by batch 1. F4 was planned
   for batch 2 and moved to batch 3 to push batch 2 while its audit runs.
-- **Batch choice** (batch 3): F4, G2, G4, Z1. (Batch 4): K1, F3, R1.
+- **Batch choice** (batch 3): F4, G2, G4, Z1. (Batch 4): K1, F3, R1, then K2, K6, T1, K4, K5,
+  D4, E8 as each became ready. (Batch 5): E8 part 2, the Z chapter, R6, R7, G3, F6, F8.
 - **F4 designed for a general `reducedOp β γ`** on any open `I ⊆ (0, ∞)`, in M1's ODE form,
   with new definitions `modeCoupling` (blueprint convention 4's `M_{k,σ}`), `angularPower`
   (`e^{ikθ}` without an angle function), `modeLift`, `modeZeroLift`; after the audit, an API
@@ -470,6 +475,11 @@ decision the author would normally approve is listed here for review.
   Antiderivatives are hypotheses (`aᵢ' = p f·zᵢ`), so T7 and H6 choose the endpoints.
 - **K5 without `IsVortexProfile`:** the proof uses no property of `w` (`m = w²r² ≥ 0`), so the
   statements live in the `IsModeSolution` namespace; Uses K1, M3, F4.
+- **E8 split into two files:** the one-dimensional Dirichlet problem (a Mathlib candidate) and
+  the annulus (`Infra/Elliptic/AnnulusDirichlet.lean`, for R1's `annularScalarOp w m`, any
+  `m ≥ 0`). The annulus conclusion also gives the radial equation for every angular mode of the
+  solution (`IsAnnularModeSolution`), which R2 needs. Uses M1, M7, M8, R1, F2, F4, V12 (M6
+  enters through R1's polar form).
 - **G2 restated** at `x = polar r θ`, in `fderiv` and `ψ` forms; the `O(r⁻¹)`, `O(r⁻³)` remark is
   left to V12, so G2 uses G1, M6, V10, V14 (not V12).
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form

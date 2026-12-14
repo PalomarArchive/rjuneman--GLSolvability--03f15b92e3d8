@@ -2933,20 +2933,60 @@ Lemmas 5.2–5.4 take general bounded data, which this route never needs.
 - **Status:** todo · **Risk:** low
 
 ### R6 — Massless gradient bound
-- **Lean:** `Infra/Annulus/Gradient.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_norm_fderiv_le_massless` ·
+  `Infra/Annulus/Gradient.lean` (with R7)
 - **Statement:** Let `ρ ≥ ρ₀`, `D₀v = f`, `v = 0` on both circles, `|v| ≤ M` and `|f| ≤ M/r²`.
   Then `|∇v| ≤ CM/r`.
 - **Uses:** E7, E3, R1
-- **Proof:** If `d(x) ≥ r/4`, apply E3 at scale `r/4`. Otherwise apply E7 at scale `r/4` from the
+- **Proof:** If `d(x) ≥ r/8`, apply E3 at scale `r/8`. Otherwise apply E7 at scale `r/4` from the
   nearest boundary point, giving `|v| ≤ CM d/r` on `B(x, d/2)`, then E3 at scale `d/2`.
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 14 Dec 2026). R6 and R7 share one file and the same two-case argument.
+  `ρ₀ = 1` suffices for R6 (`r|b| < 2` everywhere, R1); R7 takes `ρ ≥ 2`. The constant depends
+  only on `w`. E3 takes the drift as `∑ⱼ Bⱼ y (∂ⱼ v)`: use `Bⱼ y = (b y)ⱼ • id`, so
+  `∑ⱼ Bⱼ y (fderiv v y eⱼ) = fderiv v y (b y)` (`EuclideanSpace.basisFun` expansion) and
+  `‖Bⱼ y‖ ≤ ‖b y‖`; `Q = 0` (R6) or `Q y = −2w(|y|)² • id` (R7, `‖Q‖ ≤ 2`).
+- **Proof details** (both nodes). Fix `x ∈ A`, `r = |x|`, `d = min(r − ρ, R − r)`, scale `s`
+  (`r/4` for R6, `1/4` for R7).
+  1. *Interior case* `d ≥ s`: `B(x, s) ⊆ A`, points there have `|y| ≥ r − s ≥ 3r/4` (R6) or
+     `≥ r − 1/4 ≥ r/2` (R7). E3 `interior_gradient_estimate_scaled` (`F = ℝ`) with `U = M` and
+     `G = M/(3r/4)²` (R6), or `U = G = M/(r/2)²` (R7), and `s‖Bⱼ‖ ≤ s · 2/|y| ≤ Λ` (R1
+     `norm_annularDrift_le`), `s²‖Q‖ ≤ Λ`: `|∇v(x)| ≤ K(U/s + sG)`, i.e. `≤ CM/r` (R6) or
+     `≤ CM/r²` (R7).
+  2. *Boundary case* `d < s`: the nearest boundary point is `y = ρ x/|x|` (inner) or `y = R x/|x|`
+     (outer). Exterior disc of radius `a`: inner `z = (ρ − a) x/|x|` with `a = ρ/2` (R6: `s = r/4 ≤
+     ρ/3`, so `c₀ s ≤ a` with `c₀ = 1`) or `a = 1/4` (R7); outer `z = (R + a) x/|x|`, `a = s`.
+     `ball z a` is disjoint from `A` (triangle inequality), `dist y z = a`, and
+     `y + (t/a)(y − z) = (ρ + t) x/|x|` (inner) or `(R − t) x/|x|` (outer). E7
+     `boundary_distance_barrier` (`Ω = A`, `c = 0` or `−2w²`, `U = M` or `M/(r/2)²`,
+     `F = sup |f|` on `A ∩ ball z (a + s)`, `Λ` from R1's drift bound and `|c| ≤ 2`) gives
+     `|v((ρ + t) x'/|x'|)| ≤ C(U/s + sF) t` for every `x'` near the circle; so
+     `|v| ≤ C' (M/r) · 3d/2`
+     (R6) or `≤ C' (M/r²) · 3d/2` (R7) on `B(x, d/2)` (each point there is within `3d/2 < s` of the
+     same circle). The frontier of `A` is the two circles (`frontier_subset_closure`, interior).
+     Then E3 at scale `d/2` on `B(x, d/2) ⊆ A`: `|∇v(x)| ≤ K(C'' M/r + (d/2) G) ≤ CM/r` (R6), and
+     likewise `≤ CM/r²` (R7).
+- **Audit** (fresh subagent, 14 Dec 2026): ready; both statements true as written and proved in
+  scratch (433 lines, standard axioms). Fix to the case split above: the barrier case is
+  `d < s/2` (otherwise E3 on `B(x, s/2)`), since for `2s/3 ≤ d < s` points of `B(x, d/2)` need
+  not lie within `s` of the circle; the exterior disc can have radius `s` on both circles (centre
+  `(ρ − s)x/|x|` or `(R + s)x/|x|`). Shared private core `gradient_core` (`4s ≤ |x|`, `m s² ≤ 1`)
+  gives `‖∇v(x)‖ ≤ K(U/s + sF)`; R6 takes `s = r/4`, R7 `s = 1/4`. R6 holds for any `ρ ≥ 0` and R7
+  for `ρ ≥ 1`; the stated `1 ≤ ρ` and `2 ≤ ρ` are kept (R8 uses `ρ₀ ≥ 2`).
+- **Size:** about 450 lines for R6 and R7 together.
+- **Mathlib:** `Metric.ball`, `dist_eq_norm`, `norm_smul`, `EuclideanSpace.basisFun`,
+  `frontier_subset_closure`, `closure_mono`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### R7 — Massive gradient bound
-- **Lean:** `Infra/Annulus/Gradient.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_norm_fderiv_le_massive` ·
+  `Infra/Annulus/Gradient.lean` (with R6)
 - **Statement:** Let `ρ ≥ ρ₀`, `D₂v = f` with zero boundary data, and `r²(|v| + |f|) ≤ M`. Then
   `|∇v| ≤ CM/r²`, using unit-scale discs.
 - **Uses:** E7, E3, R1
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 14 Dec 2026): `ρ₀ = 2`; hypotheses `r²|v| ≤ M` on the closed annulus
+  and `r²|f| ≤ M` on the open one; the same two-case argument as R6 with scale `s = 1/4` and
+  `Q = −2w² · id` (`m s² ≤ 1`). See R6 for the proof and the audit.
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### R8 — Paper Proposition 5.5 (finite-mode solutions)
 - **Lean:** `GLSolvability.annulus_coupled_estimate` · `Infra/Annulus/Coupled.lean`

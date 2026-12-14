@@ -402,7 +402,8 @@
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
 - **Autonomous batch 4** (14 Dec 2026): K1, R1, K2, F3, K6, T1, K4, D4, K5, E8 part 1; all
   proved and pushed.
-- **Autonomous batch 5** (14 Dec 2026): E8 part 2 (annulus), Z2, Z3, R6, R7, G3, F6, F8.
+- **Autonomous batch 5** (14 Dec 2026): E8 part 2 (annulus), Z2, Z3, R6, R7, G3, F6, F8. Proved
+  so far: G3, R6, R7.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.

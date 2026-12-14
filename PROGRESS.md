@@ -403,7 +403,7 @@
 - **Autonomous batch 4** (14 Dec 2026): K1, R1, K2, F3, K6, T1, K4, D4, K5, E8 part 1; all
   proved and pushed.
 - **Autonomous batch 5** (14 Dec 2026): E8 part 2 (annulus), Z2, Z3, R6, R7, G3, F6, F8. Proved
-  so far: G3, R6, R7, E8.
+  so far: G3, R6, R7, E8, F8.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -502,6 +502,11 @@ decision the author would normally approve is listed here for review.
   `polar ‖x‖ θ`; new file `Mathlib/Analysis/InnerProductSpace/PolarRepresentation.lean`, replacing
   the private copies in future files) and `LocallyHolder.continuous` (`Infra/Setup/Holder.lean`;
   F6, F7 and F8 need measurability of locally Hölder data).
+- **F8 designed as one lemma per property**, each with its weakest hypothesis; the audit found
+  `eq_zero_of_hasModesAtLeast` false with continuity at `0` only (non-measurable data have all
+  modes `0` in Lean), so it takes `Continuous H`. **G3** gained the two polar pairing identities
+  for F7. **R6/R7**: the barrier case is `d < s/2` (the design's `d < s` was off by a factor).
+  **E8 part 2** gained `annularScalarOp_sub` and `eqOn_of_isAnnularModeSolution`.
 - **Tooling.** Lake 5.0.0 has no `LAKE_JOBS` variable (it is not among the variables Lake
   reads), so setting it has no effect; the memory lock `flock .lake/gl-build.lock` remains the
   guard, and full builds have stayed within memory.

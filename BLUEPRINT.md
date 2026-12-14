@@ -2332,7 +2332,13 @@ at `0` from the right.
 - **Status:** todo · **Risk:** low
 
 ### F8 — Fejér truncation (Note §6(d), second part)
-- **Lean:** `GLSolvability.fejerTruncation` · `Infra/Fourier/Fejer.lean`
+- **Lean:** `GLSolvability.fejerTruncation` · `Infra/Fourier/Fejer.lean`; results
+  `fejerTruncation_apply_zero`, `IsVortexProfile.eq_zero_of_hasModesAtLeast`,
+  `IsVortexProfile.psi_fejerTruncation_polar`, `IsVortexProfile.angularMode_psi_fejerTruncation`,
+  `IsVortexProfile.hasModesAtLeast_psi_fejerTruncation`,
+  `IsVortexProfile.isFiniteAngularSum_psi_fejerTruncation`, `locallyHolder_fejerTruncation`,
+  `IsVortexProfile.normStarStar_fejerTruncation_le`, `tendstoUniformlyOn_fejerTruncation`,
+  `tendstoLocallyUniformly_fejerTruncation`
 - **Statement:** Let `H` be any locally Hölder field with `‖H‖_** < ∞` and `H/(iW)` supported in
   modes `≥ 3` (for example the `H` of F6; continuity forces `H(0) = 0`). Then
   `H_N(x) = ∫ F_N(t) e^{it} H(R_{−t}x) dν(t)` satisfies:
@@ -2340,7 +2346,66 @@ at `0` from the right.
   coefficients; `H_N` is locally Hölder with `H_N(0) = 0`; `‖H_N‖_** ≤ ‖H‖_**`; and `H_N → H`
   uniformly on every closed disc.
 - **Uses:** M5, F2, G1, G4
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 14 Dec 2026). `fejerTruncation N H x =
+  (2π)⁻¹ • ∫_{−π}^{π} F_N(t) (e^{it} H(R_{−t} x)) dt` (no `w`; `R_t = planeRotation t`,
+  `F_N = fejerKernel N` of M5). The statement is split into one lemma per property, each with the
+  weakest hypothesis it needs (`Continuous H` for most; `LocallyHolder` only for the Hölder
+  conclusion); `H(0) = 0` is a separate lemma from continuity at `0` and the absence of the mode
+  `−1`. Uniform convergence is stated on closed discs and locally uniformly (E6's input). M5's
+  kernel facts were made public for this node (`fejerKernel_le_of_abs_ge`, `fejerMean_sub`,
+  `continuous_fejerKernel`, `periodic_fejerKernel`, `fejerMean_eq_sum`, commit 8edb6ee).
+- **Proof.**
+  1. *Polar form.* `R_{−t}(polar r θ) = polar r (θ − t)` (`planeRotation_polar`) and
+     `W(polar r φ) = w(r) e^{iφ}` (G1 `vortex_polar`), `w r ≠ 0` (V6). Then
+     `e^{it} H(polar r (θ − t)) / (iW(polar r θ)) = ψ(polar r (θ − t))` with `ψ = psi w H`; pull the
+     constant `(iW)⁻¹` into the integral (`intervalIntegral.integral_div` or `integral_mul_const`):
+     `psi w H_N (polar r θ) = fejerMean N (φ ↦ ψ(polar r φ)) θ`. No continuity needed.
+  2. *Modes.* `g(φ) = ψ(polar r φ)` is continuous (H continuous, `W ≠ 0` off `0`) and `2π`-periodic;
+     `angularMode q j r = fourierCoeffOn … (φ ↦ q (polar r φ)) j` and step 1 (as functions of `θ`,
+     `funext`) give the modes from M5 `fourierCoeffOn_fejerMean`. Absence of low modes follows.
+  3. *Finite angular sum.* `c j r = (1 − |j|/(N+1)) · angularMode ψ j r`, continuous on `(0, ∞)` by
+     F2 `continuousOn_angularMode` on `(0, ρ)` for every `ρ` (ψ is continuous off the origin), and
+     step 1 with M5 `fejerMean_eq_sum`.
+  4. *Origin.* `R_{−t} 0 = 0`, so the integrand is `F_N(t) e^{it} H(0) = 0`. For
+     `eq_zero_of_hasModesAtLeast` (`H` continuous): the mode `−1` of `ψ` on the circle of radius `r`
+     is
+     `(2π)⁻¹ ∫ ψ(polar r θ) e^{iθ} dθ = (i w(r))⁻¹ (2π)⁻¹ ∫ H(polar r θ) dθ` (since
+     `ψ(polar r θ) e^{iθ} = H(polar r θ)/(i w r)`), so the circle mean of `H` vanishes for each
+     `r > 0`; it tends to `H(0)` as `r → 0⁺` (continuity at `0`, `‖polar r θ‖ = r`, a uniform bound
+     on the circle), so `H(0) = 0`.
+  5. *Hölder.* Given compact `K ⊆ closedBall 0 ρ`, take `H`'s Hölder constant `C` on
+     `closedBall 0 ρ` (exponent `β` from `H`); each `R_{−t}` is a linear isometry mapping the ball
+     into itself, so `‖H_N x − H_N y‖ ≤ (2π)⁻¹ ∫ F_N(t) C ‖x − y‖^β dt = C ‖x − y‖^β`
+     (`F_N ≥ 0`, `∫ F_N = 2π`, `‖e^{it}‖ = 1`; `intervalIntegral.norm_integral_le_of_norm_le`).
+  6. *Norm.* Term by term in `normStarStar`'s three suprema. (i) `|x| ≤ 2`:
+     `‖H_N x‖ ≤ (2π)⁻¹ ∫ F_N ‖H(R_{−t} x)‖ ≤ sup_{|y| ≤ 2} ‖H y‖` (`‖R_{−t} x‖ = ‖x‖`). (ii) and
+     (iii) `|x| ≥ 2`, `x = polar ‖x‖ θ` (`EuclideanSpace.exists_polar`): by step 1,
+     `Re ψ_N(x) = (2π)⁻¹ ∫ F_N(t) Re ψ(polar r (θ − t)) dt` (`F_N` real; continuity of the
+     integrand gives integrability), so `r² |Re ψ_N(x)| ≤ sup_φ r² |Re ψ(polar r φ)|`, and likewise
+     for `Im`. In `ℝ≥0∞`: bound each term of `H_N` by the corresponding `⨆` of `H` (`iSup₂_le` and
+     `le_iSup₂_of_le`), handling the case where a supremum is `⊤` by the per-point bound
+     `ENNReal.ofReal a ≤ ⨆ …` directly (no `toReal`).
+  7. *Uniform convergence on `closedBall 0 R`.* `H_N x − H x = (2π)⁻¹ ∫ F_N(t) (G(t, x) − G(0, x))`
+     with `G(t, x) = e^{it} H(R_{−t} x)` (`integral_fejerKernel`). `G` is continuous on
+     `[−π, π] × closedBall 0 R` (compact), hence uniformly continuous and bounded by `M`; given `ε`,
+     take `δ ≤ π` with `‖G(t, x) − G(0, x)‖ ≤ ε/2` for `|t| < δ`, and on `δ ≤ |t| ≤ π` use
+     `fejerKernel_le_of_abs_ge` (`F_N ≤ ((N + 1) sin²(δ/2))⁻¹`): the tail is
+     `≤ 2M/((N + 1) sin²(δ/2)) → 0`, uniformly in `x`. This is the proof of M5's
+     `tendstoUniformly_fejerMean` with `θ` replaced by `x ∈ closedBall 0 R`.
+  8. *Locally uniformly.* `tendstoLocallyUniformly_iff_forall_isCompact` (ℝ² is locally compact)
+     and `K ⊆ closedBall 0 R` (`IsCompact.isBounded`), `TendstoUniformlyOn.mono`.
+- **Audit** (fresh subagent, 14 Dec 2026): nine of ten statements true as written;
+  `eq_zero_of_hasModesAtLeast` was false with `ContinuousAt H 0` (a field equal to
+  `1 + ‖x‖ 1_A(x)` with `A` a non-measurable sector has all modes `0`, since the interval integral
+  of a non-measurable function is `0`, yet `H(0) = 1`), so its hypothesis is now `Continuous H`;
+  `2 ≤ m` is sharp. All ten proved in scratch (489 lines, standard axioms). Adequate for D2 (which
+  should take `HasModesAtLeast … 3` and `IsFiniteAngularSum … N` as hypotheses) and D10 (via
+  `tendstoLocallyUniformlyOn_univ` and `TendstoLocallyUniformlyOn.comp_strictMono`).
+- **Size:** about 550 lines.
+- **Mathlib:** `fourierCoeffOn`, `intervalIntegral.norm_integral_le_of_norm_le`,
+  `IsCompact.uniformContinuousOn_of_continuous`, `tendstoLocallyUniformly_iff_forall_isCompact`,
+  `HolderOnWith`, `iSup₂_le`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ---
 

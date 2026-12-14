@@ -492,6 +492,11 @@ decision the author would normally approve is listed here for review.
   and V11 with no design choice, checked by the kernel and by the bridge to `Challenge.lean`;
   no subagent audit (the audit gate applies to dispatched designs). V13 lives in a new file
   `Infra/Profile/ExistsUnique.lean` instead of the committed `TheoremV.lean`.
+- **M5 API exposed for F8.** `continuous_fejerKernel`, `periodic_fejerKernel`,
+  `fejerKernel_le_of_abs_ge` and `fejerMean_sub` are now public, and `fejerMean_eq_sum` (a Fejér
+  mean is the weighted trigonometric polynomial) is new: F8 needs Fejér convergence uniformly over
+  a compact family of circles, which the single-function `tendstoUniformly_fejerMean` does not
+  give. No statement changed.
 - **Tooling.** Lake 5.0.0 has no `LAKE_JOBS` variable (it is not among the variables Lake
   reads), so setting it has no effect; the memory lock `flock .lake/gl-build.lock` remains the
   guard, and full builds have stayed within memory.

@@ -26,7 +26,8 @@ convolution is normalized as `(σ_N g)(θ) = (2π)⁻¹ ∫_{-π}^{π} F_N(t) g(
 ## Main results
 
 * `fejerKernel_nonneg`, `integral_fejerKernel`
-* `fourierCoeffOn_fejerMean`
+* `fejerMean_eq_sum`, `fourierCoeffOn_fejerMean`
+* `fejerKernel_le_of_abs_ge`, `fejerMean_sub`
 * `tendstoUniformly_fejerMean`
 -/
 
@@ -163,7 +164,8 @@ private theorem continuous_mode (j : ℤ) : Continuous (mode j) := by
   unfold mode
   fun_prop
 
-private theorem continuous_fejerKernel (N : ℕ) : Continuous (fejerKernel N) := by
+/-- The Fejér kernel is continuous. -/
+theorem continuous_fejerKernel (N : ℕ) : Continuous (fejerKernel N) := by
   unfold fejerKernel
   exact continuous_finsetSum _ fun j _ ↦ continuous_const.mul (by fun_prop)
 
@@ -215,7 +217,8 @@ theorem integral_fejerKernel (N : ℕ) : ∫ t in -π..π, fejerKernel N t = 2 *
   have hπ : ((2 * π : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr two_pi_pos.ne'
   exact_mod_cast (inv_mul_eq_iff_eq_mul₀ hπ).mp h |>.trans (mul_one _)
 
-private theorem periodic_fejerKernel (N : ℕ) : Function.Periodic (fejerKernel N) (2 * π) := by
+/-- The Fejér kernel is `2π`-periodic. -/
+theorem periodic_fejerKernel (N : ℕ) : Function.Periodic (fejerKernel N) (2 * π) := by
   intro t
   unfold fejerKernel
   apply Finset.sum_congr rfl
@@ -260,6 +263,20 @@ private theorem fejerMean_eq_modes {g : ℝ → ℂ} (hg : Continuous g)
   · intro j _
     exact (continuous_const.mul ((continuous_mode _).mul hg)).intervalIntegrable ..
 
+/-- A Fejér mean of a continuous `2π`-periodic function is the trigonometric polynomial
+`σ_N g(θ) = ∑_{|j| ≤ N} (1 - |j| / (N + 1)) ĝ_j e^{ijθ}`. -/
+theorem fejerMean_eq_sum {g : ℝ → ℂ} (hg : Continuous g)
+    (hper : Function.Periodic g (2 * π)) (N : ℕ) (θ : ℝ) :
+    fejerMean N g θ =
+      ∑ j ∈ Finset.Icc (-(N : ℤ)) N,
+        ((1 - |(j : ℝ)| / (N + 1) : ℝ) : ℂ) * fourierCoeffOn (neg_lt_self pi_pos) g j *
+          Complex.exp (j * θ * Complex.I) := by
+  rw [fejerMean_eq_modes hg hper]
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  simp only [weight, mode]
+  congr 2
+  ring
+
 /-- **Fourier coefficients of a Fejér mean** (blueprint M5): for a continuous `2π`-periodic `g`,
 `(σ_N g)^ₙ = (1 - |n| / (N + 1)) ĝₙ` if `|n| ≤ N`, and `0` otherwise. -/
 theorem fourierCoeffOn_fejerMean {g : ℝ → ℂ} (hg : Continuous g)
@@ -273,8 +290,9 @@ theorem fourierCoeffOn_fejerMean {g : ℝ → ℂ} (hg : Continuous g)
     rw [Finset.mem_Icc, abs_le]
   simp only [hm, weight]
 
-/-- The kernel on the complement of an angular neighbourhood of zero. -/
-private theorem fejerKernel_le_of_abs_ge (N : ℕ) {δ t : ℝ} (hδ : 0 < δ)
+/-- The kernel on the complement of an angular neighbourhood of zero:
+`F_N(t) ≤ ((N + 1) sin²(δ/2))⁻¹` for `δ ≤ |t| ≤ π`. -/
+theorem fejerKernel_le_of_abs_ge (N : ℕ) {δ t : ℝ} (hδ : 0 < δ)
     (hδt : δ ≤ |t|) (ht : |t| ≤ π) :
     fejerKernel N t ≤ 1 / (((N : ℝ) + 1) * sin (δ / 2) ^ 2) := by
   let z := Complex.exp (Complex.I * (t : ℂ))
@@ -330,8 +348,9 @@ private theorem periodic_uniformContinuous_and_bound {g : ℝ → ℂ} (hg : Con
     simpa only [Function.comp_def, G, hper.lift_coe] using h
   · exact (hM (x : AddCircle (2 * π)) (mem_univ _)).trans (le_max_left _ _)
 
-/-- Subtracting the original function places its increment inside the Fejér integral. -/
-private theorem fejerMean_sub {g : ℝ → ℂ} (hg : Continuous g) (N : ℕ) (θ : ℝ) :
+/-- Subtracting the original function places its increment inside the Fejér integral:
+`σ_N g(θ) - g(θ) = (2π)⁻¹ ∫_{-π}^{π} F_N(t) (g(θ - t) - g(θ)) dt`. -/
+theorem fejerMean_sub {g : ℝ → ℂ} (hg : Continuous g) (N : ℕ) (θ : ℝ) :
     fejerMean N g θ - g θ =
       (2 * π)⁻¹ • ∫ t in -π..π, (fejerKernel N t : ℂ) * (g (θ - t) - g θ) := by
   have hF : Continuous (fun t ↦ (fejerKernel N t : ℂ)) :=

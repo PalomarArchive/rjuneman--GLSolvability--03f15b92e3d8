@@ -2835,13 +2835,56 @@ at `0` from the right.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ### Z4 — Nondegeneracy in mode 0 (replaces [4], [14] in Lemma 2.2)
-- **Lean:** `Infra/ModeZero/Nondegeneracy.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.eqOn_zero_of_isModeZeroSolution`,
+  `IsVortexProfile.pos_of_isModeZeroSolution`,
+  `IsVortexProfile.exists_tendsto_of_isModeZeroSolution`,
+  `IsVortexProfile.exists_modeZero_decaying_pos` · `Infra/ModeZero/Nondegeneracy.lean`
 - **Statement:** No nonzero solution of (2.6) is bounded at `0` and tends to `0` at `∞`. Hence
   `z₂,₀ > 0` on `(0,∞)` and `z₂,₀ ≍ r⁻²` at `0`.
-- **Uses:** Z2, Z3, M3, M7
+- **Uses:** Z2, Z3, M3
 - **Proof:** A positive interior maximum contradicts `z'' = 2w²z − (…)z'`. A supremum approached at
   `0` contradicts `(pz')' > 0` with `pz' → 0`. The same argument gives positivity.
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 14 Dec 2026). Four statements on Z2's `IsModeZeroSolution`:
+  nondegeneracy; positivity of a solution that tends to `0` at `∞` and is eventually positive;
+  `r² z → b > 0` and `r³ z' → −2b` at `0⁺` for such a positive solution; and the packaged `z₂,₀`
+  (Z3's decaying solution with Z3's bounds, positivity and the origin limits), which Z5–Z7 use.
+  M7 is not needed.
+- **Proof details.**
+  1. *Interior maximum.* If `z` has a local maximum at `r₀ > 0` with `z r₀ > 0`: `z' r₀ = 0`
+     (`IsLocalMax.hasDerivAt_eq_zero`) and `z'' r₀ = 2w(r₀)² z r₀ > 0` (from `hz`, with
+     `w r₀ ≠ 0`), contradicting M3 `IsLocalMax.deriv_deriv_nonpos` (`deriv z = z'` near `r₀`,
+     `deriv (deriv z) r₀ = z'' r₀`). Alternatively: `z'' > 0` and `z' = 0` give a strict local
+     minimum (`isLocalMin_of_deriv_deriv_pos`).
+  2. *Nondegeneracy.* By Z2 `exists_eqOn_smul_of_bounded` with the regular solution
+     (`exists_modeZero_regular`, `z₁ → 1`), `z = c z₁`, so `z → c` at `0⁺` and `p z' = c p z₁' → 0`
+     (`|z₁'| ≤ C r`, `p = w² r ≤ r`). Suppose `z(r₁) > 0` for some `r₁ > 0` (else use `−z`). Let
+     `s = sup_{(0,∞)} z ∈ (0, ∞)` (bounded: near `0` by `hM`, at `∞` by the limit, continuous in
+     between). If `s` is attained at some `r₀ > 0`, step 1 contradicts. Otherwise `c = s` (the
+     supremum is approached only at `0`: `z → 0 < s` at `∞`, and a sequence `rₙ → r₀ > 0` would
+     attain it). Then `z > 0` near `0`, so `(p z')' = 2 p w² z > 0` (`hz`, `p' z' + p z'' =
+     2pw²z`), `p z'` is increasing near `0` with limit `0`, hence `z' > 0` near `0`, `z` is
+     increasing there and `z(r) > lim_{0⁺} z = s`: contradiction.
+  3. *Positivity.* `Z = {r > 0 : z r ≤ 0}` is bounded (`hev`). If nonempty, `r₁ = sup Z > 0` lies
+     in `Z` (closed in `(0, ∞)`), `z r₁ = 0` (`z > 0` on `(r₁, ∞)`, continuity), and `z` attains a
+     positive maximum on `(r₁, ∞)` (`z → 0` at `∞`): step 1.
+  4. *Origin.* Z2 `exists_eqOn_add_smul` with `z₁` regular and `z₂` singular (`r² z₂ → 1` and
+     `r³ z₂' → −2` from `exists_modeZero_singular`'s bounds: `r²(1 + |log r|) → 0`,
+     `r³ · C/r → 0`): `z = a z₁ + b z₂`, so `r² z → b` and `r³ z' → −2b` (`r² z₁ → 0`,
+     `r³ z₁' → 0`). `b ≥ 0` since `r² z > 0`; `b ≠ 0`, else `z = a z₁` is bounded near `0` and
+     step 2 gives `z = 0`, contradicting positivity.
+  5. *Packaged `z₂,₀`.* Z3 `exists_modeZero_decaying`: `z → 0` at `∞` (upper bound, `rpow` and
+     `exp` limits) and `z > 0` on `[R₀, ∞)`; then steps 3 and 4.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; all four statements true as written and proved
+  in scratch (370 lines, standard axioms). Simpler step 2: one private maximum lemma (a function
+  continuous on `(lo, ∞)`, below `z t` near `lo⁺` and near `∞`, has a local maximum `r₀ > lo`
+  with `z t ≤ z r₀`), used for nondegeneracy (with `z = c z₁`, `c > 0`: `p z'` increasing from
+  `0` gives `z' > 0` near `0`) and positivity (`r₁ = sSup {z ≤ 0}`, only `z r₁ ≤ 0` needed).
+  Adequate for Z5–Z7; Z5 should get `z₁,₀' = O(r)` from Z2 (`exists_eqOn_smul_of_bounded`), not
+  from the reduction-of-order formula, whose two `r⁻¹` terms cancel.
+- **Size:** about 350 lines.
+- **Mathlib:** `IsLocalMax.hasDerivAt_eq_zero`, `IsCompact.exists_isMaxOn`, `csSup_mem`,
+  `tendsto_rpow_neg_atTop`, `Real.tendsto_exp_neg_atTop_nhds_zero`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### Z5 — Paper Lemma 2.2: fundamental pair
 - **Lean:** `Infra/ModeZero/Pair.lean`

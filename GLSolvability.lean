@@ -43,6 +43,7 @@ import GLSolvability.Infra.Profile.Symmetry
 import GLSolvability.Infra.Profile.TheoremV
 import GLSolvability.Infra.Profile.Truncated
 import GLSolvability.Infra.Profile.Uniqueness
+import GLSolvability.Infra.Setup.Holder
 import GLSolvability.Infra.Setup.Norms
 import GLSolvability.Infra.Setup.PartialVortex
 import GLSolvability.Infra.Setup.Vortex
@@ -67,6 +68,7 @@ import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialHolder
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.RemovablePoisson
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
 import GLSolvability.Mathlib.Analysis.ODE.Dirichlet

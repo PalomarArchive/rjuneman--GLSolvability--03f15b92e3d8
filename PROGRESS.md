@@ -497,6 +497,10 @@ decision the author would normally approve is listed here for review.
   mean is the weighted trigonometric polynomial) is new: F8 needs Fejér convergence uniformly over
   a compact family of circles, which the single-function `tendstoUniformly_fejerMean` does not
   give. No statement changed.
+- **Shared helpers from the G3 audit.** `EuclideanSpace.exists_polar` (every point is
+  `polar ‖x‖ θ`; new file `Mathlib/Analysis/InnerProductSpace/PolarRepresentation.lean`, replacing
+  the private copies in future files) and `LocallyHolder.continuous` (`Infra/Setup/Holder.lean`;
+  F6, F7 and F8 need measurability of locally Hölder data).
 - **Tooling.** Lake 5.0.0 has no `LAKE_JOBS` variable (it is not among the variables Lake
   reads), so setting it has no effect; the memory lock `flock .lake/gl-build.lock` remains the
   guard, and full builds have stayed within memory.

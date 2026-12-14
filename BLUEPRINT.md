@@ -3155,19 +3155,55 @@ Lemmas 5.2–5.4 take general bounded data, which this route never needs.
 - **Status:** todo · **Risk:** low
 
 ### R4 — Paper Lemma 5.3 (finite-mode data)
-- **Lean:** `GLSolvability.annulus_massive_estimate` · `Infra/Annulus/Massive.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_annulus_massive_estimate` ·
+  `Infra/Annulus/Massive.lean` (with R5)
 - **Statement:** There is `ρ₀ ≥ 2` such that for `ρ₀ ≤ ρ < R` and finite-mode `h₂`, `g₂` as in R3
   (not necessarily mean-zero), the E8 solution of `D₂ψ₂ = h₂`, `ψ₂ = g₂` on `∂B_ρ`, `ψ₂ = 0` on
   `∂B_R` satisfies `sup|ψ₂| ≤ C(sup_{∂B_ρ}|g₂| + sup|h₂|)`.
-- **Uses:** E8, M8, R1, V12
-- **Status:** todo · **Risk:** low
+- **Uses:** M8, R1, V12
+- **Design** (autonomous, 14 Dec 2026; strengthened). Stated for every `v ∈ C²(A) ∩ C(Ā)` (no
+  finite-mode hypothesis, no E8): the proof is the maximum principle alone. `C = 1`: with
+  `|v| ≤ G` on the inner circle, `v = 0` on the outer and `|h| ≤ H` in `A`, `|v| ≤ G + H`.
+- **Proof.** Choose `ρ₀ ≥ 2` with `w(r)² ≥ 1/2` for `r ≥ ρ₀` (V12 `exists_sharp_infinity` or
+  `tendsto_atTop`, `w` increasing). With `K = G + H` (`G ≥ 0` from a point of the inner circle,
+  `H ≥ 0` from a point of `A`, nonempty since `ρ < R`):
+  `D₂(v − K) = h + 2w²K ≥ −H + K ≥ 0` in `A` (`annularScalarOp` of `v − K`: `Δ`, `fderiv` of a
+  constant vanish), and `v − K ≤ 0` on both circles. M8 `le_of_laplacian_add_nonneg` on
+  `Ω = {ρ < |x| < R}` (open, bounded; `b = annularDrift w`, `‖b‖ ≤ 2/ρ` by R1
+  `norm_annularDrift_le`; `c = −2w² ∈ [−2, 0]` by R1 `annularPotential_mem_Icc`; `M = 0`;
+  `frontier Ω ⊆` the two circles and `closure Ω ⊆ Ā`, as in E8 part 2's uniqueness proof) gives
+  `v ≤ K`; the same for `−v`.
+- **Audit** (fresh subagent, 14 Dec 2026): ready; R4 and R5 true as written (`C = 1`) and proved
+  in scratch (288 lines with a shared maximum-principle helper, standard axioms). `ρ₀ = max 2 N`
+  (R4) and `max 3 N` (R5) with `w ≥ 9/10` on `[N, ∞)`; `ρ < R` is needed (it makes `H ≥ 0`).
+  Adequate for R8 (R4 applies to `ψ̃₂ = ψ₂ − ∂_θ v₂` directly; R5's conclusion is R7's hypothesis).
+  Imports added: E8 (`annularScalarOp_sub`) and `PolarRepresentation`.
+- **Size:** about 120 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### R5 — Paper Lemma 5.4 (finite-mode data)
-- **Lean:** `GLSolvability.annulus_massive_weighted_estimate` · `Infra/Annulus/Massive.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_annulus_massive_weighted_estimate` ·
+  `Infra/Annulus/Massive.lean` (with R4)
 - **Statement:** For `ρ ≥ ρ₀` and finite-mode `f`, the E8 solution of `D₂v = f` with zero data on
   both circles satisfies `sup r²|v| ≤ C sup r²|f|`, since `D₂(r⁻²) ≤ −r⁻²`.
-- **Uses:** E8, M8, R1, V12
-- **Status:** todo · **Risk:** low
+- **Uses:** M8, R1, V12
+- **Design** (autonomous, 14 Dec 2026; strengthened). Stated for every `v ∈ C²(A) ∩ C(Ā)` with
+  zero data on both circles (no finite-mode hypothesis, no E8); `C = 1`.
+- **Proof.** Barrier `B(x) = ‖x‖⁻²`, smooth off `0`. By R1 `annularScalarOp_polar` (or a direct
+  radial computation, `β = w'/w`):
+  `D₂ B = 6r⁻⁴ − (1/r + 2β) 2r⁻³ − 2w² r⁻² = 4r⁻⁴ − 4β r⁻³ − 2w² r⁻² ≤ 4r⁻⁴ − 2w² r⁻²`
+  (`β > 0`, V12 `logDeriv_pos`). Choose `ρ₀ ≥ 3` with `w² ≥ 3/4` for `r ≥ ρ₀`; then
+  `D₂ B ≤ −r⁻²(2w² − 4r⁻²) ≤ −r⁻² · (3/2 − 4/9) ≤ −r⁻²`. With `S ≥ 0` (a point of `A`):
+  `D₂(v − S B) ≥ f + S r⁻² ≥ 0` in `A` (`|f| ≤ S r⁻²`; linearity of `D₂`, E8
+  `annularScalarOp_sub`), `v − S B ≤ 0` on both circles; M8 as in R4 gives `v ≤ S r⁻²`; the same
+  for `−v`.
+- **Audit** (fresh subagent, 14 Dec 2026): ready; R4 and R5 true as written (`C = 1`) and proved
+  in scratch (288 lines with a shared maximum-principle helper, standard axioms). `ρ₀ = max 2 N`
+  (R4) and `max 3 N` (R5) with `w ≥ 9/10` on `[N, ∞)`; `ρ < R` is needed (it makes `H ≥ 0`).
+  Adequate for R8 (R4 applies to `ψ̃₂ = ψ₂ − ∂_θ v₂` directly; R5's conclusion is R7's hypothesis).
+  Imports added: E8 (`annularScalarOp_sub`) and `PolarRepresentation`.
+- **Size:** about 150 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### R6 — Massless gradient bound
 - **Lean:** `GLSolvability.IsVortexProfile.exists_norm_fderiv_le_massless` ·

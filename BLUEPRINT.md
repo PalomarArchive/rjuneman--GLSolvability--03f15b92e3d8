@@ -2016,13 +2016,62 @@ at `0` from the right.
   coefficients continuous on `s` · **Risk:** low
 
 ### F3 — Mode equations, paper (1.23)–(1.26)
-- **Lean:** `Infra/Fourier/ModeODE.lean`
-- **Statement:** For operators `Δψ + 2β(r)∂_rψ + 2ir⁻²∂_θψ − 2iγ(r)ψ₂` with continuous `β` and `γ`,
-  the mode coefficients of a `C²` solution are `C²` on their interval and solve the radial systems
-  with drift `2β + 1/r`. The instances are `L` (`β = w'/w`, `γ = w²`) and the model (5.20)
+- **Lean:** `GLSolvability.hasDerivAt_modeCoeff_of_reducedOp`,
+  `hasDerivAt_modeZeroCoeff_of_reducedOp` · `Infra/Fourier/ModeODE.lean`
+- **Statement:** For operators `Δψ + 2β(r)∂_rψ + 2ir⁻²∂_θψ − 2iγ(r)ψ₂`, the mode coefficients of
+  a `C²` solution solve the radial systems with drift `2β + 1/r` on their interval (they are
+  then `C²` by K1 when `β`, `γ` and the right-hand side are continuous). The instances are
+  `L` (`β = w'/w`, `γ = w²`) and the model (5.20)
   (`β = 1/r`, `γ = 0`).
-- **Uses:** F1, F2, M4
-- **Status:** todo · **Risk:** med
+- **Uses:** F1, F2, F4, M6
+- **Design** (autonomous, 14 Dec 2026). Stated for F1's `reducedOp β γ` on `{x | |x| ∈ I}`,
+  `I ⊆ (0, ∞)` open, in M1's first-order form with F4's `modeCoupling` (so the conclusion is
+  K1's `IsModeSolution` when `β = w'/w`, `γ = w²`), with the explicit derivative
+  `u' = modeCoeff (radialDeriv ψ) k l`. No continuity of `β`, `γ` is needed (they are constant on
+  each circle); `C²` of the coefficients then follows from K1 / F4's
+  `contDiffOn_two_of_hasDerivAt` when `β`, `γ`, `g` are continuous. True for every `k ≥ 0`, both
+  types; mode `0` uses `modeZeroCoeff` and `modeCoupling 0 1`.
+- **Proof.** Fix `r ∈ I` and `a < r < b` with `[a, b] ⊆ I`. Let `q(s, θ) = ψ(polar s θ)`.
+  1. *Regularity.* `q` is `C²` on `(a, b) × ℝ` (`ψ` is `C²` near each `polar s θ`,
+     `|polar s θ| = s`; `polar` is smooth, `contDiff_euclidean`).
+     `∂_s q(s, θ) = radialDeriv ψ (polar s θ)` (F1 `radialDeriv_polar`, M6
+     `hasDerivAt_comp_polar_radial`), which is `C¹` on `(a, b) × ℝ`.
+  2. *Radial derivatives.* M4 `hasDerivAt_fourierCoeffOn_of_contDiffOn` (or differentiation under
+     the integral, `hasDerivAt_integral_of_dominated_loc_of_deriv_le`, for the real integrals of
+     `modeCoeff`) applied to `q` and to `∂_s q` gives `u' = modeCoeff (radialDeriv ψ) k l` and
+     `u'' = modeCoeff (∂_s² q) k l` at `r`, where `∂_s² q (r, θ) = deriv (deriv (s ↦ q(s, θ))) r`.
+  3. *The equation on the circle.* By F1 `reducedOp_polar`, for every `θ`,
+     `∂_s² q = g − (1/r + 2β)∂_s q − r⁻² ∂_θ² q − 2i r⁻² ∂_θ q + 2iγ Im q` at `(r, θ)`.
+  4. *Angular terms.* `θ ↦ q(r, θ)` is `2π`-periodic and `C²`; integrating by parts on `[−π, π]`
+     (`intervalIntegral.integral_mul_deriv_eq_deriv_mul`, boundary terms cancel by periodicity):
+     `∫ (∂_θ² f) cos kθ = −k² ∫ f cos kθ`, `∫ (∂_θ f) cos kθ = k ∫ f sin kθ`,
+     `∫ (∂_θ f) sin kθ = −k ∫ f cos kθ`, and likewise with `sin`. For type 1 (`u₁ ↔ Re·cos`,
+     `u₂ ↔ Im·sin`): `Re(2i∂_θ q) = −2 Im ∂_θ q`, `Im(2i∂_θ q) = 2 Re ∂_θ q`,
+     `Im(2iγ Im q) = 2γ Im q`, so the coefficients of
+     `−r⁻²∂_θ²q − 2ir⁻²∂_θq + 2iγ Im q` are `r⁻²(k²u₁ + 2k u₂, 2k u₁ + (k² + 2γr²)u₂)`
+     `= r⁻² modeCoupling k 1 (γ r²) u` (F4 `modeCoupling_apply`). Type 2 gives `σ = −1`; mode `0`
+     (`k = 0`, circle means) gives `(0, 2γ u₂)`.
+  5. Linearity of `modeCoeff` in the function (integral linearity, all integrands continuous in
+     `θ`) assembles steps 2–4.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; both statements true and
+  machine-checked in scratch (std axioms; signs re-derived: type 1 `σ = +1`, type 2 `σ = −1`,
+  mode 0 `modeCoupling 0 1`). For `β = w'/w`, `γ = w²` the conclusion is K1's
+  `IsModeSolution w k l.sign I` (D3, D5); for `β = 1/r`, `γ = 0` it gives K3's Euler system (D4).
+- **Audit fixes.** Step 2 uses the direct real-integral route (differentiation under the
+  integral, `intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le`, which takes
+  `s ∈ 𝓝 x₀`), not M4 (M4's complex coefficients need `k ≥ 1`), so M4 leaves the Uses. Mathlib
+  has no `Function.Periodic.deriv`: get `∂_θ f(π) = ∂_θ f(−π)` from
+  `deriv_comp_add_const f (2*π) (-π)`. Identify `radialDeriv (radialDeriv ψ) (polar r θ)` with
+  `deriv (deriv fun s ↦ ψ (polar s θ)) r` (`EventuallyEq.deriv_eq`) before `reducedOp_polar`.
+  F1's `contDiff_polar_angular`, `continuous_polar`, `norm_polar_of_pos` are private: reprove.
+  `C²` of the coefficients is not part of F3 (it follows from K1 when `β`, `γ`, `g` are
+  continuous). For D3: the trace `u(R) = 0` and continuity up to `R` are not given by F3.
+- **Size:** about 440 lines.
+- **Mathlib:** `hasDerivAt_fourierCoeffOn_of_contDiffOn`, `fourierCoeffOn_deriv` (M4),
+  `intervalIntegral.integral_mul_deriv_eq_deriv_mul`,
+  `hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
+  `contDiff_euclidean`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ### F4 — Lifting radial solutions
 - **Lean:** `GLSolvability.modeCoupling`, `angularPower`, `modeLift`, `modeZeroLift` (definitions);

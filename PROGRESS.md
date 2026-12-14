@@ -249,6 +249,10 @@
   - K2 (`Infra/ModeSystem/Conjugacy.lean`, autonomous batch 4): `J = diag(1, −1)`,
     `J M_{k,−σ} = M_{k,σ} J`, so `Q_{k,−σ}u = f ⇔ Q_{k,σ}(Ju) = Jf` (type 2 ↔ type 1);
     `J` preserves norms and componentwise absolute values. By `%1`.
+  - F3 (`Infra/Fourier/ModeODE.lean`, autonomous batch 4): mode equations (1.23)–(1.26). If
+    `reducedOp β γ ψ = g` with `ψ` `C²` on the annulus over an open `I ⊆ (0, ∞)`, every mode
+    coefficient of `ψ` solves the radial system with sign `l.sign`, drift `1/r + 2β` and
+    right-hand side the coefficient of `g` (K1's `IsModeSolution` form for `L`). By `%2`.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -372,7 +376,7 @@
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
 - **Autonomous batch 4** (14 Dec 2026): K1, F3, R1, K2, K6, T1, K4 (designs written; all but
-  T1, K4 audited). K1, R1, K2 proved. Next: K2, Z2, Z3, E8.
+  T1, K4 audited). K1, R1, K2, F3 proved. Next: K2, Z2, Z3, E8.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -433,6 +437,8 @@ decision the author would normally approve is listed here for review.
   `|b| ≤ 2/ρ` on `r ≥ ρ` (for M8, E3, E7) and the polar form of `D_m` (for E8, R2, R4, R5).
 - **Blueprint repair** (commit 004374b): the G4 commit had dropped the chapter F heading;
   restored. Node replacement now stops at a rule or chapter heading.
+- **F3 proved without M4** (the auditor's route: differentiation under the real integral, since
+  M4's complex coefficients need `k ≥ 1`); `C²` of the coefficients moved to K1.
 - **G2 restated** at `x = polar r θ`, in `fderiv` and `ψ` forms; the `O(r⁻¹)`, `O(r⁻³)` remark is
   left to V12, so G2 uses G1, M6, V10, V14 (not V12).
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form

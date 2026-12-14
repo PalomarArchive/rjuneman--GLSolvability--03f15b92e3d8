@@ -9,6 +9,7 @@ import GLSolvability.Infra.Elliptic.InteriorGradientScaled
 import GLSolvability.Infra.Elliptic.Regularity
 import GLSolvability.Infra.Elliptic.RemovableOrigin
 import GLSolvability.Infra.Fourier.Lift
+import GLSolvability.Infra.Fourier.ModeODE
 import GLSolvability.Infra.Fourier.Modes
 import GLSolvability.Infra.Fourier.Reduction
 import GLSolvability.Infra.ModeSystem.Basic

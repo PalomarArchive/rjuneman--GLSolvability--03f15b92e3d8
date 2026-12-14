@@ -2418,9 +2418,10 @@ Lemmas 5.2–5.4 take general bounded data, which this route never needs.
 - **Status:** todo · **Risk:** low
 
 ### X4 — Theorem V
-- **Lean:** `Proofs/TheoremV.lean`
+- **Lean:** `GLSolvability.theoremV` · `Proofs/TheoremV.lean`
 - **Uses:** V13, S9
-- **Status:** todo · **Risk:** low
+- **Status:** proved (14 Dec 2026), axioms std. A scratch copy of `Challenge.lean` closes
+  `GLChallenge.isVortexProfile_exists_unique` from `theoremV` (std axioms) · **Risk:** low
 
 ### X5 — Corollary V′
 - **Lean:** `Proofs/CorollaryV.lean`

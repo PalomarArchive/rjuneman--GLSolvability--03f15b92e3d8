@@ -206,6 +206,11 @@
   - V13 (`Infra/Profile/ExistsUnique.lean`, autonomous batch 2): Theorem V,
     `isVortexProfile_exists_unique`, from V4 (existence) and V11 (uniqueness). Glue, written
     by the orchestrator.
+  - **X4 (`Proofs/TheoremV.lean`): `GLSolvability.theoremV : TheoremV`, the second of the
+    four frozen statements, proved.** Axioms std. A scratch copy of `Challenge.lean` with
+    `import GLSolvability.Proofs.TheoremV` closes `GLChallenge.isVortexProfile_exists_unique`
+    from `GLSolvability.theoremV` (converting `IsVortexProfile` field by field); `#print axioms`
+    shows only `propext`, `Classical.choice` and `Quot.sound` (14 Dec 2026).
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -327,7 +332,7 @@
   "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
   fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V), F4.
-  Proved: V11, V13. Next: F3 and the mode-system chapter K.
+  Proved: V11, V13, X4. Next: F3 and the mode-system chapter K.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -373,6 +378,10 @@ decision the author would normally approve is listed here for review.
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form
   (`F' ≥ 0` for `F = r(a₁ − a₂)(w₁² − w₂²)`, `F → 0` at both ends): no integrals. Uses V6, V8,
   V9 (V5 dropped after the audit).
+- **V13 and X4 written by the orchestrator**, not dispatched: each is a few lines of glue over V4
+  and V11 with no design choice, checked by the kernel and by the bridge to `Challenge.lean`;
+  no subagent audit (the audit gate applies to dispatched designs). V13 lives in a new file
+  `Infra/Profile/ExistsUnique.lean` instead of the committed `TheoremV.lean`.
 - **Tooling.** Lake 5.0.0 has no `LAKE_JOBS` variable (it is not among the variables Lake
   reads), so setting it has no effect; the memory lock `flock .lake/gl-build.lock` remains the
   guard, and full builds have stayed within memory.

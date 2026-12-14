@@ -2226,11 +2226,37 @@ at `0` from the right.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### K2 — Sign conjugacy (paper Corollaries 3.2 and 4.2)
-- **Lean:** `Infra/ModeSystem/Conjugacy.lean`
+- **Lean:** `GLSolvability.signFlip` (definition); `signFlip_apply`, `signFlip_signFlip`,
+  `abs_signFlip_apply`, `norm_signFlip`, `signFlip_modeCoupling`, `isModeSolution_neg_iff`,
+  `isModeSolution_two_iff` · `Infra/ModeSystem/Conjugacy.lean`
 - **Statement:** With `J = diag(1,−1)`: `Q_{k,−1}u = f ⇔ Q_{k,1}(Ju) = Jf`. Componentwise absolute
   bounds are preserved.
-- **Uses:** K1
-- **Status:** todo · **Risk:** low
+- **Uses:** K1, F4
+- **Design** (autonomous, 14 Dec 2026). Stated for every sign: `Q_{k,−σ}u = f ⇔ Q_{k,σ}(Ju) = Jf`
+  (`isModeSolution_neg_iff`), and type 2 ↔ type 1 via `ModeType.sign` (`isModeSolution_two_iff`).
+  "Componentwise absolute bounds are preserved" is `|(Jv)ᵢ| = |vᵢ|` (`abs_signFlip_apply`).
+- **Proof.**
+  1. `signFlip_apply`: `Matrix.toEuclideanCLM` applied to `v`; `ext i; fin_cases i; simp
+     [signFlip, Matrix.mulVec, dotProduct, Fin.sum_univ_two]` (as F4's `modeCoupling_apply`).
+     Involution and absolute values follow (`abs_neg`).
+  2. `signFlip_modeCoupling`: both sides by `signFlip_apply` and F4's `modeCoupling_apply`;
+     `ext i; fin_cases i; simp; ring`. (`M_{−σ}v = (k²v₁ − 2σkv₂, −2σkv₁ + (k² + 2m)v₂)`, and
+     `J` of it equals `M_σ(v₁, −v₂)`.)
+  3. `isModeSolution_neg_iff`: `J` is a continuous linear map, so `HasDerivAt u u' r ↔
+     HasDerivAt (J ∘ u) (J u') r` (`ContinuousLinearMap.hasDerivAt.comp`, and `J ∘ J = id` for
+     the converse); the right-hand side transforms by `map_sub`, `map_add`, `map_smul` and
+     step 2. `isModeSolution_two_iff` is the case `σ = 1` (`ModeType.sign`, `neg_neg`).
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; all statements true and
+  machine-checked in scratch (std axioms). No lift lemma is needed (F4's lift and bounds take
+  any `ModeType`); type-2 consumers solve type 1 with data `Jf` and lift `Ju` with `l = .two`.
+- **Audit fixes.** Added `norm_signFlip` (`|Jv| = |v|`; T10, H7, H8, D2 transfer norm
+  bounds). Lean: `signFlip.hasFDerivAt.comp_hasDerivAt r h` then `congr_deriv` and
+  `simp only [map_add, map_sub, map_smul, signFlip_modeCoupling]`; the converse by `neg_neg σ`
+  and `signFlip_signFlip`; `isModeSolution_two_iff` by
+  `simpa only [ModeType.sign] using isModeSolution_neg_iff (σ := 1)`.
+- **Size:** about 90 lines.
+- **Mathlib:** `Matrix.toEuclideanCLM`, `ContinuousLinearMap.hasDerivAt`, `HasDerivAt.comp`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### K3 — Euler model systems, paper (3.13) and (4.12)
 - **Lean:** `Infra/ModeSystem/Euler.lean`

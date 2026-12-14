@@ -12,6 +12,7 @@ import GLSolvability.Infra.Fourier.Lift
 import GLSolvability.Infra.Fourier.Modes
 import GLSolvability.Infra.Fourier.Reduction
 import GLSolvability.Infra.ModeSystem.Basic
+import GLSolvability.Infra.ModeSystem.Conjugacy
 import GLSolvability.Infra.ModeSystem.Euler
 import GLSolvability.Infra.ModeZero.Real
 import GLSolvability.Infra.Profile.Basic

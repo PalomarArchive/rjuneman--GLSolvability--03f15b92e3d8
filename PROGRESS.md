@@ -246,6 +246,9 @@
     `D_m v = Δv + b·∇v − m w² v` ((5.6), (5.10); `m = 0, 2`) with drift `b = 2(w'/w)x/r`:
     `r|b| < 2`, `|b| ≤ 2/ρ` on `r ≥ ρ`, `|b| ≤ C/r³` on `r ≥ 1`, `−2w² ∈ [−2, 0]`, the
     bridges `Re/Im reducedOp = D₀ψ₁ ∓ …` ((5.4), (5.5)) and the polar form. By `%2`.
+  - K2 (`Infra/ModeSystem/Conjugacy.lean`, autonomous batch 4): `J = diag(1, −1)`,
+    `J M_{k,−σ} = M_{k,σ} J`, so `Q_{k,−σ}u = f ⇔ Q_{k,σ}(Ju) = Jf` (type 2 ↔ type 1);
+    `J` preserves norms and componentwise absolute values. By `%1`.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -369,7 +372,7 @@
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
 - **Autonomous batch 4** (14 Dec 2026): K1, F3, R1, K2, K6, T1, K4 (designs written; all but
-  T1, K4 audited). K1, R1 proved. Next: K2, Z2, Z3, E8.
+  T1, K4 audited). K1, R1, K2 proved. Next: K2, Z2, Z3, E8.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.

@@ -199,6 +199,10 @@
     `w'' = −3r⁻⁴ + O(r⁻⁶)`. A barrier lemma for `u'' + u'/r − c u` with `c ≥ 1`
     (`abs_le_div_pow_of_massive`, from M7) applied to `1 − w` and its corrections, then a
     monotonicity argument for `r w'`. By `%2`, from the auditor's scratch proofs.
+  - V11 (`Infra/Profile/Uniqueness.lean`, autonomous batch 2): two profiles agree on `[0, ∞)`.
+    With `aᵢ = wᵢ'/wᵢ`, `F = r(a₁ − a₂)(w₁² − w₂²)` has
+    `F' = r(w₁² − w₂²)² + r(a₁ − a₂)²(w₁² + w₂²) ≥ 0` and tends to `0` at both ends (V8, V9),
+    so `F ≡ 0` and `w₁² = w₂²`. By `%1`, from the auditor's scratch proof.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -319,8 +323,8 @@
 - **Autonomous batch 1** (13 Dec 2026, under the author's standing authorization; see
   "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
   fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
-- **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V), F4. Next: F3 and the
-  mode-system chapter K.
+- **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V), F4. V11 proved. Next: F3 and
+  the mode-system chapter K.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -362,6 +366,10 @@ decision the author would normally approve is listed here for review.
   (`Function.update φ 0 c`) and takes E4's form of the Hölder hypothesis. After the audit, a global
   form `linearizedOp_removable_origin_of_locallyHolder` (`LocallyHolder h`, hypotheses on
   `ℝ² \ {0}`, conclusion on `ℝ²`) was added for the six consumers.
+- **Batch choice** (batch 2): V11, V12, V13, X4, F4, the nodes unblocked by batch 1.
+- **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form
+  (`F' ≥ 0` for `F = r(a₁ − a₂)(w₁² − w₂²)`, `F → 0` at both ends): no integrals. Uses V6, V8,
+  V9 (V5 dropped after the audit).
 - **Tooling.** Lake 5.0.0 has no `LAKE_JOBS` variable (it is not among the variables Lake
   reads), so setting it has no effect; the memory lock `flock .lake/gl-build.lock` remains the
   guard, and full builds have stayed within memory.

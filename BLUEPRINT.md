@@ -1689,10 +1689,46 @@ at `0` from the right.
 - **Lean:** `GLSolvability.IsVortexProfile.eqOn_Ici` · `Infra/Profile/Uniqueness.lean`
 - **Statement:** Two profiles agree on `[0,∞)`.
 - **Uses:** V6, V8, V9
-- **Proof:** Picone / Brezis–Oswald identity for positive solutions of `−Δ₁w = (1 − w²)w` with
-  `Δ₁ = ∂_r² + r⁻¹∂_r − r⁻²`: `∫ r|w₁' − (w₁/w₂)w₂'|² + r|w₂' − (w₂/w₁)w₁'|² = −∫ r(w₁² − w₂²)²`.
-  The boundary terms vanish by V8 and V9. Positivity (V6) is essential.
-- **Status:** todo · **Risk:** med
+- **Design change** (autonomous, 13 Dec 2026). The Picone / Brezis–Oswald integral identity is used
+  in pointwise form: a function `F` with `F' ≥ r(w₁² − w₂²)²` that tends to `0` at both ends. No
+  integrals or integrability are needed.
+- **Proof.** Let `w₁`, `w₂` be profiles. By V6 and V5, `0 < wᵢ < 1` on `(0, ∞)`. On `(0, ∞)` let
+  `aᵢ = wᵢ'/wᵢ` and `F(r) = r (a₁(r) − a₂(r)) (w₁(r)² − w₂(r)²)`.
+  1. *Derivatives.* `wᵢ` is `C²` on `(0, ∞)` (`hasDerivAt`, `hasDerivAt_deriv` in
+     `Infra/Profile/Basic.lean`), so `aᵢ` is differentiable with `aᵢ' = wᵢ''/wᵢ − aᵢ²`. By (1.3),
+     `wᵢ'' = −wᵢ'/r + wᵢ/r² − (1 − wᵢ²) wᵢ` (`deriv_deriv_eq`), so
+     `(r aᵢ)' = aᵢ + r aᵢ' = 1/r − r(1 − wᵢ²) − r aᵢ²`.
+  2. *`F'`.* With `wᵢ wᵢ' = aᵢ wᵢ²`:
+     `F' = [(r a₁)' − (r a₂)'](w₁² − w₂²) + 2r (a₁ − a₂)(a₁ w₁² − a₂ w₂²)`
+     `   = r(w₁² − w₂²)² − r(a₁² − a₂²)(w₁² − w₂²) + 2r(a₁ − a₂)(a₁w₁² − a₂w₂²)`
+     `   = r(w₁² − w₂²)² + r(a₁ − a₂)²(w₁² + w₂²)`
+     (the last two terms are `r(a₁ − a₂)[(a₁ − a₂)w₁² + (a₁ − a₂)w₂²]`; `ring` after substituting
+     the derivatives). So `F' ≥ 0` on `(0, ∞)` and `F` is monotone on `Ioi 0`
+     (`monotoneOn_of_deriv_nonneg` with `convex_Ioi`, `interior_Ioi`).
+  3. *`F → 0` at `0⁺`.* V8 (`exists_origin_bounds`, last clause): `|aᵢ − (1/r − r/4)| ≤ Cᵢ r³` on
+     `(0, ρᵢ)`. So `|a₁ − a₂| ≤ (C₁ + C₂) r³` and, with `|w₁² − w₂²| ≤ 1`, `|F| ≤ (C₁ + C₂) r⁴` on
+     `(0, min ρ₁ ρ₂)`; `squeeze_zero_norm'`.
+  4. *`F → 0` at `∞`.* V9 (`exists_infinity_bounds`): `|wᵢ' − 1/r³| ≤ Cᵢ/r⁵` for `r ≥ Rᵢ`, so
+     `|wᵢ'| ≤ (1 + Cᵢ)/r³` for `r ≥ max Rᵢ 1`; `wᵢ ≥ 1/2` eventually (`tendsto_atTop`), so
+     `|aᵢ| ≤ 2(1 + Cᵢ)/r³`, and `|F| ≤ r · 2(2 + C₁ + C₂)/r³ · 1 → 0`.
+  5. *`F ≡ 0`.* Fix `r > 0`. For `t ≥ r`, `F(r) ≤ F(t) → 0`, so `F(r) ≤ 0`
+     (`ge_of_tendsto` / `le_of_tendsto'` along `atTop`); for `0 < t ≤ r`, `F(t) ≤ F(r)` and
+     `F(t) → 0` along `𝓝[>] 0`, so `F(r) ≥ 0`. Hence `F = 0` on `Ioi 0`.
+  6. *Conclusion.* `F` is constant on the open set `Ioi 0`, so its derivative there is `0`
+     (`Filter.EventuallyEq.deriv_eq` with the constant `0`); by step 2,
+     `r(w₁² − w₂²)² + r(a₁ − a₂)²(w₁² + w₂²) = 0`, and both terms are `≥ 0`, so `w₁² = w₂²`, and
+     `w₁ = w₂` since both are positive. At `0`, `w₁ 0 = 0 = w₂ 0` (`apply_zero`).
+- **Audit fixes** (fresh subagent, 14 Dec 2026). Steps 3–4 work by combining limits
+  (`r aᵢ → 1` and `wᵢ → 0` at `0⁺`; `r wᵢ' → 0` and `wᵢ → 1` at `∞`), so V5 and the bound
+  `|w₁² − w₂²| ≤ 1` are not needed. Last step: `sq_eq_sq₀` (not `pow_left_injective`). State each
+  `HasDerivAt` with the function written out and close with `congr_deriv`, `field_simp; ring`
+  (`convert … using 1` fails on `id * (deriv w / w)` forms).
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; no critical or major finding; the
+  whole theorem machine-checked in scratch (std axioms apart from the V9 stub).
+- **Size:** about 150 lines.
+- **Mathlib:** `monotoneOn_of_deriv_nonneg`, `ge_of_tendsto`, `le_of_tendsto`,
+  `HasDerivAt.unique`, `HasDerivAt.div`, `HasDerivAt.mul`, `sq_eq_sq₀`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### V12 — Profile bounds used downstream
 - **Lean:** `Infra/Profile/Estimates.lean` (not `Bounds.lean`: V6's `Positivity.lean` imports

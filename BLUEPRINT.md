@@ -1823,12 +1823,38 @@ at `0` from the right.
   `IsVortexProfile.vortex_ne_zero` (V14) · **Risk:** low
 
 ### G2 — Translation derivatives
-- **Lean:** `Infra/Setup/PartialVortex.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.fderiv_vortex_single_zero`,
+  `IsVortexProfile.fderiv_vortex_single_one`, `IsVortexProfile.psi_fderiv_vortex_single_zero`,
+  `IsVortexProfile.psi_fderiv_vortex_single_one` · `Infra/Setup/PartialVortex.lean`
 - **Statement:** `fderiv ℝ W x (single 0 1) = iW(−r⁻¹ sin θ − i(w'/w) cos θ)` and
   `fderiv ℝ W x (single 1 1) = iW(r⁻¹ cos θ − i(w'/w) sin θ)`. The coefficients are `O(r⁻¹)` and
   `O(r⁻³)` at infinity.
-- **Uses:** V10, V12, G1
-- **Status:** todo · **Risk:** low
+- **Uses:** G1, M6, V10, V14
+- **Design** (autonomous, 14 Dec 2026). Stated at `x = polar r θ`, `r > 0`, in two forms: `fderiv`
+  and `ψ = ∂ⱼW/(iW)` (the form G3, F7 and chapter T use). The `O(r⁻¹)`, `O(r⁻³)` remark is not
+  restated: the coefficients are `1/r` and `w'/w`, bounded by V12 where needed, so G2 no longer
+  uses V12.
+- **Proof.**
+  1. *Radial and angular derivatives* (as F1's private `fderiv_vortex_radial`,
+     `fderiv_vortex_angular` in `Infra/Fourier/Reduction.lean`; copy them, privately):
+     `DW(x)(cos θ, sin θ) = w'(r) e^{iθ}` and `DW(x)(−r sin θ, r cos θ) = i w(r) e^{iθ}`, from M6's
+     `hasDerivAt_comp_polar_radial`/`_angular`, G1's `vortex_polar` and `HasDerivAt.unique`;
+     `W` is differentiable by V10 `contDiff_vortex`, `w` at `r > 0` by `hw.contDiffOn`.
+  2. *Decomposition.* `single 0 1 = cos θ • (cos θ, sin θ) + (−sin θ / r) • (−r sin θ, r cos θ)`
+     and `single 1 1 = sin θ • (cos θ, sin θ) + (cos θ / r) • (−r sin θ, r cos θ)` (`ext i`,
+     `fin_cases i`, `field_simp`, `sin_sq_add_cos_sq`). By linearity (`map_add`, `map_smul`),
+     `∂₁W = cos θ w' e^{iθ} − (sin θ / r) i w e^{iθ}`. With `W = w e^{iθ}` (G1) and `w(r) ≠ 0`
+     (`hw.pos`), this is `iW(−r⁻¹ sin θ − i(w'/w) cos θ)`: `Complex.ext` or `field_simp; ring`
+     after `push_cast`, using `I² = −1`.
+  3. *`ψ` form.* `psi w F x = F x / (i W x)` with `i W x ≠ 0` (V14 `vortex_ne_zero`, `x ≠ 0` from
+     `‖polar r θ‖ = r > 0`); `mul_div_cancel_left₀`.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready*; all four statements machine-checked
+  in scratch (std axioms; types identical to the stub's); signs checked against F7's pairings.
+  Minor: the proof copies F1's private radial/angular lemmas (a third copy; acceptable);
+  `open Set` may be added. `⟪iW a, iW b⟫_ℝ = |W|²⟪a, b⟫_ℝ` belongs to G3, not G2.
+- **Size:** about 135 lines.
+- **Mathlib:** `HasDerivAt.unique`, `ContinuousLinearMap.map_add`, `map_smul`, `Complex.ext_iff`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### G3 — Integrability of the real pairing (Note §3)
 - **Lean:** `Infra/Setup/Pairing.lean`

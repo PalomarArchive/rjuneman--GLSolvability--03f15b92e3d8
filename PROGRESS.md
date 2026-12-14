@@ -217,6 +217,9 @@
     `(w'/w)'` near `0` and at infinity, and the sharp forms `1 − w² = r⁻² + O(r⁻⁴)`,
     `w'/w = r⁻³ + O(r⁻⁵)`, `(w'/w)' = −3r⁻⁴ + O(r⁻⁶)`. By `%2`, from the auditor's scratch
     proofs.
+  - G2 (`Infra/Setup/PartialVortex.lean`, autonomous batch 3): at `x = r e^{iθ}`, `r > 0`,
+    `∂₁W = iW(−r⁻¹ sin θ − i(w'/w) cos θ)` and `∂₂W = iW(r⁻¹ cos θ − i(w'/w) sin θ)`, and the
+    same for `∂ⱼW/(iW)`. By `%1`, from the auditor's scratch proof.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -338,8 +341,8 @@
   "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
   fresh subagent. V7, F1, E5, V9 proved (batch 1 complete).
 - **Autonomous batch 2** (14 Dec 2026): V11, V12, V13, X4 (Theorem V); all proved and pushed.
-- **Autonomous batch 3** (14 Dec 2026): F4, G2, G4 (designs written, fresh-subagent audits
-  running). Next: K1 (after F4), F3, R1, Z2, Z3.
+- **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1 (designs written and audited).
+  G2 proved. Next: K1 (after F4), F3, R1, Z2, Z3.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -383,7 +386,9 @@ decision the author would normally approve is listed here for review.
   `ℝ² \ {0}`, conclusion on `ℝ²`) was added for the six consumers.
 - **Batch choice** (batch 2): V11, V12, V13, X4, the nodes unblocked by batch 1. F4 was planned
   for batch 2 and moved to batch 3 to push batch 2 while its audit runs.
-- **Batch choice** (batch 3): F4, G2, G4.
+- **Batch choice** (batch 3): F4, G2, G4, Z1.
+- **G2 restated** at `x = polar r θ`, in `fderiv` and `ψ` forms; the `O(r⁻¹)`, `O(r⁻³)` remark is
+  left to V12, so G2 uses G1, M6, V10, V14 (not V12).
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form
   (`F' ≥ 0` for `F = r(a₁ − a₂)(w₁² − w₂²)`, `F → 0` at both ends): no integrals. Uses V6, V8,
   V9 (V5 dropped after the audit).

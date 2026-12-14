@@ -2802,10 +2802,37 @@ at `0` from the right.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ### Z3 — Decaying solution at infinity
-- **Lean:** `Infra/ModeZero/Decay.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_modeZero_decaying` · `Infra/ModeZero/Decay.lean`
 - **Statement:** There is a solution `z₂,₀ ≍ r^{−1/2}e^{−√2 r}`, with derivative, as `r → ∞`.
-- **Uses:** M1, M2, M18, V9, V12
-- **Status:** todo · **Risk:** med
+- **Uses:** M1, M2, Z2, V12
+- **Design** (autonomous, 14 Dec 2026). A global solution of (2.6) (Z2's `IsModeZeroSolution` on
+  `Ioi 0`) with two-sided bounds `c ≤ z / (r^{−1/2}e^{−√2 r}) ≤ C` on `[R₀, ∞)` (so `z > 0` there)
+  and the derivative in the form `z' = −√2 z + O(r^{−3/2}e^{−√2 r})`. Real powers `r ^ (-(1/2))`
+  (`Real.rpow`). V12's asymptotics replace V9 (`exists_sharp_infinity`: `1 − w² = r⁻² + O(r⁻⁴)`,
+  `w'/w = r⁻³ + O(r⁻⁵)`); Z2 supplies the predicate and K1 the extension to `(0, ∞)`.
+- **Proof** (the audit's route; Z2 supplies only the definition `IsModeZeroSolution`).
+  1. *Substitution.* `z = y/m` with `m = w√r` (`m² = p = w² r`). Then (2.6) becomes
+     `y'' = (2 + q) y` with `q = 3/(4r²) − 3(1 − w²)`: no first-order term and no `w'/w`
+     (`m'' = (3/(4r²) − (1 − w²)) m`; check through `(m² z')' = 2w² m² z`). V12
+     `exists_sharp_infinity` gives `|q| ≤ K/r²` on `[R₁, ∞)`.
+  2. *Scalar integral equation.* `y = e^{−√2 r} v` gives `v'' = 2√2 v' + q v`; solve
+     `v = 1 + ∫_r^∞ (1 − e^{−2√2(s−r)})/(2√2) · q v ds` on `[R₀, ∞)` with M2
+     `exists_eq_add_integral` (`E = ℝ`, weight `ω = 1`, `R₀ ≥ 2K` so the kernel integral is
+     `≤ K/r ≤ 1/2`) and `continuousOn_of_eq_add_integral`; differentiate the tail integrals:
+     `|v − 1| ≤ 2K/r`, `|v'| ≤ 2K/r`. The only explicit integral is `∫_r^∞ s⁻² = 1/r`.
+  3. *Back to `z`.* Bounds from a pure-algebra lemma (`c = 1/2`, `C = (2K + 3)/c_w`), using V12
+     `exists_bound_min`, `lt_one`, `deriv_pos`, `mul_deriv_lt`.
+  4. *Extension to `(0, ∞)`.* M1 `exists_secondOrder_linearODE` and
+     `eqOn_of_secondOrder_linearODE` with `E = ℝ` (no K1, no Z2 bridge).
+- **Audit** (fresh subagent, 14 Dec 2026): ready; the statement is true as written and proved in
+  scratch (494 lines, standard axioms) by the route above, which replaces the design's
+  `z = r^{−1/2} y` (that left a `w'/w` first-order term and needed a two-dimensional system with
+  M18). Adequate for Z4–Z7 (the derivative bound is an extra). Z3 must be committed after Z2
+  (it imports Z2's file for the definition).
+- **Size:** about 500 lines.
+- **Mathlib:** `Real.rpow`, `Real.exp`, `Real.sinh`, `Real.cosh`, `integral_exp_mul_complex`,
+  `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ### Z4 — Nondegeneracy in mode 0 (replaces [4], [14] in Lemma 2.2)
 - **Lean:** `Infra/ModeZero/Nondegeneracy.lean`

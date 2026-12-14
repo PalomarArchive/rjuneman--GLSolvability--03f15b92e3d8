@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 43 |
+| `todo` | 42 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 67 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D4, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R6, R7, T1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1, Z2) |
+| Proved | 68 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D4, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R6, R7, T1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1, Z2, Z3) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -191,7 +191,7 @@ written). Axioms is the `#print axioms` output.
 |---|---|---|---|---|---|
 | Z1 | Real part, paper (2.4) | proved | no | std | 14 Dec 2026: `modeZeroFlux`, `modeZeroRealSol` (definitions), `hasDerivAt_modeZeroRealSol`, `exists_modeZeroRealSol_bound` (`Infra/ModeZero/Real.lean`); abstract right-hand side, audited |
 | Z2 | Origin classification for (2.6) | proved | no | std | 14 Dec 2026: `IsModeZeroSolution` and 10 theorems in `Infra/ModeZero/Origin.lean` and `OriginSingular.lean` (bridge to K1, scalar calculus, regular and singular solutions, span, bounded solutions); audited |
-| Z3 | Decaying solution at infinity | todo | — | — |  |
+| Z3 | Decaying solution at infinity | proved | no | std | 14 Dec 2026: `exists_modeZero_decaying` in `Infra/ModeZero/Decay.lean` (substitution `z = y/(w√r)`, Volterra equation at infinity); audited |
 | Z4 | Nondegeneracy in mode 0 (replaces [4], [14] in Lemma 2.2) | todo | — | — |  |
 | Z5 | Paper Lemma 2.2: fundamental pair | todo | — | — |  |
 | Z6 | Green formula for (2.5), sign corrected | todo | — | — |  |

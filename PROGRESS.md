@@ -182,6 +182,12 @@
     (V4's first-critical-point lemma), so `w(T)² < 1 − 1/T²`; an interior minimum `r₂ > T`
     before `w` returns towards `1` has `w(r₂)² ≥ 1 − 1/r₂²`, a contradiction. By `%1`, from the
     auditor's scratch proof.
+  - F1 (`Infra/Fourier/Reduction.lean`, autonomous batch 1): off the origin,
+    `L[iWψ] = iW (Δψ + 2(w'/w)∂_rψ + 2ir⁻²∂_θψ − 2iw²ψ₂)` for `ψ ∈ C²`, the same for
+    `ψ = φ/(iW)`, `Lφ = h ⟺ reducedOp … ψ = h/(iW)`, the real form (5.4)–(5.5) and the polar form
+    of the reduced operator. New definitions `radialDeriv`, `angularDeriv`, `reducedOp β γ`.
+    Proof by a polar product rule for `Δ` and V10's `ΔW`. By `%1`, from the auditor's scratch
+    proofs.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -301,7 +307,7 @@
 
 - **Autonomous batch 1** (13 Dec 2026, under the author's standing authorization; see
   "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
-  fresh subagent. V7 proved. Next: V11, V12 (after V7, V9), F3, F4 (after F1).
+  fresh subagent. V7, F1 proved. Next: V11, V12 (after V7, V9), F3, F4 (after F1).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -335,7 +341,8 @@ decision the author would normally approve is listed here for review.
   `w'' = −3r⁻⁴ + O(r⁻⁶)`, which T1 needs.
 - **F1: new public definitions** `radialDeriv`, `angularDeriv` and `reducedOp β γ`
   (`Δψ + 2β ∂_rψ + 2i r⁻² ∂_θψ − 2iγ ψ₂`), so that F3 can treat general `β`, `γ`; plus the
-  version for `ψ = φ/(iW)` and the real and imaginary parts (5.4)–(5.5).
+  version for `ψ = φ/(iW)` and the real and imaginary parts (5.4)–(5.5). After the audit, two
+  statements were added: `reducedOp_polar` (polar form, for F3) and `linearizedOp_eq_iff`.
 - **E5 redesigned.** Weak Poisson lemma + M12 give a `C¹` extension solving the equation weakly
   across `0`; E4 makes it `C²`. Uses E4, M9, M12, V10 (M10 only through E4). New Mathlib
   candidate `exists_contDiffOn_eqOn_of_laplacian_bounded`. The statement updates `φ` at `0`

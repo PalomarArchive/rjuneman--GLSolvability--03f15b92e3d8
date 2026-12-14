@@ -1602,11 +1602,79 @@ at `0` from the right.
 ## Chapter F — Polar reduction and Fourier modes (layer 3, `Infra/Fourier/`)
 
 ### F1 — Polar reduction, paper (1.14), (5.4)–(5.5)
-- **Lean:** `GLSolvability.linearizedOp_iW_mul` · `Infra/Fourier/Reduction.lean`
-- **Statement:** For `ψ ∈ C²(ℝ² \ {0})`,
-  `L[iWψ] = iW (Δψ + 2(w'/w)∂_rψ + 2ir⁻²∂_θψ − 2iw²ψ₂)` on `ℝ² \ {0}`. Real form (5.4)–(5.5).
-- **Uses:** M6, V10, G1
-- **Status:** todo · **Risk:** med
+- **Lean:** `GLSolvability.radialDeriv`, `GLSolvability.angularDeriv`, `GLSolvability.reducedOp`
+  (definitions); `radialDeriv_polar`, `angularDeriv_polar`, `reducedOp_re`, `reducedOp_im`,
+  `reducedOp_polar`, `linearizedOp_iW_mul`, `IsVortexProfile.contDiffAt_psi`,
+  `linearizedOp_eq_iW_mul_reducedOp_psi`, `linearizedOp_eq_iff`
+  · `Infra/Fourier/Reduction.lean`
+- **Statement:** For `x ≠ 0` and `ψ` of class `C²` at `x`,
+  `L[iWψ](x) = iW(x) (Δψ + 2(w'/w)∂_rψ + 2ir⁻²∂_θψ − 2iw²ψ₂)(x)`, with `r = |x|`,
+  `∂_rψ(x) = Dψ(x)(x/|x|)`, `∂_θψ(x) = Dψ(x)(−x₂, x₁)`, `ψ₂ = Im ψ`. The bracket is
+  `reducedOp β γ ψ` with `β = w'/w`, `γ = w²` (F3 treats general continuous `β`, `γ`). Equivalently,
+  for `φ` of class `C²` at `x ≠ 0`, `ψ = φ/(iW)` is `C²` at `x` and
+  `Lφ(x) = iW(x) · reducedOp (w'/w) (w²) ψ (x)`. Real form ((5.4)–(5.5)):
+  `Re = Δψ₁ + 2β ∂_rψ₁ − 2r⁻² ∂_θψ₂` and `Im = Δψ₂ + 2β ∂_rψ₂ + 2r⁻² ∂_θψ₁ − 2γ ψ₂` (stated
+  with `(Δψ).re`, `(∂_rψ).re`, … to avoid composing with `re`). In polar coordinates
+  `∂_rψ(polar r θ) = Dψ (cos θ, sin θ)` and `∂_θψ(polar r θ) = Dψ (−r sin θ, r cos θ)`, the
+  derivatives of M6 along rays and circles.
+- **Uses:** M6, V6, V10, G1
+- **Design** (autonomous, 13 Dec 2026). New public definitions `radialDeriv`, `angularDeriv`,
+  `reducedOp`, so that F3 can state the mode equations for general `β`, `γ`.
+- **Proof.**
+  1. *`radialDeriv_polar`, `angularDeriv_polar`.* `‖polar r θ‖ = r` for `r > 0`
+     (`EuclideanSpace.norm_polar`), so `‖x‖⁻¹ • x = !₂[cos θ, sin θ]`; and
+     `!₂[−x 1, x 0] = !₂[−(r sin θ), r cos θ]` by the definition of `polar`. Then `congr` (`ext`
+     on `EuclideanSpace` coordinates, `field_simp`).
+  2. *`reducedOp_re`, `reducedOp_im`.* Unfold `reducedOp`, `simp` with `Complex.add_re`,
+     `Complex.mul_re`, `Complex.I_re`, `Complex.ofReal_re`, … and `ring`.
+  3. *Polar form.* Let `x ≠ 0`; write `x = polar r θ` with `r = ‖x‖ > 0` (take
+     `θ = Complex.arg (x 0 + x 1 * I)`; or reuse a lemma as in V10's `Smooth.lean`, where
+     `exists_polar_of_ne_zero` is private: make a local copy). By G1 (`vortex_polar`),
+     `W(polar s φ) = w(s) e^{iφ}` for `s > 0`.
+  4. *Slices.* Let `Ψ(s, φ) = ψ(polar s φ)`, `U = iWψ`. Along the ray (`s` near `r`, `s > 0`):
+     `U(polar s θ) = i e^{iθ} w(s) Ψ(s, θ)`; along the circle: `U(polar r φ) = i w(r) e^{iφ} Ψ(r,
+     φ)`. `ψ` is `C²` near `x` (`ContDiffAt.eventually`), and `polar` is smooth, so both slices of
+     `Ψ` are `C²` near `r`, resp. `θ`; `w` is `C²` near `r` (`IsVortexProfile.contDiffAt`). A
+     private lemma: for `a, b : ℝ → ℂ` `C²` at `t`, `deriv (deriv (a * b)) t = a'' b + 2 a' b' + a
+     b''` (eventual `deriv_mul`, `Filter.EventuallyEq.deriv_eq`, then `deriv_mul` again). Hence,
+     with `Ψ_r = ∂_s Ψ`, `Ψ_θ = ∂_φ Ψ` at `(r, θ)` and `E = e^{iθ}`:
+     `U_r = iE (w' Ψ + w Ψ_r)`, `U_rr = iE (w'' Ψ + 2w' Ψ_r + w Ψ_rr)`,
+     `U_θθ = i w E (−Ψ + 2i Ψ_θ + Ψ_θθ)`.
+  5. *Laplacians.* M6 (`laplacian_eq_polar`) for `U` (`C²` at `x`: `W` is `C^∞` by V10, product of
+     `C²` maps) and for `ψ`:
+     `ΔU = U_rr + U_r/r + U_θθ/r² = iE [(w'' + w'/r − w/r²) Ψ + w Δψ + 2w' Ψ_r + 2i w Ψ_θ/r²]`,
+     using `Δψ(x) = Ψ_rr + Ψ_r/r + Ψ_θθ/r²`. By (1.3), `w'' + w'/r − w/r² = −(1 − w²) w`.
+  6. *Lower-order terms.* `‖W(x)‖ = |w(r)| = w(r)` (`norm_vortex`, V6), so
+     `(1 − ‖W‖²) U = iE w (1 − w²) Ψ`, cancelling the first term of step 5. And
+     `⟪W, U⟫_ℝ = Re(W̄ U) = Re(i w² Ψ) = −w² Ψ₂`, so `−2⟪W, U⟫ W = 2 w² Ψ₂ · wE = iW·(−2i w² Ψ₂)`.
+  7. *Identify.* `Ψ_r = radialDeriv ψ x` and `Ψ_θ = angularDeriv ψ x` by M6
+     (`hasDerivAt_comp_polar_radial`, `hasDerivAt_comp_polar_angular`) and step 1. With
+     `W(x) = wE` and `w(r) > 0` (V6), `2w'Ψ_r = w · 2(w'/w)Ψ_r`, which gives
+     `linearizedOp_iW_mul` (`field_simp`; `linear_combination` for the final identity in `ℂ`).
+  8. *`contDiffAt_psi`.* `psi w φ = φ / (I * W)`; `W` is `C^∞` (V10) and `W(x) ≠ 0`
+     (`vortex_ne_zero`), so `ContDiffAt.div`.
+  9. *`linearizedOp_eq_iW_mul_reducedOp_psi`.* Near `x`, `W ≠ 0` (continuity), so
+     `φ =ᶠ[𝓝 x] fun y ↦ I * W y * psi w φ y`; hence `Δ` agrees at `x` (`laplacian_congr_nhds`) and
+     so do the values, so `linearizedOp w φ x = linearizedOp w (I W ψ) x`; apply
+     `linearizedOp_iW_mul` with step 8.
+- **Audit fixes** (fresh subagent, 13 Dec 2026).
+  - *Simpler route for steps 4–5:* a polar product rule
+    `Δ(fg)(x) = Δf·g + f·Δg + 2(Df e_r · Dg e_r + r⁻² Df τ · Dg τ)` at `x = polar r θ`, `r ≠ 0`,
+    `τ = (−r sin θ, r cos θ)` (M6 three times and a one-variable `deriv (deriv (a*b))` lemma),
+    then V10's `laplacian_vortex` for `ΔW`: the ODE (1.3) is not needed, only
+    `DW e_r = w'E` and `DW τ = iwE` (G1, `HasDerivAt.unique`).
+  - *Step 8:* `ContDiffAt.div` needs a scalar codomain; use `hφ.mul (hW.fun_inv hne)`.
+  - *Step 9:* `InnerProductSpace.laplacian_congr_nhds` returns `Δ f₁ =ᶠ[𝓝 x] Δ f₂`
+    (`.self_of_nhds`); `laplacian_smul` for the factor `I`; `deriv_fun_mul` for lambda products.
+  - *Added statements:* `reducedOp_polar` (the reduced operator as
+    `Ψ_rr + (1/r + 2β)Ψ_r + r⁻²Ψ_θθ + 2i r⁻²Ψ_θ − 2iγΨ₂`, the form F3 integrates) and
+    `linearizedOp_eq_iff` (`Lφ = h ↔ reducedOp … ψ = h/(iW)` off `0`).
+- **Audit** (fresh subagent, 13 Dec 2026): verdict *ready*; no critical or major finding; all
+  statements (with the two additions) machine-checked in scratch (std axioms).
+- **Size:** about 250 lines.
+- **Mathlib:** `laplacian_congr_nhds`, `ContDiffAt.eventually`, `deriv_mul`, `ContDiffAt.div`,
+  `Complex.ext_iff`, `Complex.arg`, `Complex.abs_mul_exp_arg_mul_I`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ### F2 — Mode coefficients and mode classes
 - **Lean:** `Infra/Fourier/Modes.lean`

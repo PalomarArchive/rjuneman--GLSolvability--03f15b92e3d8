@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 69 |
+| `todo` | 68 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E6, E7, F2, F5, G1, K3, V1, V2, V3, V4, V5, V6, V7, V8, V10, V14, V15, V16, X5) |
+| Proved | 42 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, E1, E2, E3, E4, E6, E7, F1, F2, F5, G1, K3, V1, V2, V3, V4, V5, V6, V7, V8, V10, V14, V15, V16, X5) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -165,7 +165,7 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| F1 | Polar reduction, paper (1.14), (5.4)–(5.5) | todo | — | — |  |
+| F1 | Polar reduction, paper (1.14), (5.4)–(5.5) | proved | no | std | 14 Dec 2026: `radialDeriv`, `angularDeriv`, `reducedOp` (new definitions), `linearizedOp_iW_mul`, `linearizedOp_eq_iW_mul_reducedOp_psi`, `linearizedOp_eq_iff`, `reducedOp_polar`, `reducedOp_re`, `reducedOp_im` (`Infra/Fourier/Reduction.lean`); audited |
 | F2 | Mode coefficients and mode classes | proved | no | std | 13 Dec 2026: definitions `angularMode`, `ModeType`, `modeCoeff`, `modeZeroCoeff`, `IsSingleMode`, `HasModesAtLeast`, `IsFiniteAngularSum` and their basic lemmas (`GLSolvability/Infra/Fourier/Modes.lean`) |
 | F3 | Mode equations, paper (1.23)–(1.26) | todo | — | — |  |
 | F4 | Lifting radial solutions | todo | — | — |  |

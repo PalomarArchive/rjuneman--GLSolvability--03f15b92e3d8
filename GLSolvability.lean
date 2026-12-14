@@ -7,6 +7,7 @@ import GLSolvability.Infra.Elliptic.InteriorGradient
 import GLSolvability.Infra.Elliptic.InteriorGradientScaled
 import GLSolvability.Infra.Elliptic.Regularity
 import GLSolvability.Infra.Fourier.Modes
+import GLSolvability.Infra.Fourier.Reduction
 import GLSolvability.Infra.ModeSystem.Euler
 import GLSolvability.Infra.Profile.Basic
 import GLSolvability.Infra.Profile.Bootstrap

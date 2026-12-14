@@ -1926,6 +1926,10 @@ at `0` from the right.
   `Complex.norm_le_abs_re_add_abs_im`
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
+---
+
+## Chapter F — Polar reduction and Fourier modes (layer 3, `Infra/Fourier/`)
+
 ### F1 — Polar reduction, paper (1.14), (5.4)–(5.5)
 - **Lean:** `GLSolvability.radialDeriv`, `GLSolvability.angularDeriv`, `GLSolvability.reducedOp`
   (definitions); `radialDeriv_polar`, `angularDeriv_polar`, `reducedOp_re`, `reducedOp_im`,

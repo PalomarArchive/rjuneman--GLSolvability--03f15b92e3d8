@@ -2392,13 +2392,53 @@ at `0` from the right.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
 ### K5 — Positivity propagation (paper Lemmas 3.7, 4.7)
-- **Lean:** `Infra/ModeSystem/Positivity.lean`
+- **Lean:** `GLSolvability.IsModeSolution.pos_of_tendsto_nhdsGT_zero`,
+  `IsModeSolution.pos_of_tendsto_atTop`, `IsModeSolution.false_of_tendsto_zero_of_pos` ·
+  `Infra/ModeSystem/Positivity.lean`
 - **Statement:** For `k ≥ 1` and `σ = +1`: (i) if both components tend to `0` at one endpoint and
   are positive near it, they are positive on `(0,∞)`; (ii) no nonzero solution has both components
   tending to `0` at **both** endpoints while being positive near one of them.
-- **Uses:** K1, M3, V12
+- **Uses:** K1, M3, F4
 - **Proof:** At a positive interior maximum of one component, the equation gives `uᵢ'' > 0`.
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 14 Dec 2026). Homogeneous solutions on `(0, ∞)` with `σ = 1` (type 1;
+  type 2 goes through K2). "Tend to `0`" is `Tendsto u (𝓝[>] 0) (𝓝 0)` or `Tendsto u atTop (𝓝 0)`;
+  "positive near" is an `∀ᶠ` over the same filter. (ii) is stated as `False` (positivity near an
+  endpoint already makes the solution nonzero). No property of `w` is used (`m = w²r² ≥ 0`
+  always), so the statements need no `IsVortexProfile`; Uses F4 (`modeCoupling_apply`), not V12.
+- **Proof.**
+  1. *Key lemma* (private). If `r₀ > 0` is a local maximum of `fun r ↦ u r i` (`i = 0` or `1`)
+     and both components are positive at `r₀`, we have a contradiction. Indeed
+     `u' r₀ i = 0` (`IsLocalMax.hasDerivAt_eq_zero` for the component, `HasDerivAt` of
+     `fun r ↦ u r i` from K1 via `(EuclideanSpace.proj i).hasFDerivAt.comp_hasDerivAt`), and
+     M3 `IsLocalMax.deriv_deriv_nonpos` gives `(u i)'' (r₀) ≤ 0`, while the equation gives
+     `(u i)'' (r₀) = −(1/r₀ + 2β) · 0 + r₀⁻² (M u)ᵢ` with `(M u)₀ = k² u₀ + 2k u₁ > 0` and
+     `(M u)₁ = 2k u₀ + (k² + 2m) u₁ > 0` (`k ≥ 1`, `m ≥ 0`). (`deriv (deriv (u · i)) r₀` is the
+     component of `u'`'s derivative: `HasDerivAt.deriv` and `Filter.EventuallyEq.deriv_eq` on the
+     open set `Ioi 0`.)
+  2. *(i) from `0`.* Suppose `r₁ > 0` has `u r₁ 0 ≤ 0 ∨ u r₁ 1 ≤ 0`. Positivity holds on
+     `(0, δ)`, so `S = {r ∈ [δ/2, r₁] | u r 0 ≤ 0 ∨ u r 1 ≤ 0}` is closed, nonempty and bounded;
+     `r* = sInf S` has both components positive on `(0, r*)` and one, say `i`, with
+     `u r* i = 0` (continuity: `≥ 0` from the left and `≤ 0` at `r*`). Pick `t ∈ (0, r*)`; since
+     `u · i → 0` at `0⁺`, choose `δ' < t` with `u s i < u t i` on `(0, δ']`; the maximum of `u · i`
+     on the compact `[δ', r*]` (`IsCompact.exists_isMaxOn`) is attained at an interior point
+     (values at both ends are `< u t i`), which is a local maximum with both components positive:
+     contradiction by step 1.
+  3. *(i) from `∞`.* The mirror image: `r* = sSup` of the bad set in `[r₁, R]`, and the maximum on
+     `[r*, R']` with `R'` large (`u · i → 0` at `∞`).
+  4. *(ii).* By (i) both components are positive on `(0, ∞)`; `u · 0 → 0` at both ends, so it has
+     an interior maximum on some `[δ, R]` (same compactness argument) with `u · 1 > 0` there:
+     contradiction by step 1.
+- **Audit** (fresh subagent, 14 Dec 2026): verdict *ready with one fix*; all statements true and
+  machine-checked in scratch (std axioms). Adequate for T4, T5, H4 (H3 uses K6); type 2 goes
+  through K2, sub-intervals through K1's extension.
+- **Audit fixes.** `hw` was unused: the theorems moved to the `IsModeSolution` namespace without
+  it. Simplification: at the first bad point `r*` it suffices that `u r* i ≤ 0`. Lean: use the
+  component derivative term as F4's private `hasDerivAt_apply` (`simpa` through `proj` fails);
+  write the bad set as `Icc a b ∩ (g₀⁻¹' Iic 0 ∪ g₁⁻¹' Iic 0)`; `Ioo_mem_nhdsGT`.
+- **Size:** about 220 lines.
+- **Mathlib:** `IsLocalMax.hasDerivAt_eq_zero`, `IsCompact.exists_isMaxOn`, `isCompact_Icc`,
+  `IsClosed.csInf_mem`, `csInf_le`, `IsMaxOn.isLocalMax`, `Icc_mem_nhds`
+- **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### K6 — Energy identity for `k ≥ 2`
 - **Lean:** `GLSolvability.ModeType.sign_sq`, `GLSolvability.inner_modeCoupling_pos`,

@@ -271,6 +271,9 @@
     for `k ≥ 3`, and a bounded `q ∈ C²(ℝ² \ {0})` with modes `≥ 3` solving the model (5.20)
     (`reducedOp (fun r ↦ r⁻¹) 0 q = 0`) vanishes. By `%1`. Note for D8: the glue from E6's
     operator form to `reducedOp`, and `HasModesAtLeast` under limits, are not yet written.
+  - K5 (`Infra/ModeSystem/Positivity.lean`, autonomous batch 4): for `k ≥ 1`, `σ = +1`, a
+    homogeneous solution with both components tending to `0` and positive near one end is
+    positive on `(0, ∞)`; none decays at both ends while positive near one. By `%1`.
   - M18 (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`, new node): variation of
     constants with a projection `P` (the `P`-part integrated from the left, the rest from the
     right), the split kernel in M2's integral-equation form, the step from the integral
@@ -395,7 +398,7 @@
 - **Autonomous batch 3** (14 Dec 2026): F4, G2, G4, Z1; all proved and pushed.
 - **Autonomous batch 4** (14 Dec 2026): K1, F3, R1, K2, K6, T1, K4 (designs written; all but
   T1, K4 audited), then K5, D4, E8 (E8 in two parts: E8a, the 1-D Dirichlet problem, and the
-  annulus). K1, R1, K2, F3, K6, T1, K4, D4 proved. Next: K2, Z2, Z3, E8.
+  annulus). K1, R1, K2, F3, K6, T1, K4, D4, K5 proved. Next: K2, Z2, Z3, E8.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -465,6 +468,8 @@ decision the author would normally approve is listed here for review.
 - **K4 by an ODE argument, not Cramer's rule:** with K1's spanning, the symplectic
   normalisation gives the two pointwise identities the variation-of-parameters formula needs.
   Antiderivatives are hypotheses (`aᵢ' = p f·zᵢ`), so T7 and H6 choose the endpoints.
+- **K5 without `IsVortexProfile`:** the proof uses no property of `w` (`m = w²r² ≥ 0`), so the
+  statements live in the `IsModeSolution` namespace; Uses K1, M3, F4.
 - **G2 restated** at `x = polar r θ`, in `fderiv` and `ψ` forms; the `O(r⁻¹)`, `O(r⁻³)` remark is
   left to V12, so G2 uses G1, M6, V10, V14 (not V12).
 - **V11 redesigned.** The Picone / Brezis–Oswald integral identity is used in pointwise form

@@ -25,6 +25,7 @@ import GLSolvability.Infra.Fourier.Pairing
 import GLSolvability.Infra.Fourier.Reduction
 import GLSolvability.Infra.HighModes.Blowup
 import GLSolvability.Infra.HighModes.BoundaryMap
+import GLSolvability.Infra.HighModes.BoundedRadius
 import GLSolvability.Infra.HighModes.Contradiction
 import GLSolvability.Infra.HighModes.DiscUniqueness
 import GLSolvability.Infra.HighModes.FiniteDirichlet

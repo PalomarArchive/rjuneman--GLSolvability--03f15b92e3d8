@@ -4247,15 +4247,34 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D7 — Bounded-radius case
-- **Lean:** `Infra/HighModes/BoundedRadius.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.blowup_tendsto_zero_of_tendsto` ·
+  `Infra/HighModes/BoundedRadius.lean`
 - **Statement:** Let `1 < R_n → R_∞ < ∞` and `IsDiscSolution w R_n N_n G_n φ_n`, with
   `sup|ψ_n| ≤ 1` and `‖G_n‖_** → 0`. Then `ψ_n → 0` uniformly on `{ε ≤ r < R_n}` for each `ε > 0`.
-- **Uses:** D2, E6, E7, D3, V12, G4
-- **Proof:** Apply E7 to each real component of `Δφ_n = G_n − (1 − |W|²)φ_n + 2⟨W,φ_n⟩W`, using
-  the exterior disc outside `B_{R_n}` at unit scale. This gives `|φ_n| ≤ C(R_n − |x|)` uniformly.
-  The E6 limit then has zero trace on `∂B_{R_∞}`, and D3 shows it vanishes. The case `R_∞ = 1` is
-  included. This settles the old not-ready node `lem:bounded-radius`.
-- **Status:** todo · **Risk:** low
+- **Uses:** D2, D5, D11, D3, E7, G4, V7
+- **Design** (autonomous, 15 Dec 2026). For `IsBlowupSeq` (D5) with `Rₙ → R'`: `∀ δ > 0, ∀ᶠ n,
+  ∀ x, ε ≤ ‖x‖ → ‖x‖ < Rₙ → ‖ψₙ x‖ ≤ δ`.
+- **Proof.**
+  1. *Barrier.* E7 `boundary_distance_barrier` (`Λ = 0`, `c₀ = 1`, `s = 1`, `b = 0`, `c = 0`) for
+     each real component `v` of `φₙ` on `Ω = ball 0 Rₙ`, with `Δv = f`, `f` the component of
+     `Gₙ − (1 − |W|²)φₙ + 2⟪W, φₙ⟫W` (`|f| ≤ ‖Gₙ‖_** + 3`, `|v| ≤ 1`), the exterior disc
+     `B(z, 1)`, `z = (1 + 1/Rₙ) y` for `y = Rₙ x/|x|`: every `x` with `Rₙ − 1 < |x| < Rₙ` is on the
+     inner normal at `y`, so `|φₙ(x)| ≤ C(Rₙ − |x|)`; for `|x| ≤ Rₙ − 1` it holds as `|φₙ| ≤ 1`.
+     `C` is uniform for all large `n` (once `‖Gₙ‖_** ≤ 1`).
+  2. *Limit.* D11 on `Ω = ball 0 R'` (`Ωₙ = ball 0 Rₙ`, `R' ≥ 1`): along a subsequence `φₙ → φ`,
+     `Lφ = 0`, `|φ(x)| ≤ C(R' − |x|)`, `|ψ| ≤ 1`, modes `≥ 3` on `Ioo 0 R'`; D3
+     `eqOn_zero_of_disc_of_le` gives `φ = 0` on `B_{R'}`.
+  3. *Contradiction.* If `|ψₙ(yₙ)| > δ` with `ε ≤ |yₙ| < Rₙ` along a subsequence: if
+     `Rₙ − |yₙ| → 0` (sub-subsequence), step 1 and `|W| ≥ w(ε) > 0` give `|ψₙ(yₙ)| → 0`;
+     otherwise `yₙ → y` with `ε ≤ |y| < R'` and the locally uniform convergence of step 2 (D11
+     `tendstoLocallyUniformlyOn_psi`) gives `ψₙ(yₙ) → 0`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written (including `R' = 1`), proved in
+  scratch (341 lines, standard axioms). E7 once with `Λ = 0`, `c₀ = 1`, `a = s = U = 1`, the
+  exterior disc centred at `(Rₙ + 1) x/|x|`; `Δ Re φ = Re Δφ`
+  (`ContDiffAt.laplacian_CLM_comp_left`).
+  Step 3: first `yₙ → y'`, then `|y'| = R'` (barrier) or `|y'| < R'` (limit). `|W(yₙ)| ≥ w(ε)` by
+  V7's monotonicity. Uses `IsBlowupSeq.norm_le_one` (D5's file).
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D8 — No concentration at the origin
 - **Lean:** `Infra/HighModes/Origin.lean`

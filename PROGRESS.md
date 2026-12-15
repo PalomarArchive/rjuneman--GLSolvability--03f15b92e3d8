@@ -427,8 +427,10 @@
 - `Solution.lean` (node X6) is written and committed: `Challenge.lean` verbatim plus
   `import GLSolvability`, `isVortexProfile_iff_library`, and one-line bridges from
   `GLSolvability.theoremV`, `corollaryV`, `theoremA`, `theoremB`.
-- **Left for the author:** review the Autonomous Decisions below; add `Solution.lean` to CI
-  (`lake env lean Solution.lean`) and run the external comparator; the cleanups recorded below
+- **CI** compiles `Solution.lean` and checks with `scripts/check_solution.sh` that its four
+  theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (15 Dec 2026).
+- **Left for the author:** run the external comparator (no comparator tool is installed here);
+  the cleanups recorded below
   (one public copy of the Green machinery shared by T2, T3, H2; private helper copies such as
   `norm_le_abs_add_abs` in several files; `laplacian_finset_sum` and other Mathlib candidates).
 
@@ -641,7 +643,8 @@ decision the author would normally approve is listed here for review.
   `Proofs/TheoremA.lean` and `TheoremB.lean` are one line each. `Solution.lean` is
   `Challenge.lean` with `import GLSolvability`, the lemma `isVortexProfile_iff_library` and four
   one-line bridges; its four theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
-  CI does not compile `Solution.lean` yet, and the external comparator has not been run.
+  CI compiles `Solution.lean` and checks these axioms (`scripts/check_solution.sh`); the external
+  comparator has not been run.
 
 ## Remaining `sorry`s
 

@@ -80,5 +80,11 @@ jobs:
       - name: Compile Challenge.lean
         run: ~/.elan/bin/lake env lean Challenge.lean
 
+      - name: Compile Solution.lean
+        run: ~/.elan/bin/lake env lean Solution.lean
+
+      - name: Check the axioms of the four theorems of Solution.lean
+        run: PATH="$HOME/.elan/bin:$PATH" ./scripts/check_solution.sh
+
       - name: Check GLSolvability/Statements/ against Challenge.lean
         run: PATH="$HOME/.elan/bin:$PATH" ./scripts/check_statements.sh

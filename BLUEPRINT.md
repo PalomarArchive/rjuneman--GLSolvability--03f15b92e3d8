@@ -4473,8 +4473,9 @@ All constants are independent of `ρ` and `R` and of the number of modes.
   `Challenge.lean` verbatim plus `import GLSolvability`, the lemma `isVortexProfile_iff_library`
   after the structure, and the four one-line bridges (`diff Challenge.lean Solution.lean` shows
   nothing else). `lake env lean Solution.lean` compiles, and `#print axioms` of the four theorems
-  shows only `propext`, `Classical.choice`, `Quot.sound`. CI still compiles only `Challenge.lean`;
-  adding `Solution.lean` to CI and running the external comparator are left to the author.
+  shows only `propext`, `Classical.choice`, `Quot.sound`. CI compiles `Solution.lean` and checks
+  these axioms with `scripts/check_solution.sh` (15 Dec 2026); the external comparator is not
+  installed here and has not been run.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ---

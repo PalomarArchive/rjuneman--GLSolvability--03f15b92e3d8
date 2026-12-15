@@ -16,7 +16,8 @@ Node M15 of `BLUEPRINT.md` (the bridge for Note §5 (A4)). Let `Ω` be an open s
 finite-dimensional real normed space, and let `u n → v` locally uniformly on `Ω`, where on each
 compact `K ⊆ Ω` the `u n` are, for all large `n`, differentiable with derivatives bounded by a
 common constant. Then `v` is locally Lipschitz on `Ω`, hence differentiable almost everywhere in `Ω`
-(Rademacher), and for every continuous `g` with compact support in `Ω` and every direction `w`,
+(Rademacher); these two hold for values in any finite-dimensional real normed space. For real
+values, and for every continuous `g` with compact support in `Ω` and every direction `w`,
 `∫ ∂_w u n · g → ∫ ∂_w v · g`, where `∂_w v = fderiv ℝ v · w` is the a.e. derivative.
 
 ## Main results
@@ -30,11 +31,14 @@ open Filter MeasureTheory Topology Set Metric
 open scoped NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
-  {Ω : Set E} {u : ℕ → E → ℝ} {v : E → ℝ}
+  [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Set E}
+
+section VectorValued
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {u : ℕ → E → F} {v : E → F}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-private theorem lipschitzOn_closedBall_of_deriv_bound {f : E → ℝ} {x : E} {r : ℝ} {L : ℝ≥0}
+private theorem lipschitzOn_closedBall_of_deriv_bound {f : E → F} {x : E} {r : ℝ} {L : ℝ≥0}
     (h : ∀ y ∈ closedBall x r, DifferentiableAt ℝ f y ∧ ‖fderiv ℝ f y‖ ≤ L) :
     LipschitzOnWith L f (closedBall x r) :=
   (convex_closedBall x r).lipschitzOnWith_of_nnnorm_fderiv_le
@@ -68,7 +72,7 @@ theorem locallyLipschitzOn_of_tendstoLocallyUniformlyOn (hΩ : IsOpen Ω)
 
 /-- **The limit is differentiable almost everywhere in `Ω`** (blueprint M15, by Rademacher's
 theorem). -/
-theorem ae_differentiableAt_of_tendstoLocallyUniformlyOn (hΩ : IsOpen Ω)
+theorem ae_differentiableAt_of_tendstoLocallyUniformlyOn [FiniteDimensional ℝ F] (hΩ : IsOpen Ω)
     (hdiff : ∀ K ⊆ Ω, IsCompact K → ∃ C : ℝ,
       ∀ᶠ n in atTop, ∀ x ∈ K, DifferentiableAt ℝ (u n) x ∧ ‖fderiv ℝ (u n) x‖ ≤ C)
     (hlim : TendstoLocallyUniformlyOn u v atTop Ω) :
@@ -90,6 +94,10 @@ theorem ae_differentiableAt_of_tendstoLocallyUniformlyOn (hΩ : IsOpen Ω)
   rw [← hcover] at hm
   obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hm
   exact hx ⟨i, hi⟩ hxi
+
+end VectorValued
+
+variable {u : ℕ → E → ℝ} {v : E → ℝ}
 
 private theorem integral_fderiv_mul_eq_of_lipschitzOn {f g : E → ℝ} {K : Set E}
     {L : ℝ≥0} (hf : LipschitzOnWith L f K) (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g)

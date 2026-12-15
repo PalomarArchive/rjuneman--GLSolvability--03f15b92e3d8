@@ -467,6 +467,10 @@
     `fderiv_vortex_radial`, `fderiv_vortex_angular` in `Profile/Smooth.lean`; `conj_exp_int`,
     `hasDerivAt_exp_int` in `Elliptic/AnnulusDirichlet.lean`; `psi_real_smul_apply` in
     `Setup/Norms.lean`.
+  - M15: `locallyLipschitzOn_of_tendstoLocallyUniformlyOn` and
+    `ae_differentiableAt_of_tendstoLocallyUniformlyOn` now take values in any (finite-dimensional,
+    for the second) real normed space instead of `ℝ`; the vector-valued private copies in
+    `WeakLimitOperator.lean` are gone. The real case is unchanged for every caller.
 
 ## Autonomous Decisions
 

@@ -34,53 +34,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   {Ω : Set E} {u : ℕ → E → F} {v : E → F}
 
-omit [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F] in
-private theorem locally_lipschitz_of_uniform_derivative_bound (hΩ : IsOpen Ω)
-    (hdiff : ∀ K ⊆ Ω, IsCompact K → ∃ C : ℝ,
-      ∀ᶠ n in atTop, ∀ x ∈ K, DifferentiableAt ℝ (u n) x ∧ ‖fderiv ℝ (u n) x‖ ≤ C)
-    (hlim : TendstoLocallyUniformlyOn u v atTop Ω) :
-    ∀ x ∈ Ω, ∃ U ∈ 𝓝 x, ∃ L : ℝ≥0, LipschitzOnWith L v U := by
-  intro x hx
-  obtain ⟨R, hR, hsub⟩ := Metric.isOpen_iff.mp hΩ x hx
-  let r := R / 2
-  have hr : 0 < r := half_pos hR
-  have hs : closedBall x r ⊆ Ω := (closedBall_subset_ball (half_lt_self hR)).trans hsub
-  obtain ⟨C, hC⟩ := hdiff _ hs (isCompact_closedBall _ _)
-  let L : ℝ≥0 := ⟨max C 0, le_max_right _ _⟩
-  refine ⟨ball x r, ball_mem_nhds x hr, L, LipschitzOnWith.of_dist_le_mul ?_⟩
-  intro y hy z hz
-  have hy' := ball_subset_closedBall hy
-  have hz' := ball_subset_closedBall hz
-  apply le_of_tendsto ((hlim.tendsto_at (hs hy')).dist (hlim.tendsto_at (hs hz')))
-  filter_upwards [hC] with n hn
-  have hl : LipschitzOnWith L (u n) (closedBall x r) :=
-    (convex_closedBall x r).lipschitzOnWith_of_nnnorm_fderiv_le (fun p hp => (hn p hp).1)
-      (fun p hp => NNReal.coe_le_coe.mp ((hn p hp).2.trans (le_max_left _ _)))
-  exact hl.dist_le_mul y hy' z hz'
-
-private theorem ae_differentiableAt_of_uniform_derivative_bound (hΩ : IsOpen Ω)
-    (hdiff : ∀ K ⊆ Ω, IsCompact K → ∃ C : ℝ,
-      ∀ᶠ n in atTop, ∀ x ∈ K, DifferentiableAt ℝ (u n) x ∧ ‖fderiv ℝ (u n) x‖ ≤ C)
-    (hlim : TendstoLocallyUniformlyOn u v atTop Ω) :
-    ∀ᵐ x ∂μ, x ∈ Ω → DifferentiableAt ℝ v x := by
-  choose U hU L hL using fun x : Ω =>
-    locally_lipschitz_of_uniform_derivative_bound hΩ hdiff hlim x x.property
-  obtain ⟨T, hT, hcover⟩ :=
-    TopologicalSpace.isOpen_iUnion_countable (fun x => interior (U x)) fun _ => isOpen_interior
-  have hAE : ∀ᵐ x ∂μ, ∀ i : T, x ∈ interior (U i) → DifferentiableAt ℝ v x := by
-    let : Countable T := hT.to_subtype
-    apply ae_all_iff.mpr
-    intro i
-    filter_upwards [(hL i).mono interior_subset |>.ae_differentiableWithinAt_of_mem (μ := μ)]
-      with x hx hxi
-    exact (hx hxi).differentiableAt (isOpen_interior.mem_nhds hxi)
-  filter_upwards [hAE] with x hx hxΩ
-  have hm : x ∈ ⋃ i, interior (U i) :=
-    mem_iUnion.mpr ⟨⟨x, hxΩ⟩, mem_interior_iff_mem_nhds.mpr (hU ⟨x, hxΩ⟩)⟩
-  rw [← hcover] at hm
-  obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hm
-  exact hx ⟨i, hi⟩ hxi
-
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 private theorem integrable_of_compact_support_of_bound {X : Type*} [NormedAddCommGroup X]
     {f : E → X} {K : Set E} (hK : IsCompact K) (hf : AEStronglyMeasurable f μ)
@@ -202,12 +155,12 @@ theorem tendsto_integral_smul_fderiv_of_tendstoLocallyUniformlyOn (hΩ : IsOpen 
   obtain ⟨J, hJ, hKJ, hJΩ⟩ := exists_compact_between hK hΩ hηΩ
   have hvloc : LocallyLipschitzOn J v := fun x hx ↦
     let ⟨U, hU, L, hL⟩ :=
-      locally_lipschitz_of_uniform_derivative_bound hΩ hdiff hlim x (hJΩ hx)
+      locallyLipschitzOn_of_tendstoLocallyUniformlyOn hΩ hdiff hlim x (hJΩ hx)
     ⟨L, U, nhdsWithin_le_nhds hU, hL⟩
   obtain ⟨L, hL⟩ := hvloc.exists_lipschitzOnWith_of_compact hJ
   have hvD (x : E) (hx : x ∈ K) : ‖fderiv ℝ v x‖ ≤ L :=
     norm_fderiv_le_of_lipschitzOn ℝ (mem_interior_iff_mem_nhds.mp (hKJ hx)) hL
-  have hvae := ae_differentiableAt_of_uniform_derivative_bound (μ := μ) hΩ hdiff hlim
+  have hvae := ae_differentiableAt_of_tendstoLocallyUniformlyOn (μ := μ) hΩ hdiff hlim
   have hIdv (c : F) : inner ℝ c (∫ x, η x • T x (fderiv ℝ v x e) ∂μ) =
       ∑ i, ∫ x, fderiv ℝ (w₀ i) x e * g c i x ∂μ := by
     rw [hcomp (fun x ↦ fderiv ℝ v x e)

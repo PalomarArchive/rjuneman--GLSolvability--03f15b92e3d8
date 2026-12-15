@@ -37,6 +37,7 @@ import GLSolvability.Infra.ModeOne.InfinityColumn
 import GLSolvability.Infra.ModeOne.InfinityExponential
 import GLSolvability.Infra.ModeOne.InfinityGreen
 import GLSolvability.Infra.ModeOne.InfinityWeights
+import GLSolvability.Infra.ModeOne.Nondegeneracy
 import GLSolvability.Infra.ModeOne.Origin
 import GLSolvability.Infra.ModeOne.OriginColumn
 import GLSolvability.Infra.ModeOne.OriginWeights

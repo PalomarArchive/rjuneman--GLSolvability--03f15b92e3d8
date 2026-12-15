@@ -3271,15 +3271,46 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** high
 
 ### T4 — Paper Lemma 3.3, proved without (A1)
-- **Lean:** `GLSolvability.mode_one_kernel` · `Infra/ModeOne/Nondegeneracy.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.mode_one_kernel`,
+  `IsVortexProfile.modeOne_eqOn_zero_of_tendsto_zero`,
+  `IsVortexProfile.modeOne_eqOn_zero_of_isBigO_inv_sq` · `Infra/ModeOne/Nondegeneracy.lean`
 - **Statement:** Every solution of (3.9) that is `O(r⁻¹)` at `0` and bounded at `∞` is a multiple
   of `z₁₁`. Consequently the regular column `r(1,1)` is unbounded at `∞`, and the decaying
   exponential column is not `O(r⁻¹)` at `0`.
 - **Uses:** T1, T2, T3, K5, K1
-- **Proof:** `V₀ = {O(r⁻¹) at 0} = span(col₁⁰, col₃⁰)` and `V_∞ = {bounded at ∞}` are both
-  2-dimensional, and both contain `z₁₁`. If `V₀ ∩ V_∞` were 2-dimensional, then `col₃⁰ ∈ V_∞`
-  would tend to `0` at both ends while being positive near `0`, contradicting K5(ii).
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 15 Dec 2026). Type-1 homogeneous solutions `IsModeSolution w 1 1 (Ioi 0) 0
+  v v'`; growth conditions as `Asymptotics.IsBigO` (`v =O[𝓝[>] 0] fun r ↦ r⁻¹`,
+  `v =O[atTop] fun _ ↦ 1`); conclusion `v = a • translationSol w` and `v' = a • translationSolDeriv
+  w` on `Ioi 0`. The two consequences are stated generally, for T5 to apply to its columns: a
+  solution tending to `0` at `0⁺` and bounded at `∞` is zero (the regular column); a solution
+  `O(r⁻¹)` at `0` and `O(r⁻²)` at `∞` is zero (the decaying exponential column, which is
+  `O(r^{-1/2}e^{-√2 r})`). Only T5 uses T4.
+- **Proof** (suggested route).
+  1. *At `0`* (T2's basis `u`): if `∑ cᵢ uᵢ = O(r⁻¹)` at `0`, then `c₃ = 0` (multiply by `r³`;
+     `eulerBasis 1 3 = r⁻³(1,1)`) and then `c₁ = 0` (multiply by `r / |log r|`; `eulerBasis 1 1 =
+     r⁻¹ log r (1,−1)`), the other columns being `O(r⁻¹)`. So every solution `O(r⁻¹)` at `0` is
+     `c₀u₀ + c₂u₂`. `z₁₁` is `O(r⁻¹)` at `0` (T1 `exists_translationSol_origin`) with `z₁₁ r 0 =
+     r⁻¹`, so `z₁₁ = e₀u₀ + e₂u₂` with `e₀ ≠ 0` (else `z₁₁ → 0` at `0`). Hence every solution
+     `O(r⁻¹)` at `0` is `a z₁₁ + b u₂`.
+  2. *At `∞`* (T3's basis `U`, `U 0 = z₁₁`): if `∑ dᵢ Uᵢ` is bounded at `∞`, then `d₂ = 0`
+     (`e^{√2 r}` growth) and `d₁ = 0` (growth like `r`). So a bounded solution is `d₀ z₁₁ + d₃U₃`,
+     and tends to `0` at `∞` (`z₁₁ = O(r⁻¹)` by `translationSol_apply_zero` and T1
+     `exists_translationSol_infinity`; `U₃` decays exponentially).
+  3. *Kernel.* By 1, `v = a z₁₁ + b u₂`. `z₁₁` is bounded at `∞`, so `b u₂ = v − a z₁₁` is
+     bounded at `∞`. If `b ≠ 0`, `u₂` is bounded at `∞`, hence tends to `0` there (2); it tends to
+     `0` at `0⁺` with both components positive near `0` (`u₂ = r(1,1) + O(r³)`), contradicting K5
+     `IsModeSolution.false_of_tendsto_zero_of_pos`. So `v = a z₁₁` on `Ioi 0`, and `v' = a z₁₁'`
+     by uniqueness of derivatives (`IsModeSolution` gives `HasDerivAt v (v' r) r`, T1
+     `isModeSolution_translationSol`).
+  4. *Consequences.* With `v = a z₁₁`: if `v → 0` at `0⁺` then `a r⁻¹ → 0`, so `a = 0`; if
+     `v = O(r⁻²)` at `∞` then `a r⁻¹ = O(r⁻²)`, so `a = 0`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; the three statements are true as written and
+  proved in scratch (561 lines, standard axioms), along the route above. Adequate for T5: K5 and
+  (a), (b) give the nonzero exponential coefficient of `z₃₁` and the nonzero `r⁻³` coefficient of
+  `z₄₁`. `tendsto_atTop_of_isBigO_one` (a mode-one solution bounded at `∞` tends to `0` there) is
+  kept public for T5.
+- **Size:** about 560 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### T5 — Paper Proposition 3.4: matched global basis
 - **Lean:** `GLSolvability.mode_one_fundamental_system` · `Infra/ModeOne/Basis.lean`

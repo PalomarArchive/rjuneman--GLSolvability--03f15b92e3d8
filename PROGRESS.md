@@ -406,9 +406,9 @@
 - **Autonomous batch 6** (14–15 Dec 2026): R2, R3, R4, R5, Z4, F6, T3; all proved and pushed.
   Subagents were blocked by a weekly-limit error from about 00:10 to 02:00 UTC on 15 Dec (the
   audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
-- **Autonomous batch 7** (15 Dec 2026): Z5, T2, F7, H2, Z6, Z7, R8, then H1. Proved so far: Z5,
-  F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter complete), T2, H2. Stubs and designs
-  of the others are uncommitted (`dispatch/orch/node-<id>.md`).
+- **Autonomous batch 7** (15 Dec 2026): Z5, T2, F7, H2, Z6, Z7, R8, T4, then H1 and T5. Proved so
+  far: Z5, F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter complete), T2, H2, T4. Stubs
+  and designs of the others are uncommitted (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -567,6 +567,11 @@ decision the author would normally approve is listed here for review.
   (`Infra/ModeSystem/OriginGreen.lean`, `OriginGauge.lean`, namespace `GLSolvability.OriginEuler`)
   are general in `k` for H1; T2 no longer uses M18 (Uses updated). `exists_fixed_pair_on` there
   duplicates T3's private `exists_fixed_pair` on a general set; merging them is left as cleanup.
+- **T4 stated generally.** Growth conditions as `Asymptotics.IsBigO` at `𝓝[>] 0` and `atTop`;
+  the paper's two consequences ("the regular column is unbounded", "the decaying exponential
+  column is not `O(r⁻¹)` at `0`") as general corollaries for T5 to apply: a solution tending to
+  `0` at `0⁺` and bounded at `∞` is zero, and one `O(r⁻¹)` at `0` and `O(r⁻²)` at `∞` is zero.
+  No use of Pacard–Rivière (A1).
 - **H2 proved from its audit**, with a two-term algebraic ansatz (`p = r^m + a r^{m−2}`,
   `q = −k r^{m−2} + b r^{m−4}`; the one-term ansatz is too weak for the derivative of the second
   component). Its seven files (`Infra/HigherModes/Infinity*.lean`, namespace

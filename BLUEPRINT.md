@@ -4469,7 +4469,13 @@ All constants are independent of `ρ` and `R` and of the number of modes.
   unchanged. The bridge was tested on 12 Dec 2026 against hypotheses
   `TheoremV`, `CorollaryV`, `TheoremA` and `TheoremB`.
 - **Uses:** X2, X3, X4, X5
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 15 Dec 2026). Written by the orchestrator as specified:
+  `Challenge.lean` verbatim plus `import GLSolvability`, the lemma `isVortexProfile_iff_library`
+  after the structure, and the four one-line bridges (`diff Challenge.lean Solution.lean` shows
+  nothing else). `lake env lean Solution.lean` compiles, and `#print axioms` of the four theorems
+  shows only `propext`, `Classical.choice`, `Quot.sound`. CI still compiles only `Challenge.lean`;
+  adding `Solution.lean` to CI and running the external comparator are left to the author.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ---
 

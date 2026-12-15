@@ -408,9 +408,10 @@
   audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
 - **Autonomous batch 7** (15 Dec 2026): Z5, F7, Z6, Z7, R8, T2, H2, T4, H1, T5, T6, T7, T8, H3;
   all proved and pushed (mode zero and the annulus chapter complete).
-- **Autonomous batch 8** (15 Dec 2026): T9, T10, T11, H4–H8, D1–D11, X1–X3. Proved so far: T9, T10,
-  T11, H4, H5, H6, H7, D1, D3, H8, D11, D2, D6, D5, D7, D8, D9, D10, X1, X2, X3. Stubs and designs
-  of the others are uncommitted (`dispatch/orch/node-<id>.md`).
+- **Autonomous batch 8** (15 Dec 2026): T9, T10, T11, H4–H8, D1–D11 (D11 new), X1–X3, X6; all
+  proved and pushed. **Every blueprint node is proved**: `Solution.lean` closes the four theorems
+  of `Challenge.lean` (Theorems V, A, B and Corollary V′) with only `propext`, `Classical.choice`
+  and `Quot.sound`.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -423,9 +424,13 @@
   13 Dec 2026).
 - **Variation of constants:** T2, T3, H1, H2, V9, Z2 and Z3 should build their solutions with
   M18 (`VariationOfConstants.lean`) and M2, not with new copies.
-- `Solution.lean` (node X6) comes last; the bridge for Corollary V′ is already checked (see
-  X5 above). It is `Challenge.lean` verbatim plus `import GLSolvability`,
-  with bridges from `GLSolvability.theoremV`, etc.
+- `Solution.lean` (node X6) is written and committed: `Challenge.lean` verbatim plus
+  `import GLSolvability`, `isVortexProfile_iff_library`, and one-line bridges from
+  `GLSolvability.theoremV`, `corollaryV`, `theoremA`, `theoremB`.
+- **Left for the author:** review the Autonomous Decisions below; add `Solution.lean` to CI
+  (`lake env lean Solution.lean`) and run the external comparator; the cleanups recorded below
+  (one public copy of the Green machinery shared by T2, T3, H2; private helper copies such as
+  `norm_le_abs_add_abs` in several files; `laplacian_finset_sum` and other Mathlib candidates).
 
 ## Autonomous Decisions
 
@@ -643,6 +648,6 @@ decision the author would normally approve is listed here for review.
 - `Challenge.lean`: `GLChallenge.isVortexProfile_exists_unique` (Theorem V),
   `GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero` (Corollary V′),
   `GLChallenge.exists_solution_of_orthogonal` (Theorem A) and `GLChallenge.exists_solution`
-  (Theorem B). These are the challenge statements and stay `sorry` by design; `Solution.lean` will
-  prove them.
+  (Theorem B). These are the challenge statements and stay `sorry` by design; `Solution.lean`
+  proves all four (standard axioms only).
 - The library (`GLSolvability/`) has no `sorry`: only finished modules are committed.

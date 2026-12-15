@@ -132,8 +132,7 @@ theorem hasDerivAt_variationOfConstants {I : Set ℝ} {Φ : ℝ → E' →L[ℝ]
     simp [f₁, f₂]
   have hh : Φ r (Ψ r (h r)) = h r := by
     simpa using congrArg (fun L ↦ L (h r)) hΦΨ
-  rw [hsum, hh] at hY
-  exact hY
+  rwa [hsum, hh] at hY
 
 /-- The split kernel of variation of constants with projection `P` and perturbation `B`:
 `Φ(r) P Ψ(s) B(s)` for `s < r` and `−Φ(r) (1 − P) Ψ(s) B(s)` for `s ≥ r`. -/
@@ -322,8 +321,8 @@ noncomputable def columnsCLM {ι : Type*} [Fintype ι] [DecidableEq ι] (y : ι 
 set_option linter.unusedSectionVars false in
 /-- The operator `columnsCLM y r` maps `c` to `∑ i, c i • y i r`. -/
 theorem columnsCLM_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (y : ι → ℝ → E) (r : ℝ)
-    (c : ι → ℝ) : columnsCLM y r c = ∑ i, c i • y i r := by
-  exact LinearEquiv.piRing_symm_apply (S := ℝ) (fun i ↦ y i r) c
+    (c : ι → ℝ) : columnsCLM y r c = ∑ i, c i • y i r :=
+  LinearEquiv.piRing_symm_apply (S := ℝ) (fun i ↦ y i r) c
 
 /-- If every column solves `y' = A y` at `r`, then `Φ = columnsCLM y` solves `Φ' = A Φ` at `r`. -/
 theorem hasDerivAt_columnsCLM {ι : Type*} [Fintype ι] [DecidableEq ι] {y : ι → ℝ → E}

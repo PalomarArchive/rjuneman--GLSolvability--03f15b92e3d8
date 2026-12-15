@@ -138,8 +138,7 @@ private theorem exists_decay_core {q : ℝ → ℝ} {R K : ℝ} (hR : 0 < R) (hR
     (G := 1) aestronglyMeasurable_const (fun r _ ↦ by simp) hKmeas hKrmeas hKi hKω
   have hub' : ∀ r ∈ I, |u r| ≤ 2 := fun r hr ↦ by
     have := hub r hr
-    simp only [Real.norm_eq_abs, mul_one] at this
-    exact this
+    simpa only [Real.norm_eq_abs, mul_one] using this
   -- continuity of `u` on `I` (M2)
   have hucont : ContinuousOn u I := by
     refine continuousOn_of_eq_add_integral (ω := fun _ ↦ (1 : ℝ)) (D := 2) measurableSet_Ioi

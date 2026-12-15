@@ -114,8 +114,8 @@ def SolvesTruncatedProfileODE (w : ℝ → ℝ) (s : Set ℝ) : Prop :=
 
 /-- A solution on `s` is a solution on every subset of `s`. -/
 theorem SolvesTruncatedProfileODE.mono {w : ℝ → ℝ} {s t : Set ℝ}
-    (hw : SolvesTruncatedProfileODE w s) (hts : t ⊆ s) : SolvesTruncatedProfileODE w t := by
-  exact ⟨hw.1.mono hts, fun r hr ↦ hw.2 r (hts hr)⟩
+    (hw : SolvesTruncatedProfileODE w s) (hts : t ⊆ s) : SolvesTruncatedProfileODE w t :=
+  ⟨hw.1.mono hts, fun r hr ↦ hw.2 r (hts hr)⟩
 
 /-- The truncated equation is odd: `−w` solves it whenever `w` does. -/
 theorem SolvesTruncatedProfileODE.neg {w : ℝ → ℝ} {s : Set ℝ}

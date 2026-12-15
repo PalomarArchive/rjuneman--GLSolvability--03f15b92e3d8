@@ -90,8 +90,7 @@ private theorem exists_column_decay (hw : IsVortexProfile w) {R Cs : ℝ} (hR : 
   obtain ⟨C, u, u', hu, hb⟩ := exists_column_exp hw (c := -√2) (by simp) hR hCs hsharp hRC h1 h2
   refine ⟨C, u, u', hu, fun r hr ↦ ?_⟩
   have := hb r hr
-  simp only [neg_mul, sub_neg_eq_add] at this
-  exact this
+  simpa only [neg_mul, sub_neg_eq_add] using this
 
 /-! ### Independence -/
 
@@ -156,12 +155,10 @@ theorem IsVortexProfile.exists_modeOne_infinity_basis (hw : IsVortexProfile w) :
     fun r hr ↦ by rw [← e₁ (show r ∈ Ioi R from hr), ← e₁' (show r ∈ Ioi R from hr)]; exact hb₁ r hr
   have hb₂' := fun r (hr : R < r) ↦ by
     have := hb₂ r hr
-    rw [e₂ (show r ∈ Ioi R from hr), e₂' (show r ∈ Ioi R from hr)] at this
-    exact this
+    rwa [e₂ (show r ∈ Ioi R from hr), e₂' (show r ∈ Ioi R from hr)] at this
   have hb₃' := fun r (hr : R < r) ↦ by
     have := hb₃ r hr
-    rw [e₃ (show r ∈ Ioi R from hr), e₃' (show r ∈ Ioi R from hr)] at this
-    exact this
+    rwa [e₃ (show r ∈ Ioi R from hr), e₃' (show r ∈ Ioi R from hr)] at this
   have hsol : ∀ i, IsModeSolution w 1 1 (Ioi 0) 0
       ((![translationSol w, z₁, z₂, z₃] : Fin 4 → ℝ → ℝ²) i)
       ((![translationSolDeriv w, z₁', z₂', z₃'] : Fin 4 → ℝ → ℝ²) i) := by

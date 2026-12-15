@@ -335,8 +335,7 @@ theorem IsVortexProfile.exists_modeZero_fundamental_pair (hw : IsVortexProfile w
         C * (r ^ (-(1 / 2 : ℝ)) * exp (-(√2 * r))) := by gcongr
     have habs : |z₂' r| ≤ |z₂' r + √2 * z₂ r| + √2 * z₂ r := by
       have := abs_sub (z₂' r + √2 * z₂ r) (√2 * z₂ r)
-      rw [add_sub_cancel_right, abs_of_pos (by positivity : 0 < √2 * z₂ r)] at this
-      exact this
+      rwa [add_sub_cancel_right, abs_of_pos (by positivity : 0 < √2 * z₂ r)] at this
     have : √2 * z₂ r ≤ √2 * (C * (r ^ (-(1 / 2 : ℝ)) * exp (-(√2 * r)))) := by gcongr
     calc |z₂' r| ≤ C * (r ^ (-(1 / 2 : ℝ)) * exp (-(√2 * r))) +
           √2 * (C * (r ^ (-(1 / 2 : ℝ)) * exp (-(√2 * r)))) := by linarith

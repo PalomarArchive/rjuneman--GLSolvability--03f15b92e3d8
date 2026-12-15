@@ -226,8 +226,8 @@ private theorem regularity_at_of_ball {Ω : Set Plane} {x₀ : Plane} {r : ℝ�
         (mul_le_mul (hMb j x hxc) (hD j x hx) (norm_nonneg _) (by positivity))
     · exact ((Q x).le_opNorm _).trans
         (mul_le_mul (hMq x hxc) (hMu x hxc) (norm_nonneg _) (by positivity))
-  have hMG (x : Plane) (hx : x ∈ S) : ‖G x‖ ≤ M := by
-    exact (norm_sub_le _ _).trans (add_le_add (hMf x (ball_subset_closedBall hx)) (hMd x hx))
+  have hMG (x : Plane) (hx : x ∈ S) : ‖G x‖ ≤ M :=
+    (norm_sub_le _ _).trans (add_le_add (hMf x (ball_subset_closedBall hx)) (hMd x hx))
   have hum : AEStronglyMeasurable u (volume.restrict S) :=
     hcU.aestronglyMeasurable measurableSet_ball
   have hfm : AEStronglyMeasurable f (volume.restrict S) :=

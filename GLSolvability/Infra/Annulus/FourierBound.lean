@@ -242,8 +242,7 @@ theorem IsVortexProfile.abs_le_of_annularScalarOp_massless (hw : IsVortexProfile
         refine Finset.sum_le_sum fun j _ ↦ ?_
         have he : ‖Complex.exp (j * θ * Complex.I)‖ = 1 := by
           have := Complex.norm_exp_ofReal_mul_I ((j : ℝ) * θ)
-          push_cast at this
-          exact this
+          exact_mod_cast this
         rw [norm_mul, he, mul_one]
         exact hmodeb j r hx
     _ ≤ π ^ 2 / 3 * S := hsum

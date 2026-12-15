@@ -502,8 +502,7 @@ theorem IsVortexProfile.exists_annulus_dirichlet (hw : IsVortexProfile w) {m : �
           (by simpa only [if_neg hj] using hev t ht)
       · have hF0 : angularMode (fun x ↦ (f x : ℂ)) j t = 0 := by
           have h := hFmode j t (hIoo ht)
-          rw [if_neg hj] at h
-          exact h
+          rwa [if_neg hj] at h
         rw [hvmode j t (hIoo ht), if_neg hj, hF0]
         simpa using hasDerivAt_const t (0 : ℂ)
 

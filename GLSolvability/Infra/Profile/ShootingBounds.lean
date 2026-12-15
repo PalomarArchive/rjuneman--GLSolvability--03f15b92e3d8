@@ -382,8 +382,7 @@ theorem SolvesProfileODE.deriv_deriv_neg_of_first_critical {w : ℝ → ℝ} {t 
         · rw [interior_Icc] at hx
           obtain ⟨hs, hwx, hxt⟩ := hev x ⟨hab.trans hx.1, hx.2⟩
           have hgx : 0 < g x := by
-            rw [sign_pos (sub_pos.mpr hx.2), sign_eq_one_iff] at hs
-            exact hs
+            rwa [sign_pos (sub_pos.mpr hx.2), sign_eq_one_iff] at hs
           have hx0 : 0 < x := hxt.1
           have : 0 < x * w x * g x := by positivity
           have hge : g x = 1 / x ^ 2 - 1 + w x ^ 2 := by simp only [hg]; ring

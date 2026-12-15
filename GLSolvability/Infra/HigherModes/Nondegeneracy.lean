@@ -66,8 +66,7 @@ theorem IsVortexProfile.highMode_bound_origin_of_isBigO (hw : IsVortexProfile w)
   obtain ⟨δ₀, hδ₀, hsub⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1 hM
   have hM' : ∀ r ∈ Ioc 0 δ₀, ‖v r‖ ≤ M * r⁻¹ := fun r hr ↦ by
     have h := hsub hr
-    simp only [mem_ofPred_eq, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hr.1)] at h
-    exact h
+    simpa only [mem_ofPred_eq, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hr.1)] using h
   obtain ⟨u, u', -, ⟨δ, hδ, C, hb⟩, -, hspan⟩ :=
     IsVortexProfile.exists_highMode_origin_basis hw hk
   obtain ⟨c, hvc, hvc'⟩ := hspan v v' hv

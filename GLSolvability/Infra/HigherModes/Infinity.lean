@@ -102,20 +102,16 @@ theorem IsVortexProfile.exists_highMode_infinity_basis (hw : IsVortexProfile w) 
   obtain ⟨z₃, z₃', hz₃, e₃, e₃'⟩ := ext hv₃
   have hb₀' := fun r (hr : R < r) ↦ by
     have := hb₀ r hr
-    rw [e₀ (show r ∈ Ioi R from hr), e₀' (show r ∈ Ioi R from hr)] at this
-    exact this
+    rwa [e₀ (show r ∈ Ioi R from hr), e₀' (show r ∈ Ioi R from hr)] at this
   have hb₁' := fun r (hr : R < r) ↦ by
     have := hb₁ r hr
-    rw [e₁ (show r ∈ Ioi R from hr), e₁' (show r ∈ Ioi R from hr)] at this
-    exact this
+    rwa [e₁ (show r ∈ Ioi R from hr), e₁' (show r ∈ Ioi R from hr)] at this
   have hb₂' := fun r (hr : R < r) ↦ by
     have := hb₂ r hr
-    rw [e₂ (show r ∈ Ioi R from hr), e₂' (show r ∈ Ioi R from hr)] at this
-    exact this
+    rwa [e₂ (show r ∈ Ioi R from hr), e₂' (show r ∈ Ioi R from hr)] at this
   have hb₃' := fun r (hr : R < r) ↦ by
     have := hb₃ r hr
-    rw [e₃ (show r ∈ Ioi R from hr), e₃' (show r ∈ Ioi R from hr)] at this
-    exact this
+    rwa [e₃ (show r ∈ Ioi R from hr), e₃' (show r ∈ Ioi R from hr)] at this
   have hsol : ∀ i, IsModeSolution w k 1 (Ioi 0) 0
       ((![z₀, z₁, z₂, z₃] : Fin 4 → ℝ → ℝ²) i) ((![z₀', z₁', z₂', z₃'] : Fin 4 → ℝ → ℝ²) i) := by
     intro i

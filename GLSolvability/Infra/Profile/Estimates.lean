@@ -101,8 +101,8 @@ theorem IsVortexProfile.mul_deriv_lt (hw : IsVortexProfile w) {r : ℝ} (hr : 0 
 
 /-- `0 < w'/w` on `(0, ∞)` (V6, V7). -/
 theorem IsVortexProfile.logDeriv_pos (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
-    0 < deriv w r / w r := by
-  exact div_pos (hw.deriv_pos hr) (hw.pos hr)
+    0 < deriv w r / w r :=
+  div_pos (hw.deriv_pos hr) (hw.pos hr)
 
 /-- `w'/w < 1/r` on `(0, ∞)` (blueprint V12). -/
 theorem IsVortexProfile.logDeriv_lt_inv (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
@@ -139,8 +139,7 @@ theorem IsVortexProfile.exists_bound_min (hw : IsVortexProfile w) :
     constructor
     · have h1 : w 1 / 1 ≤ w r / r :=
         hanti.antitoneOn (mem_Ioi.mpr hr) (mem_Ioi.mpr one_pos) h
-      rw [div_one, le_div_iff₀ hr] at h1
-      exact h1
+      rwa [div_one, le_div_iff₀ hr] at h1
     · have h2 := hle r hr
       rw [div_le_iff₀ hr] at h2
       nlinarith [le_max_left α 1]

@@ -412,8 +412,7 @@ theorem exists_harmonicOnNhd_eqOn_of_bounded {u : EuclideanSpace ℝ (Fin 2) →
         simp_rw [hh, mul_left_comm (w _) (η 0)]
         rw [integral_const_mul,
           integral_mul_laplacian_scaledBump hw hwM (half_pos ha) (half_lt_self ha) hmean, mul_zero]
-      rw [integral_mul_laplacian_sub hw hwM hη₂ hg hηc hgc, hkg, sub_zero] at he
-      exact he
+      rwa [integral_mul_laplacian_sub hw hwM hη₂ hg hηc hgc, hkg, sub_zero] at he
     obtain ⟨v, hvc, hv, hva⟩ :=
       exists_harmonicOnNhd_ae_eq_of_integral_mul_laplacian_eq_zero isOpen_ball
         hwi.locallyIntegrableOn hweak

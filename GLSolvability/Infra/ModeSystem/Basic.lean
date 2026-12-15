@@ -61,8 +61,8 @@ theorem IsModeSolution.zero : IsModeSolution w k σ I 0 0 0 := by
 
 /-- Solutions restrict to subsets. -/
 theorem IsModeSolution.mono (hu : IsModeSolution w k σ I f u u') (hJ : J ⊆ I) :
-    IsModeSolution w k σ J f u u' := by
-  exact fun r hr ↦ hu r (hJ hr)
+    IsModeSolution w k σ J f u u' :=
+  fun r hr ↦ hu r (hJ hr)
 
 /-- The sum of solutions solves the system with the sum of the right-hand sides. -/
 theorem IsModeSolution.add (hu : IsModeSolution w k σ I f u u')

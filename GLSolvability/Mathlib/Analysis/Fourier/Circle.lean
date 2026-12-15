@@ -79,8 +79,8 @@ theorem fourierCoeffOn_deriv {f f' : ℝ → ℂ} (hf : ∀ x, HasDerivAt f (f' 
     rw [hend, sub_self, mul_zero, zero_sub, one_div, ← div_eq_inv_mul] at he
     have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr pi_pos.ne'
     have hn' : (n : ℂ) ≠ 0 := Int.cast_ne_zero.mpr hn
-    have hd : (-2 * (π : ℂ) * Complex.I * n) ≠ 0 := by
-      exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) hπ) Complex.I_ne_zero) hn'
+    have hd : (-2 * (π : ℂ) * Complex.I * n) ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) hπ) Complex.I_ne_zero) hn'
     rw [eq_div_iff hd] at he
     push_cast at he
     apply mul_left_cancel₀ (show (-2 * (π : ℂ)) ≠ 0 from mul_ne_zero (by norm_num) hπ)

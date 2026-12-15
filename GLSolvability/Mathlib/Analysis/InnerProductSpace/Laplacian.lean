@@ -48,13 +48,13 @@ theorem support_laplacian_subset_tsupport (f : E → F) : support (Δ f) ⊆ tsu
   exact hx ((laplacian_congr_nhds he).self_of_nhds.trans (by simp))
 
 /-- The topological support of the Laplacian lies in that of the function. -/
-theorem tsupport_laplacian_subset (f : E → F) : tsupport (Δ f) ⊆ tsupport f := by
-  exact closure_minimal (support_laplacian_subset_tsupport f) isClosed_closure
+theorem tsupport_laplacian_subset (f : E → F) : tsupport (Δ f) ⊆ tsupport f :=
+  closure_minimal (support_laplacian_subset_tsupport f) isClosed_closure
 
 /-- The Laplacian vanishes at points outside the topological support of the function. -/
 theorem laplacian_eq_zero_of_notMem_tsupport {f : E → F} {x : E} (hx : x ∉ tsupport f) :
-    Δ f x = 0 := by
-  exact notMem_support.mp fun h => hx (support_laplacian_subset_tsupport f h)
+    Δ f x = 0 :=
+  notMem_support.mp fun h => hx (support_laplacian_subset_tsupport f h)
 
 /-- The Laplacian of a function that is `C²` at every point of `s` is continuous on `s`. -/
 theorem continuousOn_laplacian_of_contDiffAt {f : E → F} {s : Set E}
@@ -65,8 +65,8 @@ theorem continuousOn_laplacian_of_contDiffAt {f : E → F} {s : Set E}
     ((hf x hx).continuousAt_iteratedFDeriv (k := 2) le_rfl)
 
 /-- The Laplacian of a `C²` function is continuous. -/
-theorem ContDiff.continuous_laplacian {f : E → F} (hf : ContDiff ℝ 2 f) : Continuous (Δ f) := by
-  exact continuousOn_univ.mp (continuousOn_laplacian_of_contDiffAt fun _ _ => hf.contDiffAt)
+theorem ContDiff.continuous_laplacian {f : E → F} (hf : ContDiff ℝ 2 f) : Continuous (Δ f) :=
+  continuousOn_univ.mp (continuousOn_laplacian_of_contDiffAt fun _ _ => hf.contDiffAt)
 
 /-- The Laplacian commutes with translations. -/
 theorem laplacian_comp_add_left (f : E → F) (y x : E) :

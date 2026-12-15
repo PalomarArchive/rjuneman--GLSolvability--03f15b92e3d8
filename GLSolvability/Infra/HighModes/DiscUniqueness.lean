@@ -70,8 +70,7 @@ private theorem tendsto_polar_integral {F : ℝ² → ℝ} {R : ℝ} (hR : 0 < R
       funext θ; rw [hb _ (EuclideanSpace.norm_polar_of_pos hR θ), zero_mul]
     rw [this, intervalIntegral.integral_zero]
   have h2 := (h.mono_of_mem_nhdsWithin (Icc_mem_nhdsLT (by linarith))).tendsto.const_mul π⁻¹
-  rw [hR0, mul_zero] at h2
-  exact h2
+  rwa [hR0, mul_zero] at h2
 
 /-- The mode coefficients of a function continuous on `R/2 ≤ |x| ≤ R` and zero on `|x| = R`
 tend to `0` as `r → R⁻`. -/

@@ -65,8 +65,7 @@ private theorem harmonicAt_translate {f : ℂ → ℝ} {c z : ℂ}
   change Δ (fun w => f (c + w)) w = 0
   rw [laplacian_eq_iteratedFDeriv_orthonormalBasis _ b]
   simp_rw [iteratedFDeriv_comp_add_left]
-  rw [laplacian_eq_iteratedFDeriv_orthonormalBasis f b] at hw
-  exact hw
+  rwa [laplacian_eq_iteratedFDeriv_orthonormalBasis f b] at hw
 
 private theorem norm_fderiv_le_of_harmonic_closedBall {g : ℂ → ℝ} {r M : ℝ} (hr : 0 < r)
     (hg : HarmonicOnNhd g (closedBall 0 r)) (hM : ∀ z ∈ sphere (0 : ℂ) r, |g z| ≤ M) :

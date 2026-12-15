@@ -389,7 +389,6 @@ theorem exists_shootingFamily :
       have hh := (le_div_iff₀ hD).mp (hα.le.trans (min_le_right .. : η ≤ ε / D))
       simpa only [mul_comm D] using hh
     have hb := hbound.trans hsmall
-    rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, max_le_iff] at hb
-    exact hb
+    rwa [Prod.dist_eq, Real.dist_eq, Real.dist_eq, max_le_iff] at hb
 
 end GLSolvability

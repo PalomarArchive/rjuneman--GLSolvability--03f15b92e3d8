@@ -48,8 +48,8 @@ theorem integral_mul_laplacian_eq_integral_laplacian_mul {U : Set E} (hU : IsOpe
     (hη.fderiv_right (by norm_num)).clm_apply contDiff_const
   have huOn : ContDiffOn ℝ 2 u U := fun x hx => (hu x hx).contDiffWithinAt
   have hDu : ContDiffOn ℝ 1 (fderiv ℝ u) U := huOn.fderiv_of_isOpen hU (by norm_num)
-  have hu₁ (d : E) (x : E) (hx : x ∈ K) : ContDiffAt ℝ 1 (directional d u) x := by
-    exact (hDu.clm_apply contDiffOn_const).contDiffAt (hU.mem_nhds (hηU hx))
+  have hu₁ (d : E) (x : E) (hx : x ∈ K) : ContDiffAt ℝ 1 (directional d u) x :=
+    (hDu.clm_apply contDiffOn_const).contDiffAt (hU.mem_nhds (hηU hx))
   have hηs (d : E) : tsupport (directional d η) ⊆ K := tsupport_fderiv_apply_subset ℝ d
   have hηss (d : E) : tsupport (directional d (directional d η)) ⊆ K :=
     (tsupport_fderiv_apply_subset ℝ d).trans (hηs d)

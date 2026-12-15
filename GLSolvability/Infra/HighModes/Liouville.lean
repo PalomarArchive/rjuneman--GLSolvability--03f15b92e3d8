@@ -64,8 +64,7 @@ private theorem eq_zero_of_abs_le {a b B : ℝ} {p s : ℕ} (hp : p ≠ 0) (hs :
   refine ⟨rfl, eq_zero_of_mul_pow_le hs (C := B) fun t ht ↦ ?_⟩
   have ht0 : 0 < t := by linarith
   have h1 := h t⁻¹ (inv_pos.mpr ht0)
-  rw [zero_mul, zero_add, inv_pow, inv_inv, abs_mul, abs_of_pos (pow_pos ht0 s)] at h1
-  exact h1
+  rwa [zero_mul, zero_add, inv_pow, inv_inv, abs_mul, abs_of_pos (pow_pos ht0 s)] at h1
 
 /-- **Bounded Euler solutions vanish for `k ≥ 3`** (blueprint D4): a solution of the Euler system
 `u'' + (3/r)u' − r⁻² M_k u = 0` on `(0, ∞)` that is bounded there is zero. -/

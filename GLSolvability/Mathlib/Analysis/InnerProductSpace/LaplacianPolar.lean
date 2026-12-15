@@ -134,8 +134,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 theorem hasDerivAt_comp_polar_radial {u : EuclideanSpace ℝ (Fin 2) → F} {r θ : ℝ}
     (hu : DifferentiableAt ℝ u (EuclideanSpace.polar r θ)) :
     HasDerivAt (fun s ↦ u (EuclideanSpace.polar s θ))
-      (fderiv ℝ u (EuclideanSpace.polar r θ) !₂[cos θ, sin θ]) r := by
-  exact hu.hasFDerivAt.comp_hasDerivAt r (hasDerivAt_polar_radial r θ)
+      (fderiv ℝ u (EuclideanSpace.polar r θ) !₂[cos θ, sin θ]) r :=
+  hu.hasFDerivAt.comp_hasDerivAt r (hasDerivAt_polar_radial r θ)
 
 /-- **The angular derivative in polar coordinates** (blueprint M6):
 `∂_θ u(r cos θ, r sin θ) = Du(x) (-r sin θ, r cos θ)`. -/

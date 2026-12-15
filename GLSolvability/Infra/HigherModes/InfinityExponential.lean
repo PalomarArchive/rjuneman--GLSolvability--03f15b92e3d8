@@ -536,7 +536,6 @@ theorem exists_column_decayK (hw : IsVortexProfile w) {k : ℕ} (hk : 1 ≤ k) {
   obtain ⟨C, u, u', hu, hb⟩ := exists_column_expK hw hk (c := -√2) (by simp) hCs hsharp hR h1 h2
   refine ⟨C, u, u', hu, fun r hr ↦ ?_⟩
   have := hb r hr
-  simp only [neg_mul, sub_neg_eq_add] at this
-  exact this
+  simpa only [neg_mul, sub_neg_eq_add] using this
 
 end GLSolvability.HigherModeInfinity

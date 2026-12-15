@@ -41,8 +41,8 @@ namespace IsVortexProfile
 variable {w : ℝ → ℝ}
 
 /-- For a profile `w`, `t ↦ w (exp t)` is `C²` on `ℝ`. -/
-theorem contDiff_logProfile (hw : IsVortexProfile w) : ContDiff ℝ 2 (logProfile w) := by
-  exact hw.contDiffOn.comp_contDiff Real.contDiff_exp fun t => Real.exp_pos t
+theorem contDiff_logProfile (hw : IsVortexProfile w) : ContDiff ℝ 2 (logProfile w) :=
+  hw.contDiffOn.comp_contDiff Real.contDiff_exp fun t => Real.exp_pos t
 
 /-- The derivative of `t ↦ w (exp t)` is `t ↦ exp t * w' (exp t)`. -/
 theorem deriv_logProfile (hw : IsVortexProfile w) (t : ℝ) :
@@ -73,8 +73,8 @@ end IsVortexProfile
 
 /-- The reflection of a `C²` function is `C²`. -/
 theorem contDiff_reflect {φ : ℝ → ℝ} (hφ : ContDiff ℝ 2 φ) (T₀ : ℝ) :
-    ContDiff ℝ 2 (reflect φ T₀) := by
-  exact (hφ.comp (contDiff_const.sub contDiff_id)).neg
+    ContDiff ℝ 2 (reflect φ T₀) :=
+  (hφ.comp (contDiff_const.sub contDiff_id)).neg
 
 /-- The derivative of the reflection: `(reflect φ T₀)' t = φ' (2 T₀ - t)`. -/
 theorem deriv_reflect {φ : ℝ → ℝ} (hφ : ContDiff ℝ 2 φ) (T₀ t : ℝ) :

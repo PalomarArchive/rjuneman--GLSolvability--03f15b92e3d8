@@ -104,7 +104,7 @@ theorem SolvesProfileODE.deriv_deriv_deriv {w : ℝ → ℝ} {s : Set ℝ} (hs :
 
 /-- A vortex profile is `C^∞` on `(0, ∞)` (blueprint V16, used by V7 and V10). -/
 theorem IsVortexProfile.contDiffOn_infty {w : ℝ → ℝ} (hw : IsVortexProfile w) :
-    ContDiffOn ℝ ∞ w (Ioi 0) := by
-  exact SolvesProfileODE.contDiffOn_infty isOpen_Ioi subset_rfl hw.solvesProfileODE
+    ContDiffOn ℝ ∞ w (Ioi 0) :=
+  SolvesProfileODE.contDiffOn_infty isOpen_Ioi subset_rfl hw.solvesProfileODE
 
 end GLSolvability

@@ -471,6 +471,10 @@
     `ae_differentiableAt_of_tendstoLocallyUniformlyOn` now take values in any (finite-dimensional,
     for the second) real normed space instead of `ℝ`; the vector-valued private copies in
     `WeakLimitOperator.lean` are gone. The real case is unchanged for every caller.
+  Proof trimming: 48 mechanical simplifications (`rw … at h; exact h` to `rwa`,
+  `simp only … at h; exact h` to `simpa … using h`, `push_cast at h; exact h` to
+  `exact_mod_cast`, single-`exact` tactic blocks to terms); one `simpa` that also rewrote the goal
+  was kept in its old form.
 
 ## Autonomous Decisions
 

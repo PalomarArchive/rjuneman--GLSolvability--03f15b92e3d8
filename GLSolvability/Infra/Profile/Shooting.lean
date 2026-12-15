@@ -218,8 +218,7 @@ private theorem isOpen_turns {W : ℝ → ℝ → ℝ} (hW : ∀ α, SolvesTrunc
   have hneg : ∀ r ∈ Ioc z z₁, deriv w r < 0 := by
     intro r hr
     have h := hsu ⟨hu.1.trans hr.1, hr.2.trans_lt hz₁u⟩
-    rw [mem_ofPred, sign_neg (sub_neg.mpr hr.1), sign_eq_neg_one_iff] at h
-    exact h
+    rwa [mem_ofPred, sign_neg (sub_neg.mpr hr.1), sign_eq_neg_one_iff] at h
   have hmono : MonotoneOn w (Ioc 0 z) := by
     refine monotoneOn_of_deriv_nonneg (convex_Ioc 0 z)
       (fun x hx ↦ (continuousAt_w (hW α₀) hx.1).continuousWithinAt) (fun x hx ↦ ?_)

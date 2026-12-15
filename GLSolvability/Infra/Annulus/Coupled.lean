@@ -182,8 +182,7 @@ theorem IsVortexProfile.annulus_coupled_estimate (hw : IsVortexProfile w) :
     rw [heq x hx] at h1
     have h2 : rotDeriv f₁ x = 2 * (‖x‖ ^ 2)⁻¹ * (angularDeriv ψ x).im := by
       have h3 := rotDeriv_radial_mul (fun r ↦ 2 * (r ^ 2)⁻¹) ψ₂ x
-      rw [rotDeriv_im hd] at h3
-      exact h3
+      rwa [rotDeriv_im hd] at h3
     rw [h2, h1]
   have hψt₁ := hw.annulus_massless_estimate hρ hρR (v := ψ₁ - u₁) (h := fun x ↦ (h x).re)
     (hψ₁c.sub hu₁) (fun x hx ↦ (hψ₁₂ x hx).sub (hu₁₂ x hx)) hψ₁eq
@@ -245,8 +244,7 @@ theorem IsVortexProfile.annulus_coupled_estimate (hw : IsVortexProfile w) :
     rw [heq x hx] at h1
     have h2 : rotDeriv f₂ x = -2 * (‖x‖ ^ 2)⁻¹ * (angularDeriv ψ x).re := by
       have h3 := rotDeriv_radial_mul (fun r ↦ -2 * (r ^ 2)⁻¹) ψ₁ x
-      rw [rotDeriv_re hd] at h3
-      exact h3
+      rwa [rotDeriv_re hd] at h3
     rw [h2, h1]
     ring
   have hψt₂ := hR4 ρ R G H (ψ₂ - u₂) (fun x ↦ (h x).im) hρ4 hρR (hψ₂c.sub hu₂)

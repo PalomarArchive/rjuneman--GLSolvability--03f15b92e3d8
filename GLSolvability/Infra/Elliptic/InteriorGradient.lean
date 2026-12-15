@@ -173,8 +173,8 @@ theorem interior_gradient_estimate (F : Type*) [NormedAddCommGroup F] [InnerProd
       have hd' := mem_ball.mp hy
       have ht := dist_triangle y x (0 : Plane)
       rw [dist_zero_right, dist_zero_right] at ht
-      have hh : r ≤ d x / 2 := by
-        exact (mul_le_mul_of_nonneg_right hεhalf hdx.le).trans_eq (by ring)
+      have hh : r ≤ d x / 2 :=
+        (mul_le_mul_of_nonneg_right hεhalf hdx.le).trans_eq (by ring)
       dsimp [d]
       change _ ≤ (1 / 2 : ℝ) - ‖y‖
       dsimp [d] at hh

@@ -98,8 +98,8 @@ theorem neg_one_lt (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) : -1 < w r :=
   exact (not_lt_of_ge (hlocal.deriv_deriv_nonneg (hw.continuousAt hs₀))) hneg
 
 /-- **Blueprint V5.** A profile satisfies `|w| < 1` on `(0, ∞)`. -/
-theorem abs_lt_one (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) : |w r| < 1 := by
-  exact abs_lt.mpr ⟨hw.neg_one_lt hr, hw.lt_one hr⟩
+theorem abs_lt_one (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) : |w r| < 1 :=
+  abs_lt.mpr ⟨hw.neg_one_lt hr, hw.lt_one hr⟩
 
 end IsVortexProfile
 

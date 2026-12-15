@@ -285,8 +285,8 @@ theorem modeCoeff_eq_angularMode {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r : �
 /-- The mode-`0` coefficients are the real and imaginary parts of `q̂_0`. -/
 theorem modeZeroCoeff_eq_angularMode {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r : ℝ} (hr : 0 < r)
     (hq : ContinuousOn q (sphere 0 r)) :
-    modeZeroCoeff q r = !₂[(angularMode q 0 r).re, (angularMode q 0 r).im] := by
-  exact modeZeroCoeff_of_continuous_slice (continuous_slice hr hq)
+    modeZeroCoeff q r = !₂[(angularMode q 0 r).re, (angularMode q 0 r).im] :=
+  modeZeroCoeff_of_continuous_slice (continuous_slice hr hq)
 
 /-- The normalized integral of two opposite-sign frequencies is their orthogonality relation. -/
 private theorem integral_frequencies (j n : ℤ) :

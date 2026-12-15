@@ -2957,11 +2957,41 @@ at `0` from the right.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### Z5 — Paper Lemma 2.2: fundamental pair
-- **Lean:** `Infra/ModeZero/Pair.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_modeZero_fundamental_pair` ·
+  `Infra/ModeZero/Pair.lean`
 - **Statement:** `z₁,₀ = z₂,₀ ∫₀^r (p z₂,₀²)⁻¹` is `O(1)` at `0` and `O(r^{−1/2}e^{√2 r})` at `∞`,
   and `p(z₁,₀' z₂,₀ − z₁,₀ z₂,₀') = 1`.
 - **Uses:** Z2, Z3, Z4, V12
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 15 Dec 2026). One theorem: positive solutions `z₁`, `z₂` of (2.6) on
+  `(0, ∞)` (`IsModeZeroSolution w (Ioi 0)`), Wronskian `w² r (z₁' z₂ − z₁ z₂') = 1`, and the
+  envelopes Z6 needs for the Green formula and its derivative: on `(0, 1]`, `z₁ ≤ C`,
+  `|z₁'| ≤ C r`, `z₂ ≤ C r⁻²`, `|z₂'| ≤ C r⁻³`; on `[1, ∞)`, `z₁, |z₁'| ≤ C r^{−1/2} e^{√2 r}` and
+  `z₂, |z₂'| ≤ C r^{−1/2} e^{−√2 r}`.
+- **Proof.**
+  1. `z₂` from Z4 `exists_modeZero_decaying_pos` (positive; Z3's two-sided bounds and
+     `|z₂' + √2 z₂| ≤ C r^{−3/2} e^{−√2 r}` for `r ≥ R₀`; `r² z₂ → b > 0`, `r³ z₂' → −2b` at `0⁺`).
+  2. `G r = ∫₀^r (p z₂²)⁻¹` with `p = w² r`: near `0`, `(p z₂²)⁻¹ ≤ C s` (V12 `exists_bound_min`
+     gives `w ≥ c s`; `z₂ ≥ (b/2) s⁻²`), so the integrand is integrable at `0`, continuous on
+     `(0, ∞)`, and `G' = (p z₂²)⁻¹` (FTC, `intervalIntegral.integral_hasDerivAt_right` after
+     splitting at a point). `z₁ = z₂ G`, `z₁' = z₂' G + (p z₂)⁻¹`; Z2 `isModeZeroSolution_mul`
+     gives the equation; the Wronskian is algebra; `z₁ > 0` since `G > 0`.
+  3. *Near `0`.* `G ≤ C r²` and `z₂ ≤ C r⁻²` give `z₁ ≤ C`; Z2 `exists_eqOn_smul_of_bounded`
+     (with the regular solution of `exists_modeZero_regular`) gives `z₁ = c z_reg`, hence
+     `|z₁'| ≤ C r` on `(0, δ]`. Do not read `z₁'` off the formula `z₂' G + (p z₂)⁻¹`: its two `r⁻¹`
+     terms cancel (Z4 audit). On `[δ, 1]` all four functions are continuous, so bounded
+     (`IsCompact.exists_bound_of_continuousOn`), and `r`, `r⁻²`, `r⁻³` are bounded below there.
+  4. *At `∞`.* For `s ≥ R₀`, `(p z₂²)⁻¹ ≤ C e^{2√2 s}` (with `w ≥ 1/2` there), so
+     `G r ≤ G R₀ + C e^{2√2 r}`; hence `z₁ ≤ C r^{−1/2} e^{√2 r}`, and
+     `|z₁'| ≤ |z₂'| G + (p z₂)⁻¹ ≤ C r^{−1/2} e^{√2 r}` (using `|z₂'| ≤ C r^{−1/2} e^{−√2 r}` from
+     Z3's bounds and `(p z₂)⁻¹ ≤ C r^{−1/2} e^{√2 r}`). On `[1, R₀]` compactness again.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written and proved in scratch (458 lines,
+  standard axioms). Adequate for Z6 (checked against G4's bounds: `ψ' = −z₁' A − z₂' B`, the
+  boundary terms cancel) and Z7. Route fixes: at `∞` use V12 `exists_bound_min` (`w ≥ c` on
+  `[1, ∞)`), not `w ≥ 1/2`; FTC directly on `[0, r]` once `(p z₂²)⁻¹` is bounded on `(0, 1]`
+  (no split). For Z6: the exact `r^{−1/2}` factors matter, and Z6 needs
+  `∫_r^∞ s^{1/2} e^{−√2 s} ≤ C r^{1/2} e^{−√2 r}` and `∫_1^r s^{1/2} e^{√2 s} ≤ C r^{1/2} e^{√2 r}`.
+- **Size:** about 350 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### Z6 — Green formula for (2.5), sign corrected
 - **Lean:** `Infra/ModeZero/Green.lean`

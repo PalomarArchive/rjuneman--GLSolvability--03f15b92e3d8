@@ -38,6 +38,7 @@ import GLSolvability.Infra.ModeZero.Decay
 import GLSolvability.Infra.ModeZero.Nondegeneracy
 import GLSolvability.Infra.ModeZero.Origin
 import GLSolvability.Infra.ModeZero.OriginSingular
+import GLSolvability.Infra.ModeZero.Pair
 import GLSolvability.Infra.ModeZero.Real
 import GLSolvability.Infra.Profile.Basic
 import GLSolvability.Infra.Profile.Bootstrap

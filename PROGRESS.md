@@ -403,14 +403,11 @@
 - **Autonomous batch 4** (14 Dec 2026): K1, R1, K2, F3, K6, T1, K4, D4, K5, E8 part 1; all
   proved and pushed.
 - **Autonomous batch 5** (14 Dec 2026): G3, R6, R7, E8 part 2, F8, Z2, Z3; all proved and pushed.
-- **Autonomous batch 6** (14–15 Dec 2026): F6 (moved from batch 5), R2, R3, R4, R5, Z4, then T2,
-  T3, H1, H2. Proved: R4, R5, Z4, R2, R3, F6, T3. **Paused on 15 Dec 2026 at about 00:10 UTC:** the
-  subagent quota reached its weekly limit (it resets on 19 Dec 2026 at 10:00 UTC), so the
-  fresh-subagent audits that every dispatch requires cannot run. The audits of T2 and Z5 were cut
-  off without a result (T3's finished, and T3 is proved). The stubs of T2, Z5, H1, H2 and F7
-  (`Infra/ModeOne/Origin.lean`, `Infra/ModeZero/Pair.lean`, `Infra/HigherModes/Origin.lean`,
-  `Infra/HigherModes/Infinity.lean`, `Infra/Fourier/Pairing.lean`) and their designs
-  (`dispatch/orch/node-<id>.md`) are ready, uncommitted, for a fresh audit each (batch 7).
+- **Autonomous batch 6** (14–15 Dec 2026): R2, R3, R4, R5, Z4, F6, T3; all proved and pushed.
+  Subagents were blocked by a weekly-limit error from about 00:10 to 02:00 UTC on 15 Dec (the
+  audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
+- **Autonomous batch 7** (15 Dec 2026): Z5, T2, F7, H2, Z6, then H1. Proved so far: Z5. Stubs and
+  designs of the others are uncommitted (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.

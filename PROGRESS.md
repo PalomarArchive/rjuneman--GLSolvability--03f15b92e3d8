@@ -407,8 +407,8 @@
   Subagents were blocked by a weekly-limit error from about 00:10 to 02:00 UTC on 15 Dec (the
   audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
 - **Autonomous batch 7** (15 Dec 2026): Z5, T2, F7, H2, Z6, Z7, R8, then H1. Proved so far: Z5,
-  F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter complete). Stubs and designs of the
-  others are uncommitted (`dispatch/orch/node-<id>.md`).
+  F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter complete), T2. Stubs and designs
+  of the others are uncommitted (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -561,6 +561,12 @@ decision the author would normally approve is listed here for review.
   helper file `Infra/Annulus/AngularDeriv.lean` (24 public lemmas on `rotDeriv` and finite angular
   sums). **For D2:** `IsDiscSolution` should state the finite sum of `psi w φ` on radii that
   include `R` (e.g. `Ioc 0 R`) and of `G/(iW)` on `Ioi 0`, with the same `N` (R8 audit).
+- **T2 proved by a different route** (audit): instead of M18's first-order system, the gauge
+  `g = α r / w` removes the first-order perturbation exactly, and each column is a fixed point of
+  two explicit Green operators near `0`. The Green and gauge files
+  (`Infra/ModeSystem/OriginGreen.lean`, `OriginGauge.lean`, namespace `GLSolvability.OriginEuler`)
+  are general in `k` for H1; T2 no longer uses M18 (Uses updated). `exists_fixed_pair_on` there
+  duplicates T3's private `exists_fixed_pair` on a general set; merging them is left as cleanup.
 
 ## Remaining `sorry`s
 

@@ -3170,38 +3170,53 @@ at `0` from the right.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### T2 — Paper Lemma 3.5: origin basis
-- **Lean:** `Infra/ModeOne/Origin.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_modeOne_origin_basis` ·
+  `Infra/ModeOne/Origin.lean`, with `Infra/ModeSystem/OriginGreen.lean`, `OriginGauge.lean` (general
+  `k`, namespace `GLSolvability.OriginEuler`) and `Infra/ModeOne/OriginWeights.lean`,
+  `OriginColumn.lean` (namespace `GLSolvability.ModeOneOrigin`)
 - **Statement:** As printed in (3.12), together with derivative bounds.
-- **Uses:** K3, M2, M18, K1, V8, V12
+- **Uses:** K3, M2, K1, V8, V12
 - **Proof:** Volterra perturbation (M2) of the Euler basis (K3).
-- **Why (3.12) has no resonance** (Decision 4, approved 12 Dec 2026). Near `0`,
-  `w = r a(r²)` with `β = −α/8` (V8, (1.3)). So (3.9) reads
-  `φ'' + (3/r)φ' − r⁻²M₀φ = (r/2)φ' + O(r³)φ' + 2w²(0, φ₂)ᵀ`, with `M₀ = [[1, 2], [2, 1]]` and
-  `2w² = 2α²r² + O(r⁴)`.
-  - *Indicial roots.* In the direction `e₊ = (1, 1)` the eigenvalue is `3` and
-    `P₊(λ) = λ² + 2λ − 3 = (λ − 1)(λ + 3)`. In the direction `e₋ = (1, −1)` the eigenvalue is
-    `−1` and `P₋(λ) = (λ + 1)²`.
-  - *How corrections move.* Every perturbation term raises the exponent by an even amount: the
-    scalar term `(r/2)∂` by 2, keeping the direction; `2w²(0, ·)` by 4, mixing directions. So the
-    corrections to a column `r^{λ₀}` have exponents `λ₀ + 2j`, `j ≥ 1`.
-  - *Check, column by column* (first-level exponent and the value of `P` there):
-
-    | Column | First level | Second level |
-    |---|---|---|
-    | `r⁻¹e₋` | `P₋(1) = 4` | `P±(3) ≠ 0` |
-    | `r⁻¹ log r e₋` | `P₋(1) = 4`; the `log` is carried along | same as above |
-    | `re₊` | `P₊(3) = 12` | `P±(5) ≠ 0` |
-    | `r⁻³e₊` | `P₊(−1) = −4` | `P₊(1) = 0`: resonance |
-
-  - *The one resonance.* For `r⁻³e₊` at the second level, the resonance produces `(α²/4) r log r`.
-    This is `o(r⁻¹)`, so it lies inside the printed remainder `O(r⁻¹)`.
-  - *Conclusion.* Every printed leading term and remainder in (3.12) is correct. The only `log`
-    corrections are subsumed by the stated envelopes.
-  - *Contrast with E-2.* At `k = 2`, the first-level exponent of the `e₋` column is itself an
-    indicial root; see `ERRATA.md`, E-2.
-
-  Checked by hand on 12 Dec 2026 and independently in the audit (§5).
-- **Status:** todo · **Risk:** high
+- **Design** (autonomous, 14 Dec 2026). One theorem: four solutions `u i` of (3.9)
+  (`IsModeSolution w 1 1 (Ioi 0) 0`) with, on some `(0, δ]`, `δ ≤ 1/2`,
+  `‖u i − eulerBasis 1 i‖ ≤ C · env_i` and `‖u' i − eulerBasisDeriv 1 i‖ ≤ C · env'_i`, where
+  `env = (r, r|log r|, r³, r⁻¹)` and `env' = (1, |log r|, r², r⁻²)` ((3.12) and its derivative);
+  plus independence (in the form K1's `exists_eqOn_sum_of_isModeSolution` takes) and the span, for
+  T4 and T5.
+- **Proof** (suggested route; the auditor may choose another).
+  1. *Perturbed Euler system.* With `β = w'/w`, (3.9) is
+     `φ'' + (3/r) φ' − r⁻² M₀ φ = B(r)(φ, φ')`, `B(r)(φ, φ') = −(2β − 2/r) φ' + 2w²(0, φ₂)`
+     (`modeCoupling_apply`; `M₀ = eulerCoupling 1`); V8 `exists_origin_bounds`:
+     `|2β − 2/r| ≤ C r` and `2w² ≤ C r²` on `(0, ρ)`.
+  2. *First-order form.* `y = (φ, φ') ∈ ℝ² × ℝ²`; Euler fundamental matrix `Φ(r)` from the columns
+     `(eulerBasis 1 i, eulerBasisDeriv 1 i)` (M18 `columnsCLM`, `continuousOn_inverse`; K3
+     `isEulerSolution_eulerBasis`, `linearIndependent_eulerBasis`).
+  3. *Column `i`.* Solve `y = Φ e_i + VoC(B y)` on `I = (0, δ]` (M18 `variationOfConstants`,
+     `splitKernel`) with the projection `P` integrating from `0` the coefficients of columns that
+     are smaller than column `i` at `0` and from `δ` those that are larger; weight `ω = env_i`
+     (per-component envelopes by conjugating with a diagonal `D(r)`, as M18's docstring says). The
+     kernel bound `∫ ‖K(r, s)‖ ω(s) ds ≤ ω(r)/2` holds for `δ` small because `B` gains `r²` relative
+     to the Euler scaling (`|2β − 2/r| · r ≤ C r²`, `2w² r² ≤ C r⁴`); the only resonance (column
+     `r⁻³e₊` at the second level, `(α²/4) r log r`) lies inside `O(r⁻¹)` (Decision 4). M2
+     `exists_eq_add_integral`, `continuousOn_of_eq_add_integral`, and M18
+     `hasDerivAt_of_eq_add_integral_splitKernel` give a solution on `(0, δ)` with
+     `|y − Φ e_i| ≤ C env_i` componentwise (re-insert the bound once to get the stated envelope).
+  4. *Global solutions.* K1 `exists_isModeSolution_extend` from `(0, δ)` to `(0, ∞)`.
+  5. *Independence and span.* The leading terms `eulerBasis 1 i` dominate their remainders as
+     `r → 0`: if `∑ c_i u_i = 0`, multiply by `r³` (then `r` with the `e₋` component,
+     `r / log r`, `r⁻¹`) and let `r → 0` to get `c₃ = 0`, `c₀ = 0`, `c₁ = 0`, `c₂ = 0` in turn
+     (projecting on `e₊ = (1, 1)` and `e₋ = (1, −1)`). Span: K1
+     `exists_eqOn_sum_of_isModeSolution`.
+- **Audit** (fresh subagent, 15 Dec 2026; cut off by the quota once, then resumed): true exactly as
+  written and proved in scratch (2,034 lines in five files, standard axioms). Adequate for T4–T8.
+  **Route changed:** not M18's first-order system but the gauge `g = α r / w`, which removes the
+  first-order perturbation exactly (by the equation for `w''`); in `ψ = p(1,1) + q(1,−1)`,
+  `p'' + 3p'/r − (k²+2k)p/r² = (2w²−1)p − w²q` and `q'' + 3q'/r − (k²−2k)q/r² = −w²p + (2w²−1)q`
+  for every `k`, and each column is a fixed point of two explicit Green operators near `0`
+  (as in T3). M18 is not used. The Green and gauge files are generic in `k` (and the Green file in
+  `w`), so H1 reuses them.
+- **Size:** about 2,000 lines in five files.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** high
 
 ### T3 — Paper Lemma 3.6: infinity basis (corrected)
 - **Lean:** `GLSolvability.IsVortexProfile.exists_modeOne_infinity_basis` ·

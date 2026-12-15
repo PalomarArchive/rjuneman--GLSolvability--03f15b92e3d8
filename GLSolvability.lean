@@ -30,12 +30,17 @@ import GLSolvability.Infra.ModeOne.InfinityColumn
 import GLSolvability.Infra.ModeOne.InfinityExponential
 import GLSolvability.Infra.ModeOne.InfinityGreen
 import GLSolvability.Infra.ModeOne.InfinityWeights
+import GLSolvability.Infra.ModeOne.Origin
+import GLSolvability.Infra.ModeOne.OriginColumn
+import GLSolvability.Infra.ModeOne.OriginWeights
 import GLSolvability.Infra.ModeOne.Translation
 import GLSolvability.Infra.ModeSystem.Basic
 import GLSolvability.Infra.ModeSystem.Conjugacy
 import GLSolvability.Infra.ModeSystem.Energy
 import GLSolvability.Infra.ModeSystem.Euler
 import GLSolvability.Infra.ModeSystem.Lagrange
+import GLSolvability.Infra.ModeSystem.OriginGauge
+import GLSolvability.Infra.ModeSystem.OriginGreen
 import GLSolvability.Infra.ModeSystem.Positivity
 import GLSolvability.Infra.ModeZero.Decay
 import GLSolvability.Infra.ModeZero.Green

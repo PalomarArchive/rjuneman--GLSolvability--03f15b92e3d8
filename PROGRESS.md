@@ -406,10 +406,9 @@
 - **Autonomous batch 6** (14–15 Dec 2026): R2, R3, R4, R5, Z4, F6, T3; all proved and pushed.
   Subagents were blocked by a weekly-limit error from about 00:10 to 02:00 UTC on 15 Dec (the
   audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
-- **Autonomous batch 7** (15 Dec 2026): Z5, T2, F7, H2, Z6, Z7, then H1. Proved so far: Z5, F7, Z6,
-  Z7 (mode zero complete).
-  Stubs and
-  designs of the others are uncommitted (`dispatch/orch/node-<id>.md`).
+- **Autonomous batch 7** (15 Dec 2026): Z5, T2, F7, H2, Z6, Z7, R8, then H1. Proved so far: Z5,
+  F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter complete). Stubs and designs of the
+  others are uncommitted (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -552,6 +551,16 @@ decision the author would normally approve is listed here for review.
   `if k = 2 then |log r| else 1`; my resonance check (in the designs) finds no other change to
   (4.11) or (4.13). F7: the two pairing identities in terms of F2's `modeCoeff` (the `θ`-integral
   of G3's polar forms is `π` times the coefficients), plus one statement per F6 piece.
+- **Batch 7 designs.** Z6 and Z7 follow Z1's pattern: Z6 solves (2.5) for an abstract source `f`
+  with G4's bounds (`|f| ≤ A/r` on `(0, 2]`, `|f| ≤ A` on `[2, ∞)`), one constant from `w`, and
+  also bounds `ψ'`; Z7 is stated in Theorem A's form for data whose `h/(iW)` is radial, the form
+  F6 gives for `h⁰`. F7 states the two pairing identities with F2's `modeCoeff` and one lemma per
+  F6 piece. **R8** is stated for complex `ψ` with `reducedOp (w'/w) w² ψ = h`, as D6 will use it;
+  the angular derivatives `∂_θ vᵢ` are built from E8 with the rotation derivative `rotDeriv` of the
+  source and identified mode by mode through E8's uniqueness (the `vᵢ` are only `C²`), with a new
+  helper file `Infra/Annulus/AngularDeriv.lean` (24 public lemmas on `rotDeriv` and finite angular
+  sums). **For D2:** `IsDiscSolution` should state the finite sum of `psi w φ` on radii that
+  include `R` (e.g. `Ioc 0 R`) and of `G/(iW)` on `Ioi 0`, with the same `N` (R8 audit).
 
 ## Remaining `sorry`s
 

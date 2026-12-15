@@ -3592,16 +3592,67 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### R8 — Paper Proposition 5.5 (finite-mode solutions)
-- **Lean:** `GLSolvability.annulus_coupled_estimate` · `Infra/Annulus/Coupled.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.annulus_coupled_estimate` ·
+  `Infra/Annulus/Coupled.lean` (helpers in `Infra/Annulus/AngularDeriv.lean`, to be fixed by the
+  audit)
 - **Statement:** There are `C` and `ρ₀ ≥ 2` such that for `ρ₀ ≤ ρ < R` and any finite-mode solution
   `ψ ∈ C²(A) ∩ C(Ā)` of (5.4)–(5.5) with modes `≠ 0`, `ψ = 0` on `∂B_R`, and right-hand sides
   `h₁, h₂ ∈ C(Ā)` that are finite angular sums,
   `sup|ψ| ≤ C(sup_{∂B_ρ}|ψ| + sup r²|h₁| + sup|h₂|)`.
-- **Uses:** E8, R3, R4, R5, R6, R7, F1
+- **Uses:** E8, R2, R3, R4, R5, R6, R7, F1, F2
 - **Proof:** As in the paper, with `ψ₁ = ψ̃₁ + ∂_θv₁` and `ψ₂ = ψ̃₂ + ∂_θv₂`, where the `vᵢ` come
-  from E8. For finite angular sums `∂_θ` commutes with `D₀` and `D₂` classically, so the old
-  angular-commutation node is not needed.
-- **Status:** todo · **Risk:** low
+  from E8. `∂_θ` commutes with `D₀` and `D₂` mode by mode, through E8's uniqueness (the `vᵢ` are
+  only known to be `C²`), so the old angular-commutation node is not needed.
+- **Design** (autonomous, 15 Dec 2026). Complex form, as D6 will use it: `ψ : ℝ² → ℂ` with
+  `reducedOp (w'/w) w² ψ = h` on the open annulus (R1: its real and imaginary parts are (5.4) and
+  (5.5)); `ψ`, `h` finite angular sums (F2's `IsFiniteAngularSum` on `Icc ρ R`) with
+  `angularMode · 0 = 0` (D6 has `h = G/(iW)` with modes `3..N`); data `|ψ| ≤ G` on `|x| = ρ`,
+  `r²|Re h| ≤ S`, `|Im h| ≤ H` inside; conclusion `|ψ| ≤ C(G + S + H)` on the closed annulus.
+  R2 was added to Uses (it bounds `v₁`).
+- **Proof** (suggested route).
+  1. *Finite-sum calculus* (helper file). With `rotDeriv q x = deriv (fun t ↦ q (planeRotation t
+     x)) 0` (`planeRotation_polar`): (a) `IsFiniteAngularSum` passes to `Re`, `Im` (as casts of
+     real functions; coefficients `(c_j + conj c_{−j})/2`, `(c_j − conj c_{−j})/(2i)`) and to
+     products with a radial factor continuous on the radii; mode `0` vanishes for them when it
+     does for `q`. (b) If `q` is a finite angular sum on `s` (witness `c`), so is `rotDeriv q`
+     (witness `j i c_j`), and `rotDeriv q (polar r θ) = ∑ j i c_j(r) e^{ijθ}` for `r ∈ s`; this
+     needs no differentiability of `q`. (c) If `q` is differentiable at `x ≠ 0`,
+     `rotDeriv q x = fderiv q x !₂[−x 1, x 0]` (`angularDeriv`, chain rule along the rotation
+     curve), so `|rotDeriv q x| ≤ ‖x‖ ‖fderiv q x‖`. (d) `IsAnnularModeSolution` is preserved by
+     multiplying both `f` and `c` by a complex constant.
+  2. *`v₁` and `u₁ = ∂_θ v₁`.* `f₁ = 2ψ₂/r²` (real; finite sum without mode `0` by 1(a)). E8
+     `exists_annulus_dirichlet` (`m = 0`, zero data) gives `v₁`; E8 again with source `rotDeriv f₁`
+     gives `u₁`, zero on both circles, `D₀ u₁ = rotDeriv f₁` inside. Mode by mode, `ij·(mode j of
+     v₁)` and `mode j of u₁` solve the same mode equation (1(b), 1(d)) with zero values at `ρ`, `R`,
+     so they agree (E8 `eqOn_of_isAnnularModeSolution`); hence `u₁ = rotDeriv v₁` on the closed
+     annulus (1(b) for both), `= angularDeriv v₁` inside (1(c)).
+  3. *Bounds for `u₁`.* `M₂ = sup |ψ₂|` on the closed annulus (compact, `ψ` continuous). R2
+     `abs_le_of_annularScalarOp_massless`: `|v₁| ≤ (π²/3)·2M₂ =: M`; R6
+     `exists_norm_fderiv_le_massless` (`|f₁| ≤ M/r²` since `π²/3 ≥ 1`): `‖∇v₁‖ ≤ C₆ M/r`, so
+     `|u₁| ≤ C₆ M` (inside by 1(c), `0` on the circles).
+  4. *`ψ̃₁ = ψ₁ − u₁`.* Inside, R1 `reducedOp_re_eq_annularScalarOp` gives `D₀ψ₁ = Re h +
+     2r⁻² Im angularDeriv ψ`, and `rotDeriv f₁ = 2r⁻² rotDeriv ψ₂ = 2r⁻² angularDeriv ψ₂ =
+     2r⁻² Im angularDeriv ψ` (rotations preserve `‖x‖`; 1(c)); so `D₀ψ̃₁ = Re h`
+     (`annularScalarOp_sub`). R3 `annulus_massless_estimate` (data `G` on `|x| = ρ` since
+     `u₁ = 0` there; `Re h` a finite sum without mode `0` by 1(a)): `M₁ ≤ G + (π²/3) S + C₆ M`.
+  5. *`v₂`, `u₂`, `ψ̃₂`.* `f₂ = −2ψ₁/r²`; E8 (`m = 2`) twice as in step 2. R5
+     `exists_annulus_massive_weighted_estimate`: `r²|v₂| ≤ 2M₁`; R7: `‖∇v₂‖ ≤ C₇·2M₁/r²`, so
+     `|u₂| ≤ 2C₇ M₁/ρ`. R1 `reducedOp_im_eq_annularScalarOp` and step 4's argument give
+     `D₂(ψ₂ − u₂) = Im h`; R4 `exists_annulus_massive_estimate`:
+     `M₂ ≤ G + H + 2C₇ M₁/ρ`.
+  6. *Closing.* `ρ₀ = max` of R4's and R5's `ρ₀`, `1`, and `8 C₆ (π²/3) C₇ + 1`: substituting
+     5 into 4 gives `M₁ ≤ 2(G + (π²/3)S + 2C₆(π²/3)(G + H))`, then `M₂`, then
+     `|ψ| ≤ M₁ + M₂ ≤ C(G + S + H)`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written and proved in scratch (365 lines
+  of helpers with 24 public declarations, 275 lines main; standard axioms). Constants
+  `C = 4(1 + K₆ + π²/3) + 1`, `K₆ = 2(π²/3)C₆`, `ρ₀ = max(ρ₄, ρ₅, 4K₆C₇ + 2C₇ + 2)`; `M₁`, `M₂`
+  attained on the compact annulus. Step 2 packaged once for every `m ≥ 0` as
+  `exists_annulus_dirichlet_rotDeriv`. `hh0` follows from the equation and `hψ0` (kept). For D6:
+  `IsFiniteAngularSum.mono` restricts D2's finite sums to `Icc ρ R`; **D2's `IsDiscSolution`
+  should state the finite sum of `psi w φ` on radii including `R` (e.g. `Ioc 0 R`) and of
+  `G/(iW)` on `Ioi 0`, with the same `N`.**
+- **Size:** about 750 lines (helpers about 350, main about 400).
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ---
 

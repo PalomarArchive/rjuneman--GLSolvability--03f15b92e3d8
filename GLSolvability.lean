@@ -1,4 +1,6 @@
 import GLSolvability.Example
+import GLSolvability.Infra.Annulus.AngularDeriv
+import GLSolvability.Infra.Annulus.Coupled
 import GLSolvability.Infra.Annulus.FourierBound
 import GLSolvability.Infra.Annulus.Gradient
 import GLSolvability.Infra.Annulus.Massive

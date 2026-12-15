@@ -49,6 +49,7 @@ import GLSolvability.Infra.ModeOne.Nondegeneracy
 import GLSolvability.Infra.ModeOne.Origin
 import GLSolvability.Infra.ModeOne.OriginColumn
 import GLSolvability.Infra.ModeOne.OriginWeights
+import GLSolvability.Infra.ModeOne.Symplectic
 import GLSolvability.Infra.ModeOne.Translation
 import GLSolvability.Infra.ModeSystem.Basic
 import GLSolvability.Infra.ModeSystem.Conjugacy

@@ -3363,12 +3363,29 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### T6 — Symplectic normalization
-- **Lean:** `Infra/ModeOne/Basis.lean`
+- **Lean:** `GLSolvability.IsModeOneBasis.exists_isSymplecticBasis`,
+  `IsVortexProfile.exists_modeOne_symplecticBasis` · `Infra/ModeOne/Symplectic.lean`
 - **Statement:** The cross pairings `ω(z₁,z₃)` and `ω(z₂,z₃)` vanish (evaluate at `0`), and
   `ω(z₁,z₄)` and `ω(z₂,z₄)` vanish (evaluate at `∞`). After rescaling `z₂₁` and `z₄₁`,
   `ω(z₁,z₂) = ω(z₃,z₄) = −1`, with `z₁₁` unchanged.
-- **Uses:** T5, K4
-- **Status:** todo · **Risk:** low
+- **Uses:** T5, K4, V12
+- **Design** (autonomous, 15 Dec 2026). Stated for any `IsModeOneBasis` (T5's predicate): there is
+  a rescaled `y` that is still `IsModeOneBasis` and `IsSymplecticBasis w y y' 1` (K4; at `r₀ = 1`,
+  constancy propagates it). Own file (`Basis.lean` holds T5).
+- **Proof.** In `Fin 4` indexing: `ω(z₀, z₂)`, `ω(z₁, z₂)` tend to `0` at `0⁺` (`p = w² r ≤ K r³`
+  near `0`, V12; envelopes at `0`: `r³ (r⁻¹·1 + r⁻²·r) = O(r²)` and `r³ |log r| r⁻¹ … = O(r²
+  |log r|)`); `ω(z₀, z₃)`, `ω(z₁, z₃)` tend to `0` at `∞` (`p ≤ r` since `w ≤ 1`; `z₃` decays
+  exponentially, `z₀`, `z₁` grow at most like `r`). K4 `lagrangePairing_eq_of_tendsto` turns the
+  limits into values at `1`; K4 `lagrangePairing_ne_zero` (independence) gives `ω(z₀, z₁) ≠ 0`,
+  `ω(z₂, z₃) ≠ 0`; K4 `isSymplecticBasis_smul` with `c₁ = −ω(z₀, z₁)⁻¹`, `c₃ = −ω(z₂, z₃)⁻¹`.
+  The rescaled family keeps `z₀`, the envelopes (constant `C·max(1, |c₁|, |c₃|)`) and
+  independence (`c₁, c₃ ≠ 0`).
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written and proved in scratch
+  (287 lines, standard axioms; the corollary inherits T5). Pairings at `0` are `O(r)` on
+  `(0, 1/2]` (`w ≤ K min r 1`, `Real.abs_log_mul_self_lt`); at `∞` `O(r² e^{−√2 r})`. The rescaled
+  family keeps the predicate with constant `(1 + |c₁| + |c₃|) C`. Uses V12 (`exists_bound_min`).
+- **Size:** about 250 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### T7 — Paper Proposition 3.8: representation formula
 - **Lean:** `GLSolvability.mode_one_representation` · `Infra/ModeOne/Representation.lean`

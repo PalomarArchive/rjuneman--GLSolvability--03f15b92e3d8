@@ -3479,8 +3479,18 @@ at `0` from the right.
 
 ### T10 — Paper Corollary 3.2 (type 2)
 - **Lean:** `GLSolvability.mode_one_type_two_solvability` · `Infra/ModeOne/TypeTwo.lean`
-- **Uses:** T8, K2, F4, F7, E5, G4
-- **Status:** todo · **Risk:** low
+- **Uses:** T9, F7
+- **Design** (autonomous, 15 Dec 2026). As T9 with `IsSingleMode (psi w h) 1 .two (Ioi 0)` and
+  `∫ ⟪h, ∂₁W⟫ = 0` (`j = 0`). Imports T9 to reuse its helpers (made public there if needed).
+- **Proof.** The type-2 system for `(u, f)` is the type-1 system for `(J u, J f)`,
+  `J(v₁, v₂) = (v₁, −v₂)` (K2 `isModeSolution_neg_iff`, `isModeSolution_two_iff`); F7
+  `integral_inner_fderiv_vortex_zero_eq` gives `−π ∫ w² r (v₀ r⁻¹ + v₁ w'/w) = 0`, i.e.
+  `∫ w² r ⟪J v, z 0⟫ = 0`. Solve for `J v` as in T9 steps 3–6, lift with type `2` and `u = J ũ`;
+  `J` is an isometry (`norm_signFlip`, `abs_signFlip_apply`).
+- **Audit** (fresh subagent, 15 Dec 2026, with T9): ready; proved in scratch (about 50 lines) from
+  T9's core `exists_modeOne_solution`; standard axioms.
+- **Size:** about 50 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### T11 — Paper Remark 3.9 (no orthogonality, both types)
 - **Lean:** `GLSolvability.mode_one_without_orthogonality` · `Infra/ModeOne/NoOrthogonality.lean`

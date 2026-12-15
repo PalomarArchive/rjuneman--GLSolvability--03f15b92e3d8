@@ -3665,9 +3665,22 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### H5 — Symplectic normalization
-- **Lean:** `Infra/HigherModes/Basis.lean`
-- **Uses:** H4, K4
-- **Status:** todo · **Risk:** low
+- **Lean:** `GLSolvability.IsHighModeBasis.exists_isSymplecticBasis`,
+  `IsVortexProfile.exists_highMode_symplecticBasis` · `Infra/HigherModes/Symplectic.lean`
+- **Uses:** H4, K4, V12
+- **Design** (autonomous, 15 Dec 2026). As T6, for `IsHighModeBasis w k` (`k ≥ 2`): a rescaled
+  `y` that is still matched and `IsSymplecticBasis w y y' 1`.
+- **Proof** (as T6). Pairings at `0` (`p ≤ K r³`): `ω(z₀, z₂) = O(r³ (r^{−k} r^{k−1} + r^{−k−1}
+  r^k)) = O(r²)`, `ω(z₁, z₂) = O(r^{2k})`; at `∞` (`p ≤ r`): `ω(z₀, z₃)`, `ω(z₁, z₃)` are
+  `O(r^{k+1} e^{−√2 r})`. K4 `lagrangePairing_eq_of_tendsto`, `lagrangePairing_ne_zero`,
+  `isSymplecticBasis_smul`; the rescaled family keeps the predicate with constant
+  `(1 + |c₁| + |c₃|) C` and independence.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written, proved in scratch (305 lines,
+  standard axioms). Pairings: `ω(z₀, z₂) ≤ 2K²C² r²`, `ω(z₁, z₂) ≤ 2K²C² r^{2k}` at `0⁺`,
+  `ω(z₀, z₃), ω(z₁, z₃) ≤ 4C² r^{k+1} e^{−√2 r}` at `∞`. Uses every clause of `IsHighModeBasis`
+  except `z₃` at `0` and `z₂` at `∞` (the rescaling helper copies the predicate field by field).
+- **Size:** about 300 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### H6 — Paper Proposition 4.8: representation formula
 - **Lean:** `GLSolvability.higher_mode_representation` · `Infra/HigherModes/Representation.lean`

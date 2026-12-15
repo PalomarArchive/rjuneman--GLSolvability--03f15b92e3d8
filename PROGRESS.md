@@ -406,9 +406,10 @@
 - **Autonomous batch 6** (14–15 Dec 2026): R2, R3, R4, R5, Z4, F6, T3; all proved and pushed.
   Subagents were blocked by a weekly-limit error from about 00:10 to 02:00 UTC on 15 Dec (the
   audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
-- **Autonomous batch 7** (15 Dec 2026): Z5, T2, F7, H2, Z6, Z7, R8, T4, then H1 and T5. Proved so
-  far: Z5, F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter complete), T2, H2, T4, H1. Stubs
-  and designs of the others are uncommitted (`dispatch/orch/node-<id>.md`).
+- **Autonomous batch 7** (15 Dec 2026): Z5, F7, Z6, Z7, R8, T2, H2, T4, H1, T5, T6, T7, T8, H3,
+  then T9–T11 and H4. Proved so far: Z5, F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter
+  complete), T2, H2, T4, H1, T5. Stubs and designs of the others are uncommitted
+  (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -577,6 +578,13 @@ decision the author would normally approve is listed here for review.
   logarithm is erratum E-2's (`k = 2`, column `0`). New shared lemma for H3, D1, D3:
   `HigherModeOrigin.singular_coeffs_eq_zero` (`O(r⁻¹)` at `0` kills columns `0` and `3`). Private
   copies of five T2 helpers remain (cleanup).
+- **T5–T8 interfaces.** T5's conclusion is a predicate `IsModeOneBasis w z z'` (solutions, `z 0 =
+  translationSol`, independence, upper envelopes with derivatives: norms on `(0, 1/2]`, components
+  on `[1/2, ∞)`), so T6–T8 take it as a hypothesis and were audited in parallel with T5. T6
+  rescales to a symplectic basis at `r₀ = 1` (`Infra/ModeOne/Symplectic.lean`); T7 fixes the
+  antiderivatives of (3.17) (`modeOneCoeff`; K4 already gives Proposition 3.8); T8 estimates the
+  particular solution for an abstract forcing with G4's bounds, with and without orthogonality.
+  T5's audit closed a gap in the independence step (`z₀`'s own `r⁻³` coefficient).
 - **H2 proved from its audit**, with a two-term algebraic ansatz (`p = r^m + a r^{m−2}`,
   `q = −k r^{m−2} + b r^{m−4}`; the one-term ansatz is too weak for the derivative of the second
   component). Its seven files (`Infra/HigherModes/Infinity*.lean`, namespace

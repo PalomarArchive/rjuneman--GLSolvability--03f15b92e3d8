@@ -3313,12 +3313,54 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### T5 — Paper Proposition 3.4: matched global basis
-- **Lean:** `GLSolvability.mode_one_fundamental_system` · `Infra/ModeOne/Basis.lean`
+- **Lean:** `GLSolvability.IsModeOneBasis` (definition),
+  `GLSolvability.IsVortexProfile.mode_one_fundamental_system` · `Infra/ModeOne/Basis.lean`, with
+  `BasisWeights.lean`, `BasisColumns.lean` (namespace `GLSolvability.ModeOneBasis`)
 - **Statement:** There are independent `z₁₁, z₂₁, z₃₁, z₄₁` with the envelopes (3.10) and matching
   derivative envelopes. `z₂₁` is the logarithmic origin column minus the multiple of `z₃₁` that
   cancels exponential growth.
 - **Uses:** T1, T2, T3, T4, K5, K1
-- **Status:** todo · **Risk:** med
+- **Design** (autonomous, 15 Dec 2026). The conclusion is a predicate `IsModeOneBasis w z z'`
+  (indices `Fin 4`, `z 0 … z 3` for the paper's `z₁₁ … z₄₁`), so that T6–T8 can consume it:
+  homogeneous type-1 solutions on `(0, ∞)`, `z 0 = translationSol w`, `z' 0 =
+  translationSolDeriv w`, independence, and upper envelopes with one constant `C`: norms on
+  `(0, 1/2]` (`r⁻¹`, `r⁻¹|log r|`, `r`, `r⁻³`; derivatives `r⁻²`, `r⁻²|log r|`, `1`, `r⁻⁴`) and
+  components on `[1/2, ∞)` (`(r⁻¹, r⁻³)`, `(r, r⁻¹)`, `(r^{-5/2}e^{√2r}, r^{-1/2}e^{√2r})`,
+  `(r^{-5/2}e^{-√2r}, r^{-1/2}e^{-√2r})`; derivatives `(r⁻², r⁻⁴)`, `(1, r⁻²)`, and the same
+  exponential envelopes). The split at `1/2` serves T8, which estimates on `(0, 1/2]` and
+  `[1/2, ∞)`; compactness covers `[1/2, R₀]` here. Only upper envelopes: T6 gets `ω(z₀, z₁) ≠ 0`,
+  `ω(z₂, z₃) ≠ 0` from independence (K4 `lagrangePairing_ne_zero`).
+- **Proof** (suggested route). T2's basis `u` (on `(0, δ]`), T3's basis `U` (on `[R₀, ∞)`,
+  `U 0 = z₁₁`).
+  1. *Columns.* `z 0 = z₁₁`, `z 2 = u 2`, `z 3 = U 3`, and `z 1 = u 1 − λ u 2`, where, writing
+     `u i = ∑ⱼ dᵢⱼ Uⱼ` (T3 span), `λ = d₁₂ / d₂₂`.
+  2. *`d₂₂ ≠ 0`* (T4, K5). `u 2 → 0` at `0⁺` with both components positive near `0`, so K5
+     `pos_of_tendsto_nhdsGT_zero` makes both positive on `(0, ∞)`. If `d₂₂ = 0`: if `d₂₁ = 0`,
+     `u 2` is bounded at `∞` and T4 `modeOne_eqOn_zero_of_tendsto_zero` gives `u 2 = 0`, false;
+     if `d₂₁ ≠ 0`, the components behave like `d₂₁ r` and `−d₂₁ r⁻¹` for large `r`, opposite
+     signs, false.
+  3. *`z 3` has a nonzero `r⁻³` coefficient* (for independence). Write `U 3 = ∑ eᵢ uᵢ`. `U 3` is
+     positive near `∞` and tends to `0` there (T4 `modeOne_tendsto_atTop_of_isBigO_one`), so K5
+     `pos_of_tendsto_atTop` makes it positive on `(0, ∞)`. If `e₃ = 0`: if `e₁ = 0`, `U 3` is
+     `O(r⁻¹)` at `0` and `O(r⁻²)` at `∞`, and T4 `modeOne_eqOn_zero_of_isBigO_inv_sq` gives
+     `U 3 = 0`, false; if `e₁ ≠ 0`, near `0` `U 3 ≈ e₁ r⁻¹ log r (1, −1)`, opposite signs, false.
+  4. *Envelopes at `0`* on `(0, δ]` from T2 (every solution is a combination of the `u i`; `z 0`
+     by T1 `exists_translationSol_origin`; `z 3 = ∑ eᵢ uᵢ` is `O(r⁻³)`), with
+     `1 ≤ |log r| / log 2` on `(0, 1/2]`. *Envelopes at `∞`* on `[R₀, ∞)` from T3: `z 1 =
+     ∑ⱼ (d₁ⱼ − λ d₂ⱼ) Uⱼ` has no `U 2` part. *Middle*: on `[δ, 1/2]` and `[1/2, R₀]` the `z i`,
+     `z' i` are continuous (`IsModeSolution` gives `HasDerivAt`), so bounded on compacts, and the
+     envelope weights are bounded below by positive constants there.
+  5. *Independence.* If `∑ cᵢ zᵢ = 0`: the `U 2` coefficient is `c₂ d₂₂`, so `c₂ = 0` (T3
+     independence); then the `u 3` coefficient is `c₃ e₃`, so `c₃ = 0`; then the `u 1` coefficient
+     is `c₁`, so `c₁ = 0` (T2 independence); then `c₀ z₁₁ = 0` with `z₁₁ r 0 = r⁻¹`, so `c₀ = 0`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written and proved in scratch (about
+  1,200 lines in three files, standard axioms); adequate for T6–T8 (the pairings are `O(r²)`,
+  `O(r²|log r|)` at `0` and exponentially small at `∞`). Step 5 had a gap (`z₀`'s own `u₃`
+  coefficient also enters); fixed by extracting coefficients with `IsBigO` comparisons: `c₂ = 0`
+  (T3), then `c₃e₃ = 0` (`r⁻³` against `|log r|/r`), then `c₁ = 0`, then `c₀ = 0`. Steps 2–3 by
+  one sign lemma (`f = a g + o(g)`, `f, g > 0` gives `a ≥ 0`). `λ` renamed `μ`.
+- **Size:** about 1,200 lines in three files.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### T6 — Symplectic normalization
 - **Lean:** `Infra/ModeOne/Basis.lean`

@@ -408,7 +408,7 @@
   audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
 - **Autonomous batch 7** (15 Dec 2026): Z5, F7, Z6, Z7, R8, T2, H2, T4, H1, T5, T6, T7, T8, H3;
   all proved and pushed (mode zero and the annulus chapter complete).
-- **Autonomous batch 8** (15 Dec 2026): T9, T10, T11, H4–H8, D1, D2, D3. Proved so far: T9, T10, T11.
+- **Autonomous batch 8** (15 Dec 2026): T9, T10, T11, H4–H8, D1, D2, D3. Proved so far: T9, T10, T11, H4.
   Stubs and designs of the others are uncommitted (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
@@ -597,6 +597,18 @@ decision the author would normally approve is listed here for review.
   `|ψ| ≤ C‖h‖_**` near `0`, Theorem B's bounds at `∞`, and `|ψ| ≤ C‖h‖_**` everywhere under F7's
   pairing condition; type 2 goes through K2 there, so T10 and T11 are about 50 lines each. Also
   public: `normStar_le_of_norm_psi_le` (pointwise bound on `ψ` to `‖φ‖_*`) and `ofReal_mul_toReal`.
+- **H4: a gap in the paper's construction.** The paper takes `z₂,ₖ` as H1's second regular
+  column, but that column generally has a component along the growing exponential at `∞`; the
+  matched basis uses `z 1 = u₁ − μ u₂` (`μ = d₁₂/d₂₂`) to cancel it (and `z 0 = U₀ − ν U₃` to
+  cancel the `r^{−k−2}` part at `0`). The statement is unaffected. Independence is proved in the
+  `U` basis at `∞`; the coefficient `a₁ = d₁₁ − μ d₂₁` is nonzero by H3. As for T5, H4 concludes
+  with a predicate (`IsHighModeBasis w k z z'`), so H5–H7 were audited in parallel with it.
+- **H5–H7 and D1, D3 interfaces.** H5–H7 follow T6–T8 for `k ≥ 2`; H6's forcing has G4's
+  componentwise bounds at `∞` (`|f₁| ≤ A/r²`, `|f₂| ≤ A`), without which the coefficient `a₀`
+  diverges at `k = 2`; H7's near-origin bound is `C A · (1, r|log r|, r)` for `k = 2, 3, ≥ 4`, with
+  no orthogonality. D1 is stated for `k ≥ 2` and `σ² = 1` (injectivity for solutions `O(r⁻¹)` at
+  `0`, surjectivity with a solution bounded at `0`). D3 adds a barrier form
+  (`‖φ‖ ≤ C(R − |x|)` on the open disc) for D7, whose limits live on the open disc.
 
 ## Remaining `sorry`s
 

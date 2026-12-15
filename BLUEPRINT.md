@@ -3623,9 +3623,46 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### H4 — Paper Proposition 4.4: matched global basis
-- **Lean:** `GLSolvability.higher_mode_fundamental_system` · `Infra/HigherModes/Basis.lean`
+- **Lean:** `GLSolvability.IsHighModeBasis` (definition),
+  `GLSolvability.IsVortexProfile.higher_mode_fundamental_system` · `Infra/HigherModes/Basis.lean`
 - **Uses:** H1, H2, H3, K5, K1
-- **Status:** todo · **Risk:** med
+- **Design** (autonomous, 15 Dec 2026). As T5: the conclusion is a predicate
+  `IsHighModeBasis w k z z'` (homogeneous type-1 solutions on `(0, ∞)`, independence, the envelopes
+  (4.10) with derivatives: norms on `(0, 1/2]`, components on `[1/2, ∞)`; one constant, depending
+  on `k`), for H5–H7 to consume. Powers as `zpow` (`r ^ (-(k : ℤ))`), as in H1; exponential
+  envelopes as in T5.
+- **Gap in the paper's proof.** Proposition 4.4 takes for `z₂,ₖ` the H1 column `r^{k−2}(1,−1) + …`
+  and asserts that it is `(O(r^k), O(r^{k−2}))` at `∞` ("the remaining behaviour"), but that
+  column may have an exponentially growing component. Fix (as the blueprint does for T5's `z₂₁`):
+  subtract the multiple of `z₃,ₖ` (the regular column `r^k(1,1) + …`, whose exponential
+  coefficient is nonzero) that cancels it; the envelopes at `0` are unchanged. The statement of
+  the proposition is unaffected.
+- **Proof** (suggested route; as T5). H1's basis `u` (columns `r^{−k}(1,−1)`, `r^{k−2}(1,−1)`,
+  `r^k(1,1)`, `r^{−k−2}(1,1)` plus remainders) and H2's basis `U` (`U 0 = (r^{−k}, −k r^{−k−2})
+  + …`, `U 1 = (r^k, −k r^{k−2}) + …`, `U 2`, `U 3` exponential).
+  1. *`z 2 = u 2`* has nonzero `U 2` coefficient `d₂₂`: `u 2 → 0` at `0⁺` with positive components
+     near `0`, so K5 makes it positive on `(0, ∞)`; if `d₂₂ = 0`, either the `U 1` coefficient is
+     nonzero (components `≈ b r^k` and `≈ −b k r^{k−2}`, opposite signs) or `u 2` is bounded, and
+     H3 `higher_mode_kernel_trivial` (`u 2 = O(r^k) ⊆ O(r⁻¹)` at `0`) gives `u 2 = 0`; both false.
+  2. *`z 3 = U 3`* has nonzero `u 3` coefficient `e₃`: `U 3` is positive near `∞` and tends to
+     `0`, so positive on `(0, ∞)` (K5 `pos_of_tendsto_atTop`); if `e₃ = 0`, either `e₀ ≠ 0`
+     (`≈ e₀ r^{−k}(1, −1)` near `0`, opposite signs) or `U 3 = O(r^{k−2})` at `0` and bounded,
+     so `0` by H3; both false.
+  3. *`z 0 = U 0 − (f₃/e₃) U 3`* where `U 0 = ∑ fᵢ uᵢ`: no `u 3` part, so `O(r^{−k})` at `0`.
+     *`z 1 = u 1 − (d₁₂/d₂₂) u 2`*: no `U 2` part, so `(O(r^k), O(r^{k−2}))` at `∞`.
+  4. *Envelopes* from H1 and H2 near the ends, compactness in between (as T5).
+  5. *Independence* by coefficient extraction as in T5's audit: the `U 2` coefficient gives
+     `c₂ = 0`; then the `u 3` coefficient `c₃e₃` (`z 0`, `z 1`, `z 2` have none) gives `c₃ = 0`;
+     then at `∞` the `U 1` coefficient (only `z 1` has one: `u 1`'s, nonzero since else `u 1` is
+     bounded and `O(r^{k−2})` at `0`, so `0` by H3) gives `c₁ = 0`; then `c₀ = 0`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written for every `k ≥ 2`, proved in
+  scratch (851 lines in three files, standard axioms): `z 0 = U₀ − ν U₃`, `z 1 = u₁ − μ u₂` (the
+  paper's gap), `z 2 = u₂`, `z 3 = U₃`; at `k = 2` the logarithmic remainder of H1's column `0` is
+  `≤ |C| r^{1−k}`. Fix to step 5: independence entirely in the `U` basis (`U₂`, then `U₁` with
+  `a₁ = d₁₁ − μ d₂₁ ≠ 0` by H3, then `U₀`, `U₃`). H2's exponential columns need a `k`-version of
+  T5's `colExp_atTop`. Import only `ModeOne.BasisWeights` (name clashes with `BasisColumns`).
+- **Size:** about 850 lines in three files.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### H5 — Symplectic normalization
 - **Lean:** `Infra/HigherModes/Basis.lean`

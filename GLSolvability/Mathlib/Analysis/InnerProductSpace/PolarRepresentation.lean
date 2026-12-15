@@ -35,4 +35,8 @@ theorem exists_polar (x : EuclideanSpace ℝ (Fin 2)) : ∃ θ : ℝ, polar ‖x
     rw [← hz, Complex.norm_mul_sin_arg]
     simp [z]
 
+/-- The norm of `polar r θ` is `r` when `r > 0`. -/
+theorem norm_polar_of_pos {r : ℝ} (hr : 0 < r) (θ : ℝ) : ‖polar r θ‖ = r :=
+  (norm_polar r θ).trans (abs_of_pos hr)
+
 end EuclideanSpace

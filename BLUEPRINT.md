@@ -3178,24 +3178,66 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### R2 — Lemma 5.2, Fourier part
-- **Lean:** `Infra/Annulus/FourierBound.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.norm_le_of_isAnnularModeSolution_massless`,
+  `IsVortexProfile.abs_le_of_annularScalarOp_massless` · `Infra/Annulus/FourierBound.lean`
 - **Statement:** Let `D₀v = f` with zero boundary data and mean-zero finite-mode `f`. Then
   `|v̂_j| ≤ j⁻² sup r²|f|` and `v̂₀ = 0`, so `sup|v| ≤ (π²/3) sup r²|f|`.
 - **Uses:** E8, M7, R1
-- **Status:** todo · **Risk:** low
-
-R3–R5 are stated for finite-mode data. E8 supplies solutions only in that case; the paper's
-Lemmas 5.2–5.4 take general bounded data, which this route never needs.
+- **Design** (autonomous, 14 Dec 2026). A mode lemma (any solution of E8's
+  `IsAnnularModeSolution w 0 j` with zero boundary values) and the sup bound for any
+  `v ∈ C²(A) ∩ C(Ā)` vanishing on both circles, identified with E8's solution by E8's uniqueness.
+- **Proof.**
+  1. *Mode bound.* For `α ∈ ℝ` let `u = Re(e^{−iα} c)` (real, with `u'' = Re(e^{−iα} f) −
+     (1/r + 2w'/w) u' + (j²/r²) u` on `(ρ, R)`) and `φ = S/j²` (`S ≥ 0`: `ρ < R`). Then
+     `(u − φ)'' + β (u − φ)' + γ (u − φ) = Re(e^{−iα} f) + S/r² ≥ 0` with `β = 1/r + 2w'/w`,
+     `γ = −j²/r² ≤ 0` (continuous on `[ρ, R]`; V12 `contDiffOn_logDeriv`), and `u − φ ≤ 0` at
+     `ρ`, `R`. M7 `le_max_of_secondOrder_nonneg` gives `u ≤ φ`. Taking `α = arg c(r)` gives
+     `‖c r‖ ≤ S/j²`.
+  2. *Sup bound.* By E8 `exists_annulus_dirichlet` (`m = 0`, `g₁ = g₂ = 0`) and E8 uniqueness
+     `eqOn_annulus_of_annularScalarOp`, `v` is a finite angular sum on `[ρ, R]` with modes
+     `c_j = angularMode v j` solving `IsAnnularModeSolution w 0 j ρ R f̂_j c_j`. Boundary values
+     `c_j(ρ) = c_j(R) = 0` (`angularMode` reads only the circle, where `v = 0`). Mode `0`:
+     `f̂₀ = 0`, so `c₀ = 0` (E8 `eqOn_of_isAnnularModeSolution` against the zero solution).
+     Modes `j ≠ 0`: `r² ‖f̂_j r‖ ≤ S` (`‖f̂_j(r)‖ ≤ sup_θ |f(polar r θ)|`, `fourierCoeffOn` bound),
+     so step 1. Then `|v(polar r θ)| ≤ ∑_{0<|j|≤N} S/j² ≤ 2S ∑_{n ≥ 1} n⁻² = (π²/3) S`
+     (`hasSum_zeta_two`, `sum_le_hasSum`), and every `x` with `‖x‖ ∈ [ρ, R]` is `polar ‖x‖ θ`
+     (`EuclideanSpace.exists_polar`).
+- **Audit** (fresh subagent, 15 Dec 2026): ready; R2 (both statements) and R3 true as written
+  and proved in scratch (332 lines, standard axioms). `S ≥ 0`, `G ≥ 0` follow from `ρ < R`,
+  `ρ > 0`; the finite-sum hypothesis on `Icc ρ R` is what E8 needs. Mode bound via M7
+  `le_of_secondOrder_comparison` applied to `Re(conj c(r₀) · c)` (no `arg`); mode `0` handled by
+  `S/0 = 0`; `∑_{j∈ℤ} j⁻² = π²/3` by `HasSum.of_nat_of_neg_add_one` and `hasSum_zeta_two`. Import
+  `PolarRepresentation` added. Adequate for R8 (R2's output is R6's input with `M = (π²/3) S`).
+- **Size:** about 250 lines.
+- **Mathlib:** `hasSum_zeta_two`, `sum_le_hasSum`, `fourierCoeffOn_eq_integral`,
+  `intervalIntegral.norm_integral_le_of_norm_le_const`
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### R3 — Paper Lemma 5.2 (finite-mode data)
-- **Lean:** `GLSolvability.annulus_massless_estimate` · `Infra/Annulus/Massless.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.annulus_massless_estimate` ·
+  `Infra/Annulus/Massless.lean`
 - **Statement:** Let `0 < ρ < R`. Let `h₁` be a mean-zero finite angular sum, and `g₁` a finite
   angular sum on `∂B_ρ`, both with coefficients continuous on `[ρ, R]`. The E8 solution of
   `D₀ψ₁ = h₁`, `ψ₁ = g₁` on `∂B_ρ`, `ψ₁ = 0` on `∂B_R` satisfies
   `sup|ψ₁| ≤ C(sup_{∂B_ρ}|g₁| + sup r²|h₁|)`, with `C` independent of `ρ`, `R` and the number of
   modes.
 - **Uses:** R2, E8, M8
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 14 Dec 2026; strengthened). Stated for any `v ∈ C²(A) ∩ C(Ā)` with
+  `D₀ v = h`, `v = 0` on `∂B_R` and `|v| ≤ G` on `∂B_ρ`; no finite-sum hypothesis on the inner
+  data (only `h` is a finite angular sum of mean zero); `C = 1`, bound `G + (π²/3) S`.
+- **Proof.** Let `u` be E8's solution (`exists_annulus_dirichlet`, `m = 0`, forcing `h`, data
+  `0`, `0`; the zero function is a finite angular sum). R2 gives `|u| ≤ (π²/3) S`. `e = v − u`
+  solves `D₀ e = 0` (E8 `annularScalarOp_sub`), `|e| ≤ G` on `∂B_ρ` and `e = 0` on `∂B_R`; M8
+  `le_of_laplacian_add_nonneg` (`c = 0`, `M = G ≥ 0`, the annulus bookkeeping of E8's uniqueness
+  proof) applied to `e` and `−e` gives `|e| ≤ G`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; R2 (both statements) and R3 true as written
+  and proved in scratch (332 lines, standard axioms). `S ≥ 0`, `G ≥ 0` follow from `ρ < R`,
+  `ρ > 0`; the finite-sum hypothesis on `Icc ρ R` is what E8 needs. Mode bound via M7
+  `le_of_secondOrder_comparison` applied to `Re(conj c(r₀) · c)` (no `arg`); mode `0` handled by
+  `S/0 = 0`; `∑_{j∈ℤ} j⁻² = π²/3` by `HasSum.of_nat_of_neg_add_one` and `hasSum_zeta_two`. Import
+  `PolarRepresentation` added. Adequate for R8 (R2's output is R6's input with `M = (π²/3) S`).
+- **Size:** about 100 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### R4 — Paper Lemma 5.3 (finite-mode data)
 - **Lean:** `GLSolvability.IsVortexProfile.exists_annulus_massive_estimate` ·

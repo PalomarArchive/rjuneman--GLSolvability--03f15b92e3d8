@@ -3032,13 +3032,44 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### Z6 — Green formula for (2.5), sign corrected
-- **Lean:** `Infra/ModeZero/Green.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_modeZero_imag_solution` ·
+  `Infra/ModeZero/Green.lean`
 - **Statement:** `ψ₂⁰ = −z₁,₀ ∫_r^∞ p h₂⁰ z₂,₀ − z₂,₀ ∫₀^r p h₂⁰ z₁,₀` solves (2.5), and
-  `sup|ψ₂⁰| ≤ CH`.
-- **Uses:** Z5, V12, G4
+  `sup|ψ₂⁰| ≤ CH`. In Lean, for an abstract source `f` with `|f| ≤ A/r` on `(0, 2]` and `|f| ≤ A` on
+  `[2, ∞)`: a solution with `|ψ|, |ψ'| ≤ C A` (Z7 supplies `f = h₂⁰`, `A = C‖h‖_**` by G4).
+- **Uses:** Z5, V12
 - **Proof:** Direct differentiation. The page-8 formula with `+` signs yields `−h₂⁰` (erratum E-3,
   approved 12 Dec 2026; derivation in `ERRATA.md`). The bounds are unaffected.
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 15 Dec 2026). As for Z1: an abstract right-hand side `f` continuous on
+  `(0, ∞)` with `|f| ≤ A/r` on `(0, 2]` and `|f| ≤ A` on `[2, ∞)` (G4's bounds for `h₂⁰`,
+  `A = C‖h‖_**`; Z7 applies Z6 with them, so Z6 no longer uses G4), one constant `C` depending
+  only on `w`, and an existence statement (the pair `z₁, z₂` of Z5 is existential): `ψ`, `ψ'`
+  with `HasDerivAt ψ (ψ' r) r` and `HasDerivAt ψ' (f r + 2w² ψ r − (r⁻¹ + 2w'/w) ψ' r) r` on
+  `(0, ∞)` (the form of Z2's `IsModeZeroSolution` with the source `f`), and `|ψ|, |ψ'| ≤ C A`.
+  The derivative bound is cheap and may serve Z7's `C²` argument at the origin.
+- **Proof.** Let `z₁, z₂` be Z5's pair, `p = w² r`, `a(r) = ∫_r^∞ p f z₂`, `b(r) = ∫₀^r p f z₁`,
+  `ψ = −z₁ a − z₂ b`, `ψ' = −z₁' a − z₂' b`.
+  1. *Integrability.* Near `0`: `|p f z₂| ≤ C s³ (A/s) s⁻² = C A` and `|p f z₁| ≤ C A s²`
+     (V12 `w ≤ C min(s, 1)`; Z5's envelopes); at `∞`: `|p f z₂| ≤ C A s^{1/2} e^{−√2 s}`. So `a`
+     and `b` are finite; FTC (`integral_Ioi` form for `a`: `a(r) = ∫_r^R + ∫_R^∞`) gives
+     `a' = −p f z₂`, `b' = p f z₁` at every `r > 0` (`f`, `z_i` continuous there).
+  2. *Equation.* `ψ' = −z₁' a + z₁ p f z₂ − z₂' b − z₂ p f z₁ = −z₁' a − z₂' b`;
+     `ψ'' = −z₁'' a − z₂'' b + p f (z₁' z₂ − z₁ z₂') = −z₁'' a − z₂'' b + f` (Wronskian `= 1`),
+     and Z5's equation for `z_i''` gives the stated form (`ring`).
+  3. *Bounds on `(0, 1]`.* `|a(r)| ≤ C A` (split at `1`), `|b(r)| ≤ C A r³`; so
+     `|ψ| ≤ C·CA + Cr⁻²·CAr³` and `|ψ'| ≤ Cr·CA + Cr⁻³·CAr³`.
+  4. *Bounds on `[1, ∞)`.* `|a(r)| ≤ C A ∫_r^∞ s^{1/2} e^{−√2 s} ≤ C A r^{1/2} e^{−√2 r}` and
+     `|b(r)| ≤ |b(1)| + C A ∫_1^r s^{1/2} e^{√2 s} ≤ C A r^{1/2} e^{√2 r}` (the two elementary
+     integral bounds by comparing derivatives, Z5 audit; for `b`, `1 ≤ r^{1/2} e^{√2 r}`). With
+     Z5's envelopes `z₁, |z₁'| ≤ C r^{−1/2} e^{√2 r}` and `z₂, |z₂'| ≤ C r^{−1/2} e^{−√2 r}`, each
+     product is `≤ C A`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written and proved in scratch (435 lines,
+  standard axioms; constant `C₀²(3 + 2C_w²)`). G4 dropped from Uses (Z7 uses it). The equation
+  closes by `linear_combination f r * hW r hr` (Wronskian). Tail bound for `a` by
+  `integral_Ioi_of_hasDerivAt_of_nonpos` with `G = √s e^{−√2 s}`; bound for `b` by the comparison
+  theorem `image_norm_le_of_norm_deriv_right_le_deriv_boundary'` with `√x e^{√2 x}`.
+- **Size:** about 350 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### Z7 — Paper Proposition 2.1
 - **Lean:** `GLSolvability.mode_zero_solvability` · `Infra/ModeZero/Solvability.lean`

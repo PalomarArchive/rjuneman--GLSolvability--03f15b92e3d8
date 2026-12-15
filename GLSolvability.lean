@@ -36,6 +36,7 @@ import GLSolvability.Infra.ModeSystem.Euler
 import GLSolvability.Infra.ModeSystem.Lagrange
 import GLSolvability.Infra.ModeSystem.Positivity
 import GLSolvability.Infra.ModeZero.Decay
+import GLSolvability.Infra.ModeZero.Green
 import GLSolvability.Infra.ModeZero.Nondegeneracy
 import GLSolvability.Infra.ModeZero.Origin
 import GLSolvability.Infra.ModeZero.OriginSingular

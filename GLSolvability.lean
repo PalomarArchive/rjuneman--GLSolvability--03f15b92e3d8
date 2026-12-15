@@ -27,6 +27,7 @@ import GLSolvability.Infra.HighModes.Liouville
 import GLSolvability.Infra.HigherModes.Basis
 import GLSolvability.Infra.HigherModes.BasisColumns
 import GLSolvability.Infra.HigherModes.BasisWeights
+import GLSolvability.Infra.HigherModes.Estimates
 import GLSolvability.Infra.HigherModes.Infinity
 import GLSolvability.Infra.HigherModes.InfinityAlgebraic
 import GLSolvability.Infra.HigherModes.InfinityColumn

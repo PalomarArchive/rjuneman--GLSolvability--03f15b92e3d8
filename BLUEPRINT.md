@@ -3704,12 +3704,28 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### H7 — Estimates (4.16)–(4.18), both types
-- **Lean:** `Infra/HigherModes/Estimates.lean`
+- **Lean:** `GLSolvability.IsHighModeBasis.exists_highMode_estimates` ·
+  `Infra/HigherModes/Estimates.lean`
 - **Statement:** For fixed `k ≥ 2`, the solution (4.16) is `C²` on `(0,∞)` and satisfies, on
   `(0,1/2]`, `|u| ≤ C_k H` (`k = 2`), `C H r|log r|` (`k = 3`) and `C_k H r` (`k ≥ 4`). On
   `[1/2,∞)`, `|u| ≤ C_k H`. Type 2 follows via K2.
-- **Uses:** H6, H4, K2, V12, G4
-- **Status:** todo · **Risk:** med
+- **Uses:** H6, H4, K4, T8, V5, V6, V8
+- **Design** (autonomous, 15 Dec 2026). As T8: abstract forcing with G4's bounds, `u =
+  variationOfParameters z (highModeCoeff w z f)`, one constant (depending on `k` through the
+  basis); the near-origin bound as `C * A * (if k = 2 then 1 else if k = 3 then r * |log r| else
+  r)`. No orthogonality. Type 2 is left to the consumers (H8, D2) through K2, as in T10.
+- **Proof** (as T8; the paper's "directly verified"). On `(0, 1/2]`: `|a₁ z₀| ≤ (∫₀ʳ K s^k)
+  C r^{−k} = O(r)`; `|a₀ z₁|`: `∫ᵣ^∞ p f·z₀` is `O(1)` (`k = 2`), `O(|log r|)` (`k = 3`),
+  `O(r^{3−k})` (`k ≥ 4`), against `z₁ = O(r^{k−2})`; `|a₃ z₂| ≤ O(r^{1−k}) r^k`;
+  `|a₂ z₃| ≤ O(r^{k+3}) r^{−k−2}`. On `[1/2, ∞)`: `|a₁| = O(r^k)` against `z₀ = (O(r^{−k}),
+  O(r^{−k−2}))`; `|a₀| = O(r^{−k})` against `z₁ = (O(r^k), O(r^{k−2}))`; the exponential pairs as
+  in T8.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written for every `k ≥ 2`, proved in
+  scratch (654 lines, standard axioms; `C = C₀²(20K + 20·2^k + 7000)`). Near `0` only `a₀z₁`
+  sets the regime. Uses only H6's definition, H4's envelopes on `z` (not `z'`, not independence)
+  and T8's public `ModeOneEstimates` bounds. Helpers go in `GLSolvability.HighModeEstimates`.
+- **Size:** about 650 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### H8 — Paper Proposition 4.1, Corollary 4.2, Remark 4.9 at `k = 2`
 - **Lean:** `GLSolvability.mode_two_solvability` · `Infra/HigherModes/ModeTwo.lean`

@@ -115,20 +115,6 @@ theorem rotDeriv_im {ψ : ℝ² → ℂ} {x : ℝ²} (hψ : DifferentiableAt ℝ
 
 /-! ### Finite angular sums -/
 
-private theorem hasDerivAt_exp_int (k : ℤ) (φ : ℝ) :
-    HasDerivAt (fun φ : ℝ ↦ Complex.exp (k * φ * Complex.I))
-      (Complex.exp (k * φ * Complex.I) * (k * Complex.I)) φ := by
-  have h := (((hasDerivAt_id' φ).ofReal_comp.const_mul (k : ℂ)).mul_const Complex.I).cexp
-  convert h using 1
-  simp only [Complex.ofReal_one, mul_one]
-
-private theorem conj_exp_int (k : ℤ) (θ : ℝ) :
-    starRingEnd ℂ (Complex.exp (k * θ * Complex.I)) = Complex.exp (↑(-k) * θ * Complex.I) := by
-  rw [← Complex.exp_conj]
-  congr 1
-  simp only [map_mul, Complex.conj_I, Complex.conj_ofReal, map_intCast, Int.cast_neg]
-  ring
-
 private theorem sum_neg (N : ℕ) (g : ℤ → ℂ) :
     ∑ k ∈ Finset.Icc (-(N : ℤ)) N, g (-k) = ∑ k ∈ Finset.Icc (-(N : ℤ)) N, g k :=
   Finset.sum_nbij' (fun k ↦ -k) (fun k ↦ -k)

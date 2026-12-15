@@ -41,45 +41,6 @@ variable {w : ℝ → ℝ} {R : ℕ → ℝ} {N : ℕ → ℕ} {G φ : ℕ → �
 
 /-! ### Helpers (copies of private lemmas of `Liouville.lean`) -/
 
-/-- Copied from `Liouville.lean`, where it is private. -/
-private theorem abs_coeff_le {f : ℝ → ℝ} {M : ℝ} (hf : ∀ θ, |f θ| ≤ M) :
-    |π⁻¹ * ∫ θ in -π..π, f θ| ≤ 2 * M := by
-  have h := intervalIntegral.norm_integral_le_of_norm_le_const (a := -π) (b := π)
-    (fun θ _ ↦ (Real.norm_eq_abs (f θ)).symm ▸ hf θ)
-  rw [Real.norm_eq_abs, show π - -π = 2 * π by ring, abs_of_pos two_pi_pos] at h
-  rw [abs_mul, abs_of_pos (inv_pos.mpr pi_pos)]
-  calc π⁻¹ * |∫ θ in -π..π, f θ| ≤ π⁻¹ * (M * (2 * π)) :=
-        mul_le_mul_of_nonneg_left h (inv_pos.mpr pi_pos).le
-    _ = 2 * M := by field_simp
-
-/-- The mode coefficients of a function bounded by `M` off the origin are bounded by `4M`
-(copied from `Liouville.lean`, where it is private). -/
-private theorem norm_modeCoeff_le {q : ℝ² → ℂ} {M : ℝ} (hM : ∀ x : ℝ², x ≠ 0 → ‖q x‖ ≤ M)
-    (k : ℕ) (l : ModeType) {r : ℝ} (hr : 0 < r) : ‖modeCoeff q k l r‖ ≤ 4 * M := by
-  have hq (θ : ℝ) : ‖q (polar r θ)‖ ≤ M := hM _ (by
-    rw [← norm_pos_iff, EuclideanSpace.norm_polar, abs_of_pos hr]
-    exact hr)
-  have hre (c : ℝ → ℝ) (hc : ∀ θ, |c θ| ≤ 1) (θ : ℝ) : |(q (polar r θ)).re * c θ| ≤ M := by
-    rw [abs_mul]
-    nlinarith [Complex.abs_re_le_norm (q (polar r θ)), hq θ, hc θ, abs_nonneg (c θ),
-      abs_nonneg (q (polar r θ)).re]
-  have him (c : ℝ → ℝ) (hc : ∀ θ, |c θ| ≤ 1) (θ : ℝ) : |(q (polar r θ)).im * c θ| ≤ M := by
-    rw [abs_mul]
-    nlinarith [Complex.abs_im_le_norm (q (polar r θ)), hq θ, hc θ, abs_nonneg (c θ),
-      abs_nonneg (q (polar r θ)).im]
-  have hcos : ∀ θ, |cos (k * θ)| ≤ 1 := fun θ ↦ abs_cos_le_one _
-  have hsin : ∀ θ, |sin (k * θ)| ≤ 1 := fun θ ↦ abs_sin_le_one _
-  refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
-  cases l
-  · have h0 := abs_coeff_le (hre _ hcos)
-    have h1 := abs_coeff_le (him _ hsin)
-    simp only [modeCoeff, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
-    linarith
-  · have h0 := abs_coeff_le (hre _ hsin)
-    have h1 := abs_coeff_le (him _ hcos)
-    simp only [modeCoeff, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
-    linarith
-
 /-! ### Step 3 of D5: bounded entire solutions with modes `≥ 3` vanish -/
 
 /-- D5, step 3: if `φ` is `C²` with `Lφ = 0` off the origin and `ψ = φ/(iW)` is bounded with

@@ -147,43 +147,13 @@ theorem IsVortexProfile.tendstoLocallyUniformlyOn_psi (hw : IsVortexProfile w) {
 
 /-! ### Modes under limits -/
 
-/-- Joint continuity of polar coordinates, copied from `Modes.lean`. -/
-private theorem continuous_polar : Continuous (Function.uncurry polar) := by
-  change Continuous (fun p : ℝ × ℝ ↦ (!₂[p.1 * cos p.2, p.1 * sin p.2] : ℝ²))
-  fun_prop
-
 /-- Copied from `Modes.lean`, where it is private. -/
 private theorem continuous_slice {q : ℝ² → ℂ} {r : ℝ} (hr : 0 < r)
     (hq : ContinuousOn q (sphere 0 r)) : Continuous (fun θ ↦ q (polar r θ)) := by
   rw [← continuousOn_univ]
-  exact hq.comp (continuous_polar.comp (continuous_const.prodMk continuous_id)).continuousOn
+  exact hq.comp
+    (EuclideanSpace.continuous_polar.comp (continuous_const.prodMk continuous_id)).continuousOn
     (fun θ _ ↦ by simp [EuclideanSpace.norm_polar, abs_of_pos hr])
-
-/-- An exponential at integer frequency (copied from `Modes.lean`, where it is private). -/
-private noncomputable def frequency (j : ℤ) (θ : ℝ) : ℂ := Complex.exp (j * θ * Complex.I)
-
-/-- Copied from `Modes.lean`, where it is private. -/
-private theorem continuous_frequency (j : ℤ) : Continuous (frequency j) := by
-  unfold frequency
-  fun_prop
-
-/-- Copied from `Modes.lean`, where it is private. -/
-private theorem frequency_eq_fourier (j : ℤ) (θ : ℝ) :
-    frequency j θ = @fourier (2 * π) j (θ : AddCircle (2 * π)) := by
-  rw [fourier_coe_apply, frequency, Complex.ofReal_mul, Complex.ofReal_ofNat]
-  congr 1
-  field_simp [Real.pi_ne_zero]
-
-/-- Copied from `Modes.lean`, where it is private. -/
-private theorem coeff_eq_integral (g : ℝ → ℂ) (j : ℤ) :
-    fourierCoeffOn (neg_lt_self pi_pos) g j =
-      (2 * π)⁻¹ • ∫ θ in -π..π, frequency (-j) θ * g θ := by
-  rw [fourierCoeffOn_eq_integral, show π - -π = 2 * π by ring, one_div]
-  simp only [← frequency_eq_fourier, smul_eq_mul]
-
-private theorem norm_frequency (j : ℤ) (θ : ℝ) : ‖frequency j θ‖ = 1 := by
-  rw [frequency, show (j : ℂ) * (θ : ℂ) = ((j * θ : ℝ) : ℂ) by push_cast; rfl]
-  exact Complex.norm_exp_ofReal_mul_I _
 
 /-- The angular modes converge under uniform convergence on the circle, for functions eventually
 continuous on it. -/
@@ -202,7 +172,8 @@ theorem tendsto_angularMode {ι : Type*} {l : Filter ι} [l.NeBot] {q : ι → �
     ((continuous_frequency _).mul hg).intervalIntegrable _ _
   have hi₂ : IntervalIntegrable (fun θ ↦ frequency (-j) θ * q' (polar r θ)) volume (-π) π :=
     ((continuous_frequency _).mul hg').intervalIntegrable _ _
-  rw [dist_eq_norm, angularMode, angularMode, coeff_eq_integral, coeff_eq_integral, ← smul_sub,
+  rw [dist_eq_norm, angularMode, angularMode, fourierCoeffOn_eq_integral_frequency,
+    fourierCoeffOn_eq_integral_frequency, ← smul_sub,
     ← intervalIntegral.integral_sub hi₁ hi₂]
   have hb : ∀ θ ∈ uIoc (-π) π, ‖frequency (-j) θ * q i (polar r θ) -
       frequency (-j) θ * q' (polar r θ)‖ ≤ ε / 2 := by

@@ -36,51 +36,6 @@ variable {w : ℝ → ℝ}
 
 /-! ### Helpers (copies of private lemmas of `ModeODE.lean` and `Liouville.lean`) -/
 
-/-- Polar coordinates are continuous (copied from `ModeODE.lean`, where it is private). -/
-private theorem continuous_polar₂ : Continuous (fun p : ℝ × ℝ ↦ polar p.1 p.2) := by
-  change Continuous (fun p : ℝ × ℝ ↦ (!₂[p.1 * cos p.2, p.1 * sin p.2] : ℝ²))
-  fun_prop
-
-/-- Copied from `ModeODE.lean`, where it is private. -/
-private theorem norm_polar_of_pos {r : ℝ} (hr : 0 < r) (θ : ℝ) : ‖polar r θ‖ = r :=
-  (EuclideanSpace.norm_polar r θ).trans (abs_of_pos hr)
-
-/-- Copied from `Liouville.lean`, where it is private. -/
-private theorem abs_coeff_le {f : ℝ → ℝ} {M : ℝ} (hf : ∀ θ, |f θ| ≤ M) :
-    |π⁻¹ * ∫ θ in -π..π, f θ| ≤ 2 * M := by
-  have h := intervalIntegral.norm_integral_le_of_norm_le_const (a := -π) (b := π)
-    (fun θ _ ↦ (Real.norm_eq_abs (f θ)).symm ▸ hf θ)
-  rw [Real.norm_eq_abs, show π - -π = 2 * π by ring, abs_of_pos two_pi_pos] at h
-  rw [abs_mul, abs_of_pos (inv_pos.mpr pi_pos)]
-  calc π⁻¹ * |∫ θ in -π..π, f θ| ≤ π⁻¹ * (M * (2 * π)) :=
-        mul_le_mul_of_nonneg_left h (inv_pos.mpr pi_pos).le
-    _ = 2 * M := by field_simp
-
-/-- The mode coefficients at `r` of a function bounded by `M` on the circle of radius `r` are
-bounded by `4M` (adapted from `Liouville.lean`, where it is private). -/
-private theorem norm_modeCoeff_le {q : ℝ² → ℂ} {M r : ℝ} (hq : ∀ θ, ‖q (polar r θ)‖ ≤ M)
-    (k : ℕ) (l : ModeType) : ‖modeCoeff q k l r‖ ≤ 4 * M := by
-  have hre (c : ℝ → ℝ) (hc : ∀ θ, |c θ| ≤ 1) (θ : ℝ) : |(q (polar r θ)).re * c θ| ≤ M := by
-    rw [abs_mul]
-    nlinarith [Complex.abs_re_le_norm (q (polar r θ)), hq θ, hc θ, abs_nonneg (c θ),
-      abs_nonneg (q (polar r θ)).re]
-  have him (c : ℝ → ℝ) (hc : ∀ θ, |c θ| ≤ 1) (θ : ℝ) : |(q (polar r θ)).im * c θ| ≤ M := by
-    rw [abs_mul]
-    nlinarith [Complex.abs_im_le_norm (q (polar r θ)), hq θ, hc θ, abs_nonneg (c θ),
-      abs_nonneg (q (polar r θ)).im]
-  have hcos : ∀ θ, |cos (k * θ)| ≤ 1 := fun θ ↦ abs_cos_le_one _
-  have hsin : ∀ θ, |sin (k * θ)| ≤ 1 := fun θ ↦ abs_sin_le_one _
-  refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
-  cases l
-  · have h0 := abs_coeff_le (hre _ hcos)
-    have h1 := abs_coeff_le (him _ hsin)
-    simp only [modeCoeff, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
-    linarith
-  · have h0 := abs_coeff_le (hre _ hsin)
-    have h1 := abs_coeff_le (him _ hcos)
-    simp only [modeCoeff, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
-    linarith
-
 /-! ### Continuity of the coefficients up to the boundary circle -/
 
 /-- Integrals over circles of a function continuous on a closed annulus `a ≤ |x| ≤ b` (`a > 0`)
@@ -90,11 +45,12 @@ private theorem continuousOn_polar_integral {F : ℝ² → ℝ} {a b : ℝ} (ha 
     ContinuousOn (fun r ↦ ∫ θ in -π..π, F (polar r θ) * c θ) (Icc a b) := by
   let S := Icc a b
   have hp : Continuous fun z : S × ℝ ↦ polar (z.1 : ℝ) z.2 :=
-    continuous_polar₂.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    EuclideanSpace.continuous_polar.comp
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
   have hmem (z : S × ℝ) : polar (z.1 : ℝ) z.2 ∈ {x : ℝ² | a ≤ ‖x‖ ∧ ‖x‖ ≤ b} := by
     have hz : 0 < (z.1 : ℝ) := ha.trans_le z.1.2.1
     change a ≤ ‖polar (z.1 : ℝ) z.2‖ ∧ ‖polar (z.1 : ℝ) z.2‖ ≤ b
-    rw [norm_polar_of_pos hz]
+    rw [EuclideanSpace.norm_polar_of_pos hz]
     exact z.1.2
   have hcont : Continuous (Function.uncurry fun (r : S) (θ : ℝ) ↦ F (polar r θ) * c θ) :=
     (hF.comp_continuous hp hmem).mul (hc.comp continuous_snd)
@@ -111,7 +67,7 @@ private theorem tendsto_polar_integral {F : ℝ² → ℝ} {R : ℝ} (hR : 0 < R
   have h := (continuousOn_polar_integral (by positivity) hF hc) R ⟨by linarith, le_rfl⟩
   have hR0 : (∫ θ in -π..π, F (polar R θ) * c θ) = 0 := by
     have : (fun θ ↦ F (polar R θ) * c θ) = fun _ ↦ 0 := by
-      funext θ; rw [hb _ (norm_polar_of_pos hR θ), zero_mul]
+      funext θ; rw [hb _ (EuclideanSpace.norm_polar_of_pos hR θ), zero_mul]
     rw [this, intervalIntegral.integral_zero]
   have h2 := (h.mono_of_mem_nhdsWithin (Icc_mem_nhdsLT (by linarith))).tendsto.const_mul π⁻¹
   rw [hR0, mul_zero] at h2
@@ -202,8 +158,8 @@ theorem IsVortexProfile.eqOn_zero_of_disc (hw : IsVortexProfile w) {R : ℝ} (hR
       have hrR : r < R := hr.2.trans_le (min_le_left _ _)
       have hr1 : r ≤ 1 := hr.2.le.trans (min_le_right _ _)
       rw [← huv ⟨hr0, hrR⟩, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hr0)]
-      have h1 := norm_modeCoeff_le (q := ψ) (r := r) (M := M) (fun θ ↦ hM _ (by
-        rw [mem_ball_zero_iff, norm_polar_of_pos hr0]; exact hrR)) k l
+      have h1 := norm_modeCoeff_le_of_circle (q := ψ) (r := r) (M := M) (fun θ ↦ hM _ (by
+        rw [mem_ball_zero_iff, EuclideanSpace.norm_polar_of_pos hr0]; exact hrR)) k l
       have h2 : 1 ≤ r⁻¹ := (one_le_inv₀ hr0).2 hr1
       nlinarith [le_abs_self M, abs_nonneg M]
     obtain ⟨hz, -⟩ := hw.eqOn_zero_of_regular_of_eq_zero (by omega)
@@ -248,14 +204,15 @@ theorem IsVortexProfile.eqOn_zero_of_disc (hw : IsVortexProfile w) {R : ℝ} (hR
       -- `φ 0 = 0` by continuity along the ray `t ↦ (t, 0)`
       let g : ℝ → ℝ² := fun t ↦ polar t 0
       have hg : Tendsto g (𝓝[>] 0) (𝓝 0) := by
-        have hgc : Continuous g := continuous_polar₂.comp (continuous_id.prodMk continuous_const)
+        have hgc : Continuous g :=
+          EuclideanSpace.continuous_polar.comp (continuous_id.prodMk continuous_const)
         have h0 : g 0 = 0 := by
           ext i
           fin_cases i <;> simp [g, EuclideanSpace.polar]
         simpa [h0] using (hgc.tendsto 0).mono_left nhdsWithin_le_nhds
       have hgB : ∀ᶠ t in 𝓝[>] 0, g t ∈ closedBall (0 : ℝ²) R ∧ φ (g t) = 0 := by
         filter_upwards [Ioo_mem_nhdsGT hR] with t ht
-        have hn : ‖g t‖ = t := norm_polar_of_pos ht.1 0
+        have hn : ‖g t‖ = t := EuclideanSpace.norm_polar_of_pos ht.1 0
         refine ⟨mem_closedBall_zero_iff.2 (by rw [hn]; exact ht.2.le), hφ0 _ ?_⟩
         rw [hn]
         exact ht
@@ -319,7 +276,7 @@ theorem IsVortexProfile.eqOn_zero_of_disc_of_le (hw : IsVortexProfile w) {R : �
     intro r hr j hj
     have hfun : (fun θ ↦ psi w φ' (polar r θ)) = fun θ ↦ psi w φ (polar r θ) := by
       funext θ
-      exact hpsi _ (by rw [mem_ball_zero_iff, norm_polar_of_pos hr.1]; exact hr.2)
+      exact hpsi _ (by rw [mem_ball_zero_iff, EuclideanSpace.norm_polar_of_pos hr.1]; exact hr.2)
     have h := hm r hr j hj
     simp only [angularMode] at h ⊢
     rw [hfun]

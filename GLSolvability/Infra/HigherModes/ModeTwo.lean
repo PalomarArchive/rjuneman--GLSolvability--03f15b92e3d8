@@ -99,18 +99,10 @@ private theorem continuousOn_modeCoeff_psi (hw : IsVortexProfile w) {h : ℝ² �
       (hI _ _ Complex.continuous_im hcos)
 
 /-- `|π⁻¹ ∫_{−π}^{π} g c| ≤ 2M` for `|g| ≤ M` and `|c| ≤ 1`. -/
-private theorem abs_inv_pi_mul_integral_le {g c : ℝ → ℝ} {M : ℝ} (hg : ∀ θ, |g θ| ≤ M)
-    (hc : ∀ θ, |c θ| ≤ 1) : |π⁻¹ * ∫ θ in -π..π, g θ * c θ| ≤ 2 * M := by
-  have hb : ∀ θ ∈ Set.uIoc (-π) π, ‖g θ * c θ‖ ≤ M := fun θ _ ↦ by
-    rw [Real.norm_eq_abs, abs_mul]
-    exact (mul_le_of_le_one_right (abs_nonneg _) (hc θ)).trans (hg θ)
-  have hI := intervalIntegral.norm_integral_le_of_norm_le_const hb
-  rw [Real.norm_eq_abs, show π - -π = 2 * π by ring,
-    abs_of_pos (by positivity : (0 : ℝ) < 2 * π)] at hI
-  rw [abs_mul, abs_inv, abs_of_pos pi_pos]
-  calc π⁻¹ * |∫ θ in -π..π, g θ * c θ| ≤ π⁻¹ * (M * (2 * π)) :=
-        mul_le_mul_of_nonneg_left hI (by positivity)
-    _ = 2 * M := by field_simp
+private theorem abs_inv_pi_mul_integral_mul_le {g c : ℝ → ℝ} {M : ℝ} (hg : ∀ θ, |g θ| ≤ M)
+    (hc : ∀ θ, |c θ| ≤ 1) : |π⁻¹ * ∫ θ in -π..π, g θ * c θ| ≤ 2 * M :=
+  abs_inv_pi_mul_integral_le fun θ ↦ by
+    rw [abs_mul]; exact (mul_le_of_le_one_right (abs_nonneg _) (hc θ)).trans (hg θ)
 
 /-- The mode coefficients are at most twice the bounds of the real and imaginary parts on the
 circle. -/
@@ -121,8 +113,8 @@ private theorem abs_modeCoeff_le {q : ℝ² → ℂ} {r : ℝ} (k : ℕ) (l : Mo
   have hc : ∀ θ : ℝ, |cos (k * θ)| ≤ 1 := fun θ ↦ abs_cos_le_one _
   have hs : ∀ θ : ℝ, |sin (k * θ)| ≤ 1 := fun θ ↦ abs_sin_le_one _
   cases l
-  · exact ⟨abs_inv_pi_mul_integral_le h₀ hc, abs_inv_pi_mul_integral_le h₁ hs⟩
-  · exact ⟨abs_inv_pi_mul_integral_le h₀ hs, abs_inv_pi_mul_integral_le h₁ hc⟩
+  · exact ⟨abs_inv_pi_mul_integral_mul_le h₀ hc, abs_inv_pi_mul_integral_mul_le h₁ hs⟩
+  · exact ⟨abs_inv_pi_mul_integral_mul_le h₀ hs, abs_inv_pi_mul_integral_mul_le h₁ hc⟩
 
 /-- **Step 1** (every `k`, both types): for continuous `h` with `‖h‖_** < ∞`, the mode
 coefficients `f = modeCoeff (psi w h) k l` are continuous on `(0, ∞)`, `|f| ≤ C‖h‖_**/r` on

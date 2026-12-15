@@ -5,6 +5,7 @@ Authors: Rowan Juneman
 -/
 import GLSolvability.Mathlib.Analysis.Fourier.Circle
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Angular Fourier modes
@@ -111,32 +112,35 @@ def IsFiniteAngularSum (q : EuclideanSpace ℝ (Fin 2) → ℂ) (N : ℕ) (s : S
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
-/-- Polar coordinates are continuous in both variables. -/
-private theorem continuous_polar : Continuous (Function.uncurry polar) := by
-  change Continuous (fun p : ℝ × ℝ ↦ (!₂[p.1 * cos p.2, p.1 * sin p.2] : Plane))
-  fun_prop
-
 private theorem continuous_slice {q : Plane → ℂ} {r : ℝ} (hr : 0 < r)
     (hq : ContinuousOn q (sphere 0 r)) : Continuous (fun θ ↦ q (polar r θ)) := by
   rw [← continuousOn_univ]
-  exact hq.comp (continuous_polar.comp (continuous_const.prodMk continuous_id)).continuousOn
+  exact hq.comp
+    (EuclideanSpace.continuous_polar.comp (continuous_const.prodMk continuous_id)).continuousOn
     (fun θ _ ↦ by simp [EuclideanSpace.norm_polar, abs_of_pos hr])
 
-/-- An exponential at integer frequency. -/
-private def frequency (j : ℤ) (θ : ℝ) : ℂ := Complex.exp (j * θ * Complex.I)
+/-- The exponential `e^{ijθ}` at integer frequency `j`. -/
+noncomputable def frequency (j : ℤ) (θ : ℝ) : ℂ := Complex.exp (j * θ * Complex.I)
 
-private theorem continuous_frequency (j : ℤ) : Continuous (frequency j) := by
+/-- Each frequency has modulus one. -/
+theorem norm_frequency (j : ℤ) (θ : ℝ) : ‖frequency j θ‖ = 1 := by
+  rw [frequency, show (j : ℂ) * (θ : ℂ) = ((j * θ : ℝ) : ℂ) by push_cast; rfl]
+  exact Complex.norm_exp_ofReal_mul_I _
+
+/-- Each frequency `e^{ijθ}` is continuous. -/
+theorem continuous_frequency (j : ℤ) : Continuous (frequency j) := by
   unfold frequency
   fun_prop
 
-private theorem frequency_eq_fourier (j : ℤ) (θ : ℝ) :
+/-- The frequency `e^{ijθ}` is the Fourier character of the circle of length `2π`. -/
+theorem frequency_eq_fourier (j : ℤ) (θ : ℝ) :
     frequency j θ = @fourier (2 * π) j (θ : AddCircle (2 * π)) := by
   rw [fourier_coe_apply, frequency, Complex.ofReal_mul, Complex.ofReal_ofNat]
   congr 1
   field_simp [Real.pi_ne_zero]
 
 /-- Integrating against the negative frequency computes the coefficient on one period. -/
-private theorem coeff_eq_integral (g : ℝ → ℂ) (j : ℤ) :
+theorem fourierCoeffOn_eq_integral_frequency (g : ℝ → ℂ) (j : ℤ) :
     fourierCoeffOn (neg_lt_self pi_pos) g j =
       (2 * π)⁻¹ • ∫ θ in -π..π, frequency (-j) θ * g θ := by
   rw [fourierCoeffOn_eq_integral, show π - -π = 2 * π by ring, one_div]
@@ -163,7 +167,7 @@ private theorem coeff_sum_sub {g : ℝ → ℂ} (hg : Continuous g) (k : ℕ) :
   have hi (j : ℤ) : IntervalIntegrable (fun θ ↦ frequency j θ * g θ) volume (-π) π :=
     ((continuous_frequency j).mul hg).intervalIntegrable ..
   have htwo (z : ℂ) : (2 : ℂ) * z = (2 : ℝ) • z := by norm_num [Complex.real_smul]
-  simp only [coeff_eq_integral, neg_neg]
+  simp only [fourierCoeffOn_eq_integral_frequency, neg_neg]
   constructor
   · rw [← smul_add, ← intervalIntegral.integral_add (hi (-(k : ℤ))) (hi k)]
     have h (θ : ℝ) :
@@ -256,7 +260,7 @@ private theorem modeZeroCoeff_of_continuous_slice {q : Plane → ℂ} {r : ℝ}
   have him : (∫ θ in -π..π, q (polar r θ)).im = ∫ θ in -π..π, (q (polar r θ)).im :=
     (Complex.imCLM.intervalIntegral_comp_comm hi).symm
   have h : angularMode q 0 r = (2 * π)⁻¹ • ∫ θ in -π..π, q (polar r θ) := by
-    simp [angularMode, coeff_eq_integral, frequency]
+    simp [angularMode, fourierCoeffOn_eq_integral_frequency, frequency]
   ext i
   fin_cases i
   · simp only [modeZeroCoeff, h, Complex.smul_re, hre]
@@ -301,7 +305,7 @@ private theorem coeff_two_frequencies (a b : ℂ) (j k n : ℤ) :
       (fun θ ↦ c * (frequency (-n) θ * frequency m θ)) volume (-π) π :=
     (continuous_const.mul ((continuous_frequency _).mul (continuous_frequency _)))
       |>.intervalIntegrable (-π) π
-  rw [coeff_eq_integral]
+  rw [fourierCoeffOn_eq_integral_frequency]
   have he (θ : ℝ) : frequency (-n) θ * (a * frequency j θ + b * frequency k θ) =
       a * (frequency (-n) θ * frequency j θ) + b * (frequency (-n) θ * frequency k θ) := by ring
   simp_rw [he, intervalIntegral.integral_add (hi a j) (hi b k), smul_add,
@@ -395,7 +399,8 @@ theorem continuousOn_angularMode {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r₁ 
   let S := Ioo r₁ r₂
   let p (z : S × ℝ) := polar z.1 z.2
   have hp : Continuous p :=
-    continuous_polar.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    EuclideanSpace.continuous_polar.comp
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
   have hmem (z : S × ℝ) : p z ∈ {x | r₁ < ‖x‖ ∧ ‖x‖ < r₂} := by
     have hz : 0 < (z.1 : ℝ) := hr₁.trans_lt z.1.2.1
     change r₁ < ‖polar z.1 z.2‖ ∧ ‖polar z.1 z.2‖ < r₂
@@ -408,7 +413,7 @@ theorem continuousOn_angularMode {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r₁ 
   apply continuousOn_iff_continuous_domRestrict.mpr
   have he : S.domRestrict (angularMode q j) = fun r : S ↦
       (2 * π)⁻¹ • ∫ θ in -π..π, frequency (-j) θ * q (polar r θ) :=
-    funext fun _ ↦ coeff_eq_integral _ _
+    funext fun _ ↦ fourierCoeffOn_eq_integral_frequency _ _
   rw [he]
   exact hI.const_smul ((2 * π)⁻¹ : ℝ)
 
@@ -474,5 +479,52 @@ theorem eq_zero_of_modeCoeff_eq_zero {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r
       exact hh.1
     · rw [he]
       exact hh.2
+
+/-! ### Bounds on the mode coefficients -/
+
+/-- `|π⁻¹ ∫_{−π}^{π} f| ≤ 2M` for `|f| ≤ M`. -/
+theorem abs_inv_pi_mul_integral_le {f : ℝ → ℝ} {M : ℝ} (hf : ∀ θ, |f θ| ≤ M) :
+    |π⁻¹ * ∫ θ in -π..π, f θ| ≤ 2 * M := by
+  have h := intervalIntegral.norm_integral_le_of_norm_le_const (a := -π) (b := π)
+    (fun θ _ ↦ (Real.norm_eq_abs (f θ)).symm ▸ hf θ)
+  rw [Real.norm_eq_abs, show π - -π = 2 * π by ring, abs_of_pos two_pi_pos] at h
+  rw [abs_mul, abs_of_pos (inv_pos.mpr pi_pos)]
+  calc π⁻¹ * |∫ θ in -π..π, f θ| ≤ π⁻¹ * (M * (2 * π)) :=
+        mul_le_mul_of_nonneg_left h (inv_pos.mpr pi_pos).le
+    _ = 2 * M := by field_simp
+
+/-- The mode coefficients at `r` of a function bounded by `M` on the circle of radius `r` are
+bounded by `4M`. -/
+theorem norm_modeCoeff_le_of_circle {q : EuclideanSpace ℝ (Fin 2) → ℂ} {M r : ℝ}
+    (hq : ∀ θ, ‖q (polar r θ)‖ ≤ M)
+    (k : ℕ) (l : ModeType) : ‖modeCoeff q k l r‖ ≤ 4 * M := by
+  have hre (c : ℝ → ℝ) (hc : ∀ θ, |c θ| ≤ 1) (θ : ℝ) : |(q (polar r θ)).re * c θ| ≤ M := by
+    rw [abs_mul]
+    nlinarith [Complex.abs_re_le_norm (q (polar r θ)), hq θ, hc θ, abs_nonneg (c θ),
+      abs_nonneg (q (polar r θ)).re]
+  have him (c : ℝ → ℝ) (hc : ∀ θ, |c θ| ≤ 1) (θ : ℝ) : |(q (polar r θ)).im * c θ| ≤ M := by
+    rw [abs_mul]
+    nlinarith [Complex.abs_im_le_norm (q (polar r θ)), hq θ, hc θ, abs_nonneg (c θ),
+      abs_nonneg (q (polar r θ)).im]
+  have hcos : ∀ θ, |cos (k * θ)| ≤ 1 := fun θ ↦ abs_cos_le_one _
+  have hsin : ∀ θ, |sin (k * θ)| ≤ 1 := fun θ ↦ abs_sin_le_one _
+  refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
+  cases l
+  · have h0 := abs_inv_pi_mul_integral_le (hre _ hcos)
+    have h1 := abs_inv_pi_mul_integral_le (him _ hsin)
+    simp only [modeCoeff, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
+    linarith
+  · have h0 := abs_inv_pi_mul_integral_le (hre _ hsin)
+    have h1 := abs_inv_pi_mul_integral_le (him _ hcos)
+    simp only [modeCoeff, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
+    linarith
+
+/-- The mode coefficients of a function bounded by `M` away from `0` are bounded by `4M`. -/
+theorem norm_modeCoeff_le {q : EuclideanSpace ℝ (Fin 2) → ℂ} {M : ℝ}
+    (hM : ∀ x : EuclideanSpace ℝ (Fin 2), x ≠ 0 → ‖q x‖ ≤ M)
+    (k : ℕ) (l : ModeType) {r : ℝ} (hr : 0 < r) : ‖modeCoeff q k l r‖ ≤ 4 * M :=
+  norm_modeCoeff_le_of_circle (fun θ ↦ hM _ (by
+    rw [← norm_pos_iff, EuclideanSpace.norm_polar_of_pos hr]
+    exact hr)) k l
 
 end GLSolvability

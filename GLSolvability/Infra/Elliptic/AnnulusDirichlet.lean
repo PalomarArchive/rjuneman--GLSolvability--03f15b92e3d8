@@ -99,7 +99,8 @@ theorem angularMode_eq_of_finiteSum {q : ℝ² → ℂ} {N : ℕ} {r : ℝ} {c :
   rw [intervalIntegral.integral_finsetSum (fun k _ ↦ hi k), Finset.smul_sum]
   simp_rw [hk, Finset.sum_ite_eq, Finset.mem_Icc, abs_le]
 
-private theorem conj_exp_int (k : ℤ) (θ : ℝ) :
+/-- `conj (e^{ikθ}) = e^{−ikθ}`. -/
+theorem conj_exp_int (k : ℤ) (θ : ℝ) :
     starRingEnd ℂ (Complex.exp (k * θ * Complex.I)) = Complex.exp (↑(-k) * θ * Complex.I) := by
   rw [← Complex.exp_conj]
   congr 1
@@ -198,9 +199,6 @@ theorem IsVortexProfile.eqOn_annulus_of_annularScalarOp (hw : IsVortexProfile w)
 
 /-! ### The angular exponentials `e^{ijθ}` on the plane -/
 
-private theorem norm_polar_of_pos {r : ℝ} (hr : 0 < r) (θ : ℝ) : ‖polar r θ‖ = r :=
-  (EuclideanSpace.norm_polar r θ).trans (abs_of_pos hr)
-
 private theorem exists_polar (x : ℝ²) : ∃ θ : ℝ, polar ‖x‖ θ = x := by
   let z : ℂ := (x 0 : ℂ) + (x 1 : ℂ) * Complex.I
   have hz : ‖z‖ = ‖x‖ := by
@@ -226,7 +224,7 @@ private noncomputable def angExp (j : ℤ) (x : ℝ²) : ℂ := unitC x ^ j
 private theorem unitC_polar {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     unitC (polar r θ) = Complex.exp (θ * Complex.I) := by
   have hr' : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hr.ne'
-  rw [unitC, norm_polar_of_pos hr, Complex.exp_mul_I, div_eq_iff hr']
+  rw [unitC, EuclideanSpace.norm_polar_of_pos hr, Complex.exp_mul_I, div_eq_iff hr']
   simp [EuclideanSpace.polar, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
   ring
 
@@ -264,7 +262,8 @@ private theorem contDiffAt_angExp (j : ℤ) {x : ℝ²} (hx : x ≠ 0) :
     rw [he]
     exact (hu.pow n).fun_inv (pow_ne_zero n hne)
 
-private theorem hasDerivAt_exp_int (k : ℤ) (φ : ℝ) :
+/-- The derivative of `φ ↦ e^{ikφ}`. -/
+theorem hasDerivAt_exp_int (k : ℤ) (φ : ℝ) :
     HasDerivAt (fun φ : ℝ ↦ Complex.exp (k * φ * Complex.I))
       (Complex.exp (k * φ * Complex.I) * (k * Complex.I)) φ := by
   have h := (((hasDerivAt_id' φ).ofReal_comp.const_mul (k : ℂ)).mul_const Complex.I).cexp
@@ -360,7 +359,7 @@ theorem IsVortexProfile.exists_annulus_dirichlet (hw : IsVortexProfile w) {m : �
   set V : ℝ² → ℂ := fun x ↦ ∑ k ∈ S, a k ‖x‖ * angExp k x with hV_def
   have hVpolar {r : ℝ} (hr : 0 < r) (θ : ℝ) :
       V (polar r θ) = ∑ k ∈ S, a k r * Complex.exp (k * θ * Complex.I) := by
-    simp only [hV_def, norm_polar_of_pos hr, angExp_polar _ hr]
+    simp only [hV_def, EuclideanSpace.norm_polar_of_pos hr, angExp_polar _ hr]
   have hneg_sum (g : ℤ → ℂ) : ∑ k ∈ S, g (-k) = ∑ k ∈ S, g k :=
     Finset.sum_nbij' (fun k ↦ -k) (fun k ↦ -k)
       (fun k hk ↦ by simp only [hS, Finset.mem_Icc] at hk ⊢; omega)

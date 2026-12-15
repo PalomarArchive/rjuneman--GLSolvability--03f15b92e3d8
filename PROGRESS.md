@@ -458,6 +458,15 @@
     `eqOn_sub_smul`, `isBigO_apply_of_eqOn_sum`, `isBigO_origin_of_sub`, …) in
     `ModeOne/BasisWeights.lean`; `IsModeSolution.sum` in `ModeSystem/Basic.lean`; the decay
     weight `√s e^{−√2 s}` in `Infra/Elementary.lean`.
+  - polar coordinates (`EuclideanSpace.norm_polar_of_pos`, `continuous_polar`,
+    `continuous_polar_angle`, `contDiff_polar_radial`, `contDiff_polar_angular`) in the mirror
+    `LaplacianPolar.lean`, `planeRotation_neg_polar` in `PlaneRotation.lean`; the frequencies
+    `e^{ijθ}` (`frequency`, `norm_frequency`, `fourierCoeffOn_eq_integral_frequency`) and the
+    bounds on the mode coefficients (`abs_inv_pi_mul_integral_le`, `norm_modeCoeff_le`,
+    `norm_modeCoeff_le_of_circle`) in `Fourier/Modes.lean`; `hasDerivAt_exp_mul_I`,
+    `fderiv_vortex_radial`, `fderiv_vortex_angular` in `Profile/Smooth.lean`; `conj_exp_int`,
+    `hasDerivAt_exp_int` in `Elliptic/AnnulusDirichlet.lean`; `psi_real_smul_apply` in
+    `Setup/Norms.lean`.
 
 ## Autonomous Decisions
 

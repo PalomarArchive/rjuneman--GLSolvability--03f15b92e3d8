@@ -98,7 +98,7 @@ theorem normStar_add_le (w : ℝ → ℝ) (φ χ : ℝ² → ℂ) :
   ring
 
 /-- Pointwise form of real homogeneity for `psi`. -/
-private theorem psi_real_smul_apply (w : ℝ → ℝ) (c : ℝ) (φ : ℝ² → ℂ) (x : ℝ²) :
+theorem psi_real_smul_apply (w : ℝ → ℝ) (c : ℝ) (φ : ℝ² → ℂ) (x : ℝ²) :
     psi w (c • φ) x = (c : ℂ) * psi w φ x := by
   simp only [psi, Pi.smul_apply, Complex.real_smul, mul_div_assoc]
 

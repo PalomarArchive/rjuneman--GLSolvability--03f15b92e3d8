@@ -202,9 +202,8 @@ theorem linearizedOp_smul {φ : ℝ² → ℂ} {x : ℝ²} (hφ : ContDiffAt ℝ
   ring
 
 private theorem psi_real_smul (c : ℝ) (q : ℝ² → ℂ) :
-    psi w (c • q) = fun x ↦ (c : ℂ) * psi w q x := by
-  funext x
-  simp only [psi, Pi.smul_apply, Complex.real_smul, mul_div_assoc]
+    psi w (c • q) = fun x ↦ (c : ℂ) * psi w q x :=
+  funext (psi_real_smul_apply w c q)
 
 private theorem isFiniteAngularSum_const_mul {q : ℝ² → ℂ} {N : ℕ} {s : Set ℝ}
     (h : IsFiniteAngularSum q N s) (c : ℂ) : IsFiniteAngularSum (fun x ↦ c * q x) N s := by

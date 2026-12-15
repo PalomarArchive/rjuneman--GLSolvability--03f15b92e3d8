@@ -86,9 +86,6 @@ private theorem modeCoupling_eq_add_smul (k : ℕ) (σ m : ℝ) :
   · simp [modeCoupling_apply]
   · simp [modeCoupling_apply]; ring
 
-private theorem norm_polar_of_pos {r : ℝ} (hr : 0 < r) (θ : ℝ) : ‖polar r θ‖ = r :=
-  (EuclideanSpace.norm_polar r θ).trans (abs_of_pos hr)
-
 private theorem angularPower_polar (k : ℕ) {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     angularPower k (polar r θ) = Complex.exp (((k * θ : ℝ) : ℂ) * Complex.I) := by
   have hr' : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hr.ne'
@@ -97,7 +94,7 @@ private theorem angularPower_polar (k : ℕ) {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     rw [Complex.exp_mul_I, div_eq_iff hr']
     simp [EuclideanSpace.polar, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
     ring
-  rw [angularPower, norm_polar_of_pos hr, h, ← Complex.exp_nat_mul]
+  rw [angularPower, EuclideanSpace.norm_polar_of_pos hr, h, ← Complex.exp_nat_mul]
   push_cast
   ring_nf
 
@@ -106,13 +103,13 @@ modeProfile k l (u r) θ` for `r > 0`. -/
 theorem modeLift_polar (k : ℕ) (l : ModeType) (u : ℝ → ℝ²) {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     modeLift k l u (polar r θ) = modeProfile k l (u r) θ := by
   cases l <;>
-    simp only [modeLift, modeProfile, angularPower_polar k hr, norm_polar_of_pos hr,
+    simp only [modeLift, modeProfile, angularPower_polar k hr, EuclideanSpace.norm_polar_of_pos hr,
       Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
 
 /-- In polar coordinates the mode-`0` lift is `modeZeroProfile (u r)` for `r > 0`. -/
 theorem modeZeroLift_polar (u : ℝ → ℝ²) {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     modeZeroLift u (polar r θ) = modeZeroProfile (u r) := by
-  rw [modeZeroLift, norm_polar_of_pos hr]
+  rw [modeZeroLift, EuclideanSpace.norm_polar_of_pos hr]
 
 private def secondDeriv (β γ : ℝ → ℝ) (k : ℕ) (σ : ℝ) (u u' f : ℝ → ℝ²) (r : ℝ) : ℝ² :=
   f r - (r⁻¹ + 2 * β r) • u' r + (r ^ 2)⁻¹ • modeCoupling k σ (γ r * r ^ 2) (u r)
@@ -283,7 +280,7 @@ theorem reducedOp_modeLift {β γ : ℝ → ℝ} (k : ℕ) (l : ModeType) {I : S
     contDiffAt_modeLift k l hx0 (hC2.contDiffAt (hI.mem_nhds hx))
   refine ⟨hψ, ?_⟩
   obtain ⟨r, θ, hr, rfl⟩ := exists_polar_representation hx0
-  rw [norm_polar_of_pos hr] at hx
+  rw [EuclideanSpace.norm_polar_of_pos hr] at hx
   rw [reducedOp_polar β γ hr hψ]
   have hd1 : ∀ s ∈ I, deriv (fun s ↦ modeLift k l u (polar s θ)) s =
       modeProfile k l (u' s) θ := fun s hs ↦
@@ -339,7 +336,7 @@ theorem reducedOp_modeZeroLift {β γ : ℝ → ℝ} {I : Set ℝ} (hI : IsOpen 
     contDiffAt_modeZeroLift hx0 (hC2.contDiffAt (hI.mem_nhds hx))
   refine ⟨hψ, ?_⟩
   obtain ⟨r, θ, hr, rfl⟩ := exists_polar_representation hx0
-  rw [norm_polar_of_pos hr] at hx
+  rw [EuclideanSpace.norm_polar_of_pos hr] at hx
   rw [reducedOp_polar β γ hr hψ]
   have hd1 : ∀ s ∈ I, deriv (fun s ↦ modeZeroLift u (polar s θ)) s =
       modeZeroProfile (u' s) := fun s hs ↦
@@ -459,7 +456,7 @@ theorem modeLift_eq_of_polar {q : ℝ² → ℂ} {k : ℕ} {l : ModeType} {v : �
     (hq : ∀ r ∈ s, ∀ θ, q (polar r θ) = modeProfile k l (v r) θ) {x : ℝ²} (hx : x ≠ 0)
     (hxs : ‖x‖ ∈ s) : modeLift k l v x = q x := by
   obtain ⟨r, θ, hr, rfl⟩ := exists_polar_representation hx
-  rw [norm_polar_of_pos hr] at hxs
+  rw [EuclideanSpace.norm_polar_of_pos hr] at hxs
   rw [modeLift_polar k l v hr, hq r hxs θ]
 
 /-- The lift of coefficients continuous on `s ⊆ (0, ∞)` is continuous on `{x | |x| ∈ s}`. -/

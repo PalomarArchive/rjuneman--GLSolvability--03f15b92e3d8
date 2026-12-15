@@ -54,14 +54,6 @@ def fejerTruncation (N : ℕ) (H : ℝ² → ℂ) (x : ℝ²) : ℂ :=
 
 /-! ### Helpers -/
 
-private theorem planeRotation_neg_polar (t r θ : ℝ) :
-    planeRotation (-t) (polar r θ) = polar r (θ - t) := by
-  rw [EuclideanSpace.planeRotation_polar, sub_eq_add_neg]
-
-private theorem continuous_polar_angle (r : ℝ) : Continuous (fun θ ↦ polar r θ) := by
-  unfold EuclideanSpace.polar
-  fun_prop
-
 private theorem norm_polar_of_pos {r : ℝ} (hr : 0 < r) (θ : ℝ) : ‖polar r θ‖ = r := by
   rw [EuclideanSpace.norm_polar, abs_of_pos hr]
 
@@ -154,7 +146,7 @@ private theorem continuous_psi_polar (hw : IsVortexProfile w) {H : ℝ² → ℂ
     {r : ℝ} (hr : 0 < r) : Continuous (fun φ ↦ psi w H (polar r φ)) := by
   have hwr : (w r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hw.pos hr).ne'
   simp_rw [psi_polar_eq H hr]
-  exact (hH.comp (continuous_polar_angle r)).div (by fun_prop)
+  exact (hH.comp (EuclideanSpace.continuous_polar_angle r)).div (by fun_prop)
     fun φ ↦ mul_ne_zero Complex.I_ne_zero (mul_ne_zero hwr (Complex.exp_ne_zero _))
 
 private theorem periodic_comp_polar (q : ℝ² → ℂ) (r : ℝ) :
@@ -223,7 +215,7 @@ theorem IsVortexProfile.eq_zero_of_hasModesAtLeast (hw : IsVortexProfile w) {H :
     rw [dist_zero_right, norm_polar_of_pos hr]
     linarith
   have hi : IntervalIntegrable (fun θ ↦ H (polar (δ / 2) θ)) MeasureTheory.volume (-π) π :=
-    (hH.comp (continuous_polar_angle _)).intervalIntegrable _ _
+    (hH.comp (EuclideanSpace.continuous_polar_angle _)).intervalIntegrable _ _
   rw [intervalIntegral.integral_sub hi intervalIntegrable_const, hint _ hr,
     intervalIntegral.integral_const, zero_sub, norm_neg, norm_smul, show π - -π = 2 * π by ring,
     Real.norm_eq_abs, abs_of_pos two_pi_pos] at hbound
@@ -235,7 +227,7 @@ theorem IsVortexProfile.psi_fejerTruncation_polar (hw : IsVortexProfile w) (N : 
     {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     psi w (fejerTruncation N H) (polar r θ) = fejerMean N (fun φ ↦ psi w H (polar r φ)) θ := by
   have hwr : (w r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hw.pos hr).ne'
-  simp only [psi_polar_eq _ hr, fejerTruncation, fejerMean, planeRotation_neg_polar]
+  simp only [psi_polar_eq _ hr, fejerTruncation, fejerMean, EuclideanSpace.planeRotation_neg_polar]
   rw [smul_div_assoc, ← intervalIntegral.integral_div]
   congr 1
   apply intervalIntegral.integral_congr

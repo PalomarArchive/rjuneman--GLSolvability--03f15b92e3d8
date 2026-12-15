@@ -111,7 +111,8 @@ private theorem exists_polar_of_ne_zero {x : ℝ²} (hx : x ≠ 0) :
     rw [← hz, Complex.norm_mul_sin_arg]
     simp [z]
 
-private theorem hasDerivAt_exp_mul_I (φ : ℝ) :
+/-- The derivative of `φ ↦ e^{iφ}`. -/
+theorem hasDerivAt_exp_mul_I (φ : ℝ) :
     HasDerivAt (fun φ : ℝ ↦ Complex.exp (φ * Complex.I))
       (Complex.exp (φ * Complex.I) * Complex.I) φ := by
   have := (((hasDerivAt_id φ).ofReal_comp).mul_const Complex.I).cexp
@@ -183,5 +184,46 @@ theorem IsVortexProfile.laplacian_vortex {w : ℝ → ℝ} (hw : IsVortexProfile
   have h := Continuous.ext_on (dense_compl_singleton (0 : ℝ²)) hc continuous_const
     (fun y hy ↦ laplacian_vortex_of_ne hw hW hy)
   exact congrFun h x
+
+section Polar
+
+open Real
+open EuclideanSpace (polar)
+
+/-- `∂_r W = w'(r) e^{iθ}`. -/
+theorem fderiv_vortex_radial {w : ℝ → ℝ} (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r)
+    (θ : ℝ) :
+    fderiv ℝ (vortex w) (polar r θ) !₂[cos θ, sin θ] =
+      ((deriv w r : ℝ) : ℂ) * Complex.exp (θ * Complex.I) := by
+  have hW1 : DifferentiableAt ℝ (vortex w) (polar r θ) :=
+    hw.contDiff_vortex.contDiffAt.differentiableAt (by simp)
+  have h1 := hasDerivAt_comp_polar_radial hW1
+  have hdw : DifferentiableAt ℝ w r :=
+    (hw.contDiffOn.contDiffAt (Ioi_mem_nhds hr)).differentiableAt (by norm_num)
+  have h2 : HasDerivAt (fun s ↦ vortex w (polar s θ))
+      (((deriv w r : ℝ) : ℂ) * Complex.exp (θ * Complex.I)) r := by
+    have h := hdw.hasDerivAt.ofReal_comp.mul_const (Complex.exp (θ * Complex.I))
+    refine h.congr_of_eventuallyEq ?_
+    filter_upwards [Ioi_mem_nhds hr] with s hs using vortex_polar w hs θ
+  exact h1.unique h2
+
+/-- `∂_θ W = i w(r) e^{iθ}`. -/
+theorem fderiv_vortex_angular {w : ℝ → ℝ} (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r)
+    (θ : ℝ) :
+    fderiv ℝ (vortex w) (polar r θ) !₂[-(r * sin θ), r * cos θ] =
+      (w r : ℂ) * (Complex.exp (θ * Complex.I) * Complex.I) := by
+  have hW1 : DifferentiableAt ℝ (vortex w) (polar r θ) :=
+    hw.contDiff_vortex.contDiffAt.differentiableAt (by simp)
+  have h1 := hasDerivAt_comp_polar_angular hW1
+  have h2 : HasDerivAt (fun φ ↦ vortex w (polar r φ))
+      ((w r : ℂ) * (Complex.exp (θ * Complex.I) * Complex.I)) θ := by
+    have h := (hasDerivAt_exp_mul_I θ).const_mul (w r : ℂ)
+    have he : (fun φ ↦ vortex w (polar r φ)) =
+        fun φ : ℝ ↦ (w r : ℂ) * Complex.exp (φ * Complex.I) :=
+      funext fun φ ↦ vortex_polar w hr φ
+    rw [he]; exact h
+  exact h1.unique h2
+
+end Polar
 
 end GLSolvability

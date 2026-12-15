@@ -38,28 +38,17 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 /-! ### Polar coordinates -/
 
-private theorem continuous_polar₂ : Continuous (fun p : ℝ × ℝ ↦ polar p.1 p.2) := by
-  change Continuous (fun p : ℝ × ℝ ↦ (!₂[p.1 * cos p.2, p.1 * sin p.2] : ℝ²))
-  fun_prop
-
-private theorem norm_polar_of_pos {r : ℝ} (hr : 0 < r) (θ : ℝ) : ‖polar r θ‖ = r :=
-  (EuclideanSpace.norm_polar r θ).trans (abs_of_pos hr)
-
 private theorem polar_add_two_pi (r θ : ℝ) : polar r (θ + 2 * π) = polar r θ := by
   simp only [EuclideanSpace.polar, cos_add_two_pi, sin_add_two_pi]
-
-private theorem contDiff_polar_angular (r : ℝ) : ContDiff ℝ ∞ (polar r) := by
-  refine contDiff_euclidean.mpr fun i ↦ ?_
-  fin_cases i <;> simp [EuclideanSpace.polar] <;> fun_prop
 
 /-- A function continuous on the annulus `{|x| ∈ I}` is continuous on each circle `r ∈ I`. -/
 private theorem continuous_slice {X : Type*} [TopologicalSpace X] {h : ℝ² → X} {I : Set ℝ}
     (hI₀ : I ⊆ Ioi 0) (hh : ContinuousOn h {x | ‖x‖ ∈ I}) {r : ℝ} (hr : r ∈ I) :
     Continuous (fun θ ↦ h (polar r θ)) :=
-  hh.comp_continuous (continuous_polar₂.comp (continuous_const.prodMk continuous_id))
+  hh.comp_continuous (EuclideanSpace.continuous_polar.comp (continuous_const.prodMk continuous_id))
     fun θ ↦ by
       change ‖polar r θ‖ ∈ I
-      rw [norm_polar_of_pos (hI₀ hr)]
+      rw [EuclideanSpace.norm_polar_of_pos (hI₀ hr)]
       exact hr
 
 /-! ### Regularity of the radial derivative -/
@@ -98,13 +87,13 @@ private theorem hasDerivAt_integral_polar {F : ℝ² → ℂ} {I : Set ℝ} (hI 
     constructor <;> linarith [hs.1, hs.2])
   let D (p : ℝ × ℝ) : ℝ := P (fderiv ℝ F (polar p.1 p.2) !₂[cos p.2, sin p.2]) * c p.2
   have hmem (s : ℝ) (hs : s ∈ I) (θ : ℝ) : ‖polar s θ‖ ∈ I := by
-    rw [norm_polar_of_pos (hI₀ hs)]
+    rw [EuclideanSpace.norm_polar_of_pos (hI₀ hs)]
     exact hs
   have hmaps : MapsTo (fun p : ℝ × ℝ ↦ polar p.1 p.2) (I ×ˢ univ) {x : ℝ² | ‖x‖ ∈ I} :=
     fun p hp ↦ hmem p.1 hp.1 p.2
   have hD : ContinuousOn D (I ×ˢ univ) := by
     have h1 : ContinuousOn (fun p : ℝ × ℝ ↦ fderiv ℝ F (polar p.1 p.2)) (I ×ˢ univ) :=
-      hDF.comp continuous_polar₂.continuousOn hmaps
+      hDF.comp EuclideanSpace.continuous_polar.continuousOn hmaps
     have h2 : Continuous (fun p : ℝ × ℝ ↦ (!₂[cos p.2, sin p.2] : ℝ²)) := by fun_prop
     exact (P.continuous.comp_continuousOn (h1.clm_apply h2.continuousOn)).mul
       (hc.comp continuous_snd).continuousOn
@@ -269,7 +258,7 @@ private theorem hasDerivAt_weighted_polarIntegrals {β γ : ℝ → ℝ} {ψ g :
   have hR1 : ∀ x : ℝ², ‖x‖ ∈ I → ContDiffAt ℝ 1 (radialDeriv ψ) x := fun x hx ↦
     contDiffAt_radialDeriv (norm_pos_iff.mp (hI₀ hx)) (hψ x hx)
   have hmem (s : ℝ) (hs : s ∈ I) (θ : ℝ) : ‖polar s θ‖ ∈ I := by
-    rw [norm_polar_of_pos (hI₀ hs)]
+    rw [EuclideanSpace.norm_polar_of_pos (hI₀ hs)]
     exact hs
   have dRe := hasDerivAt_integral_polar hI hI₀ hψ1 Complex.reCLM hc hr
   have dIm := hasDerivAt_integral_polar hI hI₀ hψ1 Complex.imCLM hc hr
@@ -279,7 +268,7 @@ private theorem hasDerivAt_weighted_polarIntegrals {β γ : ℝ → ℝ} {ψ g :
   -- the angular slice `f(φ) = ψ(r e^{iφ})`
   have hf : ContDiff ℝ 2 (fun φ ↦ ψ (polar r φ)) :=
     contDiff_iff_contDiffAt.mpr fun φ ↦ (hψ _ (hmem r hr φ)).comp φ
-      ((contDiff_polar_angular r).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
+      ((EuclideanSpace.contDiff_polar_angular r).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
   have hc0 : Continuous (fun φ ↦ ψ (polar r φ)) := hf.continuous
   have hc1 : Continuous (deriv fun φ ↦ ψ (polar r φ)) := hf.continuous_deriv (by norm_num)
   have hc2 : Continuous (deriv (deriv fun φ ↦ ψ (polar r φ))) :=
@@ -385,8 +374,9 @@ theorem hasDerivAt_modeCoeff_of_reducedOp {β γ : ℝ → ℝ} {ψ g : ℝ² �
   obtain ⟨cRe, cIm, cRRe, cRIm⟩ := hasDerivAt_weighted_polarIntegrals hI hI₀ hψ heq hcos hr
   obtain ⟨sRe, sIm, sRRe, sRIm⟩ := hasDerivAt_weighted_polarIntegrals hI hI₀ hψ heq hsin hr
   have hf : ContDiff ℝ 2 (fun φ ↦ ψ (polar r φ)) :=
-    contDiff_iff_contDiffAt.mpr fun φ ↦ (hψ _ (by rw [norm_polar_of_pos hr0]; exact hr)).comp φ
-      ((contDiff_polar_angular r).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
+    contDiff_iff_contDiffAt.mpr fun φ ↦
+      (hψ _ (by rw [EuclideanSpace.norm_polar_of_pos hr0]; exact hr)).comp φ
+      ((EuclideanSpace.contDiff_polar_angular r).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
   have hper (θ : ℝ) : ψ (polar r (θ + 2 * π)) = ψ (polar r θ) := by rw [polar_add_two_pi]
   obtain ⟨re1c, re1s, re2c, re2s, -, -⟩ := integral_angular hf hper Complex.reCLM k
   obtain ⟨im1c, im1s, im2c, im2s, -, -⟩ := integral_angular hf hper Complex.imCLM k
@@ -427,8 +417,9 @@ theorem hasDerivAt_modeZeroCoeff_of_reducedOp {β γ : ℝ → ℝ} {ψ g : ℝ�
     hasDerivAt_weighted_polarIntegrals hI hI₀ hψ heq (c := fun _ ↦ 1) continuous_const hr
   simp only [mul_one] at dRe dIm dRRe dRIm
   have hf : ContDiff ℝ 2 (fun φ ↦ ψ (polar r φ)) :=
-    contDiff_iff_contDiffAt.mpr fun φ ↦ (hψ _ (by rw [norm_polar_of_pos hr0]; exact hr)).comp φ
-      ((contDiff_polar_angular r).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
+    contDiff_iff_contDiffAt.mpr fun φ ↦
+      (hψ _ (by rw [EuclideanSpace.norm_polar_of_pos hr0]; exact hr)).comp φ
+      ((EuclideanSpace.contDiff_polar_angular r).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
   have hper (θ : ℝ) : ψ (polar r (θ + 2 * π)) = ψ (polar r θ) := by rw [polar_add_two_pi]
   obtain ⟨-, -, -, -, re1, re2⟩ := integral_angular hf hper Complex.reCLM 0
   obtain ⟨-, -, -, -, im1, im2⟩ := integral_angular hf hper Complex.imCLM 0

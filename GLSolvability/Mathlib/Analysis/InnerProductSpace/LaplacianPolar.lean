@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
@@ -32,7 +33,7 @@ The codomain `F` is any real normed space, so the results apply to complex-value
 -/
 
 open Real
-open scoped Laplacian Topology
+open scoped Laplacian Topology ContDiff
 
 noncomputable section
 
@@ -47,6 +48,33 @@ theorem EuclideanSpace.norm_polar (r θ : ℝ) : ‖EuclideanSpace.polar r θ‖
     Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
   rw [show (r * cos θ) ^ 2 + (r * sin θ) ^ 2 = r ^ 2 by
     rw [mul_pow, mul_pow, ← mul_add, cos_sq_add_sin_sq, mul_one], Real.sqrt_sq_eq_abs]
+
+/-- A point with polar coordinates `(r, θ)`, `r > 0`, has norm `r`. -/
+theorem EuclideanSpace.norm_polar_of_pos {r : ℝ} (hr : 0 < r) (θ : ℝ) :
+    ‖EuclideanSpace.polar r θ‖ = r :=
+  (EuclideanSpace.norm_polar r θ).trans (abs_of_pos hr)
+
+/-- Polar coordinates are continuous in both variables. -/
+theorem EuclideanSpace.continuous_polar : Continuous (Function.uncurry EuclideanSpace.polar) := by
+  change Continuous
+    (fun p : ℝ × ℝ ↦ (!₂[p.1 * cos p.2, p.1 * sin p.2] : EuclideanSpace ℝ (Fin 2)))
+  fun_prop
+
+/-- Polar coordinates are continuous in the angle. -/
+theorem EuclideanSpace.continuous_polar_angle (r : ℝ) : Continuous (EuclideanSpace.polar r) := by
+  unfold EuclideanSpace.polar
+  fun_prop
+
+/-- Polar coordinates are smooth in the radius. -/
+theorem EuclideanSpace.contDiff_polar_radial (θ : ℝ) :
+    ContDiff ℝ ∞ (fun s ↦ EuclideanSpace.polar s θ) := by
+  refine contDiff_euclidean.mpr fun i ↦ ?_
+  fin_cases i <;> simp [EuclideanSpace.polar] <;> fun_prop
+
+/-- Polar coordinates are smooth in the angle. -/
+theorem EuclideanSpace.contDiff_polar_angular (r : ℝ) : ContDiff ℝ ∞ (EuclideanSpace.polar r) := by
+  refine contDiff_euclidean.mpr fun i ↦ ?_
+  fin_cases i <;> simp [EuclideanSpace.polar] <;> fun_prop
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
 

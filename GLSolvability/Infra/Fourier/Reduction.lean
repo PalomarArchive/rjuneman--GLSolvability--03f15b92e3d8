@@ -66,14 +66,6 @@ private theorem exists_polar_of_ne_zero {x : ℝ²} (hx : x ≠ 0) :
     rw [← hz, Complex.norm_mul_sin_arg]
     simp [z]
 
-private theorem contDiff_polar_radial (θ : ℝ) : ContDiff ℝ ∞ (fun s ↦ polar s θ) := by
-  refine contDiff_euclidean.mpr fun i ↦ ?_
-  fin_cases i <;> simp [EuclideanSpace.polar] <;> fun_prop
-
-private theorem contDiff_polar_angular (r : ℝ) : ContDiff ℝ ∞ (polar r) := by
-  refine contDiff_euclidean.mpr fun i ↦ ?_
-  fin_cases i <;> simp [EuclideanSpace.polar] <;> fun_prop
-
 /-- `deriv a` is differentiable at `t` when `a` is `C²` at `t`. -/
 private theorem differentiableAt_deriv_of_contDiffAt {a : ℝ → ℂ} {t : ℝ} (ha : ContDiffAt ℝ 2 a t) :
     DifferentiableAt ℝ (deriv a) t := by
@@ -108,13 +100,17 @@ private theorem laplacian_mul_polar {f g : ℝ² → ℂ} {r θ : ℝ} (hr : r �
           ((r ^ 2)⁻¹ : ℝ) * (fderiv ℝ f (polar r θ) !₂[-(r * sin θ), r * cos θ] *
             fderiv ℝ g (polar r θ) !₂[-(r * sin θ), r * cos θ])) := by
   have hfs : ContDiffAt ℝ 2 (fun s ↦ f (polar s θ)) r :=
-    hf.comp r ((contDiff_polar_radial θ).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
+    hf.comp r
+      ((EuclideanSpace.contDiff_polar_radial θ).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
   have hgs : ContDiffAt ℝ 2 (fun s ↦ g (polar s θ)) r :=
-    hg.comp r ((contDiff_polar_radial θ).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
+    hg.comp r
+      ((EuclideanSpace.contDiff_polar_radial θ).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
   have hfa : ContDiffAt ℝ 2 (fun φ ↦ f (polar r φ)) θ :=
-    hf.comp θ ((contDiff_polar_angular r).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
+    hf.comp θ
+      ((EuclideanSpace.contDiff_polar_angular r).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
   have hga : ContDiffAt ℝ 2 (fun φ ↦ g (polar r φ)) θ :=
-    hg.comp θ ((contDiff_polar_angular r).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
+    hg.comp θ
+      ((EuclideanSpace.contDiff_polar_angular r).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
   have hf1 := hf.differentiableAt (by norm_num)
   have hg1 := hg.differentiableAt (by norm_num)
   rw [laplacian_eq_polar hr (hf.mul hg), laplacian_eq_polar hr hf, laplacian_eq_polar hr hg]
@@ -125,46 +121,6 @@ private theorem laplacian_mul_polar {f g : ℝ² → ℂ} {r θ : ℝ} (hr : r �
   simp only [Complex.real_smul]
   push_cast
   ring
-
-private theorem hasDerivAt_exp_mul_I (φ : ℝ) :
-    HasDerivAt (fun φ : ℝ ↦ Complex.exp (φ * Complex.I))
-      (Complex.exp (φ * Complex.I) * Complex.I) φ := by
-  have := (((hasDerivAt_id φ).ofReal_comp).mul_const Complex.I).cexp
-  simpa using this
-
-/-- `∂_r W = w'(r) e^{iθ}`. -/
-private theorem fderiv_vortex_radial {w : ℝ → ℝ} (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r)
-    (θ : ℝ) :
-    fderiv ℝ (vortex w) (polar r θ) !₂[cos θ, sin θ] =
-      ((deriv w r : ℝ) : ℂ) * Complex.exp (θ * Complex.I) := by
-  have hW1 : DifferentiableAt ℝ (vortex w) (polar r θ) :=
-    hw.contDiff_vortex.contDiffAt.differentiableAt (by simp)
-  have h1 := hasDerivAt_comp_polar_radial hW1
-  have hdw : DifferentiableAt ℝ w r :=
-    (hw.contDiffOn.contDiffAt (Ioi_mem_nhds hr)).differentiableAt (by norm_num)
-  have h2 : HasDerivAt (fun s ↦ vortex w (polar s θ))
-      (((deriv w r : ℝ) : ℂ) * Complex.exp (θ * Complex.I)) r := by
-    have h := hdw.hasDerivAt.ofReal_comp.mul_const (Complex.exp (θ * Complex.I))
-    refine h.congr_of_eventuallyEq ?_
-    filter_upwards [Ioi_mem_nhds hr] with s hs using vortex_polar w hs θ
-  exact h1.unique h2
-
-/-- `∂_θ W = i w(r) e^{iθ}`. -/
-private theorem fderiv_vortex_angular {w : ℝ → ℝ} (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r)
-    (θ : ℝ) :
-    fderiv ℝ (vortex w) (polar r θ) !₂[-(r * sin θ), r * cos θ] =
-      (w r : ℂ) * (Complex.exp (θ * Complex.I) * Complex.I) := by
-  have hW1 : DifferentiableAt ℝ (vortex w) (polar r θ) :=
-    hw.contDiff_vortex.contDiffAt.differentiableAt (by simp)
-  have h1 := hasDerivAt_comp_polar_angular hW1
-  have h2 : HasDerivAt (fun φ ↦ vortex w (polar r φ))
-      ((w r : ℂ) * (Complex.exp (θ * Complex.I) * Complex.I)) θ := by
-    have h := (hasDerivAt_exp_mul_I θ).const_mul (w r : ℂ)
-    have he : (fun φ ↦ vortex w (polar r φ)) =
-        fun φ : ℝ ↦ (w r : ℂ) * Complex.exp (φ * Complex.I) :=
-      funext fun φ ↦ vortex_polar w hr φ
-    rw [he]; exact h
-  exact h1.unique h2
 
 /-- The radial derivative `∂_rψ(x) = Dψ(x)(x/|x|)` (meaningful for `x ≠ 0`). -/
 def radialDeriv (ψ : ℝ² → ℂ) (x : ℝ²) : ℂ :=

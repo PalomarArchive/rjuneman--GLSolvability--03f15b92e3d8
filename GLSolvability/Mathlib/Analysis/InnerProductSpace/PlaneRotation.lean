@@ -89,6 +89,11 @@ theorem continuous_planeRotation_apply (x : EuclideanSpace ℝ (Fin 2)) :
   simp only [planeRotation, LinearIsometryEquiv.trans_apply, rotation_apply, Circle.coe_exp]
   fun_prop
 
+/-- Rotating by `−t` shifts the angle by `−t`. -/
+theorem planeRotation_neg_polar (t r θ : ℝ) :
+    planeRotation (-t) (polar r θ) = polar r (θ - t) := by
+  rw [planeRotation_polar, sub_eq_add_neg]
+
 end EuclideanSpace
 
 end

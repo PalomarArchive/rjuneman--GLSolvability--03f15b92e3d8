@@ -34,11 +34,6 @@ variable {w : ℝ → ℝ}
 private theorem psi_apply_zero (w : ℝ → ℝ) (φ : ℝ² → ℂ) : psi w φ 0 = 0 := by
   simp [psi, vortex]
 
-/-- `ψ` of a real multiple. -/
-private theorem psi_real_smul (w : ℝ → ℝ) (c : ℝ) (φ : ℝ² → ℂ) (x : ℝ²) :
-    psi w (c • φ) x = (c : ℂ) * psi w φ x := by
-  simp only [psi, Pi.smul_apply, Complex.real_smul, mul_div_assoc]
-
 /-- The heart of D9 (D5–D8): a blow-up sequence has no points `yₙ ∈ B_{Rₙ}` with
 `|ψₙ(yₙ)| ≥ 1/2` for every `n`. -/
 private theorem blowup_false (hw : IsVortexProfile w) {R : ℕ → ℝ} {N : ℕ → ℕ}
@@ -137,7 +132,7 @@ theorem IsVortexProfile.finite_mode_uniform_estimate (hw : IsVortexProfile w) :
       fun n z hz ↦ ?_, ?_⟩
     · rw [normStarStar_smul]
       exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hGn n)
-    · rw [psi_real_smul, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+    · rw [psi_real_smul_apply, norm_mul, Complex.norm_real, Real.norm_eq_abs,
         abs_of_pos (inv_pos.mpr (hMpos n)), inv_mul_le_one₀ (hMpos n)]
       exact le_csSup (hbdd n) (mem_image_of_mem _ hz)
     · have heq : ∀ n, (normStarStar w ((M n)⁻¹ • G n)).toReal =
@@ -154,7 +149,7 @@ theorem IsVortexProfile.finite_mode_uniform_estimate (hw : IsVortexProfile w) :
       rw [inv_mul_eq_div, div_le_div_iff₀ (hMpos n) hn']
       linarith [hlt n, hxM n]
   refine blowup_false hw hblow (fun n ↦ mem_ball_zero_iff.mp (hyR n)) fun n ↦ ?_
-  rw [psi_real_smul, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+  rw [psi_real_smul_apply, norm_mul, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos (inv_pos.mpr (hMpos n)), inv_mul_eq_div, le_div_iff₀ (hMpos n)]
   linarith [hyM n]
 

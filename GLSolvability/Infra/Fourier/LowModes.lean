@@ -249,18 +249,10 @@ private theorem conv_two_cos (k : ℕ) {f : ℝ → ℂ} (hf : Continuous f)
 
 /-! ### Polar geometry -/
 
-private theorem planeRotation_neg_polar (t r θ : ℝ) :
-    planeRotation (-t) (polar r θ) = polar r (θ - t) := by
-  rw [EuclideanSpace.planeRotation_polar, sub_eq_add_neg]
-
 private theorem planeReflection_polar (r θ : ℝ) : planeReflection (polar r θ) = polar r (-θ) := by
   rw [EuclideanSpace.planeReflection_apply]
   ext i
   fin_cases i <;> simp [EuclideanSpace.polar, cos_neg, sin_neg]
-
-private theorem continuous_polar_angle (r : ℝ) : Continuous (fun θ ↦ polar r θ) := by
-  unfold EuclideanSpace.polar
-  fun_prop
 
 private theorem periodic_polar (q : ℝ² → ℂ) (r : ℝ) :
     Function.Periodic (fun φ ↦ q (polar r φ)) (2 * π) := by
@@ -299,7 +291,7 @@ theorem IsVortexProfile.continuous_psi_polar (hw : IsVortexProfile w) {g : ℝ²
     funext φ
     rw [psi, vortex_polar w hr]
   rw [he]
-  exact (hg.comp (continuous_polar_angle r)).div (by fun_prop)
+  exact (hg.comp (EuclideanSpace.continuous_polar_angle r)).div (by fun_prop)
     fun φ ↦ mul_ne_zero Complex.I_ne_zero (mul_ne_zero hwr (Complex.exp_ne_zero _))
 
 /-! ### The quotient of a rotation average and of the lifted reflection -/
@@ -326,7 +318,7 @@ theorem psi_rotationAverage_polar (w : ℝ → ℝ) (κ : ℝ → ℂ) (g : ℝ�
     psi w (rotationAverage κ g) (polar r θ) =
       (2 * π)⁻¹ • ∫ t in -π..π, κ t * psi w g (polar r (θ - t)) := by
   rw [psi_rotationAverage_apply]
-  simp_rw [planeRotation_neg_polar]
+  simp_rw [EuclideanSpace.planeRotation_neg_polar]
 
 /-- `σ̃h/(iW)` at `x` is the conjugate of `h/(iW)` at the reflected point `Sx` (blueprint F6). -/
 theorem psi_reflectionConj (w : ℝ → ℝ) (h : ℝ² → ℂ) (x : ℝ²) :

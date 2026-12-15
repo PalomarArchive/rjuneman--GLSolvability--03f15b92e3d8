@@ -3539,14 +3539,39 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** high
 
 ### H3 — Paper Lemma 4.3, proved without (A1)
-- **Lean:** `GLSolvability.higher_mode_kernel_trivial` · `Infra/HigherModes/Nondegeneracy.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.higher_mode_kernel_trivial`,
+  `IsVortexProfile.highMode_bound_origin_of_isBigO`,
+  `IsVortexProfile.tendsto_highMode_flux_nhdsGT_zero`,
+  `IsVortexProfile.higher_mode_kernel_trivial_of_sq_eq_one` · `Infra/HigherModes/Nondegeneracy.lean`
 - **Statement:** For `k ≥ 2`, a solution of (4.9) that is `O(r⁻¹)` at `0` and bounded at `∞` is
   zero.
-- **Uses:** H1, H2, K6
-- **Proof:** By H1 such a solution is regular at `0`, with `O(r^{k−2})` and derivative
-  `O(r^{k−3})`. By H2 it decays at `∞` like `O(r^{−k})`, with derivative `O(r^{−k−1})`. So the
-  boundary terms vanish and K6 applies.
-- **Status:** todo · **Risk:** low
+- **Uses:** H1, H2, K6, K2
+- **Design** (autonomous, 15 Dec 2026). As T4: type-1 homogeneous solutions on `(0, ∞)`, growth
+  conditions as `Asymptotics.IsBigO` (`v =O[𝓝[>] 0] fun r ↦ r⁻¹`, `v =O[atTop] fun _ ↦ 1`),
+  conclusion `v = 0` and `v' = 0` on `Ioi 0`. Type 2 follows by K2's isometric `signFlip`
+  (`isModeSolution_neg_iff`), which D5 applies; it is not restated here.
+- **Proof.**
+  1. *At `0`.* H1's basis `u` spans; `O(r⁻¹)` at `0` kills the coefficients of columns `0` and `3`
+     (H1 `HigherModeOrigin.singular_coeffs_eq_zero`, with `OriginEnvelopes` from H1's main
+     theorem), so `v = c₁u₁ + c₂u₂` and, by the envelopes with derivatives, `|v| ≤ C r^{k−2}`,
+     `|v'| ≤ C r^{k−3}` on `(0, δ]`. (The H1 auditor checked this step:
+     `dispatch/orch/audit-H1-consumer.lean`, about 100 lines.)
+  2. *At `∞`.* H2's basis `U` spans; boundedness kills the coefficients of the growing columns
+     `1` and `2` (exponential growth of the second component first, then `r^k`), as in H2's
+     independence proof (`HigherModeInfinity.highMode_independent`), so `v = d₀U₀ + d₃U₃` and
+     `|v| ≤ C r^{−k}`, `|v'| ≤ C r^{−k−1}` for large `r`.
+  3. *Energy.* `p v·v'` with `p = w² r` is `O(r³ r^{2k−5}) = O(r^{2k−2}) → 0` at `0⁺`
+     (`w ≤ C r` near `0`) and `O(r · r^{−2k−1}) → 0` at `∞` (`w ≤ 1`); K6
+     `eqOn_zero_of_isModeSolution_decay` gives `v = 0` on `Ioi 0`, and `v' = 0` by uniqueness of
+     derivatives.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written and proved in scratch (554
+  lines, standard axioms). Step 2 needs only `|v|, |v'| ≤ B r⁻¹` at `∞` (`e^{−√2 r} ≤ r⁻¹`); it is
+  split into per-column scalar lemmas to stay within the heartbeat limit. Added for D1, D3, D5:
+  the origin bound `highMode_bound_origin_of_isBigO`, the vanishing flux at `0`
+  `tendsto_highMode_flux_nhdsGT_zero`, and both types `higher_mode_kernel_trivial_of_sq_eq_one`
+  (K2). Adequate for H4 (contrapositive on a nonzero column).
+- **Size:** about 550 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### H4 — Paper Proposition 4.4: matched global basis
 - **Lean:** `GLSolvability.higher_mode_fundamental_system` · `Infra/HigherModes/Basis.lean`

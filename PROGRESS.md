@@ -408,7 +408,7 @@
   audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
 - **Autonomous batch 7** (15 Dec 2026): Z5, F7, Z6, Z7, R8, T2, H2, T4, H1, T5, T6, T7, T8, H3,
   then T9–T11 and H4. Proved so far: Z5, F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter
-  complete), T2, H2, T4, H1, T5, T6, T7, T8. Stubs and designs of the others are uncommitted
+  complete), T2, H2, T4, H1, T5, T6, T7, T8, H3. Stubs and designs of the others are uncommitted
   (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,

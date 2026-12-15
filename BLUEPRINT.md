@@ -4334,14 +4334,24 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D10 — Paper Proposition 5.1 (existence part), Note §6(f)
-- **Lean:** `GLSolvability.high_mode_solvability` · `Infra/HighModes/PlaneLimit.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.high_mode_solvability` ·
+  `Infra/HighModes/PlaneLimit.lean`
 - **Statement:** For locally Hölder `H` with modes `≥ 3` and `‖H‖_** < ∞` there is
   `φ ∈ C²(ℝ²)` with `Lφ = H` and `sup_{x≠0}|ψ| ≤ C‖H‖_**`.
-- **Uses:** D2, D9, F8, E6, V12
-- **Proof:** Take `φ_j` from D2 for `H_{N_j}` on `B_{R_j}` with `R_j, N_j → ∞`. D9 and F8 give
-  `sup|ψ_j| ≤ C‖H‖_**`. Then apply E6 on the exhaustion, using `H_{N_j} → H` locally uniformly.
-  The representation-formula part of the paper's Proposition 5.1 is not needed.
-- **Status:** todo · **Risk:** low
+- **Uses:** D2, D9, D11, F8
+- **Design** (autonomous, 15 Dec 2026). T9's form: `∃ C ≥ 0, ∀ H, LocallyHolder H → normStarStar w
+  H ≠ ⊤ → HasModesAtLeast (psi w H) 3 (Ioi 0) → ∃ φ, ContDiff ℝ 2 φ ∧ (∀ x, Lφ x = H x) ∧
+  ∀ x ≠ 0, ‖psi w φ x‖ ≤ C ‖H‖_**` (X1 feeds it `highModeRemainder h`, F6).
+- **Proof:** For `j`, take `Rⱼ = j + 2`, `Nⱼ = j + 3`, `Gⱼ = fejerTruncation Nⱼ H` (F8: locally
+  Hölder, `‖Gⱼ‖_** ≤ ‖H‖_**`, finite sum of modes `3..Nⱼ`, `Gⱼ → H` locally uniformly; `H 0 = 0`
+  by `eq_zero_of_hasModesAtLeast`), `φⱼ` from D2. D9: `|ψⱼ| ≤ C‖H‖_**` on `B_{Rⱼ}`, so
+  `|φⱼ| ≤ C‖H‖_**`. D11 `linearizedOp_compactness` with `Ω = univ`, `Ωⱼ = ball 0 Rⱼ`, `g = H`
+  (Hölder): `φ ∈ C²(ℝ²)`, `Lφ = H`; `ψⱼ → ψ` off `0` (D11), so `|ψ| ≤ C‖H‖_**`.
+- **Audit** (fresh subagent, 15 Dec 2026, with D9): ready; true as written, proved in scratch
+  (138 lines). The bound on `|φⱼ|` at the origin needs continuity (`ψⱼ(0) = 0`); `H 0 = 0`, D11's
+  `ψ`-convergence and G4 are not needed (pointwise convergence suffices).
+- **Size:** about 110 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D11 — Compactness for `L` and limits of modes (glue for D5–D10)
 - **Lean:** `GLSolvability.IsVortexProfile.linearizedOp_compactness`,

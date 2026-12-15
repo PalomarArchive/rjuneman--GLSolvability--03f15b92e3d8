@@ -55,6 +55,7 @@ import GLSolvability.Infra.ModeOne.OriginWeights
 import GLSolvability.Infra.ModeOne.Representation
 import GLSolvability.Infra.ModeOne.Symplectic
 import GLSolvability.Infra.ModeOne.Translation
+import GLSolvability.Infra.ModeOne.TypeOne
 import GLSolvability.Infra.ModeSystem.Basic
 import GLSolvability.Infra.ModeSystem.Conjugacy
 import GLSolvability.Infra.ModeSystem.Energy

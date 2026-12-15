@@ -406,10 +406,10 @@
 - **Autonomous batch 6** (14–15 Dec 2026): R2, R3, R4, R5, Z4, F6, T3; all proved and pushed.
   Subagents were blocked by a weekly-limit error from about 00:10 to 02:00 UTC on 15 Dec (the
   audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
-- **Autonomous batch 7** (15 Dec 2026): Z5, F7, Z6, Z7, R8, T2, H2, T4, H1, T5, T6, T7, T8, H3,
-  then T9–T11 and H4. Proved so far: Z5, F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter
-  complete), T2, H2, T4, H1, T5, T6, T7, T8, H3. Stubs and designs of the others are uncommitted
-  (`dispatch/orch/node-<id>.md`).
+- **Autonomous batch 7** (15 Dec 2026): Z5, F7, Z6, Z7, R8, T2, H2, T4, H1, T5, T6, T7, T8, H3;
+  all proved and pushed (mode zero and the annulus chapter complete).
+- **Autonomous batch 8** (15 Dec 2026): T9, T10, T11, H4–H8, D1, D2, D3. Proved so far: T9.
+  Stubs and designs of the others are uncommitted (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -592,6 +592,11 @@ decision the author would normally approve is listed here for review.
   (`layer`, `green`, `exists_fixed_pair`, `isModeSolution_of_transformed`). **Cleanup to do:** one
   public copy of that machinery in `Infra/ModeSystem/`, used by T2, T3 and H2. Uses corrected to
   M2, K1, V12, T3.
+- **T9–T11 through one core.** Both types and both bounds come from one public theorem,
+  `IsVortexProfile.exists_modeOne_solution` (`Infra/ModeOne/TypeOne.lean`): a solution with
+  `|ψ| ≤ C‖h‖_**` near `0`, Theorem B's bounds at `∞`, and `|ψ| ≤ C‖h‖_**` everywhere under F7's
+  pairing condition; type 2 goes through K2 there, so T10 and T11 are about 50 lines each. Also
+  public: `normStar_le_of_norm_psi_le` (pointwise bound on `ψ` to `‖φ‖_*`) and `ofReal_mul_toReal`.
 
 ## Remaining `sorry`s
 

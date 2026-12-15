@@ -3445,8 +3445,37 @@ at `0` from the right.
 
 ### T9 — Paper Proposition 3.1 (type 1)
 - **Lean:** `GLSolvability.mode_one_type_one_solvability` · `Infra/ModeOne/TypeOne.lean`
-- **Uses:** T8, F4, F7, E5, G4
-- **Status:** todo · **Risk:** low
+- **Uses:** T6, T7, T8, F2, F4, F7, E5, G4, K2
+- **Design** (autonomous, 15 Dec 2026). Z7's form (Theorem A's shape for one piece): `C : ℝ≥0`;
+  for locally Hölder `h` with `‖h‖_** < ⊤`, `IsSingleMode (psi w h) 1 .one (Ioi 0)` (F2; the form
+  F6 gives for `h¹₁`) and `∫ ⟪h, ∂₂W⟫ = 0` (as in `SatisfiesOrthogonality`, `j = 1`), there is
+  `φ ∈ C²(ℝ²)` with `Lφ = h` everywhere and `‖φ‖_* ≤ C‖h‖_**`.
+- **Proof** (as Z7).
+  1. *Forcing.* `v r` from `IsSingleMode`; `v r = modeCoeff (psi w h) 1 .one r` (F2
+     `modeCoeff_modeProfile`), continuous on `(0, ∞)` (F2 `continuousOn_angularMode` /
+     `modeCoeff_eq_angularMode`). G4: `|psi| ≤ CH/r` on `(0, 2]`, `|Re psi| ≤ H r⁻²`,
+     `|Im psi| ≤ H` on `[2, ∞)`; the coefficients are means against `cos θ`, `sin θ`, so the same
+     bounds hold for `v` with a factor `2`; `A = C' H`. (`‖f‖ ≤ A` on `[2, ∞)` for T7 follows.)
+  2. *Orthogonality.* F7 `integral_inner_fderiv_vortex_one_eq` turns `∫⟪h, ∂₂W⟫ = 0` into
+     `∫_{(0,∞)} w² r (v₀ r⁻¹ − v₁ w'/w) = 0`, which is `∫ w² r ⟪v, z 0⟫ = 0` with
+     `z 0 = translationSol w` (T5).
+  3. *ODE solution.* T6 `exists_modeOne_symplecticBasis`; T7 `mode_one_representation` gives
+     `u = variationOfParameters z (modeOneCoeff w z v)` solving `IsModeSolution w 1 1 (Ioi 0) v u
+     u'`; T8 with orthogonality: `|u| ≤ C A r|log r| ≤ C A` on `(0, 1/2]`, `|u| ≤ C A` on
+     `[1/2, ∞)`.
+  4. *Lift.* `φ(r e^{iθ}) = iW · modeProfile 1 .one (u r) θ` (F4's lift, as Z7 uses
+     `Fourier.Lift`): `C²` off `0`, `Lφ = h` off `0` (F4), `psi w φ = modeProfile 1 .one (u r) θ`.
+  5. *Origin.* `φ` is bounded near `0`, so E5 `linearizedOp_removable_origin_of_locallyHolder`
+     gives `φ ∈ C²(ℝ²)` after redefining `φ(0)`, with `Lφ = h` on `ℝ²`.
+  6. *Norm.* `|psi w φ| ≤ |u₀| + |u₁|`; G4 `normStar_le_of_bounds` with `B = C A / log² 2`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written and proved in scratch (383
+  lines, standard axioms), through one core for both types,
+  `IsVortexProfile.exists_modeOne_solution` (solution with `|ψ| ≤ C‖h‖_**` near `0`, Theorem B's
+  bounds at `∞`, and `|ψ| ≤ C‖h‖_**` everywhere under F7's pairing condition), so that T10 and T11
+  are about 50 lines each. Coefficients are read off at `θ = 0`, `π/2` (as Z7). T7's single `A` is
+  met with `2A`. Adequate for X1 (every hypothesis has an existing lemma for F6's pieces).
+- **Size:** about 380 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### T10 — Paper Corollary 3.2 (type 2)
 - **Lean:** `GLSolvability.mode_one_type_two_solvability` · `Infra/ModeOne/TypeTwo.lean`

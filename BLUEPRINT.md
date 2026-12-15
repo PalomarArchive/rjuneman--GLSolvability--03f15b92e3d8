@@ -4072,13 +4072,46 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D2 — Finite-mode Dirichlet problem on discs (Note §6(e))
-- **Lean:** `GLSolvability.finite_mode_dirichlet` · `Infra/HighModes/FiniteDirichlet.lean`
+- **Lean:** `GLSolvability.IsDiscSolution` (definition),
+  `GLSolvability.IsVortexProfile.finite_mode_dirichlet`, `linearizedOp_smul`,
+  `IsDiscSolution.smul` · `Infra/HighModes/FiniteDirichlet.lean`; lift sums ·
+  `Infra/HighModes/LiftSum.lean`
 - **Statement:** Let `R > 1` and `N ≥ 3`, and let `G` be locally Hölder with `‖G‖_** < ∞` and
   `G/(iW)` a finite sum of modes `3..N`. Then there is `φ ∈ C²(B_R) ∩ C(B̄_R)` with `Lφ = G` in
   `B_R`, `φ = 0` on `∂B_R`, and `φ/(iW)` a finite sum of modes `3..N` that is bounded near `0`.
   Define the predicate `IsDiscSolution w R N G φ` for these conclusions; D5–D9 use it.
-- **Uses:** H7, D1, K2, F4, E5, F2
-- **Status:** todo · **Risk:** low
+- **Uses:** H5, H6, H7, H8, D1, K2, F2, F4, E5, G4
+- **Design** (autonomous, 15 Dec 2026). `R > 0` (the proof needs no more). `IsDiscSolution w R N G
+  φ`: `φ` continuous on `closedBall 0 R`; `ContDiffAt ℝ 2` and `Lφ = G` on `ball 0 R`; `φ = 0` on
+  `‖x‖ = R`; `‖psi w φ‖ ≤ M` on `ball 0 R`; `IsFiniteAngularSum (psi w φ) N (Ioc 0 R)` and
+  `HasModesAtLeast (psi w φ) 3 (Ioc 0 R)` (radii including `R`, as R8's audit asked); and the data
+  clauses `IsFiniteAngularSum (psi w G) N (Ioi 0)`, `HasModesAtLeast (psi w G) 3 (Ioi 0)` (with the
+  same `N`, so that D5–D9 need only the predicate). Hypotheses: `LocallyHolder G`, `normStarStar w
+  G ≠ ⊤` and the two data clauses (F8's `fejerTruncation` provides them for D10).
+- **Proof.**
+  1. *Reconstruction.* A finite angular sum with modes `≥ 3` is the sum of its mode lifts: for
+     `r > 0`, `q(polar r θ) = ∑_{k=3}^N ∑_l modeProfile k l (modeCoeff q k l r) θ` (from
+     `polar_eq_sum_angularMode`, `modeCoeff_eq_angularMode`, `angularMode` of modes `|j| < 3`
+     zero; pair `j` with `−j`). New lemma (F-chapter or this file).
+  2. *Forcing.* For `3 ≤ k ≤ N` and `l`, `f = modeCoeff (psi w G) k l` is continuous on `(0, ∞)`
+     (`continuousOn_angularMode`) with `‖f‖ ≤ 2CH/r` on `(0, 2]` and `|f₁| ≤ 2H/r²`, `|f₂| ≤ 2H`
+     at `∞` (means against `cos`, `sin` of G4's bounds; `Re` and `Im` are averaged separately).
+  3. *Mode solutions.* Type 1: H6's particular solution `u_p`, bounded near `0` by H7 (`k ≥ 3`);
+     D1 `exists_regular_highMode_solution` gives `v` with `v(R) = −u_p(R)`, bounded near `0`;
+     `u = u_p + v` (`IsModeSolution.add`) has `u(R) = 0`. Type 2 by K2.
+  4. *Lift.* `φ₀ = iW ∑_{k,l} modeLift k l u_{k,l}`: F4 `linearizedOp_iW_modeLift` and step 1 give
+     `Lφ₀ = G` off `0`; `φ₀` is bounded near `0`; E5 removes the origin (`φ ∈ C²(ℝ²)`, `Lφ = G`
+     everywhere). `φ = 0` on `‖x‖ = R` (`u_{k,l}(R) = 0`); `psi w φ = ∑ modeLift k l u_{k,l}` off
+     `0` is a finite angular sum of modes `3..N` (expand `cos kθ`, `sin kθ` into exponentials) and
+     bounded on `ball 0 R` (continuity on `[δ, R]` and the bound near `0`).
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written, proved in scratch (standard
+  axioms), on H8's public helpers (`exists_modeCoeff_psi_bounds`, `exists_highMode_particular`,
+  `exists_solution_of_isModeSolution_sum`). The unused `N ≥ 3` was dropped. Reconstruction without
+  pairing `j` with `−j`: the lift sum's coefficients `liftCoeff` are compared term by term with
+  `angularMode` (`angularMode_eq_of_finiteSum`). Added for D9: `linearizedOp_smul`,
+  `IsDiscSolution.smul` (real scalars). The proof gives `φ ∈ C²(ℝ²)`, `Lφ = G` on the plane.
+- **Size:** about 400 lines in two files (`LiftSum.lean` for the lift sums and the reconstruction).
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### D3 — Uniqueness on discs for high modes
 - **Lean:** `GLSolvability.IsVortexProfile.eqOn_zero_of_disc`,

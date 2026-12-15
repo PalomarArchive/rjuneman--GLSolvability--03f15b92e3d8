@@ -4390,13 +4390,41 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 ## Chapter X — Assembly and targets (layers 7–8)
 
 ### X1 — Assembly of the modes
-- **Lean:** `GLSolvability.assemble_mode_solutions` · `Infra/Assembly.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_solution_of_orthogonal`,
+  `IsVortexProfile.exists_solution` · `Infra/Assembly.lean`
 - **Statement:** For locally Hölder `h` with `‖h‖_** < ∞`, write
   `h = h⁰ + h¹₁ + h²₁ + h¹₂ + h²₂ + H` (F6) and add the solutions from Z7, T9/T10 or T11, H8 and
   D10. Under `SatisfiesOrthogonality w h` the sum satisfies `‖φ‖_* ≤ C‖h‖_**`. In general it
   satisfies the bounds of Theorem B, using `log² r ≤ Cr` for `r ≥ 2`.
 - **Uses:** F6, F7, Z7, T9, T10, T11, H8, D10, G4, S4
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 15 Dec 2026). X1 proves, for one profile, exactly the bodies of the
+  frozen `TheoremA` and `TheoremB` (`∃ C : ℝ≥0, 0 < C ∧ …`), so X2 and X3 are one line each
+  (`fun _ hw ↦ hw.exists_solution_of_orthogonal`, written by the orchestrator in
+  `Proofs/TheoremA.lean`, `Proofs/TheoremB.lean`).
+- **Proof.**
+  1. *Pieces* (F6, `Infra/Fourier/LowModes*.lean`): `h = modeZeroProjection h + ∑_{k ∈ {1, 2}, l}
+     lowModeProjection k l h + highModeRemainder h` (`eq_add_highModeRemainder`); each piece is
+     locally Hölder (`locallyHolder_*`), with `‖·‖_** ≤ C₀ ‖h‖_**` (`normStarStar_*_le`), and has
+     the right mode form (`psi_modeZeroProjection_polar`, `psi_lowModeProjection_polar`,
+     `hasModesAtLeast_highModeRemainder`).
+  2. *Solutions:* Z7 `mode_zero_solvability`; mode one: Theorem A, T9 and T10 with the
+     orthogonality of the pieces (F7 `integral_inner_lowModeProjection_one`, `_two`, from
+     `SatisfiesOrthogonality` at `j = 1`, `j = 0`); Theorem B, T11; H8 `mode_two_solvability`;
+     D10 `high_mode_solvability`. The bounds `|ψ| ≤ C‖·‖_**` of H8, D10 become `‖·‖_*` bounds by
+     T9's `normStar_le_of_norm_psi_le`.
+  3. *Sum:* `φ = ∑ φᵢ` is `C²`, `Lφ = ∑ hᵢ = h` (`linearizedOp_finset_sum`, H8), `psi` is additive
+     (G4 `psi_add`), `normStar` subadditive (`normStar_add_le`).
+  4. *Theorem B bounds:* from `‖φᵢ‖_*` (Z7): `|ψ| ≤ ‖φ‖_*` on `(0, 2]`, `|ψ₁| ≤ ‖φ‖_* log² r ≤
+     C r ‖φ‖_*`, `|ψ₂| ≤ ‖φ‖_*` for `r ≥ 2`; from T11 directly; from H8, D10 `|ψ| ≤ C‖·‖_**`.
+     Convert to the `ENNReal` form (`⨆`, `‖·‖ₑ`). `C > 0`: take `max C 1`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written, proved in scratch (268 lines;
+  standard axioms apart from D10's stub). Type 1 goes with `j = 1`, type 2 with `j = 0`; the
+  integrability parts of `SatisfiesOrthogonality` are not needed (F7 gets them from `‖h‖_** < ∞`).
+  Mode `0` in Theorem B: `log² r ≤ 4r` for `r ≥ 1`. One shared lemma solves `Lφ = h − h¹₁ − h²₁`
+  (modes `0`, `2`, `≥ 3`) with `‖φ‖_* ≤ C‖h‖_**` for both theorems; X2 and X3 typecheck as
+  one-liners.
+- **Size:** about 260 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### X2 — Theorem A
 - **Lean:** `GLSolvability.theoremA : TheoremA` ·

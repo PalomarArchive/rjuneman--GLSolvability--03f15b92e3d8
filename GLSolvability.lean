@@ -24,6 +24,7 @@ import GLSolvability.Infra.Fourier.Modes
 import GLSolvability.Infra.Fourier.Pairing
 import GLSolvability.Infra.Fourier.Reduction
 import GLSolvability.Infra.HighModes.BoundaryMap
+import GLSolvability.Infra.HighModes.DiscUniqueness
 import GLSolvability.Infra.HighModes.Liouville
 import GLSolvability.Infra.HigherModes.Basis
 import GLSolvability.Infra.HigherModes.BasisColumns

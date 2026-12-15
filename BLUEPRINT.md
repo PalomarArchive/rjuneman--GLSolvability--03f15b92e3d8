@@ -4051,11 +4051,41 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Status:** todo · **Risk:** low
 
 ### D3 — Uniqueness on discs for high modes
-- **Lean:** `Infra/HighModes/DiscUniqueness.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.eqOn_zero_of_disc`,
+  `IsVortexProfile.eqOn_zero_of_disc_of_le` · `Infra/HighModes/DiscUniqueness.lean`
 - **Statement:** If `φ ∈ C²(B_R) ∩ C(B̄_R)`, `Lφ = 0`, `φ = 0` on `∂B_R`, and `φ/(iW)` is bounded
   with modes `≥ 3` only (finitely many or not), then `φ = 0`. Both types are covered.
-- **Uses:** F3, F5, H1, K6, K1, K2
-- **Status:** todo · **Risk:** low
+- **Uses:** F1, F2, F3, F5, D1, K1, K2, K6
+- **Design** (autonomous, 15 Dec 2026). `φ` continuous on `closedBall 0 R`, `ContDiffAt ℝ 2` and
+  `Lφ = 0` on `ball 0 R`, `φ = 0` on `‖x‖ = R`, `‖psi w φ‖ ≤ M` on `ball 0 R`, and
+  `HasModesAtLeast (psi w φ) 3 (Ioo 0 R)` (F2's form; D7 applies it to limits with infinitely many
+  modes). Conclusion `EqOn φ 0 (closedBall 0 R)`.
+- **Proof.**
+  1. *Mode ODEs.* F1 `linearizedOp_eq_iff` turns `Lφ = 0` into `reducedOp (w'/w) w² ψ = 0` on
+     `0 < ‖x‖ < R` (`psi w 0 = 0`); `ψ` is `C²` there (`W ≠ 0` off `0`, `IsVortexProfile`
+     smoothness). F3 `hasDerivAt_modeCoeff_of_reducedOp` with `I = Ioo 0 R` gives, for `k ≥ 3` and
+     each type `l`, `IsModeSolution w k l.sign (Ioo 0 R) 0 (modeCoeff ψ k l) (modeCoeff (radialDeriv
+     ψ) k l)` (`modeCoeff 0 k l = 0`).
+  2. *Extension and boundary value.* K1 `exists_isModeSolution_extend` (`J = Ioo 0 R`,
+     `I = Ioi 0`) gives `v` on `(0, ∞)` equal to the coefficient on `(0, R)`. `ψ` is continuous on
+     `0 < ‖x‖ ≤ R` (`φ` continuous on the closed disc, `W` continuous and nonzero there), so the
+     coefficient is continuous on `(0, R]` (F2 `continuousOn_angularMode`,
+     `modeCoeff_eq_angularMode`)
+     with value `0` at `R` (`φ = 0` there); `v` is continuous at `R`, so `v R = 0`.
+  3. *Vanishing.* The coefficient is bounded by `4M` near `0` (means of a function bounded by `M`),
+     so `v = O(r⁻¹)` at `0`; D1 `eqOn_zero_of_regular_of_eq_zero` (`σ = l.sign`, `σ² = 1`) gives
+     `v = 0`. Modes `0, 1, 2` vanish by `hm` (F2 `modeCoeff_eq_angularMode`,
+     `modeZeroCoeff_eq_angularMode`).
+  4. *Conclusion.* F5 `eq_zero_of_modeCoeff_eq_zero` on each circle `0 < r < R` gives `ψ = 0`, so
+     `φ = iW ψ = 0` on `0 < ‖x‖ < R`; on `‖x‖ = R` by `hb`; at `0` by continuity of `φ`
+     (`0` is a limit of points with `0 < ‖x‖ < R`).
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written, proved in scratch (339 lines,
+  standard axioms). Fix to step 2: `continuousOn_angularMode` covers only open annuli; a helper
+  (`r ↦ ∫ F(polar r θ) c θ` continuous on `Icc a b` for `F` continuous on `{a ≤ |x| ≤ b}`, `a > 0`)
+  gives the limit `0` at `R⁻`. Added (for D7, whose E6 limits live on the open disc): the
+  barrier form `eqOn_zero_of_disc_of_le` (`‖φ‖ ≤ C (R − |x|)` in `B_R`, conclusion on `B_R`).
+- **Size:** about 340 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D4 — Liouville theorem for the model (5.20)
 - **Lean:** `GLSolvability.eq_zero_of_bounded_euler`, `eq_zero_of_reducedOp_model_eq_zero` ·

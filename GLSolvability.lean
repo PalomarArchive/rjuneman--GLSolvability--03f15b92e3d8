@@ -42,6 +42,7 @@ import GLSolvability.Infra.ModeZero.Origin
 import GLSolvability.Infra.ModeZero.OriginSingular
 import GLSolvability.Infra.ModeZero.Pair
 import GLSolvability.Infra.ModeZero.Real
+import GLSolvability.Infra.ModeZero.Solvability
 import GLSolvability.Infra.Profile.Basic
 import GLSolvability.Infra.Profile.Bootstrap
 import GLSolvability.Infra.Profile.Bounds

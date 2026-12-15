@@ -3076,7 +3076,45 @@ at `0` from the right.
 - **Statement:** For locally Hölder mode-0 data `h` with `‖h‖_** < ∞` there is `φ ∈ C²(ℝ²)` with
   `Lφ = h`, `sup_{0<r≤2}|ψ| ≤ CH`, `|ψ₁| ≤ CH log² r` and `|ψ₂| ≤ CH` for `r ≥ 2`.
 - **Uses:** Z1, Z6, F4, E5, G4, F2
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 15 Dec 2026). Theorem A's form, so that X1 can sum the pieces:
+  `∃ C : ℝ≥0, ∀ h, LocallyHolder h → normStarStar w h < ⊤ → (mode 0) → ∃ φ, ContDiff ℝ 2 φ ∧
+  (∀ x, linearizedOp w φ x = h x) ∧ normStar w φ ≤ C * normStarStar w h` (the three bounds of the
+  statement are exactly `‖φ‖_*`). "Mode 0" is
+  `∃ v : ℝ → ℝ², ∀ r > 0, ∀ θ, psi w h (polar r θ) = modeZeroProfile (v r)`, the form F6's
+  `psi_modeZeroProjection_polar` gives for `h⁰`.
+- **Proof.** Let `H = (normStarStar w h).toReal`.
+  1. *Coefficients.* `v r = !₂[(ψ_h (polar r 0)).re, (ψ_h (polar r 0)).im]` (from the hypothesis
+     at `θ = 0`, `modeZeroProfile`), continuous on `(0, ∞)` (`h` continuous by
+     `LocallyHolder.continuous`, `W ≠ 0` off `0`); by `EuclideanSpace.exists_polar`,
+     `psi w h x = modeZeroProfile (v ‖x‖)` for `x ≠ 0`. G4: `|v₁|, |v₂| ≤ C₀H/r` on `(0, 2]`
+     (`exists_norm_psi_le_of_normStarStar`), `|v₁| ≤ H r⁻²` and `|v₂| ≤ H` on `[2, ∞)`
+     (`abs_re_psi_le_of_normStarStar`, `abs_im_psi_le_of_normStarStar`).
+  2. *Radial solutions.* Z1 (`modeZeroRealSol w v₁`, `hasDerivAt_modeZeroRealSol`,
+     `exists_modeZeroRealSol_bound` with `A = (C₀ + 1) H`: on `(0, 2]`, `|v₁| ≤ A/r`; on `[2, ∞)`,
+     `|v₁| ≤ A/r²`) and Z6 (`exists_modeZero_imag_solution` with `f = v₂`, same `A`). Put
+     `u = !₂[ψ₁, ψ₂]`, `u' = !₂[ψ₁', ψ₂']` (`hasDerivAt_euclidean_pair`); the equation is F4's
+     mode-0 form (`modeCoupling_apply` with `k = 0`: `(r²)⁻¹ • modeCoupling 0 1 (w² r²) u =
+     !₂[0, 2w² u₂]`).
+  3. *Off the origin.* F4 `linearizedOp_iW_modeZeroLift` (`I = Ioi 0`): `φ₀ = iW · modeZeroLift u`
+     is `C²` at every `x ≠ 0` and `Lφ₀ = iW · modeZeroLift v = h` there (step 1 and
+     `psi`'s definition).
+  4. *Origin.* `‖φ₀‖ ≤ ‖u ‖x‖‖ ≤ |ψ₁| + |ψ₂| ≤ C A` near `0` (`w ≤ 1`, `norm_modeZeroLift_le`;
+     Z1's `|ψ₁| ≤ CAr`, Z6's `|ψ₂| ≤ CA`). E5 `linearizedOp_removable_origin_of_locallyHolder`
+     gives `c` with `φ = update φ₀ 0 c` in `C²(ℝ²)` and `Lφ = h` everywhere.
+  5. *Norm.* `psi w φ x = modeZeroProfile (u ‖x‖)` for `x ≠ 0` (`update` changes only `0`;
+     `psi_iW_mul`). G4 `normStar_le_of_bounds` with `A₁ = CA(1 + log² 2) + CA`,
+     `B = CA(1 + 1/log² 2)`
+     (`1 + log² r ≤ (1 + 1/log² 2) log² r` for `r ≥ 2`), `D = CA`; all are `K · H` with `K` from
+     `w`, so `normStar w φ ≤ ofReal (3K H) ≤ ⟨3K⟩ * normStarStar w h` (`ENNReal.ofReal_toReal`).
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written and proved in scratch (277 lines,
+  standard axioms apart from Z6's stub) through a private lemma taking Z6's statement as a
+  hypothesis. The radial data come from the ray `θ = 0` (`g r = psi w h (polar r 0)`), so `v`
+  need not be continuous. Applied to `modeZeroProjection h` with F6's lemmas, it gives X1
+  `normStar w φ⁰ ≤ C * normStarStar w h` (checked). Imports `Holder` and `PolarRepresentation`
+  added. Simpler constants: `|ψ₁| ≤ 2 C₁ A` on `(0, 2]` (`log r ≤ r − 1`) and
+  `1 + log² r ≤ 5 log² r` for `r ≥ 2` (`Real.log_two_gt_d9`).
+- **Size:** about 250 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ---
 

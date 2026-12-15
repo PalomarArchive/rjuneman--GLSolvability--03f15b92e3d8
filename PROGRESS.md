@@ -406,7 +406,8 @@
 - **Autonomous batch 6** (14–15 Dec 2026): R2, R3, R4, R5, Z4, F6, T3; all proved and pushed.
   Subagents were blocked by a weekly-limit error from about 00:10 to 02:00 UTC on 15 Dec (the
   audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
-- **Autonomous batch 7** (15 Dec 2026): Z5, T2, F7, H2, Z6, Z7, then H1. Proved so far: Z5, F7, Z6.
+- **Autonomous batch 7** (15 Dec 2026): Z5, T2, F7, H2, Z6, Z7, then H1. Proved so far: Z5, F7, Z6,
+  Z7 (mode zero complete).
   Stubs and
   designs of the others are uncommitted (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see

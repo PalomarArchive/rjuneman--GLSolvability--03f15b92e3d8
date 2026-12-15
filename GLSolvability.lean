@@ -39,6 +39,8 @@ import GLSolvability.Infra.HigherModes.OriginWeights
 import GLSolvability.Infra.ModeOne.Basis
 import GLSolvability.Infra.ModeOne.BasisColumns
 import GLSolvability.Infra.ModeOne.BasisWeights
+import GLSolvability.Infra.ModeOne.EstimateBounds
+import GLSolvability.Infra.ModeOne.Estimates
 import GLSolvability.Infra.ModeOne.Infinity
 import GLSolvability.Infra.ModeOne.InfinityAlgebraic
 import GLSolvability.Infra.ModeOne.InfinityColumn

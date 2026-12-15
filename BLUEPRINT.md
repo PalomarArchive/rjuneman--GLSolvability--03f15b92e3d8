@@ -3414,12 +3414,34 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### T8 — Estimates (3.17)–(3.19) and Remark 3.9
-- **Lean:** `Infra/ModeOne/Estimates.lean`
+- **Lean:** `GLSolvability.IsModeOneBasis.exists_modeOne_estimates` ·
+  `Infra/ModeOne/Estimates.lean` (weight integrals in `Infra/ModeOne/EstimateBounds.lean`)
 - **Statement:** The solution (3.17) satisfies `|u| ≤ CHr|log r|` on `(0,1/2]`. If
   `∫ p h̃·z₁₁ = 0`, then `|u| ≤ CH` on `[1/2,∞)`; otherwise `|u₁| ≤ CHr` and `|u₂| ≤ CH` there.
   Only the upper envelopes from T5 are needed.
-- **Uses:** T7, T5, V12, G4
-- **Status:** todo · **Risk:** med
+- **Uses:** T5, T7, K4, V5, V6, V8
+- **Design** (autonomous, 15 Dec 2026). Abstract forcing `f` (as in Z6): continuous on `(0, ∞)`,
+  `‖f‖ ≤ A/r` on `(0, 2]`, `|f₁| ≤ A/r²` and `|f₂| ≤ A` on `[2, ∞)` (G4's pointwise bounds for
+  `A = C‖h‖_**`; T9 supplies them). `u = variationOfParameters z (modeOneCoeff w z f)` (T7); the
+  orthogonality condition is `∫_{(0,∞)} w² s f·z₀ = 0` (F7 turns `⟨h, ∂₂W⟩ = 0` into it). One
+  constant `C` from the basis. No symplectic hypothesis is needed.
+- **Proof** (paper's "directly verified"). `p = w² r ≤ K r³` near `0` (V12) and `p ≤ r` (`w ≤ 1`).
+  On `(0, 1/2]`: `|a₁ z₀| ≤ (∫₀ʳ s|log s|) C/r`, `|a₀ z₁| ≤ (∫₀ʳ s) C|log r|/r`, `|a₃ z₂| ≤
+  (∫ᵣ^{1/2} s⁻¹ + const) C r`, `|a₂ z₃| ≤ (∫₀ʳ s³) C/r³`, each `≤ C A r|log r|` (with
+  `1 ≤ |log r|/log 2`). On `[1/2, ∞)`: `|p f·z₁| ≤ 2CA` gives `|a₁| ≤ CA r` against
+  `z₀ = (O(r⁻¹), O(r⁻³))`; `|p f·z₀| ≤ 2CA/s²` gives `|a₀| ≤ CA` against `z₁ = (O(r), O(r⁻¹))`,
+  and under orthogonality `a₀ = −∫ᵣ^∞`, `|a₀| ≤ CA/r`; `|a₃| ≤ CA r^{1/2}e^{−√2r}` against
+  `z₂ = O(r^{-1/2}e^{√2r})`; `|a₂| ≤ CA r^{1/2}e^{√2r}` (`∫₂ʳ s^{1/2}e^{√2s} ≤ C r^{1/2}e^{√2r}`)
+  against `z₃ = O(r^{-1/2}e^{−√2r})`. The integrals over `(0, 2]` are bounded by the `(0, 1/2]`
+  and `[1/2, 2]` cases.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written and proved in scratch (872 lines
+  in two files, standard axioms; `C = C₀²(20K + 7000)`). The orthogonality integrand is integrable
+  (`O(s)` near `0`, `O(s⁻²)` at `∞`); on `[1/2, 2]`, `‖f‖ ≤ A/r` gives the componentwise bounds;
+  upper bounds use integrable majorants only. From `IsModeOneBasis` it uses the `IsModeSolution`
+  clause (continuity of `z 0`, `z 3`) and the envelopes on `z`, nothing else. Adequate for T9–T11.
+  Uses corrected to T5, T7, K4, V5, V6, V8 (V12 and G4 are T9's).
+- **Size:** about 870 lines in two files.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### T9 — Paper Proposition 3.1 (type 1)
 - **Lean:** `GLSolvability.mode_one_type_one_solvability` · `Infra/ModeOne/TypeOne.lean`

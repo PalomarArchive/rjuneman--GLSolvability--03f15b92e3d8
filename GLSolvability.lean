@@ -15,6 +15,8 @@ import GLSolvability.Infra.Elliptic.Regularity
 import GLSolvability.Infra.Elliptic.RemovableOrigin
 import GLSolvability.Infra.Fourier.Fejer
 import GLSolvability.Infra.Fourier.Lift
+import GLSolvability.Infra.Fourier.LowModes
+import GLSolvability.Infra.Fourier.LowModesBounds
 import GLSolvability.Infra.Fourier.ModeODE
 import GLSolvability.Infra.Fourier.Modes
 import GLSolvability.Infra.Fourier.Reduction

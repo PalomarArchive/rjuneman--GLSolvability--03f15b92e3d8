@@ -404,7 +404,13 @@
   proved and pushed.
 - **Autonomous batch 5** (14 Dec 2026): G3, R6, R7, E8 part 2, F8, Z2, Z3; all proved and pushed.
 - **Autonomous batch 6** (14–15 Dec 2026): F6 (moved from batch 5), R2, R3, R4, R5, Z4, then T2,
-  T3, H1, H2. Proved so far: R4, R5, Z4, R2, R3.
+  T3, H1, H2. Proved: R4, R5, Z4, R2, R3, F6. **Paused on 15 Dec 2026 at about 00:10 UTC:** the
+  subagent quota reached its weekly limit (it resets on 19 Dec 2026 at 10:00 UTC), so the
+  fresh-subagent audits that every dispatch requires cannot run. The audits of T2 and Z5 were cut
+  off without a result. The stubs of T2, T3, Z5, H1 and H2 (`Infra/ModeOne/Origin.lean`,
+  `Infra/ModeOne/Infinity.lean`, `Infra/ModeZero/Pair.lean`, `Infra/HigherModes/Origin.lean`,
+  `Infra/HigherModes/Infinity.lean`) and their designs (`dispatch/orch/node-<id>.md`) are ready,
+  uncommitted, for a fresh audit each.
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -520,6 +526,22 @@ decision the author would normally approve is listed here for review.
 - **Tooling.** Lake 5.0.0 has no `LAKE_JOBS` variable (it is not among the variables Lake
   reads), so setting it has no effect; the memory lock `flock .lake/gl-build.lock` remains the
   guard, and full builds have stayed within memory.
+- **Batch 6 statements.** R2–R5 hold for every `C²(A) ∩ C(Ā)` solution with `C = π²/3` (R2, R3)
+  and `C = 1` (R4, R5); the audits found all of them true as written. `norm_polar_of_pos` is now
+  public as `EuclideanSpace.norm_polar_of_pos` (in `PolarRepresentation.lean`), instead of yet
+  another private copy. **F6 split in two** (`LowModes.lean`, `LowModesBounds.lean`; 879 lines of
+  audited proof) with three new public helpers (`psi_reflectionConj`,
+  `highModeRemainder_eq_sub` for X1, `IsVortexProfile.continuous_psi_polar`); the unused
+  hypotheses `hw`, `hr` of the two convolution identities and `hk` of
+  `normStarStar_lowModeProjection_le` were dropped (so the first two lost the `IsVortexProfile.`
+  prefix). **Z4** takes the audit's simpler maximum argument.
+- **T2, T3, Z5 designs** (awaiting audit). T2: one theorem with the four (3.12) columns as
+  perturbations of K3's `eulerBasis 1`, norm envelopes `(r, r|log r|, r³, r⁻¹)` and derivative
+  envelopes `(1, |log r|, r², r⁻²)` on `(0, δ]`, `δ ≤ 1/2`, plus independence and span. T3: one
+  theorem with column `0` exactly T1's `translationSol` and componentwise envelopes at `∞` (the
+  two components of the exponential columns differ by `r²`, so a norm bound would lose the
+  first), column 1 as corrected by E-1. Z5: positive pair with Wronskian `1` and the envelopes Z6
+  needs for `ψ` and `ψ'` on `(0, 1]` and `[1, ∞)`.
 
 ## Remaining `sorry`s
 

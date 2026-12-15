@@ -2312,7 +2312,17 @@ at `0` from the right.
   applies to annuli circle by circle · **Risk:** low
 
 ### F6 — Low-mode projections and the high-mode datum (Note §6(d), first part)
-- **Lean:** `GLSolvability.lowModeProjection` · `Infra/Fourier/LowModes.lean`
+- **Lean:** `GLSolvability.rotationAverage`, `reflectionConj`, `modeZeroProjection`,
+  `lowModeProjection`, `highModeRemainder` (definitions); `eq_add_highModeRemainder`,
+  `highModeRemainder_eq_sub`, `IsVortexProfile.continuous_psi_polar`, `psi_rotationAverage_polar`,
+  `psi_reflectionConj`, `psi_reflectionConj_polar`,
+  `IsVortexProfile.psi_modeZeroProjection_polar`, `IsVortexProfile.psi_lowModeProjection_polar`,
+  `highModeRemainder_apply_zero`, `IsVortexProfile.hasModesAtLeast_highModeRemainder`,
+  `locallyHolder_modeZeroProjection`, `locallyHolder_lowModeProjection`,
+  `locallyHolder_highModeRemainder`, `IsVortexProfile.normStarStar_modeZeroProjection_le`,
+  `IsVortexProfile.normStarStar_lowModeProjection_le`,
+  `IsVortexProfile.normStarStar_highModeRemainder_le` · `Infra/Fourier/LowModes.lean`,
+  `Infra/Fourier/LowModesBounds.lean`
 - **Statement:** For locally Hölder `h` with `‖h‖_** < ∞`, each lifted projection `h⁰` and `h^l_k`
   (`k = 1, 2`; `l = 1, 2`) is an explicit average of `x ↦ h(R_{−t}x)` and
   `x ↦ −conj h(S R_{−t} x)` against trigonometric kernels. For example,
@@ -2321,7 +2331,67 @@ at `0` from the right.
   exponent, and bounded by `‖·‖_** ≤ C₀‖h‖_**`. The remainder `H = h − h⁰ − ∑ h^l_k` has modes
   `≥ 3`, satisfies `H(0) = 0`, and obeys `‖H‖_** ≤ C₀‖h‖_**`.
 - **Uses:** G1, G4, F2, S1, S7
-- **Status:** todo · **Risk:** med
+- **Design** (autonomous, 14 Dec 2026). One averaging operator
+  `rotationAverage κ g x = (2π)⁻¹ • ∫_{−π}^{π} κ(t) (e^{it} g(R_{−t} x)) dt` (F8's
+  `fejerTruncation N` is the case `κ = F_N`) and the lifted reflection
+  `reflectionConj h x = −conj h(Sx)`. Then `h⁰ = A_1 h` and
+  `hˡₖ = A_{2 cos k·}((h + sign(l) σ̃h)/2)` (`ModeType.sign`: `+1` type 1, `−1` type 2), and
+  `H = h − h⁰ − ∑_{k=1,2} (h¹ₖ + h²ₖ)`. The mode content is stated through F2's `modeZeroCoeff`,
+  `modeCoeff`, `modeZeroProfile`, `modeProfile` (the forms Z7, T9–T11 and H8 consume). Constants:
+  `C₀ = 1` (mode 0), `2` (modes 1, 2), `10` (remainder). Hypotheses are the weakest each property
+  needs: `Continuous h` (from `LocallyHolder.continuous`) for the polar forms and bounds,
+  `LocallyHolder h` for the Hölder conclusions, nothing for `H(0) = 0`.
+- **Proof.**
+  1. *Convolution form* (`psi_rotationAverage_polar`). `R_{−t}(polar r θ) = polar r (θ − t)`
+     (`planeRotation_polar`), `W(polar r φ) = w(r)e^{iφ}` (G1), `w r ≠ 0`:
+     `e^{it} g(polar r (θ − t)) / (iW(polar r θ)) = ψ_g(polar r (θ − t))`; pull the constant
+     `(iW)⁻¹` through the integral (no integrability needed).
+  2. *Reflection* (`psi_reflectionConj_polar`). `S(polar r θ) = polar r (−θ)`
+     (`planeReflection_apply`), `W(Sx) = conj W(x)` (G1 `vortex_planeReflection`):
+     `−conj h(Sx)/(iW(x)) = conj(h(Sx)/(i conj W(x)))`.
+  3. *Mode 0.* Step 1 with `κ = 1`; substitute `φ = θ − t` and use `2π`-periodicity
+     (`Function.Periodic.intervalIntegral_add_eq`), then split the integral into real and
+     imaginary parts (`intervalIntegral.integral_re`/`integral_im`; continuity gives
+     integrability).
+  4. *Modes `k ≥ 1`.* Step 1 with `κ = 2 cos k·` applied to `g = (h ± σ̃h)/2`, `ψ_g = (ψ ± σψ)/2`
+     (`psi_add`, `psi_smul`, step 2). Expand `2 cos k(θ − φ) = 2(cos kθ cos kφ + sin kθ sin kφ)`;
+     in the `σψ` term substitute `φ ↦ −φ`. Real and imaginary parts give exactly
+     `modeProfile k l (modeCoeff ψ k l r) θ`: for type 1, `v₁ = π⁻¹∫ψ₁ cos kφ`,
+     `v₂ = π⁻¹∫ψ₂ sin kφ` (the `sin·cos` cross terms cancel between `ψ` and `σψ`).
+  5. *Origin.* `R_{−t} 0 = 0`, `S 0 = 0`; `∫_{−π}^{π} e^{it} dt = 0`,
+     `∫ 2 cos(kt) e^{it} dt = 2π` if `k = 1` and `0` if `k = 2`
+     (`integral_exp_mul_complex` or `integral_cos`/`integral_sin` by parts); so
+     `h⁰(0) = 0`, `hˡ₂(0) = 0`, and `h¹₁(0) + h²₁(0) = (h(0) − conj h(0))/2 + (h(0) + conj h(0))/2
+     = h(0)`; hence `H(0) = 0`.
+  6. *Modes of `H`.* `angularMode` is linear for continuous data (`fourierCoeffOn` of sums); the
+     modes `|j| ≤ 2` of `ψ⁰ + ∑ ψˡₖ` equal those of `ψ` (steps 3, 4 and F2's
+     `angularMode_modeProfile`
+     / the mode-0 analogue: type 1 + type 2 of mode `k` is the full mode `±k` part).
+  7. *Hölder.* For compact `K ⊆ closedBall 0 ρ`, use `h`'s Hölder constant on `closedBall 0 ρ`
+     (which `R_{−t}` and `S` map into itself isometrically); `|κ| ≤ 2`, `‖e^{it}‖ = 1`:
+     `‖A_κ g x − A_κ g y‖ ≤ 2 C ‖x − y‖^β`. For `H`, sums of `β`-Hölder functions on `K`
+     (`HolderOnWith.add`-style, same `β`).
+  8. *Norms.* Term by term in `normStarStar`'s three suprema (`EuclideanSpace.exists_polar` for
+     `|x| ≥ 2`): (i) `|A_κ g x| ≤ (2π)⁻¹∫|κ| sup_{‖y‖ = ‖x‖}|g y|`, `|g| ≤ sup|h|` on the circle;
+     (ii), (iii) by steps 3, 4: `Re ψˡₖ = v₁ cos kθ` (type 1) with `|v₁| ≤ 2 sup_φ |ψ₁(polar r φ)|`
+     and likewise for `Im`; mode 0 with constant 1. `H` from G4 `normStarStar_sub_le` and
+     `normStarStar_add_le`: `1 + 1 + 4 · 2 = 10`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; all 13 statements true as written and proved in
+  scratch (879 lines, standard axioms). Sign chain checked: type 1 gives `(Re(a_k + a_{−k}),
+  Re(a_k − a_{−k}))`, type 2 `(Im(a_{−k} − a_k), Im(a_k + a_{−k}))`, matching F2's
+  `modeCoeff_eq_angularMode`. Changes made from it: split into `LowModes.lean` (definitions,
+  decomposition, polar forms, `H(0) = 0`, modes `≥ 3`) and `LowModesBounds.lean` (Hölder and
+  `‖·‖_**`
+  bounds); public helpers `psi_reflectionConj`, `highModeRemainder_eq_sub` (for X1) and
+  `IsVortexProfile.continuous_psi_polar`; unused hypotheses dropped (`hw`, `hr` from the two
+  convolution identities, now `psi_rotationAverage_polar w κ g r θ` and
+  `psi_reflectionConj_polar w h r θ`; `hk` from `normStarStar_lowModeProjection_le`).
+- **Size:** about 600 lines (the auditor may propose a split: definitions and polar forms, then
+  Hölder and norm bounds).
+- **Mathlib:** `intervalIntegral.integral_comp_sub_left`,
+  `Function.Periodic.intervalIntegral_add_eq`,
+  `intervalIntegral.integral_re`, `integral_exp_mul_complex`, `HolderOnWith`, `iSup₂_le`
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### F7 — Translation pairings by mode
 - **Lean:** `Infra/Fourier/Pairing.lean`

@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 37 |
+| `todo` | 36 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 73 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D4, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, T1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1, Z2, Z3, Z4) |
+| Proved | 74 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D4, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, T1, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1, Z2, Z3, Z4) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -170,7 +170,7 @@ written). Axioms is the `#print axioms` output.
 | F3 | Mode equations, paper (1.23)–(1.26) | proved | no | std | 14 Dec 2026: `hasDerivAt_modeCoeff_of_reducedOp`, `hasDerivAt_modeZeroCoeff_of_reducedOp` (`Infra/Fourier/ModeODE.lean`); real-integral route, no M4; audited |
 | F4 | Lifting radial solutions | proved | no | std | 14 Dec 2026: `modeCoupling`, `angularPower`, `modeLift`, `modeZeroLift` (definitions), `reducedOp_modeLift`, `linearizedOp_iW_modeLift` and mode-0 forms, API (`Infra/Fourier/Lift.lean`); `contDiffOn_two_of_hasDerivAt` (`GLSolvability/Mathlib/Analysis/Calculus/ContDiff/Deriv.lean`); audited |
 | F5 | Fourier uniqueness on the punctured plane | proved | no | std | 13 Dec 2026: `GLSolvability.eq_zero_of_angularMode_eq_zero`, `GLSolvability.eq_zero_of_modeCoeff_eq_zero` (`GLSolvability/Infra/Fourier/Modes.lean`), on each circle |
-| F6 | Low-mode projections and the high-mode datum (Note §6(d), first part) | todo | — | — |  |
+| F6 | Low-mode projections and the high-mode datum (Note §6(d), first part) | proved | no | std | 15 Dec 2026: 5 definitions, 15 theorems in `Infra/Fourier/LowModes.lean` and `LowModesBounds.lean`; audited |
 | F7 | Translation pairings by mode | todo | — | — |  |
 | F8 | Fejér truncation (Note §6(d), second part) | proved | no | std | 14 Dec 2026: `fejerTruncation` and 10 theorems in `Infra/Fourier/Fejer.lean` (polar form, modes, finite sum, origin, Hölder, norm, local uniform convergence); M5 API made public; audited |
 

@@ -407,10 +407,10 @@
   T3, H1, H2. Proved: R4, R5, Z4, R2, R3, F6. **Paused on 15 Dec 2026 at about 00:10 UTC:** the
   subagent quota reached its weekly limit (it resets on 19 Dec 2026 at 10:00 UTC), so the
   fresh-subagent audits that every dispatch requires cannot run. The audits of T2 and Z5 were cut
-  off without a result. The stubs of T2, T3, Z5, H1 and H2 (`Infra/ModeOne/Origin.lean`,
+  off without a result. The stubs of T2, T3, Z5, H1, H2 and F7 (`Infra/ModeOne/Origin.lean`,
   `Infra/ModeOne/Infinity.lean`, `Infra/ModeZero/Pair.lean`, `Infra/HigherModes/Origin.lean`,
-  `Infra/HigherModes/Infinity.lean`) and their designs (`dispatch/orch/node-<id>.md`) are ready,
-  uncommitted, for a fresh audit each.
+  `Infra/HigherModes/Infinity.lean`, `Infra/Fourier/Pairing.lean`) and their designs
+  (`dispatch/orch/node-<id>.md`) are ready, uncommitted, for a fresh audit each (batch 7).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
@@ -535,13 +535,17 @@ decision the author would normally approve is listed here for review.
   hypotheses `hw`, `hr` of the two convolution identities and `hk` of
   `normStarStar_lowModeProjection_le` were dropped (so the first two lost the `IsVortexProfile.`
   prefix). **Z4** takes the audit's simpler maximum argument.
-- **T2, T3, Z5 designs** (awaiting audit). T2: one theorem with the four (3.12) columns as
-  perturbations of K3's `eulerBasis 1`, norm envelopes `(r, r|log r|, r³, r⁻¹)` and derivative
+- **T2, T3, Z5, H1, H2, F7 designs** (awaiting audit). T2: one theorem with the four (3.12)
+  columns as perturbations of K3's `eulerBasis 1`, norm envelopes `(r, r|log r|, r³, r⁻¹)` and derivative
   envelopes `(1, |log r|, r², r⁻²)` on `(0, δ]`, `δ ≤ 1/2`, plus independence and span. T3: one
   theorem with column `0` exactly T1's `translationSol` and componentwise envelopes at `∞` (the
   two components of the exponential columns differ by `r²`, so a norm bound would lose the
   first), column 1 as corrected by E-1. Z5: positive pair with Wronskian `1` and the envelopes Z6
-  needs for `ψ` and `ψ'` on `(0, 1]` and `[1, ∞)`.
+  needs for `ψ` and `ψ'` on `(0, 1]` and `[1, ∞)`. H1, H2: the analogues of T2, T3 for each
+  `k ≥ 2` (type 1; type 2 by K2), with E-2's `|log r|` at `k = 2` written as
+  `if k = 2 then |log r| else 1`; my resonance check (in the designs) finds no other change to
+  (4.11) or (4.13). F7: the two pairing identities in terms of F2's `modeCoeff` (the `θ`-integral
+  of G3's polar forms is `π` times the coefficients), plus one statement per F6 piece.
 
 ## Remaining `sorry`s
 

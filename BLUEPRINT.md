@@ -522,6 +522,9 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   (as in M14): `locallyLipschitzOn_of_tendstoLocallyUniformlyOn`,
   `ae_differentiableAt_of_tendstoLocallyUniformlyOn`,
   `tendsto_integral_fderiv_mul_of_tendstoLocallyUniformlyOn` · **Risk:** low
+- **Cleanup (15 Dec 2026):** the first two now take values in any real normed space
+  (finite-dimensional for the second), replacing the vector-valued private copies in
+  `WeakLimitOperator.lean`; every real-valued use is unchanged.
 
 ### M16 — Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates
 - **Lean:** `GLSolvability/Mathlib/MeasureTheory/Integral/EuclideanPolar.lean`
@@ -3586,6 +3589,9 @@ at `0` from the right.
   push_cast` is avoided by explicit rewrites.
 - **Size:** about 3,000 lines in seven files.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** high
+- **Cleanup (15 Dec 2026):** the duplicated Green machinery is merged: the layers, nested layers
+  and the weighted fixed point for a pair (`exists_fixed_pair`, hypotheses packaged as
+  `IsWeightedGreen`) live in `Infra/ModeSystem/GreenLayers.lean`, shared by T2, T3, H1 and H2.
 
 ### H3 — Paper Lemma 4.3, proved without (A1)
 - **Lean:** `GLSolvability.IsVortexProfile.higher_mode_kernel_trivial`,

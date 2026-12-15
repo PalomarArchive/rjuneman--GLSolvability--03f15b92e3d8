@@ -14,7 +14,7 @@ Every `x : EuclideanSpace ℝ (Fin 2)` is `polar ‖x‖ θ` for some angle `θ`
 
 ## Main results
 
-* `EuclideanSpace.exists_polar`
+* `EuclideanSpace.exists_polar`, `EuclideanSpace.exists_polar_of_ne_zero`
 -/
 
 namespace EuclideanSpace
@@ -34,5 +34,11 @@ theorem exists_polar (x : EuclideanSpace ℝ (Fin 2)) : ∃ θ : ℝ, polar ‖x
   · change ‖x‖ * Real.sin (Complex.arg z) = x 1
     rw [← hz, Complex.norm_mul_sin_arg]
     simp [z]
+
+/-- Every nonzero point of the plane is `polar r θ` with `r > 0`. -/
+theorem exists_polar_of_ne_zero {x : EuclideanSpace ℝ (Fin 2)} (hx : x ≠ 0) :
+    ∃ r θ : ℝ, 0 < r ∧ polar r θ = x :=
+  let ⟨θ, hθ⟩ := exists_polar x
+  ⟨‖x‖, θ, norm_pos_iff.mpr hx, hθ⟩
 
 end EuclideanSpace

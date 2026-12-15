@@ -112,7 +112,9 @@ def IsFiniteAngularSum (q : EuclideanSpace ℝ (Fin 2) → ℂ) (N : ℕ) (s : S
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
-private theorem continuous_slice {q : Plane → ℂ} {r : ℝ} (hr : 0 < r)
+/-- A function continuous on the circle of radius `r > 0` is continuous in the angle. -/
+theorem ContinuousOn.continuous_comp_polar {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r : ℝ}
+    (hr : 0 < r)
     (hq : ContinuousOn q (sphere 0 r)) : Continuous (fun θ ↦ q (polar r θ)) := by
   rw [← continuousOn_univ]
   exact hq.comp
@@ -280,13 +282,13 @@ theorem modeCoeff_eq_angularMode {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r : �
         !₂[(angularMode q (-k) r - angularMode q k r).im,
           (angularMode q k r + angularMode q (-k) r).im] := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
-  exact modeCoeff_of_continuous_slice (continuous_slice hr hq) (1 + m)
+  exact modeCoeff_of_continuous_slice (ContinuousOn.continuous_comp_polar hr hq) (1 + m)
 
 /-- The mode-`0` coefficients are the real and imaginary parts of `q̂_0`. -/
 theorem modeZeroCoeff_eq_angularMode {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r : ℝ} (hr : 0 < r)
     (hq : ContinuousOn q (sphere 0 r)) :
     modeZeroCoeff q r = !₂[(angularMode q 0 r).re, (angularMode q 0 r).im] :=
-  modeZeroCoeff_of_continuous_slice (continuous_slice hr hq)
+  modeZeroCoeff_of_continuous_slice (ContinuousOn.continuous_comp_polar hr hq)
 
 /-- The normalized integral of two opposite-sign frequencies is their orthogonality relation. -/
 private theorem integral_frequencies (j n : ℤ) :
@@ -425,7 +427,7 @@ theorem eq_zero_of_angularMode_eq_zero {q : EuclideanSpace ℝ (Fin 2) → ℂ} 
   have hp : Function.Periodic (fun θ ↦ q (polar r θ)) (2 * π) := by
     intro θ
     simp only [polar, cos_add_two_pi, sin_add_two_pi]
-  have hzero := eq_zero_of_fourierCoeffOn_eq_zero (continuous_slice hr hq) hp h
+  have hzero := eq_zero_of_fourierCoeffOn_eq_zero (ContinuousOn.continuous_comp_polar hr hq) hp h
   intro x hx
   let e := Complex.orthonormalBasisOneI.repr
   let z := e.symm x

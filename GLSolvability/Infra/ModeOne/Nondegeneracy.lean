@@ -53,13 +53,6 @@ private theorem eq_zero_of_eventually_le {l : Filter ℝ} [l.NeBot] {g : ℝ →
   rw [div_mul_cancel₀ _ hpos.ne'] at h3
   linarith
 
-/-- Components of a limit (copied from K5, where it is private). -/
-private theorem tendsto_component {l : Filter ℝ} {u : ℝ → ℝ²} (h : Tendsto u l (𝓝 0)) (i : Fin 2) :
-    Tendsto (fun s ↦ u s i) l (𝓝 0) := by
-  have h' := ((EuclideanSpace.proj i : ℝ² →L[ℝ] ℝ).continuous.tendsto 0).comp h
-  rw [map_zero] at h'
-  exact h'
-
 /-- Facts on `(0, 1]`. -/
 private theorem small_facts {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
     1 ≤ r⁻¹ ∧ r ≤ r⁻¹ ∧ r ^ 3 ≤ r⁻¹ ∧ r * |log r| ≤ r⁻¹ := by
@@ -438,7 +431,7 @@ theorem IsVortexProfile.mode_one_kernel (hw : IsVortexProfile w)
       refine this.congr' (eventually_mem_nhdsWithin.mono fun r hr ↦ ?_)
       rw [hze hr, he]
       simp
-    have h := tendsto_component hlim 0
+    have h := EuclideanSpace.tendsto_apply_of_tendsto_zero hlim 0
     simp only [translationSol_apply_zero] at h
     exact not_tendsto_nhds_of_tendsto_atTop tendsto_inv_nhdsGT_zero 0 h
   set a := c₀ / e₀ with ha
@@ -489,7 +482,7 @@ theorem IsVortexProfile.modeOne_eqOn_zero_of_tendsto_zero (hw : IsVortexProfile 
   obtain ⟨a, ha, ha'⟩ := IsVortexProfile.mode_one_kernel hw hv (h0.isBigO_one ℝ |>.trans h1) hinf
   have ha0 : a = 0 := by
     refine eq_zero_of_eventually_le tendsto_inv_nhdsGT_zero (M := 1) ?_
-    have hlim := tendsto_component h0 0
+    have hlim := EuclideanSpace.tendsto_apply_of_tendsto_zero h0 0
     filter_upwards [self_mem_nhdsWithin, hlim.eventually (Iio_mem_nhds one_pos),
       hlim.eventually (Ioi_mem_nhds (neg_lt_zero.2 one_pos))] with r (hr : 0 < r) h1 h2
     have e : v r 0 = a * r⁻¹ := by rw [ha hr]; simp

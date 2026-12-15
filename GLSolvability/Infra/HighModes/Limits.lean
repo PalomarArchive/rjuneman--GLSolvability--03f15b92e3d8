@@ -147,14 +147,6 @@ theorem IsVortexProfile.tendstoLocallyUniformlyOn_psi (hw : IsVortexProfile w) {
 
 /-! ### Modes under limits -/
 
-/-- Copied from `Modes.lean`, where it is private. -/
-private theorem continuous_slice {q : ℝ² → ℂ} {r : ℝ} (hr : 0 < r)
-    (hq : ContinuousOn q (sphere 0 r)) : Continuous (fun θ ↦ q (polar r θ)) := by
-  rw [← continuousOn_univ]
-  exact hq.comp
-    (EuclideanSpace.continuous_polar.comp (continuous_const.prodMk continuous_id)).continuousOn
-    (fun θ _ ↦ by simp [EuclideanSpace.norm_polar, abs_of_pos hr])
-
 /-- The angular modes converge under uniform convergence on the circle, for functions eventually
 continuous on it. -/
 theorem tendsto_angularMode {ι : Type*} {l : Filter ι} [l.NeBot] {q : ι → ℝ² → ℂ}
@@ -162,12 +154,12 @@ theorem tendsto_angularMode {ι : Type*} {l : Filter ι} [l.NeBot] {q : ι → �
     (hc : ∀ᶠ i in l, ContinuousOn (q i) (sphere 0 r)) (j : ℤ) :
     Tendsto (fun i ↦ angularMode (q i) j r) l (𝓝 (angularMode q' j r)) := by
   have hg' : Continuous fun θ ↦ q' (polar r θ) :=
-    continuous_slice hr (h.continuousOn hc.frequently)
+    ContinuousOn.continuous_comp_polar hr (h.continuousOn hc.frequently)
   rw [Metric.tendsto_nhds]
   intro ε hε
   rw [Metric.tendstoUniformlyOn_iff] at h
   filter_upwards [h (ε / 2) (half_pos hε), hc] with i hi hci
-  have hg := continuous_slice hr hci
+  have hg := ContinuousOn.continuous_comp_polar hr hci
   have hi₁ : IntervalIntegrable (fun θ ↦ frequency (-j) θ * q i (polar r θ)) volume (-π) π :=
     ((continuous_frequency _).mul hg).intervalIntegrable _ _
   have hi₂ : IntervalIntegrable (fun θ ↦ frequency (-j) θ * q' (polar r θ)) volume (-π) π :=

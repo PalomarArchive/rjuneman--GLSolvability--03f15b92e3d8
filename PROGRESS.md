@@ -475,6 +475,13 @@
   `simp only … at h; exact h` to `simpa … using h`, `push_cast at h; exact h` to
   `exact_mod_cast`, single-`exact` tactic blocks to terms); one `simpa` that also rewrote the goal
   was kept in its old form.
+  Last copies: `EuclideanSpace.exists_polar_of_ne_zero` (PolarRepresentation mirror, a corollary
+  of the existing `exists_polar`), `ContinuousOn.continuous_comp_polar` (`Fourier/Modes.lean`) and
+  `EuclideanSpace.tendsto_apply_of_tendsto_zero` (PiL2 mirror). Left on purpose: the per-file
+  `private abbrev Plane` (a local abbreviation), the `Setting`-relative estimates of
+  `ModeOne/Estimates.lean` and `HigherModes/Estimates.lean` (same text over two different
+  structures), and helpers whose statements differ (`log_facts`, `continuous_slice` of
+  `Fourier/ModeODE.lean`).
 
 ## Autonomous Decisions
 

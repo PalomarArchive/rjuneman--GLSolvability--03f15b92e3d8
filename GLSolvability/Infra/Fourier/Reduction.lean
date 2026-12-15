@@ -49,23 +49,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 open EuclideanSpace (polar)
 open InnerProductSpace (laplacian_smul laplacian_congr_nhds)
 
-/-- Local copy of the private lemma of `Smooth.lean`. -/
-private theorem exists_polar_of_ne_zero {x : ℝ²} (hx : x ≠ 0) :
-    ∃ r θ : ℝ, 0 < r ∧ polar r θ = x := by
-  let z : ℂ := (x 0 : ℂ) + (x 1 : ℂ) * Complex.I
-  have hz : ‖z‖ = ‖x‖ := by
-    rw [Complex.norm_add_mul_I, EuclideanSpace.norm_eq, Fin.sum_univ_two]
-    simp only [Real.norm_eq_abs, sq_abs]
-  refine ⟨‖x‖, Complex.arg z, norm_pos_iff.mpr hx, ?_⟩
-  ext i
-  fin_cases i
-  · change ‖x‖ * Real.cos (Complex.arg z) = x 0
-    rw [← hz, Complex.norm_mul_cos_arg]
-    simp [z]
-  · change ‖x‖ * Real.sin (Complex.arg z) = x 1
-    rw [← hz, Complex.norm_mul_sin_arg]
-    simp [z]
-
 /-- `deriv a` is differentiable at `t` when `a` is `C²` at `t`. -/
 private theorem differentiableAt_deriv_of_contDiffAt {a : ℝ → ℂ} {t : ℝ} (ha : ContDiffAt ℝ 2 a t) :
     DifferentiableAt ℝ (deriv a) t := by
@@ -197,7 +180,7 @@ theorem linearizedOp_iW_mul {w : ℝ → ℝ} (hw : IsVortexProfile w) {ψ : ℝ
     (hx : x ≠ 0) (hψ : ContDiffAt ℝ 2 ψ x) :
     linearizedOp w (fun y ↦ Complex.I * vortex w y * ψ y) x =
       Complex.I * vortex w x * reducedOp (fun r ↦ deriv w r / w r) (fun r ↦ w r ^ 2) ψ x := by
-  obtain ⟨r, θ, hr, rfl⟩ := exists_polar_of_ne_zero hx
+  obtain ⟨r, θ, hr, rfl⟩ := EuclideanSpace.exists_polar_of_ne_zero hx
   set x := polar r θ with hxdef
   set E : ℂ := Complex.exp (θ * Complex.I) with hE
   have hW2 : ContDiffAt ℝ 2 (vortex w) x :=

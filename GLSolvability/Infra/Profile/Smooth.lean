@@ -8,6 +8,7 @@ import GLSolvability.Infra.Profile.Origin
 import GLSolvability.Infra.Setup.Vortex
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Smoothness of the vortex and the vortex equation
@@ -95,22 +96,6 @@ theorem IsVortexProfile.contDiff_vortex {w : ℝ → ℝ} (hw : IsVortexProfile 
   · subst hx; exact contDiffAt_vortex_zero hw
   · exact contDiffAt_vortex_of_ne hw.contDiffOn_infty hx
 
-private theorem exists_polar_of_ne_zero {x : ℝ²} (hx : x ≠ 0) :
-    ∃ r θ : ℝ, 0 < r ∧ EuclideanSpace.polar r θ = x := by
-  let z : ℂ := (x 0 : ℂ) + (x 1 : ℂ) * Complex.I
-  have hz : ‖z‖ = ‖x‖ := by
-    rw [Complex.norm_add_mul_I, EuclideanSpace.norm_eq, Fin.sum_univ_two]
-    simp only [Real.norm_eq_abs, sq_abs]
-  refine ⟨‖x‖, Complex.arg z, norm_pos_iff.mpr hx, ?_⟩
-  ext i
-  fin_cases i
-  · change ‖x‖ * Real.cos (Complex.arg z) = x 0
-    rw [← hz, Complex.norm_mul_cos_arg]
-    simp [z]
-  · change ‖x‖ * Real.sin (Complex.arg z) = x 1
-    rw [← hz, Complex.norm_mul_sin_arg]
-    simp [z]
-
 /-- The derivative of `φ ↦ e^{iφ}`. -/
 theorem hasDerivAt_exp_mul_I (φ : ℝ) :
     HasDerivAt (fun φ : ℝ ↦ Complex.exp (φ * Complex.I))
@@ -122,7 +107,7 @@ private theorem laplacian_vortex_of_ne {w : ℝ → ℝ} (hw : IsVortexProfile w
     (hW : ContDiff ℝ ∞ (vortex w)) {x : ℝ²} (hx : x ≠ 0) :
     Δ (vortex w) x + ((1 - ‖vortex w x‖ ^ 2 : ℝ) : ℂ) * vortex w x = 0 := by
   have hsm := hw.contDiffOn_infty
-  obtain ⟨r, θ, hr, rfl⟩ := exists_polar_of_ne_zero hx
+  obtain ⟨r, θ, hr, rfl⟩ := EuclideanSpace.exists_polar_of_ne_zero hx
   set e : ℂ := Complex.exp (θ * Complex.I) with he
   have hWx : vortex w (EuclideanSpace.polar r θ) = w r * e := vortex_polar w hr θ
   have hnorm : ‖vortex w (EuclideanSpace.polar r θ)‖ ^ 2 = w r ^ 2 := by

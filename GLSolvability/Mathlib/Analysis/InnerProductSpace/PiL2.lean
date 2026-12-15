@@ -17,7 +17,10 @@ Coordinate bounds for `EuclideanSpace ℝ ι`, and the inner product and norm of
 * `EuclideanSpace.norm_le_abs_add_abs`
 * `EuclideanSpace.inner_fin_two`
 * `EuclideanSpace.abs_inner_fin_two_le`
+* `EuclideanSpace.tendsto_apply_of_tendsto_zero`
 -/
+
+open Filter Topology
 
 namespace EuclideanSpace
 
@@ -45,5 +48,12 @@ theorem abs_inner_fin_two_le (x y : EuclideanSpace ℝ (Fin 2)) :
     |inner ℝ x y| ≤ |x 0| * |y 0| + |x 1| * |y 1| := by
   rw [inner_fin_two, ← abs_mul, ← abs_mul]
   exact abs_add_le _ _
+
+/-- The coordinates of a function tending to `0` tend to `0`. -/
+theorem tendsto_apply_of_tendsto_zero {α ι : Type*} [Fintype ι] {l : Filter α}
+    {u : α → EuclideanSpace ℝ ι} (h : Tendsto u l (𝓝 0)) (i : ι) :
+    Tendsto (fun s ↦ u s i) l (𝓝 0) := by
+  have h' := ((EuclideanSpace.proj i : EuclideanSpace ℝ ι →L[ℝ] ℝ).continuous.tendsto 0).comp h
+  rwa [map_zero] at h'
 
 end EuclideanSpace

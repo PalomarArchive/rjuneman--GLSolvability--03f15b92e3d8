@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeSystem.Basic
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Positivity propagation for the type-1 mode systems
@@ -42,12 +43,6 @@ private theorem hasDerivAt_apply {v : ℝ → ℝ²} {v' : ℝ²} {r : ℝ} (h :
 private theorem continuousOn_component (hu : IsModeSolution w k 1 (Ioi 0) 0 u u') (i : Fin 2) :
     ContinuousOn (fun s ↦ u s i) (Ioi 0) := fun _ hr ↦
   (hasDerivAt_apply (hu _ hr).1 i).continuousAt.continuousWithinAt
-
-private theorem tendsto_component {l : Filter ℝ} (h : Tendsto u l (𝓝 0)) (i : Fin 2) :
-    Tendsto (fun s ↦ u s i) l (𝓝 0) := by
-  have h' := ((EuclideanSpace.proj i : ℝ² →L[ℝ] ℝ).continuous.tendsto 0).comp h
-  rw [map_zero] at h'
-  exact h'
 
 /-- **Key lemma.** A component of a homogeneous type-1 solution (`k ≥ 1`) has no local maximum at
 a point where both components are positive. -/
@@ -147,7 +142,7 @@ theorem IsModeSolution.pos_of_tendsto_nhdsGT_zero (hu : IsModeSolution w k 1 (Io
     · exact h0'
     · exact h1'
   have hev : ∀ᶠ s in 𝓝[>] 0, u s i < u t i ∧ s < t :=
-    ((tendsto_component h0 i).eventually (Iio_mem_nhds hgt)).and
+    ((EuclideanSpace.tendsto_apply_of_tendsto_zero h0 i).eventually (Iio_mem_nhds hgt)).and
       (eventually_of_mem (Ioo_mem_nhdsGT ht) fun _ hs ↦ hs.2)
   obtain ⟨a, ha, hat⟩ := (hev.and self_mem_nhdsWithin).exists
   obtain ⟨c, hc, hmax⟩ := exists_isLocalMax (g := fun s ↦ u s i)
@@ -203,7 +198,8 @@ theorem IsModeSolution.pos_of_tendsto_atTop (hu : IsModeSolution w k 1 (Ioi 0) 0
     · exact h0'
     · exact h1'
   have hev : ∀ᶠ s in atTop, u s i < u t i ∧ t < s :=
-    ((tendsto_component hinf i).eventually (Iio_mem_nhds hgt)).and (eventually_gt_atTop t)
+    ((EuclideanSpace.tendsto_apply_of_tendsto_zero hinf i).eventually (Iio_mem_nhds hgt)).and
+      (eventually_gt_atTop t)
   obtain ⟨b, hb, htb⟩ := hev.exists
   obtain ⟨c, hc, hmax⟩ := exists_isLocalMax (g := fun s ↦ u s i)
     ((continuousOn_component hu i).mono fun s hs ↦ hr₁.trans_le hs.1)
@@ -223,11 +219,12 @@ theorem IsModeSolution.false_of_tendsto_zero_of_pos (hu : IsModeSolution w k 1 (
     · exact fun s hs ↦ IsModeSolution.pos_of_tendsto_atTop hu hk hinf h hs
   have hgt : 0 < u 1 0 := (hgood 1 one_pos).1
   have hev0 : ∀ᶠ s in 𝓝[>] 0, u s 0 < u 1 0 ∧ s < 1 :=
-    ((tendsto_component h0 0).eventually (Iio_mem_nhds hgt)).and
+    ((EuclideanSpace.tendsto_apply_of_tendsto_zero h0 0).eventually (Iio_mem_nhds hgt)).and
       (eventually_of_mem (Ioo_mem_nhdsGT one_pos) fun _ hs ↦ hs.2)
   obtain ⟨a, ha, hat⟩ := (hev0.and self_mem_nhdsWithin).exists
   have hev1 : ∀ᶠ s in atTop, u s 0 < u 1 0 ∧ 1 < s :=
-    ((tendsto_component hinf 0).eventually (Iio_mem_nhds hgt)).and (eventually_gt_atTop 1)
+    ((EuclideanSpace.tendsto_apply_of_tendsto_zero hinf 0).eventually (Iio_mem_nhds hgt)).and
+      (eventually_gt_atTop 1)
   obtain ⟨b, hb, h1b⟩ := hev1.exists
   obtain ⟨c, hc, hmax⟩ := exists_isLocalMax (g := fun s ↦ u s 0)
     ((continuousOn_component hu 0).mono fun s hs ↦ (mem_Ioi.mp hat).trans_le hs.1)

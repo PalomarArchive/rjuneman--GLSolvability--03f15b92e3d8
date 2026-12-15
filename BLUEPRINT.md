@@ -3388,9 +3388,30 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### T7 — Paper Proposition 3.8: representation formula
-- **Lean:** `GLSolvability.mode_one_representation` · `Infra/ModeOne/Representation.lean`
-- **Uses:** T6, K4, K1
-- **Status:** todo · **Risk:** low
+- **Lean:** `GLSolvability.modeOneCoeff` (definition), `IsModeOneBasis.integrableOn_Ioc_modeOne`,
+  `IsModeOneBasis.integrableOn_Ioi_modeOne_three`, `IsModeOneBasis.hasDerivAt_modeOneCoeff`,
+  `IsVortexProfile.mode_one_representation` · `Infra/ModeOne/Representation.lean`
+- **Uses:** T5, K4, K1, V12
+- **Design** (autonomous, 15 Dec 2026). K4 already gives Proposition 3.8 (variation of
+  parameters for any antiderivatives `aᵢ' = p f·zᵢ`, `p = w² r`, and completeness). T7 fixes the
+  antiderivatives of (3.17): `modeOneCoeff w z f i r = ∫_{(0,r]} p f·zᵢ` for `i = 0, 1, 2` and
+  `−∫_{(r,∞)} p f·z₃` (in K4's `variationOfParameters z a = a₁z₀ − a₀z₁ + a₃z₂ − a₂z₃` this is
+  exactly (3.17)), and proves they are antiderivatives on `(0, ∞)` for a continuous forcing with
+  `‖f‖ ≤ A/r` on `(0, 2]` and `‖f‖ ≤ A` on `[2, ∞)` (G4's bounds, abstracted as in Z6). The
+  symplectic hypothesis is needed only for `mode_one_representation`.
+- **Proof.** Integrability near `0` of `p f·zᵢ` for `i = 0, 1, 2`: `p ≤ K r³` (V12), so the
+  integrands are `O(r)`, `O(r|log r|)`, `O(r³)` by the envelopes at `0`. Integrability on
+  `(r, ∞)` of `p f·z₃`: `p ≤ r` (`w ≤ 1`), `|f| ≤ A` and `z₃ = O(r^{-1/2}e^{-√2r})`. Continuity of
+  the integrands on `(0, ∞)` (`IsModeSolution` gives continuity of `zᵢ`; `w` is continuous).
+  Then FTC: `integral_Ioc` as `∫_0^r` (`intervalIntegral.integral_hasDerivAt_right` with
+  `IntervalIntegrable` and `ContinuousAt`), and `∫_{(r,∞)} = ∫_{(1,∞)} + ∫_r^1`. Finally K4
+  `isModeSolution_variationOfParameters` with `I = Ioi 0`, `r₀ = 1`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written and proved in scratch
+  (256 lines, standard axioms). Added for T8: `integrableOn_Ioc_modeOne` (`i ≠ 3`, on `(0, r]`) and
+  `integrableOn_Ioi_modeOne_three` (on `(r, ∞)`). T7 assumes `‖f‖ ≤ A` on `[2, ∞)`, T8 the finer
+  componentwise bounds; T9 converts (`‖f‖ ≤ (5/4)A`).
+- **Size:** about 250 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### T8 — Estimates (3.17)–(3.19) and Remark 3.9
 - **Lean:** `Infra/ModeOne/Estimates.lean`

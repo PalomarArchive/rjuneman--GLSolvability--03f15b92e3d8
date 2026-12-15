@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 122 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 24 |
+| `todo` | 23 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 86 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D4, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F7, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, R8, T1, T2, T3, T4, T5, T6, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1, Z2, Z3, Z4, Z5, Z6, Z7, H1, H2) |
+| Proved | 87 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D4, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F7, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, R8, T1, T2, T3, T4, T5, T6, T7, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1, Z2, Z3, Z4, Z5, Z6, Z7, H1, H2) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -207,7 +207,7 @@ written). Axioms is the `#print axioms` output.
 | T4 | Paper Lemma 3.3, proved without (A1) | proved | no | std | 15 Dec 2026: `mode_one_kernel` and two corollaries in `Infra/ModeOne/Nondegeneracy.lean`, without Pacard–Rivière; audited |
 | T5 | Paper Proposition 3.4: matched global basis | proved | no | std | 15 Dec 2026: `IsModeOneBasis` and `mode_one_fundamental_system` in `Infra/ModeOne/Basis.lean`, with `BasisWeights.lean`, `BasisColumns.lean`; audited |
 | T6 | Symplectic normalization | proved | no | std | 15 Dec 2026: `IsModeOneBasis.exists_isSymplecticBasis` and `exists_modeOne_symplecticBasis` in `Infra/ModeOne/Symplectic.lean`; audited |
-| T7 | Paper Proposition 3.8: representation formula | todo | — | — |  |
+| T7 | Paper Proposition 3.8: representation formula | proved | no | std | 15 Dec 2026: `modeOneCoeff` and `mode_one_representation` in `Infra/ModeOne/Representation.lean`; audited |
 | T8 | Estimates (3.17)–(3.19) and Remark 3.9 | todo | — | — |  |
 | T9 | Paper Proposition 3.1 (type 1) | todo | — | — |  |
 | T10 | Paper Corollary 3.2 (type 2) | todo | — | — |  |

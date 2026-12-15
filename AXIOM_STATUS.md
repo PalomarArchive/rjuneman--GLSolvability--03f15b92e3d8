@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 123 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 10 |
+| `todo` | 8 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 101 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D1, D2, D3, D4, D11, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F7, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, R8, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1, Z2, Z3, Z4, Z5, Z6, Z7, H1, H2, H3, H4, H5, H6, H7, H8) |
+| Proved | 103 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D1, D2, D3, D4, D5, D6, D11, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F7, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, R8, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X4, X5, Z1, Z2, Z3, Z4, Z5, Z6, Z7, H1, H2, H3, H4, H5, H6, H7, H8) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -247,8 +247,8 @@ written). Axioms is the `#print axioms` output.
 | D2 | Finite-mode Dirichlet problem on discs (Note §6(e)) | proved | no | std | 15 Dec 2026: `IsDiscSolution`, `finite_mode_dirichlet` and `IsDiscSolution.smul` in `Infra/HighModes/FiniteDirichlet.lean`, with `LiftSum.lean`; audited |
 | D3 | Uniqueness on discs for high modes | proved | no | std | 15 Dec 2026: `eqOn_zero_of_disc` and the barrier form `eqOn_zero_of_disc_of_le` in `Infra/HighModes/DiscUniqueness.lean`; audited |
 | D4 | Liouville theorem for the model (5.20) | proved | no | std | 14 Dec 2026: `eq_zero_of_bounded_euler`, `eq_zero_of_reducedOp_model_eq_zero` (`Infra/HighModes/Liouville.lean`); audited |
-| D5 | Vanishing of whole-plane limits (radii `→ ∞`) | todo | — | — |  |
-| D6 | Outer vanishing (radii `→ ∞`) | todo | — | — |  |
+| D5 | Vanishing of whole-plane limits (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `IsBlowupSeq` (`Infra/HighModes/Blowup.lean`) and `blowup_tendstoUniformlyOn_of_tendsto_atTop`, `blowup_tendsto_zero_of_tendsto_atTop` in `Infra/HighModes/Contradiction.lean`; audited |
+| D6 | Outer vanishing (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `exists_blowup_outer` in `Infra/HighModes/Contradiction.lean` (R8 with D5's inner trace); audited |
 | D7 | Bounded-radius case | todo | — | — |  |
 | D8 | No concentration at the origin | todo | — | — |  |
 | D9 | Paper Proposition 5.6: estimate uniform in `R` and `N` | todo | — | — |  |

@@ -4196,22 +4196,55 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
 ### D5 — Vanishing of whole-plane limits (radii `→ ∞`)
-- **Lean:** `Infra/HighModes/Contradiction.lean`
+- **Lean:** `GLSolvability.IsBlowupSeq` (definition), `IsBlowupSeq.comp_strictMono`,
+  `IsBlowupSeq.norm_le_one` · `Infra/HighModes/Blowup.lean`;
+  `GLSolvability.IsVortexProfile.blowup_tendstoUniformlyOn_of_tendsto_atTop`,
+  `IsVortexProfile.blowup_tendsto_zero_of_tendsto_atTop` · `Infra/HighModes/Contradiction.lean`
 - **Statement:** Let `R_n → ∞` and `IsDiscSolution w R_n N_n G_n φ_n`, with `sup|ψ_n| ≤ 1` and
   `‖G_n‖_** → 0`. Then `ψ_n → 0` uniformly on compact subsets of `ℝ² \ {0}`.
-- **Uses:** D2, E6, F3, F5, H3, K2, V12, F1, G4
-- **Proof:** `|G_n| ≤ ‖G_n‖_** → 0` (G4), so E6 gives a bounded limit with `Lφ = 0` and modes
-  `≥ 3`. H3 kills each mode (K2 for type 2), and F5 finishes. This is the only place the paper uses
-  (A1) in Proposition 5.6.
-- **Status:** todo · **Risk:** low
+- **Uses:** D2, D11, H3, F1, F3, F5, K2, G4, V12
+- **Design** (autonomous, 15 Dec 2026). The setting of D5–D9 is a structure `IsBlowupSeq w R N G φ`
+  (`Infra/HighModes/Blowup.lean`, written by the orchestrator with its subsequence lemma): `Rₙ > 1`,
+  `Nₙ ≥ 3`, `Gₙ` continuous with `‖Gₙ‖_** < ∞`, `IsDiscSolution w Rₙ Nₙ Gₙ φₙ`, `|ψₙ| ≤ 1` on
+  `B_{Rₙ}`, `‖Gₙ‖_** → 0`. Conclusion `TendstoUniformlyOn (fun n ↦ psi w (φ n)) 0 atTop K` for
+  compact `K ∌ 0`.
+- **Proof.**
+  1. *Subsequences.* If not, there are `ε > 0`, a subsequence and `yₙ ∈ K` with `|ψₙ(yₙ)| > ε`.
+  2. *Limit.* D11 `linearizedOp_compactness` with `Ω = univ`, `Ωₙ = ball 0 Rₙ` (eventually
+     contains each compact set), `|φₙ| = |W||ψₙ| ≤ 1` on `B_{Rₙ}`, `|Gₙ| ≤ ‖Gₙ‖_** → 0` uniformly
+     (G4 `norm_le_of_normStarStar`), `g = 0`: a further subsequence `φₙ → φ`, `φ ∈ C²(ℝ²)`,
+     `Lφ = 0`. D11 `tendstoLocallyUniformlyOn_psi`: `ψₙ → ψ = φ/(iW)` locally uniformly off `0`;
+     `|ψ| ≤ 1`; D11 modes lemma: `HasModesAtLeast ψ 3 (Ioi 0)`.
+  3. *Vanishing* (as D3 and D4). For `k ≥ 3` and each type, F1 + F3 on `I = Ioi 0` make the mode
+     coefficient a solution of the homogeneous mode system; it is bounded by `4`, hence `O(r⁻¹)` at
+     `0` and `O(1)` at `∞`, so H3 `higher_mode_kernel_trivial_of_sq_eq_one` kills it. Modes `< 3`
+     vanish by step 2, and F5 gives `ψ = 0` off `0`.
+  4. *Contradiction.* Uniform convergence on `K` to `0` against `|ψₙ(yₙ)| > ε`.
+- **Audit** (fresh subagent, 15 Dec 2026, with D6): ready; true as written, proved in scratch
+  (353 lines with D6, standard axioms). D11 is used as stated (`Ω = univ`, `Ωₙ = ball 0 Rₙ`,
+  `g = 0`; modes on `univ \ {0}`, `s = Ioi 0`). Added: `IsBlowupSeq.norm_le_one` (`|φₙ| ≤ 1` at the
+  origin needs continuity, as `psi w φ 0 = 0`), and the corollary
+  `blowup_tendsto_zero_of_tendsto_atTop` (D5 and D6 in D7's form, so D9 treats both radius cases
+  alike). The design's G4 lemma is `IsVortexProfile.norm_le_of_normStarStar` (whole plane).
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D6 — Outer vanishing (radii `→ ∞`)
-- **Lean:** `Infra/HighModes/Contradiction.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_blowup_outer` ·
+  `Infra/HighModes/Contradiction.lean`
 - **Statement:** In the setting of D5, `sup_{ρ₀ ≤ r < R_n}|ψ_n| → 0`.
-- **Uses:** R8, D5, G4
-- **Proof:** Apply R8 with fixed `ρ = ρ₀ ≥ 2`. Its data terms are bounded by `‖G_n‖_**` (G4), and
-  its inner trace tends to `0` by D5.
-- **Status:** todo · **Risk:** low
+- **Uses:** R8, D5, G4, F1, F2
+- **Design** (autonomous, 15 Dec 2026). `∃ ρ₀ ≥ 2, ∀ R N G φ, IsBlowupSeq … → Rₙ → ∞ → ∀ ε > 0,
+  ∀ᶠ n, ∀ x, ρ₀ ≤ ‖x‖ → ‖x‖ < Rₙ → ‖ψₙ x‖ ≤ ε`; `ρ₀` is R8's.
+- **Proof:** Apply R8 `annulus_coupled_estimate` with `ρ = ρ₀` once `Rₙ > ρ₀`. Its hypotheses
+  come from `IsDiscSolution`: `ψₙ` continuous on the closed annulus (`φₙ` continuous on `B̄_{Rₙ}`,
+  `W ≠ 0` there), `C²` inside (`contDiffAt_psi`), `reducedOp ψₙ = psi w Gₙ` (F1
+  `linearizedOp_eq_iff`), `ψₙ = 0` on `|x| = Rₙ`, the finite-sum and mode-`0` clauses (mono from
+  `Ioc 0 Rₙ` and `Ioi 0` to `Icc ρ₀ Rₙ`). Data: `r²|Re h| ≤ ‖Gₙ‖_**`, `|Im h| ≤ ‖Gₙ‖_**` (G4), and
+  the inner trace `sup_{|x| = ρ₀}|ψₙ| → 0` by D5 (`K = sphere 0 ρ₀`).
+- **Audit** (fresh subagent, 15 Dec 2026, with D5): ready; proved in scratch. Uses every clause
+  of `IsDiscSolution` except the bound on `ψ`; R8 needs the finite-sum clause on the closed
+  interval up to `R`, so it stays on `Ioc 0 R`.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D7 — Bounded-radius case
 - **Lean:** `Infra/HighModes/BoundedRadius.lean`

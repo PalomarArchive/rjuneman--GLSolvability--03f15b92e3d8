@@ -3496,8 +3496,18 @@ at `0` from the right.
 - **Lean:** `GLSolvability.mode_one_without_orthogonality` · `Infra/ModeOne/NoOrthogonality.lean`
 - **Statement:** A solution `φ ∈ C²(ℝ²)` exists with `sup_{0<r≤2}|ψ| ≤ CH`, `|ψ₁| ≤ CHr` and
   `|ψ₂| ≤ CH` on `r ≥ 2`.
-- **Uses:** T8, K2, F4, E5, G4
-- **Status:** todo · **Risk:** low
+- **Uses:** T9
+- **Design** (autonomous, 15 Dec 2026). Both types in one statement (`l : ModeType`), with the
+  bounds in Theorem B's exact form (`⨆ (x) (_ : 0 < ‖x‖ ∧ ‖x‖ ≤ 2), ‖psi w φ x‖ₑ ≤ C * ‖h‖_**`,
+  `‖Re psi‖ₑ ≤ C * ‖x‖ₑ * ‖h‖_**`, `‖Im psi‖ₑ ≤ C * ‖h‖_**` for `‖x‖ ≥ 2`), so that X3 adds the
+  pieces. No orthogonality hypothesis.
+- **Proof.** As T9 (type 1) and T10 (type 2), using T8's bounds without orthogonality:
+  `|u| ≤ C A` on `(0, 1/2]`; `|u₀| ≤ C A r`, `|u₁| ≤ C A` on `[1/2, ∞)` (so `|u| ≤ 3 C A` on
+  `[1/2, 2]`).
+- **Audit** (fresh subagent, 15 Dec 2026, with T9): ready; proved in scratch (about 50 lines) from
+  T9's core `exists_modeOne_solution`; standard axioms.
+- **Size:** about 50 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ---
 

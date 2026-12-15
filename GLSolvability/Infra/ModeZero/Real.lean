@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.Profile.Estimates
+import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Mode 0, real part
@@ -37,22 +38,6 @@ noncomputable def modeZeroFlux (w f : ℝ → ℝ) (s : ℝ) : ℝ :=
 paper). -/
 noncomputable def modeZeroRealSol (w f : ℝ → ℝ) (r : ℝ) : ℝ :=
   ∫ s in (0 : ℝ)..r, (w s ^ 2 * s)⁻¹ * modeZeroFlux w f s
-
-/-- A function continuous on `(0, ∞)` and bounded on `(0, 1]` is interval integrable on `[0, s]`
-for every `s > 0`. -/
-private theorem intervalIntegrable_zero_of_bounded {h : ℝ → ℝ} (hc : ContinuousOn h (Ioi 0)) {M : ℝ}
-    (hM : ∀ t ∈ Ioc (0 : ℝ) 1, |h t| ≤ M) {s : ℝ} (hs : 0 < s) :
-    IntervalIntegrable h volume 0 s := by
-  have h01 : IntervalIntegrable h volume 0 1 := by
-    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one]
-    refine ⟨(hc.mono Ioc_subset_Ioi_self).aestronglyMeasurable measurableSet_Ioc, ?_⟩
-    refine HasFiniteIntegral.restrict_of_bounded M measure_Ioc_lt_top ?_
-    exact ae_restrict_of_forall_mem measurableSet_Ioc fun t ht ↦ by
-      simpa [Real.norm_eq_abs] using hM t ht
-  have h1s : IntervalIntegrable h volume 1 s := by
-    refine ContinuousOn.intervalIntegrable (hc.mono fun t ht ↦ ?_)
-    exact lt_of_lt_of_le (lt_min one_pos hs) ht.1
-  exact h01.trans h1s
 
 /-- A bound `|x| ≤ A / s` with `s > 0` forces `A ≥ 0`. -/
 private theorem nonneg_of_abs_le_div {A s x : ℝ} (hs : 0 < s) (h : |x| ≤ A / s) : 0 ≤ A := by
@@ -111,7 +96,7 @@ private theorem hasDerivAt_modeZeroFlux (hw : IsVortexProfile w)
       _ = w t ^ 2 * A := by field_simp
       _ ≤ 1 * A := by gcongr; nlinarith
       _ = A := one_mul A
-  exact integral_hasDerivAt_right (intervalIntegrable_zero_of_bounded hg hgb hr)
+  exact integral_hasDerivAt_right (hg.intervalIntegrable_zero_of_bounded hgb hr)
     (hg.stronglyMeasurableAtFilter isOpen_Ioi r hr) (hg.continuousAt (Ioi_mem_nhds hr))
 
 /-- **`modeZeroRealSol` solves the mode-`0` real equation** (blueprint Z1): if `f` is continuous
@@ -141,7 +126,7 @@ theorem IsVortexProfile.hasDerivAt_modeZeroRealSol {w f : ℝ → ℝ} (hw : IsV
     fun x hx ↦ (hq x hx).continuousAt.continuousWithinAt
   have hqb : ∀ s ∈ Ioc (0 : ℝ) 1, |(w s ^ 2 * s)⁻¹ * modeZeroFlux w f s| ≤ A := fun s hs ↦
     abs_inv_mul_modeZeroFlux_le hw hs.1 fun t ht ↦ hA t ⟨ht.1, ht.2.trans hs.2⟩
-  exact ⟨integral_hasDerivAt_right (intervalIntegrable_zero_of_bounded hqc hqb hr)
+  exact ⟨integral_hasDerivAt_right (hqc.intervalIntegrable_zero_of_bounded hqb hr)
     (hqc.stronglyMeasurableAtFilter isOpen_Ioi r hr) (hqc.continuousAt (Ioi_mem_nhds hr)),
     hq r hr⟩
 

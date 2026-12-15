@@ -5,6 +5,7 @@ Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeZero.Origin
 import GLSolvability.Infra.Profile.Infinity
+import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The decaying solution of mode zero at infinity
@@ -58,26 +59,6 @@ private theorem integrableOn_Ioi_of_le {g : ℝ → ℝ} {a M : ℝ} (ha : 0 < a
   refine (ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun s hs ↦ ?_)
   rw [Real.norm_eq_abs, rpow_neg_two (ha.trans hs), mul_one_div]
   exact hg s hs
-
-private theorem integral_Ioi_eq_sub {f : ℝ → ℝ} {a ρ : ℝ} (hf : IntegrableOn f (Ioi a))
-    (h : a ≤ ρ) : ∫ s in Ioi ρ, f s = (∫ s in Ioi a, f s) - ∫ s in a..ρ, f s := by
-  rw [intervalIntegral.integral_of_le h, ← Ioc_union_Ioi_eq_Ioi h,
-    setIntegral_union Ioc_disjoint_Ioi_same measurableSet_Ioi
-      (hf.mono_set Ioc_subset_Ioi_self) (hf.mono_set (Ioi_subset_Ioi h))]
-  ring
-
-/-- The tail integral `ρ ↦ ∫_ρ^∞ f` has derivative `−f(r)` at a point of continuity. -/
-private theorem hasDerivAt_integral_Ioi {f : ℝ → ℝ} {a r : ℝ} (hf : IntegrableOn f (Ioi a))
-    (hc : ContinuousOn f (Ioi a)) (har : a < r) :
-    HasDerivAt (fun ρ ↦ ∫ s in Ioi ρ, f s) (-f r) r := by
-  have hii : IntervalIntegrable f volume a r :=
-    (intervalIntegrable_iff_integrableOn_Ioc_of_le har.le).2 (hf.mono_set Ioc_subset_Ioi_self)
-  have hd := (intervalIntegral.integral_hasDerivAt_right hii
-    (hc.stronglyMeasurableAtFilter isOpen_Ioi r har)
-    (hc.continuousAt (Ioi_mem_nhds har))).const_sub (∫ s in Ioi a, f s)
-  refine hd.congr_of_eventuallyEq ?_
-  filter_upwards [Ioi_mem_nhds har] with ρ hρ
-  exact integral_Ioi_eq_sub hf (le_of_lt hρ)
 
 /-! ### The Volterra equation at infinity -/
 

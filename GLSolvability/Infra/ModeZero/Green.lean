@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeZero.Pair
+import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The Green formula for the imaginary part of mode zero
@@ -103,44 +105,6 @@ private theorem integral_Ioi_decay {g : ℝ → ℝ} {M r : ℝ} (hM : 0 ≤ M) 
           (Eventually.of_forall hb))
     _ = 2 * M * (√r * exp (-(√2 * r))) := by
         rw [MeasureTheory.integral_const_mul, MeasureTheory.integral_neg, hval]; ring
-
-/-! ### Integrals -/
-
-/-- A function continuous on `(0, ∞)` and bounded on `(0, 1]` is interval integrable on `[0, s]`
-for every `s > 0`. -/
-private theorem intervalIntegrable_zero_of_bounded {h : ℝ → ℝ} (hc : ContinuousOn h (Ioi 0))
-    {M : ℝ} (hM : ∀ t ∈ Ioc (0 : ℝ) 1, |h t| ≤ M) {s : ℝ} (hs : 0 < s) :
-    IntervalIntegrable h volume 0 s := by
-  have h01 : IntervalIntegrable h volume 0 1 := by
-    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one]
-    refine ⟨(hc.mono Ioc_subset_Ioi_self).aestronglyMeasurable measurableSet_Ioc, ?_⟩
-    refine HasFiniteIntegral.restrict_of_bounded M measure_Ioc_lt_top ?_
-    exact ae_restrict_of_forall_mem measurableSet_Ioc fun t ht ↦ by
-      simpa [Real.norm_eq_abs] using hM t ht
-  have h1s : IntervalIntegrable h volume 1 s := by
-    refine ContinuousOn.intervalIntegrable (hc.mono fun t ht ↦ ?_)
-    exact lt_of_lt_of_le (lt_min one_pos hs) ht.1
-  exact h01.trans h1s
-
-private theorem integral_Ioi_eq_sub {f : ℝ → ℝ} {a ρ : ℝ} (hf : IntegrableOn f (Ioi a))
-    (h : a ≤ ρ) : ∫ s in Ioi ρ, f s = (∫ s in Ioi a, f s) - ∫ s in a..ρ, f s := by
-  rw [intervalIntegral.integral_of_le h, ← Ioc_union_Ioi_eq_Ioi h,
-    setIntegral_union Ioc_disjoint_Ioi_same measurableSet_Ioi
-      (hf.mono_set Ioc_subset_Ioi_self) (hf.mono_set (Ioi_subset_Ioi h))]
-  ring
-
-/-- The tail integral `ρ ↦ ∫_ρ^∞ f` has derivative `−f(r)` at a point of continuity. -/
-private theorem hasDerivAt_integral_Ioi {f : ℝ → ℝ} {a r : ℝ} (hf : IntegrableOn f (Ioi a))
-    (hc : ContinuousOn f (Ioi a)) (har : a < r) :
-    HasDerivAt (fun ρ ↦ ∫ s in Ioi ρ, f s) (-f r) r := by
-  have hii : IntervalIntegrable f volume a r :=
-    (intervalIntegrable_iff_integrableOn_Ioc_of_le har.le).2 (hf.mono_set Ioc_subset_Ioi_self)
-  have hd := (intervalIntegral.integral_hasDerivAt_right hii
-    (hc.stronglyMeasurableAtFilter isOpen_Ioi r har)
-    (hc.continuousAt (Ioi_mem_nhds har))).const_sub (∫ s in Ioi a, f s)
-  refine hd.congr_of_eventuallyEq ?_
-  filter_upwards [Ioi_mem_nhds har] with ρ hρ
-  exact integral_Ioi_eq_sub hf (le_of_lt hρ)
 
 /-! ### Algebra -/
 
@@ -280,7 +244,7 @@ theorem IsVortexProfile.exists_modeZero_imag_solution (hw : IsVortexProfile w) :
     nlinarith
   have hdb : ∀ r, 0 < r → HasDerivAt b (g₁ r) r := fun r hr ↦ by
     rw [hb]
-    exact integral_hasDerivAt_right (intervalIntegrable_zero_of_bounded hcg₁ hg₁b hr)
+    exact integral_hasDerivAt_right (hcg₁.intervalIntegrable_zero_of_bounded hg₁b hr)
       (hcg₁.stronglyMeasurableAtFilter isOpen_Ioi r hr) (hcg₁.continuousAt (Ioi_mem_nhds hr))
   -- bounds on `a`
   have haI : ∀ r, 1 ≤ r → |a r| ≤ 2 * (A * C₀) * (√r * exp (-(√2 * r))) := fun r hr ↦ by
@@ -291,7 +255,7 @@ theorem IsVortexProfile.exists_modeZero_imag_solution (hw : IsVortexProfile w) :
     have he : a r = a 1 + ∫ s in r..1, g₂ s := by
       rw [ha]
       simp only
-      rw [integral_Ioi_eq_sub (hint r hr.1) hr.2]
+      rw [← intervalIntegral.integral_Ioi_sub_Ioi (hint r hr.1) hr.2]
       ring
     have h1 : |a 1| ≤ 2 * (A * C₀) := by
       have h := haI 1 le_rfl

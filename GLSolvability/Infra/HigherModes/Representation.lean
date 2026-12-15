@@ -5,6 +5,7 @@ Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.HigherModes.Basis
 import GLSolvability.Infra.ModeSystem.Lagrange
+import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The representation formula in the higher modes
@@ -41,27 +42,6 @@ noncomputable def highModeCoeff (w : ℝ → ℝ) (z : Fin 4 → ℝ → ℝ²) 
   else ∫ s in Ioc 0 r, w s ^ 2 * s * inner ℝ (f s) (z i s)
 
 /-! ### Copies of private helpers -/
-
-/-- Copy of the private `integral_Ioi_eq_sub` of `Infra/ModeZero/Green.lean`. -/
-private theorem integral_Ioi_eq_sub {f : ℝ → ℝ} {a ρ : ℝ} (hf : IntegrableOn f (Ioi a))
-    (h : a ≤ ρ) : ∫ s in Ioi ρ, f s = (∫ s in Ioi a, f s) - ∫ s in a..ρ, f s := by
-  rw [intervalIntegral.integral_of_le h, ← Ioc_union_Ioi_eq_Ioi h,
-    setIntegral_union Ioc_disjoint_Ioi_same measurableSet_Ioi
-      (hf.mono_set Ioc_subset_Ioi_self) (hf.mono_set (Ioi_subset_Ioi h))]
-  ring
-
-/-- Copy of the private `hasDerivAt_integral_Ioi` of `Infra/ModeZero/Green.lean`. -/
-private theorem hasDerivAt_integral_Ioi {f : ℝ → ℝ} {a r : ℝ} (hf : IntegrableOn f (Ioi a))
-    (hc : ContinuousOn f (Ioi a)) (har : a < r) :
-    HasDerivAt (fun ρ ↦ ∫ s in Ioi ρ, f s) (-f r) r := by
-  have hii : IntervalIntegrable f volume a r :=
-    (intervalIntegrable_iff_integrableOn_Ioc_of_le har.le).2 (hf.mono_set Ioc_subset_Ioi_self)
-  have hd := (intervalIntegral.integral_hasDerivAt_right hii
-    (hc.stronglyMeasurableAtFilter isOpen_Ioi r har)
-    (hc.continuousAt (Ioi_mem_nhds har))).const_sub (∫ s in Ioi a, f s)
-  refine hd.congr_of_eventuallyEq ?_
-  filter_upwards [Ioi_mem_nhds har] with ρ hρ
-  exact integral_Ioi_eq_sub hf (le_of_lt hρ)
 
 /-- Copy (T6 `Infra/ModeOne/Symplectic.lean`): `|u·v| ≤ |u₀| |v₀| + |u₁| |v₁|`. -/
 private theorem abs_inner_le_comp (u v : ℝ²) :

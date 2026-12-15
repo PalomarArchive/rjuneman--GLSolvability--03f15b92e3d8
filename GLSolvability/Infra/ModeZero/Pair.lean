@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeZero.Nondegeneracy
+import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # The fundamental pair of mode zero
@@ -68,22 +69,6 @@ private theorem exists_bound_Ici {f e : ℝ → ℝ} (hf : ContinuousOn f (Ioi 0
   · have h1 := hM₁ r ⟨hr, hRr.le⟩
     rw [Real.norm_eq_abs, Pi.div_apply, abs_div, abs_of_pos her, div_le_iff₀ her] at h1
     exact h1.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) her.le)
-
-/-- A function continuous on `(0, ∞)` and bounded on `(0, 1]` is interval integrable on `[0, s]`
-for every `s > 0`. -/
-private theorem intervalIntegrable_zero_of_bounded {h : ℝ → ℝ} (hc : ContinuousOn h (Ioi 0))
-    {M : ℝ} (hM : ∀ t ∈ Ioc (0 : ℝ) 1, |h t| ≤ M) {s : ℝ} (hs : 0 < s) :
-    IntervalIntegrable h volume 0 s := by
-  have h01 : IntervalIntegrable h volume 0 1 := by
-    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one]
-    refine ⟨(hc.mono Ioc_subset_Ioi_self).aestronglyMeasurable measurableSet_Ioc, ?_⟩
-    refine HasFiniteIntegral.restrict_of_bounded M measure_Ioc_lt_top ?_
-    exact ae_restrict_of_forall_mem measurableSet_Ioc fun t ht ↦ by
-      simpa [Real.norm_eq_abs] using hM t ht
-  have h1s : IntervalIntegrable h volume 1 s := by
-    refine ContinuousOn.intervalIntegrable (hc.mono fun t ht ↦ ?_)
-    exact lt_of_lt_of_le (lt_min one_pos hs) ht.1
-  exact h01.trans h1s
 
 /-- `r (r^{−1/2})² = 1` for `r > 0`. -/
 private theorem mul_rpow_sq {r : ℝ} (hr : 0 < r) : r * (r ^ (-(1 / 2 : ℝ))) ^ 2 = 1 := by
@@ -169,7 +154,7 @@ theorem IsVortexProfile.exists_modeZero_fundamental_pair (hw : IsVortexProfile w
       (fun _ _ ↦ one_pos) hδ0 (M := K * δ) fun r hr ↦ by
         rw [abs_of_pos (hgpos r hr.1), mul_one]
         exact (hgK r hr).trans (by have := hr.1; gcongr; exact hr.2)
-    exact fun s hs ↦ intervalIntegrable_zero_of_bounded hgc (M := M)
+    exact fun s hs ↦ hgc.intervalIntegrable_zero_of_bounded (M := M)
       (fun t ht ↦ by simpa using hM t ht) hs
   set G : ℝ → ℝ := fun r ↦ ∫ s in (0 : ℝ)..r, g s with hGdef
   have hG : ∀ r ∈ Ioi (0 : ℝ), HasDerivAt G (w r ^ 2 * r * z₂ r ^ 2)⁻¹ r := fun r hr ↦

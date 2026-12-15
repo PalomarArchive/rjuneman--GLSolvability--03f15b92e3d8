@@ -4218,6 +4218,38 @@ All constants are independent of `ρ` and `R` and of the number of modes.
   The representation-formula part of the paper's Proposition 5.1 is not needed.
 - **Status:** todo · **Risk:** low
 
+### D11 — Compactness for `L` and limits of modes (glue for D5–D10)
+- **Lean:** `GLSolvability.IsVortexProfile.linearizedOp_compactness`,
+  `IsVortexProfile.tendstoLocallyUniformlyOn_psi`, `hasModesAtLeast_of_tendstoLocallyUniformlyOn`,
+  `tendsto_angularMode`, `angularMode_comp_smul`, `LocallyHolder.holder_nhds` ·
+  `Infra/HighModes/Limits.lean`
+- **Statement:** E6 for `L` (subsequence, `C²` limit solving `Lφ = g` on `Ω`); `φᵢ/(iW)` converges
+  locally uniformly on `Ω \ {0}` when `φᵢ` does on `Ω`; modes `≥ m` pass to locally uniform limits
+  of continuous functions on circles inside `Ω`.
+- **Uses:** E6, F2, S4, V9
+- **Design** (autonomous, 15 Dec 2026). New node, split off D5, D7 and D10 (the glue noted at D4:
+  "E6's operator form to the D-chapter, and `HasModesAtLeast` under limits"). `L` in E6's form:
+  `F = ℂ`, `B = 0`, `Q x = (1 − |W x|²) • id − 2 (⟪W x, ·⟫_ℝ) • W x` as `ℂ →L[ℝ] ℂ`.
+- **Proof.**
+  1. *Compactness.* Rewrite `linearizedOp w φ x = Δφ x + ∑ⱼ 0 + Q x (φ x)`. `Q` is the same for
+     every `n` (constant sequence, `tendstoLocallyUniformlyOn_const`), continuous, and Hölder
+     near each point: `vortex w` is `C^∞` (`IsVortexProfile.contDiff_vortex`), so `Q` is `C¹`,
+     hence locally Lipschitz (`ContDiffAt.exists_lipschitzOnWith`), hence Hölder with exponent `1`
+     on a ball (`LipschitzOnWith.holderOnWith`). Apply E6 `elliptic_compactness`; convert back.
+  2. *Quotients.* `psi w φ = φ · (iW)⁻¹` with `(iW)⁻¹` continuous on `{0}ᶜ` (`vortex_ne_zero`);
+     locally uniform convergence is preserved by multiplication by a function continuous on the
+     (open) set: on a compact neighbourhood the factor is bounded.
+  3. *Modes.* For `r ∈ s` the circle is compact in `Ω`, so `qᵢ ∘ polar r → q' ∘ polar r`
+     uniformly on `[−π, π]`; `q'` is continuous on `Ω` (uniform limit, `TendstoLocallyUniformlyOn
+     .continuousOn`); Fourier coefficients converge (`|∫ (f − g) e| ≤ 2π sup|f − g|`), so
+     `angularMode q' j r = lim angularMode (qᵢ) j r = 0` for `|j| < m`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written (the modes lemma per circle,
+  since the consumers' `ψₙ` live on discs), proved in scratch (261 lines, standard axioms). Added
+  public: `tendsto_angularMode` (modes converge under uniform convergence on a circle),
+  `angularMode_comp_smul` (D8's rescaling), `LocallyHolder.holder_nhds` (D10).
+- **Size:** about 260 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
+
 ---
 
 ## Chapter X — Assembly and targets (layers 7–8)

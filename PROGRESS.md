@@ -409,7 +409,7 @@
 - **Autonomous batch 7** (15 Dec 2026): Z5, F7, Z6, Z7, R8, T2, H2, T4, H1, T5, T6, T7, T8, H3;
   all proved and pushed (mode zero and the annulus chapter complete).
 - **Autonomous batch 8** (15 Dec 2026): T9, T10, T11, H4–H8, D1, D2, D3. Proved so far: T9, T10,
-  T11, H4, H5, H6, H7, D1, D3, H8. Stubs and designs of the others are uncommitted
+  T11, H4, H5, H6, H7, D1, D3, H8, D11. Stubs and designs of the others are uncommitted
   (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
@@ -615,6 +615,16 @@ decision the author would normally approve is listed here for review.
   mode-`k` system (`k ≥ 2`, both types) bounded by `C A` on `(0, ∞)`; additivity of `L` over finite
   sums (`laplacian_finset_sum` is a Mathlib candidate); the lift of a finite sum of mode solutions
   `O(1)` at `0` to `φ ∈ C²(ℝ²)` (F4 and E5); the single-mode solution for any `k ≥ 2`.
+- **New node D11** (`Infra/HighModes/Limits.lean`), split off D5, D7 and D10: E6 for `L` (`B = 0`,
+  `Q x z = (1 − |W|²) z − 2⟪W, z⟫ W`, smooth), locally uniform convergence of `φ/(iW)` off `0`,
+  and modes `≥ m` under locally uniform limits, stated per circle because the `ψₙ` of the
+  contradiction argument live on discs. This is the glue noted at D4.
+- **D2's predicate** `IsDiscSolution w R N G φ`: continuity on `B̄_R`, `C²` and `Lφ = G` in `B_R`,
+  `φ = 0` on `∂B_R`, `ψ` bounded, `ψ` a finite angular sum of modes `3..N` on `(0, R]` (radii up to
+  `R`, for R8 in D6), and the data clauses on `G/(iW)`; `R > 0`, no lower bound on `N`. The proof
+  reuses H8's helpers and adds the lift sums (`Infra/HighModes/LiftSum.lean`, namespace
+  `ModeSum`), and `IsDiscSolution.smul` for D9's normalization. D5–D9 share the structure
+  `IsBlowupSeq` (`Infra/HighModes/Blowup.lean`).
 
 ## Remaining `sorry`s
 

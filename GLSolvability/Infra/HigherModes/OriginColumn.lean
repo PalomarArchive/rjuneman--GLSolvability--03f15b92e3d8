@@ -86,18 +86,6 @@ theorem HSetup.facts (hS : HSetup w α K δ) (hw : IsVortexProfile w) {s : ℝ}
     have : s * (s⁻¹ - 1) = 1 - s := by field_simp
     nlinarith
 
-private theorem continuousOn_coeff_a (hw : IsVortexProfile w) :
-    ContinuousOn (fun s ↦ 2 * w s ^ 2 - 1) (Ioo 0 δ) := by
-  have : ContinuousOn w (Ioo 0 δ) := fun r hr ↦
-    (hw.hasDerivAt hr.1).continuousAt.continuousWithinAt
-  fun_prop
-
-private theorem continuousOn_coeff_b (hw : IsVortexProfile w) :
-    ContinuousOn (fun s ↦ -w s ^ 2) (Ioo 0 δ) := by
-  have : ContinuousOn w (Ioo 0 δ) := fun r hr ↦
-    (hw.hasDerivAt hr.1).continuousAt.continuousWithinAt
-  fun_prop
-
 /-- `r^{j+2} = r^j r²`. -/
 theorem zpow_add_two {r : ℝ} (hr : r ≠ 0) (j : ℤ) : r ^ (j + 2) = r ^ j * r ^ 2 := by
   rw [zpow_add₀ hr, zpow_ofNat]

@@ -24,6 +24,7 @@ analyses, the high modes and mode zero). Each was a private copy in two or more 
 * `abs_setIntegral_le_of_abs_le`
 * `rpow_neg_one_half`, `rpow_neg_two_eq_one_div`, `tendsto_rpow_neg_half_mul_exp`
 * `mul_abs_log_le_one`, `half_le_abs_log`
+* `hasDerivAt_sqrt_mul_exp_neg`, `tendsto_sqrt_mul_exp_neg`
 -/
 
 open Set Filter Topology Real MeasureTheory
@@ -171,5 +172,21 @@ theorem half_le_abs_log {r : ℝ} (hr : 0 < r) (hr2 : r ≤ 1 / 2) :
   have h : log 2 ≤ log r⁻¹ :=
     Real.log_le_log (by norm_num) (by rw [le_inv_comm₀ (by norm_num) hr]; linarith)
   linarith [Real.log_two_gt_d9]
+
+/-- `(√s e^{−√2 s})' = e^{−√2 s} ((2√s)⁻¹ − √2 √s)`. -/
+theorem hasDerivAt_sqrt_mul_exp_neg {s : ℝ} (hs : 0 < s) :
+    HasDerivAt (fun s ↦ √s * exp (-(√2 * s))) (exp (-(√2 * s)) * ((2 * √s)⁻¹ - √2 * √s)) s := by
+  have h1 := Real.hasDerivAt_sqrt hs.ne'
+  have h2 : HasDerivAt (fun s ↦ -(√2 * s)) (-√2) s := by
+    simpa using ((hasDerivAt_id s).const_mul √2).fun_neg
+  refine (h1.mul h2.exp).congr_deriv ?_
+  ring
+
+/-- `√s e^{−√2 s} → 0` at infinity. -/
+theorem tendsto_sqrt_mul_exp_neg :
+    Tendsto (fun s ↦ √s * exp (-(√2 * s))) atTop (𝓝 0) := by
+  refine (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero (1 / 2) √2 (by positivity)).congr' ?_
+  filter_upwards with s
+  rw [← Real.sqrt_eq_rpow, neg_mul]
 
 end GLSolvability

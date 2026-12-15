@@ -51,13 +51,6 @@ private theorem zpow_euler_of (a b : ℤ) (hb : b = a - 1) {κ c : ℝ} (hκ : �
   subst hb hκ
   exact fun r hr ↦ zpow_euler a hc hr.1
 
-/-- The zero function solves every Euler equation. (Copied from the private
-`ModeOneOrigin.zero_euler`.) -/
-private theorem zero_euler {c : ℝ} : ∀ r ∈ Ioo (0 : ℝ) δ, HasDerivAt (fun _ : ℝ ↦ (0 : ℝ))
-    ((fun _ : ℝ ↦ (0 : ℝ)) r) r ∧ HasDerivAt (fun _ : ℝ ↦ (0 : ℝ))
-      (-(3 / r) * (fun _ : ℝ ↦ (0 : ℝ)) r + c / r ^ 2 * (fun _ : ℝ ↦ (0 : ℝ)) r) r :=
-  fun r _ ↦ ⟨hasDerivAt_const r 0, (hasDerivAt_const r (0 : ℝ)).congr_deriv (by ring)⟩
-
 /-- `(|a| + 1) r^j ≤ (k + 3) r^j` for `|a| ≤ k + 2`. -/
 private theorem weight_le {k : ℕ} {a : ℤ} (ha : -(k : ℤ) - 2 ≤ a ∧ a ≤ k + 2) {r : ℝ} (hr : 0 < r)
     (j : ℤ) : (|(a : ℝ)| + 1) * r ^ j ≤ ((k : ℝ) + 3) * r ^ j := by

@@ -163,18 +163,6 @@ theorem eulerBasis_apply {k : ℕ} (r : ℝ) :
 
 /-! ### H1's columns at `0⁺` -/
 
-/-- Copied from `Infra/ModeOne/BasisColumns.lean`, where it is private. -/
-private theorem isBigO_origin_of_sub {v e : ℝ → ℝ²} {M : ℝ → ℝ} {δ C : ℝ} (hδ : 0 < δ)
-    (h : ∀ r ∈ Ioc 0 δ, ‖v r - e r‖ ≤ C * M r) : (fun r ↦ v r - e r) =O[𝓝[>] 0] M :=
-  IsBigO.of_bound |C| (eventually_of_mem (Ioc_mem_nhdsGT hδ) fun r hr ↦ by
-    rw [Real.norm_eq_abs (M r)]
-    exact (h r hr).trans ((le_abs_self _).trans (abs_mul C (M r)).le))
-
-/-- Copied from `Infra/ModeOne/BasisColumns.lean`, where it is private. -/
-private theorem isBigO_of_sub' {l : Filter ℝ} {v e : ℝ → ℝ²} {M g : ℝ → ℝ}
-    (h : (fun r ↦ v r - e r) =O[l] M) (he : e =O[l] g) (hM : M =O[l] g) : v =O[l] g :=
-  ((h.trans hM).add he).congr_left fun _ ↦ sub_add_cancel _ _
-
 /-- The remainder of H1's column `0` (with the `|log r|` of `k = 2`) is at most `|C| r^{1−k}`. -/
 private theorem rem0_le {k : ℕ} {r C : ℝ} (hr0 : 0 < r) (hr2 : r ≤ 1 / 2) :
     C * (r ^ (2 - (k : ℤ)) * (if k = 2 then |log r| else 1)) ≤ |C| * r ^ (1 - (k : ℤ)) := by

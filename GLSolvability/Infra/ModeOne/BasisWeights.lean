@@ -69,14 +69,6 @@ theorem sum_four_apply (c : Fin 4 → ℝ) (U : Fin 4 → ℝ → ℝ²) (r : �
     (∑ j, c j • U j) r k = c 0 * U 0 r k + c 1 * U 1 r k + c 2 * U 2 r k + c 3 * U 3 r k := by
   simp [Fin.sum_univ_four]
 
-/-- The components of the mode-one Euler columns (copied from T4, where it is private). -/
-theorem eulerBasis_one_apply (r : ℝ) :
-    eulerBasis 1 0 r 0 = r⁻¹ ∧ eulerBasis 1 0 r 1 = -r⁻¹ ∧
-      eulerBasis 1 1 r 0 = r⁻¹ * log r ∧ eulerBasis 1 1 r 1 = -(r⁻¹ * log r) ∧
-      eulerBasis 1 2 r 0 = r ∧ eulerBasis 1 2 r 1 = r ∧
-      eulerBasis 1 3 r 0 = (r ^ 3)⁻¹ ∧ eulerBasis 1 3 r 1 = (r ^ 3)⁻¹ := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [eulerBasis]
-
 /-- The components of the derivatives of the mode-one Euler columns. -/
 theorem eulerBasisDeriv_one_apply (r : ℝ) :
     eulerBasisDeriv 1 0 r 0 = -(r ^ 2)⁻¹ ∧ eulerBasisDeriv 1 0 r 1 = (r ^ 2)⁻¹ ∧
@@ -489,5 +481,54 @@ theorem v_log_isLittleO_inv3 : (fun r : ℝ ↦ |log r| / r) =o[𝓝[>] 0] fun r
   · filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
     field_simp
   · exact Eventually.of_forall fun r ↦ one_mul _
+
+/-! ### Combinations of basis columns -/
+
+/-- A component of a combination is `O(g)` at `∞` when the components with nonzero coefficients
+are. -/
+theorem isBigO_apply_of_eqOn_sum {v : ℝ → ℝ²} {U : Fin 4 → ℝ → ℝ²} {c : Fin 4 → ℝ}
+    {g : ℝ → ℝ} (hv : EqOn v (∑ j, c j • U j) (Ioi 0)) (k : Fin 2)
+    (hU : ∀ j, c j ≠ 0 → (fun r ↦ U j r k) =O[atTop] g) : (fun r ↦ v r k) =O[atTop] g := by
+  have h : ∀ j, (fun r ↦ c j * U j r k) =O[atTop] g := fun j ↦ by
+    by_cases hj : c j = 0
+    · rw [hj]; simpa using isBigO_zero g atTop
+    · exact (hU j hj).const_mul_left _
+  refine ((((h 0).add (h 1)).add (h 2)).add (h 3)).congr' ?_ EventuallyEq.rfl
+  filter_upwards [eventually_gt_atTop 0] with r hr
+  rw [hv (mem_Ioi.2 hr), sum_four_apply]
+
+/-- `r^p e^{−√2 r}` is continuous on `(0, ∞)`. -/
+theorem continuousOn_rpow_mul_exp_neg (p : ℝ) :
+    ContinuousOn (fun r : ℝ ↦ r ^ p * exp (-(√2 * r))) (Ioi 0) :=
+  (ModeOneInfinity.continuousOn_rpow_const' p).mul (Continuous.continuousOn (by fun_prop))
+
+/-- Components of a combination. -/
+theorem apply_of_eqOn_sum {v : ℝ → ℝ²} {U : Fin 4 → ℝ → ℝ²} {d : Fin 4 → ℝ}
+    (hv : EqOn v (∑ j, d j • U j) (Ioi 0)) {r : ℝ} (hr : 0 < r) (k : Fin 2) :
+    v r k = d 0 * U 0 r k + d 1 * U 1 r k + d 2 * U 2 r k + d 3 * U 3 r k := by
+  rw [hv (mem_Ioi.2 hr), sum_four_apply]
+
+/-- `u₁ − μ u₂ = ∑ (d₁ⱼ − μ d₂ⱼ) Uⱼ`. -/
+theorem eqOn_sub_smul {v₁ v₂ : ℝ → ℝ²} {U : Fin 4 → ℝ → ℝ²} {d₁ d₂ : Fin 4 → ℝ} (μ : ℝ)
+    (h₁ : EqOn v₁ (∑ j, d₁ j • U j) (Ioi 0)) (h₂ : EqOn v₂ (∑ j, d₂ j • U j) (Ioi 0)) :
+    EqOn (v₁ - μ • v₂) (∑ j, (d₁ j - μ * d₂ j) • U j) (Ioi 0) := by
+  intro r hr
+  ext k
+  simp only [sum_four_apply, Pi.sub_apply, Pi.smul_apply, PiLp.sub_apply, PiLp.smul_apply,
+    smul_eq_mul]
+  rw [apply_of_eqOn_sum h₁ hr k, apply_of_eqOn_sum h₂ hr k]
+  ring
+
+/-- `v − e = O(M)` at `0⁺` from a bound `‖v − e‖ ≤ C M` on `(0, δ]`. -/
+theorem isBigO_origin_of_sub {v e : ℝ → ℝ²} {M : ℝ → ℝ} {δ C : ℝ} (hδ : 0 < δ)
+    (h : ∀ r ∈ Ioc 0 δ, ‖v r - e r‖ ≤ C * M r) : (fun r ↦ v r - e r) =O[𝓝[>] 0] M :=
+  IsBigO.of_bound |C| (eventually_of_mem (Ioc_mem_nhdsGT hδ) fun r hr ↦ by
+    rw [Real.norm_eq_abs (M r)]
+    exact (h r hr).trans ((le_abs_self _).trans (abs_mul C (M r)).le))
+
+/-- `v = O(g)` from `v − e = O(M)`, `e = O(g)` and `M = O(g)`. -/
+theorem isBigO_of_sub' {l : Filter ℝ} {v e : ℝ → ℝ²} {M g : ℝ → ℝ}
+    (h : (fun r ↦ v r - e r) =O[l] M) (he : e =O[l] g) (hM : M =O[l] g) : v =O[l] g :=
+  ((h.trans hM).add he).congr_left fun _ ↦ sub_add_cancel _ _
 
 end GLSolvability.ModeOneBasis

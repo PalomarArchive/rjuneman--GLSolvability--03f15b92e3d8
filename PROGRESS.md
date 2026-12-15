@@ -452,6 +452,12 @@
     `abs_inner_fin_two_le`), replacing about forty private copies in twenty files; the bounds on
     the Lagrange pairing of S1 and H5 (`abs_lagrangePairing_le_comp`, `_norm`) in
     `ModeSystem/Lagrange.lean`.
+  - the origin layers computed by antiderivatives (`head_layer_le`, `tail_layer_le`) and
+    `zero_euler` in `ModeSystem/OriginGreen.lean`, the gauge coefficients in
+    `ModeSystem/OriginGauge.lean`; the combinations of basis columns (`apply_of_eqOn_sum`,
+    `eqOn_sub_smul`, `isBigO_apply_of_eqOn_sum`, `isBigO_origin_of_sub`, …) in
+    `ModeOne/BasisWeights.lean`; `IsModeSolution.sum` in `ModeSystem/Basic.lean`; the decay
+    weight `√s e^{−√2 s}` in `Infra/Elementary.lean`.
 
 ## Autonomous Decisions
 

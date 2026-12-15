@@ -232,4 +232,20 @@ theorem gauge_pair_bounds {g g' p p' q q' Y₁ Y₁' Y₂ Y₂' e e' K r : ℝ} 
     have := abs_add_le (g' * (Y₁ - Y₂)) (g' * ((p - Y₁) - (q - Y₂)))
     nlinarith
 
+/-! ### Continuity of the coefficients -/
+
+/-- The coefficient `2w² − 1` of the gauged system is continuous on `(0, δ)`. -/
+theorem continuousOn_coeff_a {δ : ℝ} (hw : IsVortexProfile w) :
+    ContinuousOn (fun s ↦ 2 * w s ^ 2 - 1) (Ioo 0 δ) := by
+  have : ContinuousOn w (Ioo 0 δ) := fun r hr ↦
+    (hw.hasDerivAt hr.1).continuousAt.continuousWithinAt
+  fun_prop
+
+/-- The coefficient `−w²` of the gauged system is continuous on `(0, δ)`. -/
+theorem continuousOn_coeff_b {δ : ℝ} (hw : IsVortexProfile w) :
+    ContinuousOn (fun s ↦ -w s ^ 2) (Ioo 0 δ) := by
+  have : ContinuousOn w (Ioo 0 δ) := fun r hr ↦
+    (hw.hasDerivAt hr.1).continuousAt.continuousWithinAt
+  fun_prop
+
 end GLSolvability.OriginEuler

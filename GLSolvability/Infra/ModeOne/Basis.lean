@@ -81,19 +81,6 @@ private theorem isBigO_of_eqOn_sum {l : Filter ℝ} (hl : ∀ᶠ r in l, 0 < r) 
   rw [hv (mem_Ioi.2 hr), Finset.sum_apply]
   rfl
 
-/-- A component of a combination is `O(g)` at `∞` when the components with nonzero coefficients
-are. -/
-private theorem isBigO_apply_of_eqOn_sum {v : ℝ → ℝ²} {U : Fin 4 → ℝ → ℝ²} {c : Fin 4 → ℝ}
-    {g : ℝ → ℝ} (hv : EqOn v (∑ j, c j • U j) (Ioi 0)) (k : Fin 2)
-    (hU : ∀ j, c j ≠ 0 → (fun r ↦ U j r k) =O[atTop] g) : (fun r ↦ v r k) =O[atTop] g := by
-  have h : ∀ j, (fun r ↦ c j * U j r k) =O[atTop] g := fun j ↦ by
-    by_cases hj : c j = 0
-    · rw [hj]; simpa using isBigO_zero g atTop
-    · exact (hU j hj).const_mul_left _
-  refine ((((h 0).add (h 1)).add (h 2)).add (h 3)).congr' ?_ EventuallyEq.rfl
-  filter_upwards [eventually_gt_atTop 0] with r hr
-  rw [hv (mem_Ioi.2 hr), sum_four_apply]
-
 /-! ### Continuity of the weights -/
 
 private theorem cw_inv : ContinuousOn (fun r : ℝ ↦ r⁻¹) (Ioi 0) :=
@@ -111,9 +98,6 @@ private theorem cw_log_div_sq : ContinuousOn (fun r : ℝ ↦ |log r| / r ^ 2) (
     fun _ hr ↦ pow_ne_zero 2 (ne_of_gt hr)
 
 private theorem cw_exp (p s : ℝ) : ContinuousOn (fun r : ℝ ↦ r ^ p * exp (s * r)) (Ioi 0) :=
-  (ModeOneInfinity.continuousOn_rpow_const' p).mul (Continuous.continuousOn (by fun_prop))
-
-private theorem cw_exp_neg (p : ℝ) : ContinuousOn (fun r : ℝ ↦ r ^ p * exp (-(√2 * r))) (Ioi 0) :=
   (ModeOneInfinity.continuousOn_rpow_const' p).mul (Continuous.continuousOn (by fun_prop))
 
 /-! ### Independence -/
@@ -208,23 +192,6 @@ private theorem independence {u U : Fin 4 → ℝ → ℝ²} {d₁ d₂ e : Fin 
   funext i
   fin_cases i
   exacts [hc0, hc1, hc2, hc3]
-
-/-- Components of a combination. -/
-private theorem apply_of_eqOn_sum {v : ℝ → ℝ²} {U : Fin 4 → ℝ → ℝ²} {d : Fin 4 → ℝ}
-    (hv : EqOn v (∑ j, d j • U j) (Ioi 0)) {r : ℝ} (hr : 0 < r) (k : Fin 2) :
-    v r k = d 0 * U 0 r k + d 1 * U 1 r k + d 2 * U 2 r k + d 3 * U 3 r k := by
-  rw [hv (mem_Ioi.2 hr), sum_four_apply]
-
-/-- `u₁ − μ u₂ = ∑ (d₁ⱼ − μ d₂ⱼ) Uⱼ`. -/
-private theorem eqOn_sub_smul {v₁ v₂ : ℝ → ℝ²} {U : Fin 4 → ℝ → ℝ²} {d₁ d₂ : Fin 4 → ℝ} (μ : ℝ)
-    (h₁ : EqOn v₁ (∑ j, d₁ j • U j) (Ioi 0)) (h₂ : EqOn v₂ (∑ j, d₂ j • U j) (Ioi 0)) :
-    EqOn (v₁ - μ • v₂) (∑ j, (d₁ j - μ * d₂ j) • U j) (Ioi 0) := by
-  intro r hr
-  ext k
-  simp only [sum_four_apply, Pi.sub_apply, Pi.smul_apply, PiLp.sub_apply, PiLp.smul_apply,
-    smul_eq_mul]
-  rw [apply_of_eqOn_sum h₁ hr k, apply_of_eqOn_sum h₂ hr k]
-  ring
 
 /-- **Paper Proposition 3.4** (blueprint T5): the homogeneous mode-one system of type 1 has a
 matched global basis, `z 0` the translation solution, with the envelopes (3.10) at `0` and `∞`
@@ -391,13 +358,13 @@ theorem IsVortexProfile.mode_one_fundamental_system (hw : IsVortexProfile w) :
       exacts [A01u'.trans ((w_inv_pow_inv (by norm_num)).trans w_inv_Gp1),
         A11'.trans ((w_inv_pow_inv (by norm_num)).trans w_inv_Gp1), A21',
         A31'.trans w_exp_neg_le_exp])
-  have G30 := eventually_bound_atTop (continuousOn_apply c3.1 0) (cw_exp_neg _)
+  have G30 := eventually_bound_atTop (continuousOn_apply c3.1 0) (continuousOn_rpow_mul_exp_neg _)
     (fun r hr ↦ by have := pi r hr; positivity) A30
-  have G31 := eventually_bound_atTop (continuousOn_apply c3.1 1) (cw_exp_neg _)
+  have G31 := eventually_bound_atTop (continuousOn_apply c3.1 1) (continuousOn_rpow_mul_exp_neg _)
     (fun r hr ↦ by have := pi r hr; positivity) A31
-  have G30' := eventually_bound_atTop (continuousOn_apply c3.2 0) (cw_exp_neg _)
+  have G30' := eventually_bound_atTop (continuousOn_apply c3.2 0) (continuousOn_rpow_mul_exp_neg _)
     (fun r hr ↦ by have := pi r hr; positivity) A30'
-  have G31' := eventually_bound_atTop (continuousOn_apply c3.2 1) (cw_exp_neg _)
+  have G31' := eventually_bound_atTop (continuousOn_apply c3.2 1) (continuousOn_rpow_mul_exp_neg _)
     (fun r hr ↦ by have := pi r hr; positivity) A31'
   obtain ⟨C, f0, f0', f1, f1', f2, f2', f3, f3', g00, g01, g00', g01', g10, g11, g10', g11', g20,
       g21, g20', g21', g30, g31, g30', g31'⟩ :=

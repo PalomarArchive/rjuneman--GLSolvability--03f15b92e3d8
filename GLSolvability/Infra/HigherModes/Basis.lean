@@ -88,38 +88,6 @@ private theorem isBigO_of_eqOn_sum {l : Filter ℝ} (hl : ∀ᶠ r in l, 0 < r) 
   rw [hv (mem_Ioi.2 hr)]
   simp [Fin.sum_univ_four]
 
-/-- A component of a combination is `O(g)` at `∞` when the components with nonzero coefficients
-are.
-Copied from `Infra/ModeOne/Basis.lean`. -/
-private theorem isBigO_apply_of_eqOn_sum {v : ℝ → ℝ²} {U : Fin 4 → ℝ → ℝ²} {c : Fin 4 → ℝ}
-    {g : ℝ → ℝ} (hv : EqOn v (∑ j, c j • U j) (Ioi 0)) (k : Fin 2)
-    (hU : ∀ j, c j ≠ 0 → (fun r ↦ U j r k) =O[atTop] g) : (fun r ↦ v r k) =O[atTop] g := by
-  have h : ∀ j, (fun r ↦ c j * U j r k) =O[atTop] g := fun j ↦ by
-    by_cases hj : c j = 0
-    · rw [hj]; simpa using isBigO_zero g atTop
-    · exact (hU j hj).const_mul_left _
-  refine ((((h 0).add (h 1)).add (h 2)).add (h 3)).congr' ?_ EventuallyEq.rfl
-  filter_upwards [eventually_gt_atTop 0] with r hr
-  rw [hv (mem_Ioi.2 hr), sum_four_apply]
-
-/-- Components of a combination (copied from `Infra/ModeOne/Basis.lean`, where it is private). -/
-private theorem apply_of_eqOn_sum {v : ℝ → ℝ²} {U : Fin 4 → ℝ → ℝ²} {d : Fin 4 → ℝ}
-    (hv : EqOn v (∑ j, d j • U j) (Ioi 0)) {r : ℝ} (hr : 0 < r) (k : Fin 2) :
-    v r k = d 0 * U 0 r k + d 1 * U 1 r k + d 2 * U 2 r k + d 3 * U 3 r k := by
-  rw [hv (mem_Ioi.2 hr), sum_four_apply]
-
-/-- `v₁ − μ v₂ = ∑ (d₁ⱼ − μ d₂ⱼ) Uⱼ`.
-Copied from `Infra/ModeOne/Basis.lean`. -/
-private theorem eqOn_sub_smul {v₁ v₂ : ℝ → ℝ²} {U : Fin 4 → ℝ → ℝ²} {d₁ d₂ : Fin 4 → ℝ} (μ : ℝ)
-    (h₁ : EqOn v₁ (∑ j, d₁ j • U j) (Ioi 0)) (h₂ : EqOn v₂ (∑ j, d₂ j • U j) (Ioi 0)) :
-    EqOn (v₁ - μ • v₂) (∑ j, (d₁ j - μ * d₂ j) • U j) (Ioi 0) := by
-  intro r hr
-  ext k
-  simp only [sum_four_apply, Pi.sub_apply, Pi.smul_apply, PiLp.sub_apply, PiLp.smul_apply,
-    smul_eq_mul]
-  rw [apply_of_eqOn_sum h₁ hr k, apply_of_eqOn_sum h₂ hr k]
-  ring
-
 /-- Components of `v₁ − μ v₂`. -/
 private theorem sub_smul_apply (v₁ v₂ : ℝ → ℝ²) (μ r : ℝ) (j : Fin 2) :
     (v₁ - μ • v₂) r j = v₁ r j - μ * v₂ r j := by
@@ -131,9 +99,6 @@ private theorem cw_zpow (n : ℤ) : ContinuousOn (fun r : ℝ ↦ r ^ n) (Ioi 0)
   (continuousOn_zpow₀ n).mono fun _ hr ↦ Set.mem_compl_singleton_iff.2 (ne_of_gt hr)
 
 private theorem cw_exp (p : ℝ) : ContinuousOn (fun r : ℝ ↦ r ^ p * exp (√2 * r)) (Ioi 0) :=
-  (ModeOneInfinity.continuousOn_rpow_const' p).mul (Continuous.continuousOn (by fun_prop))
-
-private theorem cw_exp_neg (p : ℝ) : ContinuousOn (fun r : ℝ ↦ r ^ p * exp (-(√2 * r))) (Ioi 0) :=
   (ModeOneInfinity.continuousOn_rpow_const' p).mul (Continuous.continuousOn (by fun_prop))
 
 /-! ### Independence -/
@@ -328,10 +293,14 @@ theorem IsVortexProfile.higher_mode_fundamental_system (hw : IsVortexProfile w) 
       fin_cases j
       exacts [A01'.trans (w_zpow_Gp _ _), A11'.trans (w_zpow_Gp _ _), A21',
         A31'.trans w_exp_neg_le_exp])
-  have G30 := eventually_bound_atTop (continuousOn_apply c3.1 0) (cw_exp_neg _) (pe' _) A30
-  have G31 := eventually_bound_atTop (continuousOn_apply c3.1 1) (cw_exp_neg _) (pe' _) A31
-  have G30' := eventually_bound_atTop (continuousOn_apply c3.2 0) (cw_exp_neg _) (pe' _) A30'
-  have G31' := eventually_bound_atTop (continuousOn_apply c3.2 1) (cw_exp_neg _) (pe' _) A31'
+  have G30 := eventually_bound_atTop (continuousOn_apply c3.1 0)
+    (continuousOn_rpow_mul_exp_neg _) (pe' _) A30
+  have G31 := eventually_bound_atTop (continuousOn_apply c3.1 1)
+    (continuousOn_rpow_mul_exp_neg _) (pe' _) A31
+  have G30' := eventually_bound_atTop (continuousOn_apply c3.2 0)
+    (continuousOn_rpow_mul_exp_neg _) (pe' _) A30'
+  have G31' := eventually_bound_atTop (continuousOn_apply c3.2 1)
+    (continuousOn_rpow_mul_exp_neg _) (pe' _) A31'
   obtain ⟨C, f0, f0', f1, f1', f2, f2', f3, f3', g00, g01, g00', g01', g10, g11, g10', g11', g20,
       g21, g20', g21', g30, g31, g30', g31'⟩ :=
     (F0.and <| F0'.and <| F1.and <| F1'.and <| F2.and <| F2'.and <| F3.and <| F3'.and <|

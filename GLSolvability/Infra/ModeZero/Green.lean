@@ -6,6 +6,7 @@ Authors: Rowan Juneman
 import GLSolvability.Infra.ModeZero.Pair
 import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import GLSolvability.Infra.Elementary
 
 /-!
 # The Green formula for the imaginary part of mode zero
@@ -30,15 +31,6 @@ variable {w : ℝ → ℝ}
 
 /-! ### Elementary weights -/
 
-/-- `(√s e^{−√2 s})' = e^{−√2 s} ((2√s)⁻¹ − √2 √s)`. -/
-private theorem hasDerivAt_decayWeight {s : ℝ} (hs : 0 < s) :
-    HasDerivAt (fun s ↦ √s * exp (-(√2 * s))) (exp (-(√2 * s)) * ((2 * √s)⁻¹ - √2 * √s)) s := by
-  have h1 := Real.hasDerivAt_sqrt hs.ne'
-  have h2 : HasDerivAt (fun s ↦ -(√2 * s)) (-√2) s := by
-    simpa using ((hasDerivAt_id s).const_mul √2).fun_neg
-  refine (h1.mul h2.exp).congr_deriv ?_
-  ring
-
 /-- `(√s e^{√2 s})' = e^{√2 s} ((2√s)⁻¹ + √2 √s)`. -/
 private theorem hasDerivAt_growWeight {s : ℝ} (hs : 0 < s) :
     HasDerivAt (fun s ↦ √s * exp (√2 * s)) (exp (√2 * s) * ((2 * √s)⁻¹ + √2 * √s)) s := by
@@ -60,13 +52,6 @@ private theorem decayWeight_le_neg_deriv {s : ℝ} (hs : 1 ≤ s) :
   have : √s ≤ 2 * (√2 * √s - (2 * √s)⁻¹) := by nlinarith
   nlinarith
 
-/-- `√s e^{−√2 s} → 0` at infinity. -/
-private theorem tendsto_decayWeight :
-    Tendsto (fun s ↦ √s * exp (-(√2 * s))) atTop (𝓝 0) := by
-  refine (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero (1 / 2) √2 (by positivity)).congr' ?_
-  filter_upwards with s
-  rw [← Real.sqrt_eq_rpow, neg_mul]
-
 /-- **Tail bound.** If `|g s| ≤ M √s e^{−√2 s}` on `[1, ∞)` and `g` is continuous there, then `g`
 is integrable on `(r, ∞)` for `r ≥ 1` and `|∫_r^∞ g| ≤ 2 M √r e^{−√2 r}`. -/
 private theorem integral_Ioi_decay {g : ℝ → ℝ} {M r : ℝ} (hM : 0 ≤ M) (hr : 1 ≤ r)
@@ -75,18 +60,18 @@ private theorem integral_Ioi_decay {g : ℝ → ℝ} {M r : ℝ} (hM : 0 ≤ M) 
   have hr0 : 0 < r := one_pos.trans_le hr
   set G' : ℝ → ℝ := fun s ↦ exp (-(√2 * s)) * ((2 * √s)⁻¹ - √2 * √s) with hG'
   have hderiv : ∀ x ∈ Ioi r, HasDerivAt (fun s ↦ √s * exp (-(√2 * s))) (G' x) x :=
-    fun x hx ↦ hasDerivAt_decayWeight (hr0.trans hx)
+    fun x hx ↦ hasDerivAt_sqrt_mul_exp_neg (hr0.trans hx)
   have hcont : ContinuousWithinAt (fun s ↦ √s * exp (-(√2 * s))) (Ici r) r :=
-    (hasDerivAt_decayWeight hr0).continuousAt.continuousWithinAt
+    (hasDerivAt_sqrt_mul_exp_neg hr0).continuousAt.continuousWithinAt
   have hneg : ∀ x ∈ Ioi r, G' x ≤ 0 := fun x hx ↦ by
     have := decayWeight_le_neg_deriv (hr.trans (le_of_lt hx))
     have : 0 ≤ √x * exp (-(√2 * x)) := by positivity
     simp only [hG']
     linarith
   have hI : IntegrableOn G' (Ioi r) :=
-    integrableOn_Ioi_deriv_of_nonpos hcont hderiv hneg tendsto_decayWeight
+    integrableOn_Ioi_deriv_of_nonpos hcont hderiv hneg tendsto_sqrt_mul_exp_neg
   have hval : ∫ s in Ioi r, G' s = 0 - √r * exp (-(√2 * r)) :=
-    integral_Ioi_of_hasDerivAt_of_nonpos hcont hderiv hneg tendsto_decayWeight
+    integral_Ioi_of_hasDerivAt_of_nonpos hcont hderiv hneg tendsto_sqrt_mul_exp_neg
   have hb : ∀ s ∈ Ioi r, ‖g s‖ ≤ 2 * M * -G' s := fun s hs ↦ by
     have h1 := hg s (hr.trans (le_of_lt hs))
     have h2 := decayWeight_le_neg_deriv (hr.trans (le_of_lt hs))

@@ -37,16 +37,6 @@ variable {w : ℝ → ℝ}
 
 /-! ### T2's columns at `0⁺` -/
 
-private theorem isBigO_origin_of_sub {v e : ℝ → ℝ²} {M : ℝ → ℝ} {δ C : ℝ} (hδ : 0 < δ)
-    (h : ∀ r ∈ Ioc 0 δ, ‖v r - e r‖ ≤ C * M r) : (fun r ↦ v r - e r) =O[𝓝[>] 0] M :=
-  IsBigO.of_bound |C| (eventually_of_mem (Ioc_mem_nhdsGT hδ) fun r hr ↦ by
-    rw [Real.norm_eq_abs (M r)]
-    exact (h r hr).trans ((le_abs_self _).trans (abs_mul C (M r)).le))
-
-private theorem isBigO_of_sub' {l : Filter ℝ} {v e : ℝ → ℝ²} {M g : ℝ → ℝ}
-    (h : (fun r ↦ v r - e r) =O[l] M) (he : e =O[l] g) (hM : M =O[l] g) : v =O[l] g :=
-  ((h.trans hM).add he).congr_left fun _ ↦ sub_add_cancel _ _
-
 private theorem eulerBasis_isBigO :
     (eulerBasis 1 0 =O[𝓝[>] 0] fun r ↦ r⁻¹) ∧ (eulerBasisDeriv 1 0 =O[𝓝[>] 0] fun r ↦ (r ^ 2)⁻¹) ∧
     (eulerBasis 1 1 =O[𝓝[>] 0] fun r ↦ |log r| / r) ∧

@@ -193,7 +193,8 @@ theorem IsModeSolution.contDiffOn (hw : IsVortexProfile w) (hI : IsOpen I)
     ((continuousOn_coefC hw k σ hI₀).clm_apply
       fun r hr ↦ (hu' r hr).1.continuousAt.continuousWithinAt)
 
-private theorem isModeSolution_sum {ι : Type*} (s : Finset ι) (c : ι → ℝ) {z z' : ι → ℝ → ℝ²}
+/-- A finite combination of solutions of the homogeneous system solves it. -/
+theorem IsModeSolution.sum {ι : Type*} (s : Finset ι) (c : ι → ℝ) {z z' : ι → ℝ → ℝ²}
     (hz : ∀ i, IsModeSolution w k σ I 0 (z i) (z' i)) :
     IsModeSolution w k σ I 0 (∑ i ∈ s, c i • z i) (∑ i ∈ s, c i • z' i) := by
   classical
@@ -228,7 +229,7 @@ private theorem eqOn_sum_of_basis (hw : IsVortexProfile w) (hI : IsOpen I) (hIc 
     eqOn_sum_of_secondOrder_linearODE hI hIc (continuousOn_coefB hw hI₀)
       (continuousOn_coefC hw k σ hI₀) hr₀ (fun i ↦ homogeneous (hz i)) b hb (homogeneous hu)
   exact ⟨he, eqOn_deriv_of_eqOn hI (fun r hr ↦ (hu r hr).1)
-    (fun r hr ↦ (isModeSolution_sum _ _ hz r hr).1) he⟩
+    (fun r hr ↦ (IsModeSolution.sum _ _ hz r hr).1) he⟩
 
 /-- **The homogeneous solutions form a 4-dimensional space** (blueprint K1): on an open interval
 `I ⊆ (0, ∞)` there are four homogeneous solutions `z i` such that every homogeneous solution is a
@@ -248,7 +249,7 @@ theorem IsVortexProfile.exists_modeBasis (hw : IsVortexProfile w) (k : ℕ) (σ 
   have hb (i : Fin 4) : (z i r₀, z' i r₀) = b i := by rw [hz₀, hz₁]
   refine ⟨z, z', hz, fun u u' hu ↦ ⟨_, eqOn_sum_of_basis hw hI hIc hI₀ hr₀ hz b hb hu⟩, ?_⟩
   intro c hc
-  have hc' := eqOn_zero_deriv hI (isModeSolution_sum Finset.univ c hz) hc
+  have hc' := eqOn_zero_deriv hI (IsModeSolution.sum Finset.univ c hz) hc
   have hsum : ∑ i, c i • b i = 0 := by
     simp only [← hb, sum_data, hc hr₀, hc' hr₀, Pi.zero_apply, Prod.mk_zero_zero]
   funext i
@@ -269,7 +270,7 @@ theorem IsVortexProfile.exists_eqOn_sum_of_isModeSolution (hw : IsVortexProfile 
     refine Fintype.linearIndependent_iff.mpr fun c hc ↦ ?_
     rw [sum_data] at hc
     have h0 := (IsVortexProfile.isModeSolution_unique hw hI hIc hI₀
-      (isModeSolution_sum Finset.univ c hz) IsModeSolution.zero hr₀
+      (IsModeSolution.sum Finset.univ c hz) IsModeSolution.zero hr₀
       (congrArg Prod.fst hc) (congrArg Prod.snd hc)).1
     exact congrFun (hind c h0)
   let b : Module.Basis (Fin 4) ℝ (ℝ² × ℝ²) :=

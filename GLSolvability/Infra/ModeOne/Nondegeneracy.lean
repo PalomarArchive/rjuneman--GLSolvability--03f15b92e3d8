@@ -75,7 +75,7 @@ private theorem small_facts {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
   refine ⟨h1, by linarith, by linarith, by linarith⟩
 
 /-- The components of the mode-one Euler columns. -/
-private theorem eulerBasis_one_apply (r : ℝ) :
+theorem eulerBasis_one_apply (r : ℝ) :
     eulerBasis 1 0 r 0 = r⁻¹ ∧ eulerBasis 1 0 r 1 = -r⁻¹ ∧
       eulerBasis 1 1 r 0 = r⁻¹ * log r ∧ eulerBasis 1 1 r 1 = -(r⁻¹ * log r) ∧
       eulerBasis 1 2 r 0 = r ∧ eulerBasis 1 2 r 1 = r ∧

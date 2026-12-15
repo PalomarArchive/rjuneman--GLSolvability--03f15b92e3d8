@@ -89,18 +89,6 @@ private theorem ColumnSetup.facts (hS : ColumnSetup w α K δ) (hw : IsVortexPro
     have : s * (s⁻¹ - 1) = 1 - s := by field_simp
     nlinarith
 
-private theorem continuousOn_coeff_a (hw : IsVortexProfile w) :
-    ContinuousOn (fun s ↦ 2 * w s ^ 2 - 1) (Ioo 0 δ) := by
-  have : ContinuousOn w (Ioo 0 δ) := fun r hr ↦
-    (hw.hasDerivAt hr.1).continuousAt.continuousWithinAt
-  fun_prop
-
-private theorem continuousOn_coeff_b (hw : IsVortexProfile w) :
-    ContinuousOn (fun s ↦ -w s ^ 2) (Ioo 0 δ) := by
-  have : ContinuousOn w (Ioo 0 δ) := fun r hr ↦
-    (hw.hasDerivAt hr.1).continuousAt.continuousWithinAt
-  fun_prop
-
 private theorem coupling_le₁ {a b ω₁ ω₂ K s ν : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ K * s ^ 2) (h1 :
     0 ≤ ω₁)
     (h2 : 0 ≤ ω₂) (h : ω₁ + K * s ^ 2 * ω₂ ≤ ν) : |a| * ω₁ + |b| * ω₂ ≤ ν := by
@@ -110,11 +98,6 @@ private theorem coupling_le₂ {a b ω₁ ω₂ K s ν : ℝ} (ha : |a| ≤ 1) (
     0 ≤ ω₁)
     (h2 : 0 ≤ ω₂) (h : K * s ^ 2 * ω₁ + ω₂ ≤ ν) : |b| * ω₁ + |a| * ω₂ ≤ ν := by
   nlinarith [mul_le_mul_of_nonneg_right ha h2, mul_le_mul_of_nonneg_right hb h1]
-
-private theorem zero_euler {c : ℝ} : ∀ r ∈ Ioo (0 : ℝ) δ, HasDerivAt (fun _ : ℝ ↦ (0 : ℝ))
-    ((fun _ : ℝ ↦ (0 : ℝ)) r) r ∧ HasDerivAt (fun _ : ℝ ↦ (0 : ℝ))
-      (-(3 / r) * (fun _ : ℝ ↦ (0 : ℝ)) r + c / r ^ 2 * (fun _ : ℝ ↦ (0 : ℝ)) r) r :=
-  fun r _ ↦ ⟨hasDerivAt_const r 0, (hasDerivAt_const r (0 : ℝ)).congr_deriv (by ring)⟩
 
 /-- **Finishing a column**: a solution of the perturbed Euler system on `(0, δ)` with leading term
 `(Y₁, Y₂)` gives a solution on `(0, ∞)` with the corresponding bounds against

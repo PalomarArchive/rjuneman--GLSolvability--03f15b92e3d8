@@ -163,18 +163,6 @@ theorem IsVortexProfile.eqOn_zero_of_lagrangePairing (hw : IsVortexProfile w) (h
     mul_eq_zero, hp.ne', false_or, neg_eq_zero, inner_self_eq_zero] at h1 h2
   exact IsVortexProfile.isModeSolution_unique hw hI hIc hI₀ hu IsModeSolution.zero hr₀ h1 h2
 
-private theorem isModeSolution_sum {ι : Type*} (s : Finset ι) (c : ι → ℝ) {z z' : ι → ℝ → ℝ²}
-    (hz : ∀ i, IsModeSolution w k σ I 0 (z i) (z' i)) :
-    IsModeSolution w k σ I 0 (∑ i ∈ s, c i • z i) (∑ i ∈ s, c i • z' i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    exact (IsModeSolution.zero : IsModeSolution w k σ I 0 0 0)
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.sum_insert hi]
-    simpa using ((hz i).smul (c i)).add ih
-
 private theorem IsSymplecticBasis.pairing {z z' : Fin 4 → ℝ → ℝ²} {r₀ : ℝ}
     (hb : IsSymplecticBasis w z z' r₀) (i j : Fin 4) :
     lagrangePairing w (z i) (z' i) (z j) (z' j) r₀ =
@@ -199,7 +187,7 @@ theorem IsSymplecticBasis.eq_zero_of_eqOn (hI : IsOpen I) {z z' : Fin 4 → ℝ 
     (hz : ∀ i, IsModeSolution w k σ I 0 (z i) (z' i)) {r₀ : ℝ} (hr₀ : r₀ ∈ I)
     (hb : IsSymplecticBasis w z z' r₀) {c : Fin 4 → ℝ} (hc : EqOn (∑ i, c i • z i) 0 I) :
     c = 0 := by
-  have hS := (isModeSolution_sum Finset.univ c hz r₀ hr₀).1
+  have hS := (IsModeSolution.sum Finset.univ c hz r₀ hr₀).1
   have hev : (∑ i, c i • z i) =ᶠ[𝓝 r₀] fun _ ↦ 0 :=
     Filter.eventually_of_mem (hI.mem_nhds hr₀) hc
   have hS' : (∑ i, c i • z' i) r₀ = 0 :=
@@ -233,7 +221,7 @@ private theorem IsVortexProfile.variationOfParameters_inner (hw : IsVortexProfil
   -- and from the expansion, transported to `r₀`
   have hy_r₀ (j : Fin 4) : lagrangePairing w y y' (z j) (z' j) r =
       lagrangePairing w (∑ i, c i • z i) (∑ i, c i • z' i) (z j) (z' j) r₀ := by
-    rw [← IsVortexProfile.lagrangePairing_eq hw hI hIc hI₀ (isModeSolution_sum Finset.univ c hz)
+    rw [← IsVortexProfile.lagrangePairing_eq hw hI hIc hI₀ (IsModeSolution.sum Finset.univ c hz)
       (hz j) hr hr₀]
     simp only [lagrangePairing, hc hr, hc' hr]
   obtain ⟨h0, h1, h2, h3⟩ := hb.coeff c

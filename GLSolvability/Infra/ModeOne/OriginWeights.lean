@@ -37,39 +37,6 @@ namespace GLSolvability.ModeOneOrigin
 
 open OriginEuler
 
-/-- A head layer `∫_0^t p` computed by an antiderivative `P` with `P 0 = 0`. -/
-private theorem head_layer_le {δ : ℝ} {p P σ : ℝ → ℝ} (hp : Continuous p) (hP : Continuous P)
-    (hd : ∀ s, 0 < s → HasDerivAt P (p s) s) (hP0 : P 0 = 0)
-    (hσ : ∀ t ∈ Ioo 0 δ, P t ≤ σ t) :
-    ∀ t ∈ Ioo 0 δ, IntegrableOn p (originLayerSet false δ t) ∧
-      ∫ s in originLayerSet false δ t, p s ≤ σ t := by
-  intro t ht
-  have hset : originLayerSet false δ t = Ioc 0 t := rfl
-  rw [hset]
-  refine ⟨hp.integrableOn_Ioc, ?_⟩
-  rw [← intervalIntegral.integral_of_le ht.1.le,
-    intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht.1.le hP.continuousOn
-      (fun s hs ↦ hd s hs.1) (hp.intervalIntegrable _ _), hP0, sub_zero]
-  exact hσ t ht
-
-/-- A tail layer `∫_t^δ p` computed by an antiderivative `P` on `(0, ∞)`. -/
-private theorem tail_layer_le {δ : ℝ} {p P σ : ℝ → ℝ} (hp : ContinuousOn p (Ioi 0))
-    (hP : ContinuousOn P (Ioi 0)) (hd : ∀ s, 0 < s → HasDerivAt P (p s) s)
-    (hσ : ∀ t ∈ Ioo 0 δ, P δ - P t ≤ σ t) :
-    ∀ t ∈ Ioo 0 δ, IntegrableOn p (originLayerSet true δ t) ∧
-      ∫ s in originLayerSet true δ t, p s ≤ σ t := by
-  intro t ht
-  have hset : originLayerSet true δ t = Ioo t δ := rfl
-  rw [hset]
-  have hsub : Icc t δ ⊆ Ioi 0 := fun s hs ↦ ht.1.trans_le hs.1
-  have hint : IntegrableOn p (Icc t δ) := (hp.mono hsub).integrableOn_Icc
-  refine ⟨hint.mono_set Ioo_subset_Icc_self, ?_⟩
-  rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le ht.2.le,
-    intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht.2.le (hP.mono hsub)
-      (fun s hs ↦ hd s (ht.1.trans hs.1))
-      ((intervalIntegrable_iff_integrableOn_Icc_of_le ht.2.le).mpr hint)]
-  exact hσ t ht
-
 /-- `s ↦ sⁿ⁺¹ log s` is continuous (with `log 0 = 0`). -/
 private theorem continuous_pow_mul_log (n : ℕ) : Continuous fun s : ℝ ↦ s ^ (n + 1) * log s := by
   have : (fun s : ℝ ↦ s ^ (n + 1) * log s) = fun s ↦ s ^ n * (s * log s) := by

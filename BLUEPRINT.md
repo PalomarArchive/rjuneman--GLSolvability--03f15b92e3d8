@@ -4310,11 +4310,28 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### D9 — Paper Proposition 5.6: estimate uniform in `R` and `N`
-- **Lean:** `GLSolvability.finite_mode_uniform_estimate` · `Infra/HighModes/Uniform.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.finite_mode_uniform_estimate` ·
+  `Infra/HighModes/Uniform.lean`
 - **Statement:** There is `C` such that every D2-solution satisfies
   `sup_{0<|x|<R}|ψ| ≤ C‖G‖_**` for all `R > 1` and `N ≥ 3`.
-- **Uses:** D2, D5, D6, D7, D8
-- **Status:** todo · **Risk:** low
+- **Uses:** D2, D5, D6, D7, D8, G4
+- **Design** (autonomous, 15 Dec 2026). `∃ C ≥ 0, ∀ R N G φ, 1 < R → 3 ≤ N → Continuous G →
+  normStarStar w G ≠ ⊤ → IsDiscSolution w R N G φ → ∀ x ∈ ball 0 R, ‖psi w φ x‖ ≤ C ‖G‖_**`.
+- **Proof.** By contradiction with `C = n`: data `Rₙ, Nₙ, Gₙ, φₙ` and `xₙ` with `|ψₙ(xₙ)| >
+  n‖Gₙ‖_**`. Normalize by `Mₙ = sup_{B_{Rₙ}} |ψₙ| >
+  0` (finite by `IsDiscSolution`): `IsDiscSolution`
+  and the norms are real-homogeneous (G4 `psi_smul`, `normStarStar_smul`; a scaling lemma for the
+  predicate), giving an `IsBlowupSeq` (`‖Gₙ‖_**/Mₙ < 1/n`) and `yₙ ∈ B_{Rₙ}` with
+  `|ψₙ(yₙ)| ≥ 1/2` (so `yₙ ≠ 0`, as `psi w φ 0 = 0`). Subsequences (`IsBlowupSeq.comp_strictMono`):
+  if `yₙ → 0` along one, D8; otherwise `|yₙ| ≥ ε` eventually; if `Rₙ` is unbounded, take `Rₙ → ∞`:
+  `|yₙ| ≤ ρ₀` frequently contradicts D5 on `{ε ≤ |x| ≤ ρ₀}`, `|yₙ| ≥ ρ₀` eventually contradicts D6;
+  if `Rₙ` is bounded, `Rₙ → R'` along a subsequence (Bolzano–Weierstrass) and D7 contradicts.
+- **Audit** (fresh subagent, 15 Dec 2026, with D10): ready; true as written, proved in scratch
+  (178 lines, standard axioms apart from D8's stub). `psi w φ 0 = 0` makes `yₙ ≠ 0`; D8's `¬ ∀`
+  form and D7's form suffice (subsequences by `MapClusterPt.tendsto_subseq`,
+  `IsCompact.tendsto_subseq'`).
+- **Size:** about 150 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D10 — Paper Proposition 5.1 (existence part), Note §6(f)
 - **Lean:** `GLSolvability.high_mode_solvability` · `Infra/HighModes/PlaneLimit.lean`

@@ -34,6 +34,7 @@ import GLSolvability.Infra.HighModes.Limits
 import GLSolvability.Infra.HighModes.Liouville
 import GLSolvability.Infra.HighModes.Origin
 import GLSolvability.Infra.HighModes.Rescaling
+import GLSolvability.Infra.HighModes.Uniform
 import GLSolvability.Infra.HigherModes.Basis
 import GLSolvability.Infra.HigherModes.BasisColumns
 import GLSolvability.Infra.HigherModes.BasisWeights

@@ -4430,7 +4430,10 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Lean:** `GLSolvability.theoremA : TheoremA` ·
   `Proofs/TheoremA.lean`
 - **Uses:** X1, S11
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 15 Dec 2026). Written by the orchestrator: `theorem theoremA : TheoremA
+  := fun _ hw ↦ hw.exists_solution_of_orthogonal` (X1 proves the body of the frozen statement for
+  each profile); X1's audit checked that it typechecks.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### X3 — Theorem B
 - **Lean:** `GLSolvability.theoremB : TheoremB` · `Proofs/TheoremB.lean`

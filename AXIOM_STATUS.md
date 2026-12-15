@@ -67,10 +67,10 @@ CI checks:
 |---|---:|
 | Total | 123 |
 | `stated` (in `Challenge.lean`) | 12 |
-| `todo` | 3 |
+| `todo` | 2 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 108 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F7, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, R8, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X1, X4, X5, Z1, Z2, Z3, Z4, Z5, Z6, Z7, H1, H2, H3, H4, H5, H6, H7, H8) |
+| Proved | 109 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F7, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, R8, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X1, X2, X4, X5, Z1, Z2, Z3, Z4, Z5, Z6, Z7, H1, H2, H3, H4, H5, H6, H7, H8) |
 | Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -260,7 +260,7 @@ written). Axioms is the `#print axioms` output.
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
 | X1 | Assembly of the modes | proved | no | std | 15 Dec 2026: `exists_solution_of_orthogonal` and `exists_solution` in `Infra/Assembly.lean`; audited |
-| X2 | Theorem A | todo | — | — |  |
+| X2 | Theorem A | proved | no | std | 15 Dec 2026: `theoremA` in `Proofs/TheoremA.lean` |
 | X3 | Theorem B | todo | — | — |  |
 | X4 | Theorem V | proved | no | std | 14 Dec 2026: `theoremV : TheoremV` (`Proofs/TheoremV.lean`); bridge to `GLChallenge.isVortexProfile_exists_unique` checked in scratch |
 | X5 | Corollary V′ | proved | no | std | 13 Dec 2026: `GLSolvability.corollaryV : CorollaryV` (`Proofs/CorollaryV.lean`); bridge to `Challenge.lean` checked in a scratch copy |

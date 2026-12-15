@@ -4438,7 +4438,9 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 ### X3 — Theorem B
 - **Lean:** `GLSolvability.theoremB : TheoremB` · `Proofs/TheoremB.lean`
 - **Uses:** X1, S12
-- **Status:** todo · **Risk:** low
+- **Design** (autonomous, 15 Dec 2026). Written by the orchestrator: `theorem theoremB : TheoremB
+  := fun _ hw ↦ hw.exists_solution`; X1's audit checked that it typechecks.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### X4 — Theorem V
 - **Lean:** `GLSolvability.theoremV` · `Proofs/TheoremV.lean`

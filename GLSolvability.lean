@@ -160,6 +160,7 @@ import GLSolvability.Mathlib.Topology.UniformSpace.AscoliExhaustion
 import GLSolvability.Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import GLSolvability.Proofs.CorollaryV
 import GLSolvability.Proofs.TheoremA
+import GLSolvability.Proofs.TheoremB
 import GLSolvability.Proofs.TheoremV
 import GLSolvability.Statements.CorollaryV
 import GLSolvability.Statements.IsVortexProfile

@@ -24,6 +24,13 @@ import GLSolvability.Infra.Fourier.Modes
 import GLSolvability.Infra.Fourier.Pairing
 import GLSolvability.Infra.Fourier.Reduction
 import GLSolvability.Infra.HighModes.Liouville
+import GLSolvability.Infra.HigherModes.Infinity
+import GLSolvability.Infra.HigherModes.InfinityAlgebraic
+import GLSolvability.Infra.HigherModes.InfinityColumn
+import GLSolvability.Infra.HigherModes.InfinityExponential
+import GLSolvability.Infra.HigherModes.InfinityGreen
+import GLSolvability.Infra.HigherModes.InfinityIndependence
+import GLSolvability.Infra.HigherModes.InfinityWeights
 import GLSolvability.Infra.ModeOne.Infinity
 import GLSolvability.Infra.ModeOne.InfinityAlgebraic
 import GLSolvability.Infra.ModeOne.InfinityColumn

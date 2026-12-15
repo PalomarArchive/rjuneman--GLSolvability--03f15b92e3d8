@@ -3344,11 +3344,39 @@ at `0` from the right.
 - **Status:** todo · **Risk:** high
 
 ### H2 — Paper Lemma 4.6: infinity basis
-- **Lean:** `Infra/HigherModes/Infinity.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_highMode_infinity_basis` ·
+  `Infra/HigherModes/Infinity.lean`
 - **Statement:** As printed in (4.13), for fixed `k`, with derivative bounds. There is no
   resonance for `k ≥ 2`, since `E_k[r^{k−2}] = (4 − 4k)r^{k−4} ≠ 0`.
-- **Uses:** M2, M18, K1, V9, V12
-- **Status:** todo · **Risk:** high
+- **Uses:** M2, K1, V12, T3
+- **Design** (autonomous, 15 Dec 2026). One theorem for each `k ≥ 2`, type 1, the analogue of T3:
+  for `r ≥ R₀`, componentwise
+  `u 0 = (r^{−k} + O(r^{−k−2}), −k r^{−k−2} + O(r^{−k−4}))`,
+  `u 1 = (r^k + O(r^{k−2}), −k r^{k−2} + O(r^{k−4}))`,
+  `u 2`, `u 3` with `E = e^{±√2 r}`: `(k r^{−5/2} E + O(r^{−7/2} E), r^{−1/2} E + O(r^{−3/2} E))`;
+  derivatives: the derivatives of the leading terms (`−k r^{−k−1}`, `k(k+2) r^{−k−3}`;
+  `k r^{k−1}`, `−k(k−2) r^{k−3}`; `±√2 ×` the exponential leading terms) with remainders one
+  power of `r` lower (`r^{−k−3}`, `r^{−k−5}`; `r^{k−3}`, `r^{k−5}`; the same relative `O(r⁻¹)`);
+  plus independence and span.
+- **Resonance check** (orchestrator, 15 Dec 2026). First corrections: `E_k[r^{k−2}] = (4 − 4k)
+  r^{k−4}` and `E_k[r^{−k−2}] = (4k + 4) r^{−k−4}` are nonzero. At the second level,
+  `E_k[r^{k−4}] = (16 − 8k) r^{k−6}` vanishes at `k = 2`, giving `r^{−2} log r` inside `O(r^{k−2}) =
+  O(1)`; `E_k[r^{−k−4}] = (8k + 16) r^{−k−6} ≠ 0`. The coefficients enter through
+  `1 − w² = r⁻² + O(r⁻⁴)` and `w'/w = r⁻³ + O(r⁻⁵)` (V12 `exists_sharp_infinity`). The
+  exponential columns' leading coefficient `k` comes from `2A = 2k` in (4.14).
+- **Proof** (suggested route): as for T3 (`node-T3.md`); T3 and H2 should share the Volterra
+  lemmas at `∞` (the auditor of whichever comes first should state them for general `k`).
+- **Audit** (fresh subagent, 15 Dec 2026): true exactly as written for every `k ≥ 2`
+  (`R₀ = 20(k² + C_s + 1) + 1`), adequate for H3–H8, and proved in scratch (2,977 lines in seven
+  files, standard axioms). Findings: the one-term algebraic ansatz is too weak for the derivative
+  of the second component; a two-term ansatz `p = r^m + a r^{m−2}`, `q = −k r^{m−2} + b r^{m−4}`
+  with `a = (m + k²)/(2(m−1))`, `b = k(2m − 3 − a)` cancels the `r^{m−4}` residual. About 700
+  lines duplicate T3's private Green machinery (`layer`, `green`, `exists_fixed_pair`,
+  `isModeSolution_of_transformed`); ported as is, with merging left as cleanup. Uses corrected to
+  M2, K1, V12, T3 (M18 and V9 unused). A simproc panic from `simp only [← Real.rpow_intCast];
+  push_cast` is avoided by explicit rewrites.
+- **Size:** about 3,000 lines in seven files.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** high
 
 ### H3 — Paper Lemma 4.3, proved without (A1)
 - **Lean:** `GLSolvability.higher_mode_kernel_trivial` · `Infra/HigherModes/Nondegeneracy.lean`

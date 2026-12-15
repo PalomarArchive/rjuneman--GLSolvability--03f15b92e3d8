@@ -82,6 +82,7 @@ import GLSolvability.Infra.ModeSystem.Basic
 import GLSolvability.Infra.ModeSystem.Conjugacy
 import GLSolvability.Infra.ModeSystem.Energy
 import GLSolvability.Infra.ModeSystem.Euler
+import GLSolvability.Infra.ModeSystem.GreenLayers
 import GLSolvability.Infra.ModeSystem.Lagrange
 import GLSolvability.Infra.ModeSystem.OriginGauge
 import GLSolvability.Infra.ModeSystem.OriginGreen

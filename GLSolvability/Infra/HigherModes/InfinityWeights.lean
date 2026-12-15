@@ -28,11 +28,7 @@ open Set Filter Topology Real MeasureTheory
 
 namespace GLSolvability.HigherModeInfinity
 
-open GLSolvability.ModeOneInfinity
-
-private theorem layerSet_true' (R t : ℝ) : layerSet true R t = Ioi t := rfl
-
-private theorem layerSet_false' (R t : ℝ) : layerSet false R t = Ioc R t := rfl
+open GLSolvability.ModeOneInfinity GLSolvability.GreenLayers
 
 private theorem npow_mul_rpow_eq {s : ℝ} (hs : 0 < s) (n : ℕ) {a b : ℝ} (h : a + n = b) :
     s ^ n * s ^ a = s ^ b := by
@@ -71,7 +67,7 @@ theorem eulerKGreen_poly_decay (k : ℕ) {R : ℝ} (hR : 1 ≤ R) :
     have hs0 : 0 < s := hR0.trans hs
     rw [abs_of_pos (by positivity), npow_mul_rpow_eq hs0 (k + 1) (b := -4) (by push_cast; ring)]
   · intro t ht
-    rw [layerSet_true']
+    rw [layerSet_true]
     obtain ⟨hi, hb⟩ := integral_Ioi_rpow_le (a := 4) (hR0.trans ht) (by norm_num)
     exact ⟨hi, hb.trans_eq (by norm_num)⟩
   · intro s hs
@@ -79,7 +75,7 @@ theorem eulerKGreen_poly_decay (k : ℕ) {R : ℝ} (hR : 1 ≤ R) :
     rw [abs_of_pos (by positivity), mul_div_assoc',
       inv_npow_mul_rpow_eq hs0 (2 * k + 1) (b := -(2 * (k : ℝ) + 4)) (by push_cast; ring)]
   · intro t ht
-    rw [layerSet_true']
+    rw [layerSet_true]
     obtain ⟨hi, hb⟩ := integral_Ioi_rpow_le (a := 2 * (k : ℝ) + 4) (hR0.trans ht) (by linarith)
     refine ⟨hi.div_const 3, ?_⟩
     rw [integral_div]
@@ -130,14 +126,14 @@ theorem eulerKGreen_poly_grow {k : ℕ} (hk : 2 ≤ k) {R : ℝ} (hR : 1 ≤ R) 
     rw [abs_of_pos (by positivity),
       npow_mul_rpow_eq hs0 (k + 1) (b := 2 * (k : ℝ) - 4) (by push_cast; ring)]
   · intro t ht
-    rw [layerSet_false']
+    rw [layerSet_false]
     exact integral_Ioc_rpow_le hR0 ht.le (by linarith)
   · intro s hs
     have hs0 : 0 < s := hR0.trans hs
     rw [abs_of_pos (by positivity), mul_div_assoc',
       inv_npow_mul_rpow_eq hs0 (2 * k + 1) (b := -4) (by push_cast; ring)]
   · intro t ht
-    rw [layerSet_true']
+    rw [layerSet_true]
     obtain ⟨hi, hb⟩ := integral_Ioi_rpow_le (a := 4) (hR0.trans ht) (by norm_num)
     refine ⟨hi.div_const _, ?_⟩
     rw [integral_div]
@@ -193,14 +189,14 @@ theorem eulerKGreen_exp_grow (k : ℕ) {R : ℝ} (hR : 2 * (k : ℝ) + 7 ≤ R) 
     rw [abs_of_pos (by positivity), ← mul_assoc,
       npow_mul_rpow_eq hs0 (k + 1) (b := -(5 / 2 - (k : ℝ))) (by push_cast; ring)]
   · intro t ht
-    rw [layerSet_false']
+    rw [layerSet_false]
     exact integral_Ioc_rpow_mul_exp_le hR0 ht.le hs2 (by nlinarith)
   · intro s hs
     have hs0 : 0 < s := hR0.trans hs
     rw [abs_of_pos (by positivity), mul_left_comm, ← mul_assoc (s ^ (2 * k + 1))⁻¹,
       inv_npow_mul_rpow_eq hs0 (2 * k + 1) (b := -((k : ℝ) + 7 / 2)) (by push_cast; ring)]
   · intro t ht
-    rw [layerSet_false']
+    rw [layerSet_false]
     obtain ⟨hi, hb⟩ := integral_Ioc_rpow_mul_exp_le (a := (k : ℝ) + 7 / 2) hR0 ht.le hs2
       (by nlinarith)
     refine ⟨hi.const_mul _, ?_⟩
@@ -260,14 +256,14 @@ theorem eulerKGreen_exp_decay (k : ℕ) {R : ℝ} (hR : 2 * (k : ℝ) + 7 ≤ R)
     rw [abs_of_pos (by positivity), ← mul_assoc,
       npow_mul_rpow_eq hs0 (k + 1) (b := (k : ℝ) - 5 / 2) (by push_cast; ring)]
   · intro t ht
-    rw [layerSet_true']
+    rw [layerSet_true]
     exact integral_Ioi_rpow_mul_exp_le' (hR0.trans ht) hs2 (by nlinarith)
   · intro s hs
     have hs0 : 0 < s := hR0.trans hs
     rw [abs_of_pos (by positivity), mul_left_comm, ← mul_assoc (s ^ (2 * k + 1))⁻¹,
       inv_npow_mul_rpow_eq hs0 (2 * k + 1) (b := -(k : ℝ) - 7 / 2) (by push_cast; ring)]
   · intro t ht
-    rw [layerSet_true']
+    rw [layerSet_true]
     obtain ⟨hi, hb⟩ := integral_Ioi_rpow_mul_exp_le' (b := -(k : ℝ) - 7 / 2) (hR0.trans ht) hs2
       (by nlinarith)
     refine ⟨hi.const_mul _, ?_⟩
@@ -323,14 +319,14 @@ theorem expGreen_rpow {b R : ℝ} (hR : 0 < R) (hb : 2 * |b| ≤ R) :
   · intro s _
     rw [abs_of_pos (exp_pos _), mul_comm]
   · intro t ht
-    rw [layerSet_true']
+    rw [layerSet_true]
     exact integral_Ioi_rpow_mul_exp_le' (hR.trans ht) hs2 (by nlinarith)
   · intro s _
     rw [abs_of_pos (exp_pos _), neg_neg]
     refine le_of_eq ?_
     rw [← exp_sqrt_two_cancel' s]; ring
   · intro t ht
-    rw [layerSet_false']
+    rw [layerSet_false]
     obtain ⟨hi, hb⟩ := integral_Ioc_rpow_mul_exp_le (a := -b) hR ht.le hs2 (by nlinarith)
     refine ⟨hi.const_mul _, ?_⟩
     rw [integral_const_mul]

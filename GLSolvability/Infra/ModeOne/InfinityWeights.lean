@@ -30,6 +30,8 @@ open Set Filter Topology Real MeasureTheory
 
 namespace GLSolvability.ModeOneInfinity
 
+open GLSolvability.GreenLayers
+
 /-! ### The six weighted inverses used for the columns -/
 
 private theorem npow_mul_rpow {s : ℝ} (hs : 0 < s) (n : ℕ) (a : ℝ) :
@@ -46,10 +48,6 @@ private theorem rpow_div_npow {s : ℝ} (hs : 0 < s) (n : ℕ) (a : ℝ) :
 
 private theorem rpow_le_rpow_of_one_le {s a b : ℝ} (hs : 1 ≤ s) (hab : a ≤ b) : s ^ a ≤ s ^ b :=
   Real.rpow_le_rpow_of_exponent_le hs hab
-
-private theorem layerSet_true (R t : ℝ) : layerSet true R t = Ioi t := rfl
-
-private theorem layerSet_false (R t : ℝ) : layerSet false R t = Ioc R t := rfl
 
 private theorem sqrt_two_mul_self : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num)
 

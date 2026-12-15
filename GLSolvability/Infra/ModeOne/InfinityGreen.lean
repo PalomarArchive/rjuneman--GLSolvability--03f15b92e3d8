@@ -3,6 +3,7 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
+import GLSolvability.Infra.ModeSystem.GreenLayers
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 /-!
@@ -17,7 +18,8 @@ integrals ("layers"), each taken either from `∞` (tail) or from `R` (head):
 * the operator `∂² − 2 = (∂ + √2)(∂ − √2)`, inverted by `e^{√2 r} ∫_r^∞ e^{−2√2 t} ∫_t^∞ e^{√2 s} h`
   (decaying) or `−e^{−√2 r} ∫_R^r e^{2√2 t} ∫_t^∞ e^{−√2 s} h` (growing / polynomial).
 Each layer only needs the first-order weight integrals `∫_t^∞ s^{−a} e^{−cs} ≤ t^{−a}e^{−ct}/c`,
-`∫_t^∞ s^{−a} = t^{1−a}/(a − 1)` and `∫_R^t s^{−a} e^{cs} ≤ (2/c) t^{−a} e^{ct}`.
+`∫_t^∞ s^{−a} = t^{1−a}/(a − 1)` and `∫_R^t s^{−a} e^{cs} ≤ (2/c) t^{−a} e^{ct}`. The layers and
+nested layers (`green`) are those of `Infra/ModeSystem/GreenLayers.lean`, shared with H2.
 
 ## Main results
 
@@ -26,11 +28,14 @@ Each layer only needs the first-order weight integrals `∫_t^∞ s^{−a} e^{�
 * `eulerGreen_of`
 * `expGreen_tail`
 * `expGreen_mixed`
+* `EulerGreen.isWeightedGreen`, `ExpGreen.isWeightedGreen`
 -/
 
 open Set Filter Topology Real MeasureTheory
 
 namespace GLSolvability.ModeOneInfinity
+
+open GLSolvability.GreenLayers
 
 /-! ### Weight integrals -/
 
@@ -128,214 +133,6 @@ theorem integral_Ioc_rpow_mul_exp_le {a c R t : ℝ} (hR : 0 < R) (hRt : R ≤ t
         simp only [hF] at this ⊢
         nlinarith
 
-/-! ### Layers -/
-
-/-- The domain of a layer at `t`: `(t, ∞)` (tail, `b = true`) or `(R, t]` (head). -/
-def layerSet (b : Bool) (R t : ℝ) : Set ℝ := bif b then Ioi t else Ioc R t
-
-/-- A layer: `∫_t^∞ f` (tail, `b = true`) or `∫_R^t f` (head). -/
-private noncomputable def layer (b : Bool) (R : ℝ) (f : ℝ → ℝ) (t : ℝ) : ℝ :=
-  ∫ s in layerSet b R t, f s
-
-/-- The sign of the derivative of a layer: `−1` for a tail, `1` for a head. -/
-private def layerSign (b : Bool) : ℝ := bif b then -1 else 1
-
-private theorem layerSet_subset {b : Bool} {R t : ℝ} (ht : R < t) : layerSet b R t ⊆ Ioi R := by
-  cases b
-  · exact Ioc_subset_Ioi_self
-  · exact Ioi_subset_Ioi ht.le
-
-private theorem measurableSet_layerSet (b : Bool) (R t : ℝ) : MeasurableSet (layerSet b R t) := by
-  cases b
-  · exact measurableSet_Ioc
-  · exact measurableSet_Ioi
-
-private theorem abs_layerSign (b : Bool) : |layerSign b| = 1 := by
-  cases b <;> simp [layerSign]
-
-/-- The tail integral `ρ ↦ ∫_ρ^∞ f` has derivative `−f(r)` at a point of continuity. -/
-private theorem hasDerivAt_integral_Ioi {f : ℝ → ℝ} {a r : ℝ} (hf : IntegrableOn f (Ioi a))
-    (hc : ContinuousOn f (Ioi a)) (har : a < r) :
-    HasDerivAt (fun ρ ↦ ∫ s in Ioi ρ, f s) (-f r) r := by
-  have hii : IntervalIntegrable f volume a r :=
-    (intervalIntegrable_iff_integrableOn_Ioc_of_le har.le).2 (hf.mono_set Ioc_subset_Ioi_self)
-  have hd := (intervalIntegral.integral_hasDerivAt_right hii
-    (hc.stronglyMeasurableAtFilter isOpen_Ioi r har)
-    (hc.continuousAt (Ioi_mem_nhds har))).const_sub (∫ s in Ioi a, f s)
-  refine hd.congr_of_eventuallyEq ?_
-  filter_upwards [Ioi_mem_nhds har] with ρ hρ
-  have hρ' : a ≤ ρ := le_of_lt (mem_Ioi.mp hρ)
-  rw [intervalIntegral.integral_of_le hρ', ← Ioc_union_Ioi_eq_Ioi hρ',
-    setIntegral_union Ioc_disjoint_Ioi_same measurableSet_Ioi
-      (hf.mono_set Ioc_subset_Ioi_self) (hf.mono_set (Ioi_subset_Ioi hρ'))]
-  ring
-
-/-- The head integral `ρ ↦ ∫_R^ρ f` has derivative `f(r)` at a point `r > R` of continuity. -/
-private theorem hasDerivAt_integral_Ioc {f : ℝ → ℝ} {R r : ℝ} (hRr : R < r)
-    (hf : IntegrableOn f (Ioc R r)) (hc : ContinuousOn f (Ioi R)) :
-    HasDerivAt (fun ρ ↦ ∫ s in Ioc R ρ, f s) (f r) r := by
-  have hii : IntervalIntegrable f volume R r :=
-    (intervalIntegrable_iff_integrableOn_Ioc_of_le hRr.le).2 hf
-  have hd := intervalIntegral.integral_hasDerivAt_right hii
-    (hc.stronglyMeasurableAtFilter isOpen_Ioi r hRr) (hc.continuousAt (Ioi_mem_nhds hRr))
-  refine hd.congr_of_eventuallyEq ?_
-  filter_upwards [Ioi_mem_nhds hRr] with ρ hρ
-  rw [intervalIntegral.integral_of_le (le_of_lt (mem_Ioi.mp hρ))]
-
-/-- **A layer** of weight `p`: if `|f| ≤ M p` on `(R, ∞)` and `∫ p ≤ σ(t)` over each layer domain,
-then `f` is integrable there, the layer is differentiable with derivative `± f`, and it is bounded
-by `M σ`. -/
-private theorem layer_spec {b : Bool} {R M : ℝ} (hM : 0 ≤ M) {f p σ : ℝ → ℝ}
-    (hf : ContinuousOn f (Ioi R)) (hfπ : ∀ s, R < s → |f s| ≤ M * p s)
-    (hπ : ∀ t, R < t → IntegrableOn p (layerSet b R t) ∧ ∫ s in layerSet b R t, p s ≤ σ t) :
-    ∀ t, R < t → IntegrableOn f (layerSet b R t) ∧
-      HasDerivAt (layer b R f) (layerSign b * f t) t ∧ |layer b R f t| ≤ M * σ t := by
-  have hint : ∀ t, R < t → IntegrableOn f (layerSet b R t) := by
-    intro t ht
-    refine Integrable.mono' ((hπ t ht).1.const_mul M)
-      ((hf.mono (layerSet_subset ht)).aestronglyMeasurable (measurableSet_layerSet b R t)) ?_
-    filter_upwards [ae_restrict_mem (measurableSet_layerSet b R t)] with s hs
-    rw [Real.norm_eq_abs]
-    exact hfπ s (layerSet_subset ht hs)
-  refine fun t ht ↦ ⟨hint t ht, ?_, ?_⟩
-  · cases b
-    · have e : layer false R f = fun ρ ↦ ∫ s in Ioc R ρ, f s := rfl
-      rw [e, layerSign, cond_false, one_mul]
-      exact hasDerivAt_integral_Ioc ht (hint t ht) hf
-    · have ha : R < (R + t) / 2 := by linarith
-      have := hasDerivAt_integral_Ioi (f := f) (hint _ ha)
-        (hf.mono (Ioi_subset_Ioi ha.le)) (by linarith : (R + t) / 2 < t)
-      have e : layer true R f = fun ρ ↦ ∫ s in Ioi ρ, f s := rfl
-      rw [e, layerSign, cond_true, neg_one_mul]
-      exact this
-  · calc |layer b R f t| ≤ ∫ s in layerSet b R t, M * p s := by
-          rw [← Real.norm_eq_abs]
-          refine norm_integral_le_of_norm_le ((hπ t ht).1.const_mul M) ?_
-          filter_upwards [ae_restrict_mem (measurableSet_layerSet b R t)] with s hs
-          rw [Real.norm_eq_abs]
-          exact hfπ s (layerSet_subset ht hs)
-      _ = M * ∫ s in layerSet b R t, p s := integral_const_mul _ _
-      _ ≤ M * σ t := mul_le_mul_of_nonneg_left (hπ t ht).2 hM
-
-/-- Layers are additive on integrable functions. -/
-private theorem layer_sub {b : Bool} {R t : ℝ} {f g : ℝ → ℝ} (hf : IntegrableOn f (layerSet b R t))
-    (hg : IntegrableOn g (layerSet b R t)) :
-    layer b R (fun s ↦ f s - g s) t = layer b R f t - layer b R g t :=
-  integral_sub hf hg
-
-/-! ### Two nested layers -/
-
-/-- Two nested layers: `A(r) · layer₂(B · layer₁(C · h))(r)`. -/
-private noncomputable def green (b₁ b₂ : Bool) (R : ℝ) (A B C h : ℝ → ℝ) (r : ℝ) : ℝ :=
-  A r * layer b₂ R (fun t ↦ B t * layer b₁ R (fun s ↦ C s * h s) t) r
-
-/-- The derivative of `green`: `A' Y + (±) A B P` with `Y`, `P` the outer and inner layers. -/
-private noncomputable def greenDeriv (b₁ b₂ : Bool) (R : ℝ) (A A' B C h : ℝ → ℝ) (r : ℝ) : ℝ :=
-  A' r * layer b₂ R (fun t ↦ B t * layer b₁ R (fun s ↦ C s * h s) t) r +
-    layerSign b₂ * (A r * B r) * layer b₁ R (fun s ↦ C s * h s) r
-
-/-- The two layers of `green`: integrability, derivatives and bounds. -/
-private theorem green_layers {b₁ b₂ : Bool} {R M : ℝ} (hM : 0 ≤ M)
-    {B B' C h ν p₁ σ₁ p₂ σ₂ : ℝ → ℝ}
-    (hB : ∀ r, R < r → HasDerivAt B (B' r) r) (hC : ContinuousOn C (Ioi R))
-    (hh : ContinuousOn h (Ioi R)) (hhν : ∀ s, R < s → |h s| ≤ M * ν s)
-    (h₁ : ∀ s, R < s → |C s| * ν s ≤ p₁ s)
-    (hp₁ : ∀ t, R < t → IntegrableOn p₁ (layerSet b₁ R t) ∧
-      ∫ s in layerSet b₁ R t, p₁ s ≤ σ₁ t)
-    (h₂ : ∀ s, R < s → |B s| * σ₁ s ≤ p₂ s)
-    (hp₂ : ∀ t, R < t → IntegrableOn p₂ (layerSet b₂ R t) ∧
-      ∫ s in layerSet b₂ R t, p₂ s ≤ σ₂ t) :
-    ∀ t, R < t →
-      (IntegrableOn (fun s ↦ C s * h s) (layerSet b₁ R t) ∧
-        HasDerivAt (layer b₁ R (fun s ↦ C s * h s)) (layerSign b₁ * (C t * h t)) t ∧
-        |layer b₁ R (fun s ↦ C s * h s) t| ≤ M * σ₁ t) ∧
-      (IntegrableOn (fun s ↦ B s * layer b₁ R (fun s ↦ C s * h s) s) (layerSet b₂ R t) ∧
-        HasDerivAt (layer b₂ R (fun s ↦ B s * layer b₁ R (fun s ↦ C s * h s) s))
-          (layerSign b₂ * (B t * layer b₁ R (fun s ↦ C s * h s) t)) t ∧
-        |layer b₂ R (fun s ↦ B s * layer b₁ R (fun s ↦ C s * h s) s) t| ≤ M * σ₂ t) := by
-  have L₁ := layer_spec (b := b₁) (R := R) hM (f := fun s ↦ C s * h s) (hC.mul hh)
-    (fun s hs ↦ by
-      rw [abs_mul]
-      calc |C s| * |h s| ≤ |C s| * (M * ν s) := mul_le_mul_of_nonneg_left (hhν s hs)
-            (abs_nonneg _)
-        _ = M * (|C s| * ν s) := by ring
-        _ ≤ M * p₁ s := mul_le_mul_of_nonneg_left (h₁ s hs) hM) hp₁
-  have hPc : ContinuousOn (layer b₁ R (fun s ↦ C s * h s)) (Ioi R) := fun t ht ↦
-    (L₁ t ht).2.1.continuousAt.continuousWithinAt
-  have hBc : ContinuousOn B (Ioi R) := fun t ht ↦ (hB t ht).continuousAt.continuousWithinAt
-  have L₂ := layer_spec (b := b₂) (R := R) hM
-    (f := fun s ↦ B s * layer b₁ R (fun s ↦ C s * h s) s) (hBc.mul hPc)
-    (fun s hs ↦ by
-      rw [abs_mul]
-      calc |B s| * |layer b₁ R (fun s ↦ C s * h s) s| ≤ |B s| * (M * σ₁ s) :=
-            mul_le_mul_of_nonneg_left (L₁ s hs).2.2 (abs_nonneg _)
-        _ = M * (|B s| * σ₁ s) := by ring
-        _ ≤ M * p₂ s := mul_le_mul_of_nonneg_left (h₂ s hs) hM) hp₂
-  exact fun t ht ↦ ⟨L₁ t ht, L₂ t ht⟩
-
-/-- **Two nested layers**: `green` is twice differentiable, with the explicit second derivative,
-and its layers are bounded by `M σ₂`, `M σ₁`. -/
-private theorem green_spec {b₁ b₂ : Bool} {R M : ℝ} (hM : 0 ≤ M)
-    {A A' A'' B B' C h ν p₁ σ₁ p₂ σ₂ : ℝ → ℝ}
-    (hA : ∀ r, R < r → HasDerivAt A (A' r) r ∧ HasDerivAt A' (A'' r) r)
-    (hB : ∀ r, R < r → HasDerivAt B (B' r) r) (hC : ContinuousOn C (Ioi R))
-    (hh : ContinuousOn h (Ioi R)) (hhν : ∀ s, R < s → |h s| ≤ M * ν s)
-    (h₁ : ∀ s, R < s → |C s| * ν s ≤ p₁ s)
-    (hp₁ : ∀ t, R < t → IntegrableOn p₁ (layerSet b₁ R t) ∧
-      ∫ s in layerSet b₁ R t, p₁ s ≤ σ₁ t)
-    (h₂ : ∀ s, R < s → |B s| * σ₁ s ≤ p₂ s)
-    (hp₂ : ∀ t, R < t → IntegrableOn p₂ (layerSet b₂ R t) ∧
-      ∫ s in layerSet b₂ R t, p₂ s ≤ σ₂ t) :
-    ∀ r, R < r →
-      HasDerivAt (green b₁ b₂ R A B C h) (greenDeriv b₁ b₂ R A A' B C h r) r ∧
-      HasDerivAt (greenDeriv b₁ b₂ R A A' B C h)
-        (A'' r * layer b₂ R (fun t ↦ B t * layer b₁ R (fun s ↦ C s * h s) t) r +
-          layerSign b₂ * (2 * A' r * B r + A r * B' r) * layer b₁ R (fun s ↦ C s * h s) r +
-          layerSign b₂ * layerSign b₁ * (A r * B r * C r) * h r) r ∧
-      |layer b₂ R (fun t ↦ B t * layer b₁ R (fun s ↦ C s * h s) t) r| ≤ M * σ₂ r ∧
-      |layer b₁ R (fun s ↦ C s * h s) r| ≤ M * σ₁ r := by
-  have L := green_layers hM hB hC hh hhν h₁ hp₁ h₂ hp₂
-  intro r hr
-  obtain ⟨⟨-, hP, hPb⟩, ⟨-, hY, hYb⟩⟩ := L r hr
-  obtain ⟨hA1, hA2⟩ := hA r hr
-  refine ⟨?_, ?_, hYb, hPb⟩
-  · exact (hA1.mul hY).congr_deriv (by simp only [greenDeriv]; ring)
-  · have := (hA2.mul hY).add (((hA1.mul (hB r hr)).const_mul (layerSign b₂)).mul hP)
-    refine (this.congr_of_eventuallyEq (Eventually.of_forall fun x ↦ ?_)).congr_deriv ?_
-    · simp only [greenDeriv, Pi.add_apply, Pi.mul_apply]
-    · simp only [Pi.mul_apply]; ring
-
-/-- **Additivity of `green`** on continuous functions with weighted bounds. -/
-private theorem green_sub {b₁ b₂ : Bool} {R M M' : ℝ} (hM : 0 ≤ M) (hM' : 0 ≤ M')
-    {A B B' C h g ν p₁ σ₁ p₂ σ₂ : ℝ → ℝ}
-    (hB : ∀ r, R < r → HasDerivAt B (B' r) r) (hC : ContinuousOn C (Ioi R))
-    (hh : ContinuousOn h (Ioi R)) (hhν : ∀ s, R < s → |h s| ≤ M * ν s)
-    (hg : ContinuousOn g (Ioi R)) (hgν : ∀ s, R < s → |g s| ≤ M' * ν s)
-    (h₁ : ∀ s, R < s → |C s| * ν s ≤ p₁ s)
-    (hp₁ : ∀ t, R < t → IntegrableOn p₁ (layerSet b₁ R t) ∧
-      ∫ s in layerSet b₁ R t, p₁ s ≤ σ₁ t)
-    (h₂ : ∀ s, R < s → |B s| * σ₁ s ≤ p₂ s)
-    (hp₂ : ∀ t, R < t → IntegrableOn p₂ (layerSet b₂ R t) ∧
-      ∫ s in layerSet b₂ R t, p₂ s ≤ σ₂ t) :
-    ∀ r, R < r → green b₁ b₂ R A B C (fun s ↦ h s - g s) r =
-      green b₁ b₂ R A B C h r - green b₁ b₂ R A B C g r := by
-  have Lh := green_layers hM hB hC hh hhν h₁ hp₁ h₂ hp₂
-  have Lg := green_layers hM' hB hC hg hgν h₁ hp₁ h₂ hp₂
-  intro r hr
-  have hin : ∀ t, R < t → layer b₁ R (fun s ↦ C s * (h s - g s)) t =
-      layer b₁ R (fun s ↦ C s * h s) t - layer b₁ R (fun s ↦ C s * g s) t := by
-    intro t ht
-    rw [← layer_sub (Lh t ht).1.1 (Lg t ht).1.1]
-    simp only [mul_sub]
-  have hout : layer b₂ R (fun t ↦ B t * layer b₁ R (fun s ↦ C s * (h s - g s)) t) r =
-      layer b₂ R (fun t ↦ B t * layer b₁ R (fun s ↦ C s * h s) t -
-        B t * layer b₁ R (fun s ↦ C s * g s) t) r := by
-    refine setIntegral_congr_fun (measurableSet_layerSet b₂ R r) fun t ht ↦ ?_
-    rw [hin t (layerSet_subset hr ht), mul_sub]
-  simp only [green]
-  rw [hout, layer_sub (Lh r hr).2.1 (Lg r hr).2.1]
-  ring
-
 /-! ### Inverses of the model operators -/
 
 /-- `T` inverts the Euler operator `E = ∂² + r⁻¹∂ − r⁻²` on `(R, ∞)` with weights: for `h`
@@ -404,6 +201,22 @@ theorem ExpGreen.scale {R c : ℝ} (hc : 0 < c) {T T' : (ℝ → ℝ) → ℝ �
   obtain ⟨a, b, e, d⟩ := h1 r hr
   exact ⟨a, b, e.trans_eq (by ring), d.trans_eq (by ring)⟩
 
+/-- An Euler Green operator is a weighted Green operator on `(R, ∞)`, as `exists_fixed_pair` needs.
+-/
+theorem EulerGreen.isWeightedGreen {R : ℝ} {T T' : (ℝ → ℝ) → ℝ → ℝ} {ν ω ω' : ℝ → ℝ}
+    (hT : EulerGreen R T T' ν ω ω') : IsWeightedGreen (Ioi R) T ν ω := by
+  intro h M hM hh hb
+  obtain ⟨h1, h2⟩ := hT h M hM hh hb
+  exact ⟨fun r hr ↦ (h1 r hr).1.continuousAt.continuousWithinAt, fun r hr ↦ (h1 r hr).2.2.1, h2⟩
+
+/-- An exponential Green operator is a weighted Green operator on `(R, ∞)`, as `exists_fixed_pair`
+needs. -/
+theorem ExpGreen.isWeightedGreen {R : ℝ} {T T' : (ℝ → ℝ) → ℝ → ℝ} {ν ω ω' : ℝ → ℝ}
+    (hT : ExpGreen R T T' ν ω ω') : IsWeightedGreen (Ioi R) T ν ω := by
+  intro h M hM hh hb
+  obtain ⟨h1, h2⟩ := hT h M hM hh hb
+  exact ⟨fun r hr ↦ (h1 r hr).1.continuousAt.continuousWithinAt, fun r hr ↦ (h1 r hr).2.2.1, h2⟩
+
 /-- The Euler inverse `r ∫ t⁻³ ∫ s² h` (both layers tails if `b`, heads otherwise). -/
 noncomputable def eulerOp (b : Bool) (R : ℝ) : (ℝ → ℝ) → ℝ → ℝ :=
   green b b R id (fun t ↦ (t ^ 3)⁻¹) (fun s ↦ s ^ 2)
@@ -430,9 +243,6 @@ noncomputable def expMixed (R : ℝ) : (ℝ → ℝ) → ℝ → ℝ :=
 noncomputable def expMixed' (R : ℝ) : (ℝ → ℝ) → ℝ → ℝ :=
   greenDeriv true false R (fun r ↦ -exp (-(√2 * r))) (fun r ↦ √2 * exp (-(√2 * r)))
     (fun t ↦ exp (2 * √2 * t)) (fun s ↦ exp (-(√2 * s)))
-
-private theorem layerSign_mul_self (b : Bool) : layerSign b * layerSign b = 1 := by
-  cases b <;> simp [layerSign]
 
 /-- **The Euler inverse** with weight hypotheses on its two layers. -/
 theorem eulerGreen_of {b : Bool} {R : ℝ} (hR : 0 < R) {ν p₁ σ₁ p₂ σ₂ : ℝ → ℝ}

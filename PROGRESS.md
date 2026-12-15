@@ -429,10 +429,16 @@
   `GLSolvability.theoremV`, `corollaryV`, `theoremA`, `theoremB`.
 - **CI** compiles `Solution.lean` and checks with `scripts/check_solution.sh` that its four
   theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (15 Dec 2026).
-- **Left for the author:** run the external comparator (no comparator tool is installed here);
-  the cleanups recorded below
-  (one public copy of the Green machinery shared by T2, T3, H2; private helper copies such as
-  `norm_le_abs_add_abs` in several files; `laplacian_finset_sum` and other Mathlib candidates).
+- **Left for the author:** run the external comparator (no comparator tool is installed here).
+- **Cleanup pass** (15 Dec 2026, at the author's request; no statement in `Statements/` or
+  `Challenge.lean` changed). CI compiles `Solution.lean` and checks its axioms; the `LAKE_JOBS`
+  note is gone (the build lock is the only guard). Shared code:
+  - tail and head integrals (`hasDerivAt_integral_Ioi`, `hasDerivAt_integral_Ioc`,
+    `ContinuousOn.intervalIntegrable_zero_of_bounded`) in two Mathlib-mirror files under
+    `Mathlib/MeasureTheory/Integral/IntervalIntegral/`, replacing nine private copies;
+  - `Infra/ModeSystem/GreenLayers.lean`: the layers and nested layers of T3 and H2, and one
+    weighted fixed point for a pair on any set (`exists_fixed_pair`, with the predicate
+    `IsWeightedGreen`) for T2, T3, H1 and H2, replacing about 1,000 lines of copies.
 
 ## Autonomous Decisions
 

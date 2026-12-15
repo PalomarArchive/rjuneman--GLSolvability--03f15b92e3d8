@@ -409,7 +409,7 @@
 - **Autonomous batch 7** (15 Dec 2026): Z5, F7, Z6, Z7, R8, T2, H2, T4, H1, T5, T6, T7, T8, H3;
   all proved and pushed (mode zero and the annulus chapter complete).
 - **Autonomous batch 8** (15 Dec 2026): T9, T10, T11, H4–H8, D1–D11, X1–X3. Proved so far: T9, T10,
-  T11, H4, H5, H6, H7, D1, D3, H8, D11, D2, D6, D5, D7. Stubs and designs of the others are
+  T11, H4, H5, H6, H7, D1, D3, H8, D11, D2, D6, D5, D7, D8. Stubs and designs of the others are
   uncommitted (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
@@ -625,6 +625,18 @@ decision the author would normally approve is listed here for review.
   reuses H8's helpers and adds the lift sums (`Infra/HighModes/LiftSum.lean`, namespace
   `ModeSum`), and `IsDiscSolution.smul` for D9's normalization. D5–D9 share the structure
   `IsBlowupSeq` (`Infra/HighModes/Blowup.lean`).
+- **D5–D10: the contradiction argument for Proposition 5.6.** D5–D9 share `IsBlowupSeq`
+  (normalized disc solutions with `|ψₙ| ≤ 1` and `‖Gₙ‖_** → 0`), closed under subsequences. D5
+  and D6 are combined into D7's form (`blowup_tendsto_zero_of_tendsto_atTop`), so D9 treats both
+  radius cases alike; D8 is stated as `¬ ∀ n, 1/2 ≤ |ψₙ(xₙ)|` for `xₙ → 0` and applied to
+  subsequences. D8's glue is public in `Infra/HighModes/Rescaling.lean` (namespace
+  `ReducedOpForm`): `reducedOp` in E6's form and under rescaling. D9 takes `Continuous G` and
+  `‖G‖_** < ∞` besides `IsDiscSolution`; D10 takes F8's Fejér truncations on discs `B_{j+2}`.
+- **X1–X3, X6.** X1 proves, for one profile, the bodies of the frozen `TheoremA` and `TheoremB`;
+  `Proofs/TheoremA.lean` and `TheoremB.lean` are one line each. `Solution.lean` is
+  `Challenge.lean` with `import GLSolvability`, the lemma `isVortexProfile_iff_library` and four
+  one-line bridges; its four theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
+  CI does not compile `Solution.lean` yet, and the external comparator has not been run.
 
 ## Remaining `sorry`s
 

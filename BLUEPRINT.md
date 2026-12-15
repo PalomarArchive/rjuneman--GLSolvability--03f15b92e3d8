@@ -4277,14 +4277,37 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D8 — No concentration at the origin
-- **Lean:** `Infra/HighModes/Origin.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.blowup_no_concentration` ·
+  `Infra/HighModes/Origin.lean`; `reducedOp_eq_sum`, `reducedOp_comp_smul` ·
+  `Infra/HighModes/Rescaling.lean`
 - **Statement:** In the settings of D5 and D7, there are no `x_n → 0` with `|ψ_n(x_n)| ≥ 1/2`.
-- **Uses:** D2, E6, D4, F1, V8, V12, G4
-- **Proof:** Rescale `q_n(y) = ψ_n(|x_n|y)`. The coefficients converge to the model (5.20) by V8
-  and V12. The forcing is at most `C|x_n|‖G_n‖_**/r → 0`, using `|h₁|, |h₂| ≤ CH/r` on
-  `0 < r ≤ 2` (G4). Apply E6 on `ℝ² \ {0}`; D4 contradicts the
-  resulting limit.
-- **Status:** todo · **Risk:** med
+- **Uses:** D2, D11, E6, D4, F1, V12, G4
+- **Design** (autonomous, 15 Dec 2026). For `IsBlowupSeq` (D5), any radii: `xₙ ≠ 0`, `|xₙ| < Rₙ`,
+  `xₙ → 0` ⇒ `¬ ∀ n, 1/2 ≤ |ψₙ(xₙ)|` (D9 applies it to subsequences).
+- **Proof.**
+  1. *Rescaling.* `λₙ = |xₙ| → 0`, `qₙ(y) = ψₙ(λₙ y)` on `0 < |y| < Rₙ/λₙ` (→ ∞). F1: `ψₙ` solves
+     `reducedOp (w'/w) w² ψₙ = psi w Gₙ`; then `qₙ` solves
+     `reducedOp βₙ γₙ qₙ = λₙ² (psi w Gₙ)(λₙ·)`
+     with `βₙ(r) = λₙ w'(λₙ r)/w(λₙ r)`, `γₙ(r) = λₙ² w(λₙ r)²`.
+  2. *E6 form.* `reducedOp β γ q = Δq + ∑ⱼ Bⱼ ∂ⱼq + Q q` with `Bⱼ(y) = 2β(|y|) yⱼ/|y| • id` plus the
+     angular part `2i |y|⁻² (−y₁, y₀)ⱼ •` (multiplication by `i` as `ℂ →L[ℝ] ℂ`) and
+     `Q(y) z = −2i γ(|y|) Im z` (a glue lemma, from `reducedOp`'s definition and `fderiv` along
+     `x/|x|` and `(−x₁, x₀)`).
+  3. *Convergence of coefficients* on compacts of `ℝ² \ {0}`: `r ↦ r w'(r)/w(r) → 1` as `r → 0⁺`
+     (V8, V12), so `βₙ → 1/r`; `γₙ → 0` (`w ≤ 1`); the forcing is at most
+     `λₙ² C ‖Gₙ‖_** /(λₙ |y|) → 0` (G4, for `λₙ|y| ≤ 2`). Limits Hölder (smooth off `0`).
+  4. *Limit.* E6 on `Ω = ℝ² \ {0}`, `Ωₙ = {0 < |y| < Rₙ/λₙ}`, `|qₙ| ≤ 1`: `q ∈ C²(ℝ² \ {0})`
+     solves the model `reducedOp (fun r ↦ r⁻¹) 0 q = 0`, `|q| ≤ 1`, modes `≥ 3` (D11), so `q = 0`
+     by D4 `eq_zero_of_reducedOp_model_eq_zero`; but `xₙ/λₙ → e` (unit circle, subsequence) and
+     `|qₙ(xₙ/λₙ)| ≥ 1/2` give `|q(e)| ≥ 1/2`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written, proved in scratch (about 500
+  lines, standard axioms). The glue is public in a new file `Infra/HighModes/Rescaling.lean`:
+  `reducedOp` in E6's form (`reducedOp_eq_sum`, no hypotheses) and under rescaling
+  (`reducedOp_comp_smul`, `c > 0`), with the coefficient bounds and Hölder facts. Step 4 needs no
+  subsequence: the limit is `0` uniformly on the unit circle. V8 enters through V12's
+  `exists_logDeriv_bounds` (`|w'/w − 1/r| ≤ C r`). `hxR` is redundant (kept in the signature).
+- **Size:** about 500 lines in two files.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### D9 — Paper Proposition 5.6: estimate uniform in `R` and `N`
 - **Lean:** `GLSolvability.finite_mode_uniform_estimate` · `Infra/HighModes/Uniform.lean`

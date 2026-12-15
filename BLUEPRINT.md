@@ -4018,11 +4018,28 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 ## Chapter D — Disc problems and passage to the plane (layer 6, `Infra/HighModes/`)
 
 ### D1 — Regular boundary map (Note §6(e))
-- **Lean:** `Infra/HighModes/BoundaryMap.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.eqOn_zero_of_regular_of_eq_zero`,
+  `IsVortexProfile.exists_regular_highMode_solution` · `Infra/HighModes/BoundaryMap.lean`
 - **Statement:** For `k ≥ 3`, `σ = ±1` and `R > 0`, `u ↦ u(R)` is an isomorphism from the
   2-dimensional space of regular homogeneous solutions of `Q_{k,σ}u = 0` onto `ℝ²`.
-- **Uses:** H1, K6, K1, K2
-- **Status:** todo · **Risk:** low
+- **Uses:** H1, H3, K6, K1, K2
+- **Design** (autonomous, 15 Dec 2026). Stated for `k ≥ 2` (K6 needs only that) and `σ² = 1`, in
+  two parts: injectivity for solutions `O(r⁻¹)` at `0` (the weakest regularity), and surjectivity
+  with a solution bounded near `0` (`=O[𝓝[>] 0] fun _ ↦ 1`, what D2 needs for E5).
+- **Proof.**
+  1. *Injectivity, type 1.* H3 `tendsto_highMode_flux_nhdsGT_zero` (flux `w² r v·v' → 0` at `0`)
+     and K6 `eqOn_zero_of_isModeSolution_dirichlet` (`v R = 0`) give `v = 0`; `v' = 0` by
+     uniqueness of derivatives. *Type 2:* `σ = −1`; K2 `isModeSolution_neg_iff` makes `J v` a
+     type-1 solution, `J` an isometry (`norm_signFlip`), so `J v = O(r⁻¹)` and `J v R = 0`.
+  2. *Surjectivity, type 1.* H1's columns `u 1 = r^{k−2}(1,−1) + O(r^k)` and `u 2 = r^k(1,1) +
+     O(r^{k+2})` are bounded near `0` (`k ≥ 2`). The linear map `c ↦ c₁ u 1 R + c₂ u 2 R` on `ℝ²` is
+     injective (if zero, `c₁ u 1 + c₂ u 2` vanishes at `R` and is `O(r⁻¹)`, so it is `0` by step 1,
+     and `c = 0` by H1 independence), hence surjective (`LinearMap.injective_iff_surjective` in
+     finite dimension, or an explicit 2×2 determinant). *Type 2:* apply type 1 to `J a`, then `J`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written, proved in scratch (170 lines,
+  standard axioms). Adequate for D2 (`a = −u_p(R)`, `σ = l.sign`, `ModeType.sign_sq`).
+- **Size:** about 170 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### D2 — Finite-mode Dirichlet problem on discs (Note §6(e))
 - **Lean:** `GLSolvability.finite_mode_dirichlet` · `Infra/HighModes/FiniteDirichlet.lean`

@@ -407,7 +407,7 @@
   Subagents were blocked by a weekly-limit error from about 00:10 to 02:00 UTC on 15 Dec (the
   audits of T2 and Z5 were cut off and later resumed); no node was dispatched without its audit.
 - **Autonomous batch 7** (15 Dec 2026): Z5, T2, F7, H2, Z6, Z7, R8, T4, then H1 and T5. Proved so
-  far: Z5, F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter complete), T2, H2, T4. Stubs
+  far: Z5, F7, Z6, Z7 (mode zero complete), R8 (the annulus chapter complete), T2, H2, T4, H1. Stubs
   and designs of the others are uncommitted (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
@@ -572,6 +572,11 @@ decision the author would normally approve is listed here for review.
   column is not `O(r⁻¹)` at `0`") as general corollaries for T5 to apply: a solution tending to
   `0` at `0⁺` and bounded at `∞` is zero, and one `O(r⁻¹)` at `0` and `O(r⁻²)` at `∞` is zero.
   No use of Pacard–Rivière (A1).
+- **H1 proved from its audit**, reusing T2's general Green and gauge files. The non-leading
+  directions use weights one power more singular than needed, which are never resonant; the only
+  logarithm is erratum E-2's (`k = 2`, column `0`). New shared lemma for H3, D1, D3:
+  `HigherModeOrigin.singular_coeffs_eq_zero` (`O(r⁻¹)` at `0` kills columns `0` and `3`). Private
+  copies of five T2 helpers remain (cleanup).
 - **H2 proved from its audit**, with a two-term algebraic ansatz (`p = r^m + a r^{m−2}`,
   `q = −k r^{m−2} + b r^{m−4}`; the one-term ansatz is too weak for the derivative of the second
   component). Its seven files (`Infra/HigherModes/Infinity*.lean`, namespace

@@ -31,6 +31,11 @@ import GLSolvability.Infra.HigherModes.InfinityExponential
 import GLSolvability.Infra.HigherModes.InfinityGreen
 import GLSolvability.Infra.HigherModes.InfinityIndependence
 import GLSolvability.Infra.HigherModes.InfinityWeights
+import GLSolvability.Infra.HigherModes.Origin
+import GLSolvability.Infra.HigherModes.OriginColumn
+import GLSolvability.Infra.HigherModes.OriginColumns
+import GLSolvability.Infra.HigherModes.OriginIndependence
+import GLSolvability.Infra.HigherModes.OriginWeights
 import GLSolvability.Infra.ModeOne.Infinity
 import GLSolvability.Infra.ModeOne.InfinityAlgebraic
 import GLSolvability.Infra.ModeOne.InfinityColumn

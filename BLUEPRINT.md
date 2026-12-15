@@ -3363,16 +3363,43 @@ at `0` from the right.
 ## Chapter H — Modes `k ≥ 2` (layer 5, `Infra/HigherModes/`, paper §4)
 
 ### H1 — Paper Lemma 4.5: origin basis (corrected at `k = 2`)
-- **Lean:** `Infra/HigherModes/Origin.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_highMode_origin_basis` ·
+  `Infra/HigherModes/Origin.lean`
 - **Statement:** As printed in (4.11), with derivative bounds, except that for **`k = 2`** the
   first column is `(r⁻² + O(|log r|), −r⁻² + O(|log r|))`.
-- **Uses:** K3, M2, M18, K1, V8, V12
+- **Uses:** K3, M2, K1, V8, V12, T2
 - **Proof:** Write `w = αr + βr³ + …`. From (1.3), `β = −α/8 ≠ 0`, so
-  `2w'/w − 2/r = 4(β/α)r + O(r³) = −r/2 + O(r³)`. The resulting forcing `≍ r⁻²` in the `(1,−1)` direction meets
-  the indicial root `0` of `λ² + 2λ` when `k = 2` (erratum E-2, approved 12 Dec 2026; derivation in
-  `ERRATA.md`). For `k ≥ 3` the printed remainders are correct. The envelopes of Proposition 4.4
-  are unaffected.
-- **Status:** todo · **Risk:** high
+  `2w'/w − 2/r = 4(β/α)r + O(r³) = −r/2 + O(r³)`. The resulting forcing `≍ r⁻²` in the `(1,−1)`
+  direction meets the indicial root `0` of `λ² + 2λ` when `k = 2` (erratum E-2, approved
+  12 Dec 2026; derivation in `ERRATA.md`). For `k ≥ 3` the printed remainders are correct. The
+  envelopes of Proposition 4.4 are unaffected.
+- **Design** (autonomous, 15 Dec 2026). One theorem for each `k ≥ 2`, type 1
+  (`IsModeSolution w k 1 (Ioi 0) 0`; type 2 follows by K2), the exact analogue of T2: four
+  solutions with, on `(0, δ]`, `δ ≤ 1/2`, `‖u i − eulerBasis k i‖ ≤ C · env_i` and
+  `‖u' i − eulerBasisDeriv k i‖ ≤ C · env'_i`, `env = (r^{2−k} · (|log r| if k = 2 else 1), r^k,
+  r^{k+2}, r^{−k})`, `env' = (r^{1−k}, r^{k−1}, r^{k+1}, r^{−k−1})`; plus independence and span
+  (for H3, H4).
+- **Resonance check** (orchestrator, 15 Dec 2026). With `L₀ = ∂² + (3/r)∂ − r⁻² M_k`, the
+  indicial roots are `k, −k−2` on `e₊ = (1, 1)` and `k−2, −k` on `e₋ = (1, −1)`. A column with
+  leading exponent `m₀` gets a first correction of exponent `m₀ + 2` from `−(r/2) φ'` (same
+  direction) and `m₀ + 4` from `2w² φ₂` (both directions). A logarithm appears only when that
+  exponent is a root in the direction concerned: column 1 (`m₀ = −k`, `e₋`) at `k = 2` (E-2, the
+  `|log r|`) and at `k = 3` (`r log r` from the `w²` term, inside `O(r^{−1})`); column 4
+  (`m₀ = −k−2`) at `k = 2` (`log r`, inside `O(r^{−2})`). Second-level terms gain `r⁴` and are
+  inside every envelope.
+- **Proof** (suggested route): as for T2 (`node-T2.md`); T2 and H1 should share one
+  Levinson-type lemma for the perturbed Euler system near `0` (the auditor of whichever comes first
+  should state it for general `k`).
+- **Audit** (fresh subagent, 15 Dec 2026): true exactly as written for every `k ≥ 2` and proved in
+  scratch (1,335 lines in five files, standard axioms), reusing T2's gauge and fixed-point files
+  (`OriginEuler`). One Green operator covers every non-resonant case (`c = a² + 2a`, `A = r^a`,
+  weight `s^m` to `r^{m+2}`); the off-leading directions use weights one power more singular
+  (`s^{1−k}`, `s^{−k−1}`), which are never resonant; the only log is the real one at `k = 2`,
+  column `0` (erratum E-2), by a logarithmic operator. At `k = 3` the `r log r` term is second
+  order. Added for H3, D1, D3: `HigherModeOrigin.OriginEnvelopes` and `singular_coeffs_eq_zero`
+  (`O(r⁻¹)` at `0` kills the coefficients of columns `0` and `3`). Uses: T2 added, M18 dropped.
+- **Size:** about 1,350 lines in five files.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** high
 
 ### H2 — Paper Lemma 4.6: infinity basis
 - **Lean:** `GLSolvability.IsVortexProfile.exists_highMode_infinity_basis` ·

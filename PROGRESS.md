@@ -536,7 +536,8 @@ decision the author would normally approve is listed here for review.
   `normStarStar_lowModeProjection_le` were dropped (so the first two lost the `IsVortexProfile.`
   prefix). **Z4** takes the audit's simpler maximum argument.
 - **T2, T3, Z5, H1, H2, F7 designs** (awaiting audit). T2: one theorem with the four (3.12)
-  columns as perturbations of K3's `eulerBasis 1`, norm envelopes `(r, r|log r|, r³, r⁻¹)` and derivative
+  columns as perturbations of K3's `eulerBasis 1`, norm envelopes `(r, r|log r|, r³, r⁻¹)` and
+  derivative
   envelopes `(1, |log r|, r², r⁻²)` on `(0, δ]`, `δ ≤ 1/2`, plus independence and span. T3: one
   theorem with column `0` exactly T1's `translationSol` and componentwise envelopes at `∞` (the
   two components of the exponential columns differ by `r²`, so a norm bound would lose the

@@ -439,6 +439,12 @@
   - `Infra/ModeSystem/GreenLayers.lean`: the layers and nested layers of T3 and H2, and one
     weighted fixed point for a pair on any set (`exists_fixed_pair`, with the predicate
     `IsWeightedGreen`) for T2, T3, H1 and H2, replacing about 1,000 lines of copies.
+  - the column helpers of T3 and H2: `IsVortexProfile.hasDerivAt_mul_sqrt` and
+    `hasDerivAt_deriv_mul_sqrt` (`m = w √r`, also used by Z2) in `Profile/Basic.lean`;
+    `IsModeSolution.congr_forcing` in `ModeSystem/Basic.lean`; `continuousOn_euclidean_pair` in
+    `Fourier/Lift.lean`; the exponential building blocks (`fpow`, `expQ`, …) in
+    `ModeOne/InfinityAlgebraic.lean`; `rpow_neg_five_halves`, `rpow_neg_three_halves`,
+    `continuousOn_delta` made public in `ModeOne/InfinityColumn.lean`.
 
 ## Autonomous Decisions
 

@@ -250,26 +250,6 @@ private theorem exists_decay_core {q : ℝ → ℝ} {R K : ℝ} (hR : 0 < R) (hR
 
 /-! ### The Liouville substitution `z = y / m`, `m = w √r` -/
 
-private theorem hasDerivAt_m (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
-    HasDerivAt (fun s ↦ w s * √s) (deriv w r * √r + w r / (2 * √r)) r := by
-  refine ((hw.hasDerivAt hr).mul (Real.hasDerivAt_sqrt hr.ne')).congr_deriv ?_
-  ring
-
-/-- `m'' = (3/(4r²) − (1 − w²)) m` for `m = w √r`. -/
-private theorem hasDerivAt_m' (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
-    HasDerivAt (fun s ↦ deriv w s * √s + w s / (2 * √s))
-      ((3 / (4 * r ^ 2) - (1 - w r ^ 2)) * (w r * √r)) r := by
-  have ht : 0 < √r := Real.sqrt_pos.2 hr
-  have h := ((hw.hasDerivAt_deriv hr).mul (Real.hasDerivAt_sqrt hr.ne')).add
-    ((hw.hasDerivAt hr).div ((Real.hasDerivAt_sqrt hr.ne').const_mul 2) (by positivity))
-  refine h.congr_deriv ?_
-  rw [hw.deriv_deriv_eq hr]
-  have hsq : √r ^ 2 = r := Real.sq_sqrt hr.le
-  generalize √r = t at ht hsq ⊢
-  subst hsq
-  field_simp
-  ring
-
 private theorem rpow_neg_half {r : ℝ} (hr : 0 < r) : r ^ (-(1 / 2 : ℝ)) = (√r)⁻¹ := by
   rw [Real.rpow_neg hr.le, ← Real.sqrt_eq_rpow]
 
@@ -403,8 +383,8 @@ theorem IsVortexProfile.exists_modeZero_decaying (hw : IsVortexProfile w) :
       refine (hE.mul (hv2.sub (hv1.const_mul √2))).congr_deriv ?_
       simp only [hy_def, Pi.sub_apply]
       linear_combination (E r * v r) * hs2
-    have hm := hasDerivAt_m hw hr0
-    have hm' := hasDerivAt_m' hw hr0
+    have hm := hw.hasDerivAt_mul_sqrt hr0
+    have hm' := hw.hasDerivAt_deriv_mul_sqrt hr0
     have hmpos : 0 < m r := mul_pos (hw.pos hr0) (Real.sqrt_pos.2 hr0)
     have hN : HasDerivAt N (2 * w r ^ 2 * (y r * m r)) r := by
       refine ((hy'.mul hm).sub (hy.mul hm')).congr_deriv ?_

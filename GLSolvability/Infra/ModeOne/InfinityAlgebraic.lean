@@ -491,4 +491,75 @@ theorem exists_column_alg (hw : IsVortexProfile w) {R Cs : ℝ} (hR : 8 ≤ R) (
           rw [div_eq_mul_inv, ← inv_pow]
           linarith
 
+/-! ### Exponential building blocks (shared with H2) -/
+
+/-- `s^{−9/2} = (√s)⁻¹⁹`. -/
+theorem rpow_neg_nine_halves {s : ℝ} (hs : 0 < s) : s ^ (-(9 / 2 : ℝ)) = (√s)⁻¹ ^ 9 := by
+  rw [← rpow_neg_half hs 9]; norm_num
+
+/-- `r^a e^{c r}`. -/
+noncomputable def fpow (c a r : ℝ) : ℝ := r ^ a * exp (c * r)
+
+/-- The derivative of `r^a e^{cr}`, with `b = a − 1`. -/
+theorem hasDerivAt_fpow (c : ℝ) {a b r : ℝ} (hab : a - 1 = b) (hr : 0 < r) :
+    HasDerivAt (fpow c a) (a * fpow c b r + c * fpow c a r) r := by
+  have h1 := Real.hasDerivAt_rpow_const (x := r) (p := a) (Or.inl hr.ne')
+  have h2 := ((hasDerivAt_id r).const_mul c).exp
+  refine (h1.mul h2).congr_deriv ?_
+  rw [← hab]
+  simp only [fpow, id, mul_one]
+  ring
+
+/-- `r^a e^{cr}` is continuous on `(R, ∞)` for `R ≥ 0`. -/
+theorem continuousOn_fpow (c a : ℝ) {R : ℝ} (hR : 0 ≤ R) :
+    ContinuousOn (fpow c a) (Ioi R) :=
+  fun _ hr ↦ (hasDerivAt_fpow c rfl (lt_of_le_of_lt hR hr)).continuousAt.continuousWithinAt
+
+/-- `q = r^{−1/2} E`. -/
+noncomputable def expQ (c : ℝ) : ℝ → ℝ := fpow c (-(1 / 2))
+
+/-- `q'`. -/
+noncomputable def expQ' (c r : ℝ) : ℝ :=
+  c * fpow c (-(1 / 2)) r - 1 / 2 * fpow c (-(3 / 2)) r
+
+/-- `q''`. -/
+noncomputable def expQ'' (c r : ℝ) : ℝ :=
+  2 * fpow c (-(1 / 2)) r - c * fpow c (-(3 / 2)) r + 3 / 4 * fpow c (-(5 / 2)) r
+
+/-- The derivative of `q = r^{−1/2} e^{cr}`. -/
+theorem hasDerivAt_expQ (c : ℝ) {r : ℝ} (hr : 0 < r) : HasDerivAt (expQ c) (expQ' c r) r :=
+  (hasDerivAt_fpow c (by norm_num : (-(1 / 2) : ℝ) - 1 = -(3 / 2)) hr).congr_deriv
+    (by simp only [expQ']; ring)
+
+/-- The second derivative of `q = r^{−1/2} e^{cr}`, for `c² = 2`. -/
+theorem hasDerivAt_expQ' {c : ℝ} (hc : c ^ 2 = 2) {r : ℝ} (hr : 0 < r) :
+    HasDerivAt (expQ' c) (expQ'' c r) r := by
+  have h := ((hasDerivAt_fpow c (by norm_num : (-(1 / 2) : ℝ) - 1 = -(3 / 2)) hr).const_mul c).sub
+    ((hasDerivAt_fpow c (by norm_num : (-(3 / 2) : ℝ) - 1 = -(5 / 2)) hr).const_mul (1 / 2))
+  refine h.congr_deriv ?_
+  simp only [expQ'']
+  linear_combination fpow c (-(1 / 2)) r * hc
+
+/-- `q''` is continuous on `(R, ∞)` for `R ≥ 0`. -/
+theorem continuousOn_expQ'' (c : ℝ) {R : ℝ} (hR : 0 ≤ R) :
+    ContinuousOn (expQ'' c) (Ioi R) :=
+  ((continuousOn_const.mul (continuousOn_fpow c _ hR)).sub
+    (continuousOn_const.mul (continuousOn_fpow c _ hR))).add
+    (continuousOn_const.mul (continuousOn_fpow c _ hR))
+
+/-- `c² = 2` gives `|c| ≤ 3/2`. -/
+theorem abs_le_three_halves {c : ℝ} (hc : c ^ 2 = 2) : |c| ≤ 3 / 2 := by
+  nlinarith [abs_nonneg c, sq_abs c]
+
+/-- `|k a xⁿ| ≤ K xᵐ` for `0 < x ≤ 1`, `m ≤ n`, `|a| ≤ 3/2` and `|k| · 3/2 ≤ K`. -/
+theorem abs_mono_le {x : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1) {a : ℝ} (ha : |a| ≤ 3 / 2) (k : ℝ)
+    {m n : ℕ} (hmn : m ≤ n) (K : ℝ) (hK : |k| * 3 / 2 ≤ K) :
+    |k * a * x ^ n| ≤ K * x ^ m := by
+  rw [abs_mul, abs_mul, abs_of_pos (pow_pos hx0 n)]
+  have h1 : x ^ n ≤ x ^ m := pow_le_pow_of_le_one hx0.le hx1 hmn
+  have h2 : |k| * |a| ≤ K := by nlinarith [abs_nonneg k]
+  have h3 : 0 ≤ |k| * |a| := by positivity
+  calc |k| * |a| * x ^ n ≤ K * x ^ n := mul_le_mul_of_nonneg_right h2 (by positivity)
+    _ ≤ K * x ^ m := mul_le_mul_of_nonneg_left h1 (h3.trans h2)
+
 end GLSolvability.ModeOneInfinity

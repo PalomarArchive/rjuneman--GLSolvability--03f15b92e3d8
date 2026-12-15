@@ -503,4 +503,12 @@ theorem hasDerivAt_euclidean_pair {a b : ℝ → ℝ} {a' b' r : ℝ} (ha : HasD
     · exact hb
   exact (EuclideanSpace.equiv (Fin 2) ℝ).symm.hasFDerivAt.comp_hasDerivAt r h
 
+/-- A pair of continuous scalar functions is continuous as a function into `ℝ²`. -/
+theorem continuousOn_euclidean_pair {f g : ℝ → ℝ} {s : Set ℝ} (hf : ContinuousOn f s)
+    (hg : ContinuousOn g s) : ContinuousOn (fun r ↦ (!₂[f r, g r] : ℝ²)) s := by
+  refine (PiLp.continuous_toLp 2 _).comp_continuousOn (continuousOn_pi.mpr fun i ↦ ?_)
+  fin_cases i
+  · simpa using hf
+  · simpa using hg
+
 end GLSolvability

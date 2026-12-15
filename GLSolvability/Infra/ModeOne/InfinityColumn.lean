@@ -39,34 +39,15 @@ variable {w : ℝ → ℝ}
 /-- `δ = 1 − w² − r⁻²`. -/
 noncomputable def delta (w : ℝ → ℝ) (r : ℝ) : ℝ := 1 - w r ^ 2 - 1 / r ^ 2
 
-private theorem rpow_neg_five_halves {r : ℝ} (hr : 0 < r) : r ^ (-(5 / 2 :
-    ℝ)) = 1 / (r ^ 2 * √r) := by
+/-- `r^{−5/2} = 1/(r² √r)`. -/
+theorem rpow_neg_five_halves {r : ℝ} (hr : 0 < r) : r ^ (-(5 / 2 : ℝ)) = 1 / (r ^ 2 * √r) := by
   rw [Real.rpow_neg hr.le, show (5 / 2 : ℝ) = 2 + 1 / 2 by norm_num, Real.rpow_add hr,
     Real.rpow_two, ← Real.sqrt_eq_rpow, one_div]
 
-private theorem rpow_neg_three_halves {r : ℝ} (hr : 0 < r) : r ^ (-(3 / 2 : ℝ)) = 1 / (r * √r) := by
+/-- `r^{−3/2} = 1/(r √r)`. -/
+theorem rpow_neg_three_halves {r : ℝ} (hr : 0 < r) : r ^ (-(3 / 2 : ℝ)) = 1 / (r * √r) := by
   rw [Real.rpow_neg hr.le, show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add hr,
     Real.rpow_one, ← Real.sqrt_eq_rpow, one_div]
-
-private theorem hasDerivAt_m (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
-    HasDerivAt (fun s ↦ w s * √s) (deriv w r * √r + w r / (2 * √r)) r := by
-  refine ((hw.hasDerivAt hr).mul (Real.hasDerivAt_sqrt hr.ne')).congr_deriv ?_
-  ring
-
-/-- `m'' = (3/(4r²) − (1 − w²)) m` for `m = w √r`. -/
-private theorem hasDerivAt_m' (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
-    HasDerivAt (fun s ↦ deriv w s * √s + w s / (2 * √s))
-      ((3 / (4 * r ^ 2) - (1 - w r ^ 2)) * (w r * √r)) r := by
-  have ht : 0 < √r := Real.sqrt_pos.2 hr
-  have h := ((hw.hasDerivAt_deriv hr).mul (Real.hasDerivAt_sqrt hr.ne')).add
-    ((hw.hasDerivAt hr).div ((Real.hasDerivAt_sqrt hr.ne').const_mul 2) (by positivity))
-  refine h.congr_deriv ?_
-  rw [hw.deriv_deriv_eq hr]
-  have hsq : √r ^ 2 = r := Real.sq_sqrt hr.le
-  generalize √r = t at ht hsq ⊢
-  subst hsq
-  field_simp
-  ring
 
 /-- **The substitution `φ₁ = ψ₁/w`, `φ₂ = y₂/(w√r)`**: a solution `(ψ₁, y₂)` of the transformed
 system with forcing `(F₁, F₂)` gives a solution of (3.9) with forcing `(F₁/w, F₂/(w√r))`. -/
@@ -89,8 +70,8 @@ private theorem isModeSolution_of_transformed (hw : IsVortexProfile w) {R : ℝ}
   have hw0 : 0 < w r := hw.pos hr0
   have hW := hw.hasDerivAt hr0
   have hW' := hw.hasDerivAt_deriv hr0
-  have hm := hasDerivAt_m hw hr0
-  have hm' := hasDerivAt_m' hw hr0
+  have hm := hw.hasDerivAt_mul_sqrt hr0
+  have hm' := hw.hasDerivAt_deriv_mul_sqrt hr0
   have ht : 0 < √r := Real.sqrt_pos.2 hr0
   have hmpos : 0 < w r * √r := mul_pos hw0 ht
   refine ⟨hasDerivAt_euclidean_pair ((a1.div hW hw0.ne').congr_deriv ?_)
@@ -122,13 +103,8 @@ private theorem isModeSolution_of_transformed (hw : IsVortexProfile w) {R : ℝ}
 
 /-! ### One column -/
 
-private theorem isModeSolution_congr_forcing {k : ℕ} {σ : ℝ} {I : Set ℝ} {f g u u' : ℝ → ℝ²}
-    (hu : IsModeSolution w k σ I f u u') (hfg : EqOn f g I) : IsModeSolution w k σ I g u u' := by
-  intro r hr
-  obtain ⟨h1, h2⟩ := hu r hr
-  exact ⟨h1, by rwa [hfg hr] at h2⟩
-
-private theorem continuousOn_delta (hw : IsVortexProfile w) : ContinuousOn (delta w) (Ioi 0) := by
+/-- `δ = 1 − w² − r⁻²` is continuous on `(0, ∞)`. -/
+theorem continuousOn_delta (hw : IsVortexProfile w) : ContinuousOn (delta w) (Ioi 0) := by
   intro r hr
   have hr0 : 0 < (r : ℝ) := hr
   refine ContinuousAt.continuousWithinAt ?_
@@ -262,7 +238,7 @@ theorem exists_column (hw : IsVortexProfile w) {R : ℝ} (hR : 1 ≤ R)
     rw [(hfix r hr).2, hh₂]
     ring
   have hφ := isModeSolution_of_transformed hw hR0 hρ₁ hρ₂
-  refine ⟨a + _, a' + _, isModeSolution_congr_forcing (ha.add hφ) fun r hr ↦ ?_, fun r hr ↦ ?_⟩
+  refine ⟨a + _, a' + _, (ha.add hφ).congr_forcing fun r hr ↦ ?_, fun r hr ↦ ?_⟩
   · have hr0 : 0 < r := hR0.trans hr
     have hw0 := hw.pos hr0
     have ht : 0 < √r := Real.sqrt_pos.2 hr0
@@ -341,13 +317,6 @@ theorem isModeSolution_ansatz {I : Set ℝ} {p p' p'' q q' q'' : ℝ → ℝ}
   ext i
   fin_cases i <;> simp [modeCoupling_apply, resid₁, resid₂] <;> ring
 
-private theorem continuousOn_pair {f g : ℝ → ℝ} {s : Set ℝ} (hf : ContinuousOn f s)
-    (hg : ContinuousOn g s) : ContinuousOn (fun r ↦ (!₂[f r, g r] : ℝ²)) s := by
-  refine (PiLp.continuous_toLp 2 _).comp_continuousOn (continuousOn_pi.mpr fun i ↦ ?_)
-  fin_cases i
-  · simpa using hf
-  · simpa using hg
-
 /-- Continuity of the residual of an approximate solution of (3.9). -/
 theorem continuousOn_resid (hw : IsVortexProfile w) {R : ℝ} (hR : 0 < R)
     {p p' p'' q q' q'' : ℝ → ℝ} (hp : ContinuousOn p (Ioi R)) (hp' : ContinuousOn p' (Ioi R))
@@ -362,7 +331,7 @@ theorem continuousOn_resid (hw : IsVortexProfile w) {R : ℝ} (hR : 0 < R)
   have hinv : ContinuousOn (fun r : ℝ ↦ r⁻¹) (Ioi R) := continuousOn_inv₀.mono fun r hr ↦ hne r hr
   have hinv2 : ContinuousOn (fun r : ℝ ↦ (r ^ 2)⁻¹) (Ioi R) :=
     (continuousOn_id.pow 2).inv₀ fun r hr ↦ pow_ne_zero 2 (hne r hr)
-  refine continuousOn_pair ?_ ?_
+  refine continuousOn_euclidean_pair ?_ ?_
   · exact (hp''.add ((hinv.add (continuousOn_const.mul hβ)).mul hp')).sub
       (hinv2.mul (hp.add (continuousOn_const.mul hq)))
   · exact (hq''.add ((hinv.add (continuousOn_const.mul hβ)).mul hq')).sub

@@ -80,6 +80,27 @@ theorem tendsto_nhdsWithin_zero (hw : IsVortexProfile w) : Tendsto w (𝓝[≥] 
   rw [ContinuousWithinAt, hw.apply_zero] at h
   exact h
 
+/-- The derivative of `m = w √r` (the Liouville substitution of the mode systems). -/
+theorem hasDerivAt_mul_sqrt (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
+    HasDerivAt (fun s ↦ w s * √s) (deriv w r * √r + w r / (2 * √r)) r := by
+  refine ((hw.hasDerivAt hr).mul (Real.hasDerivAt_sqrt hr.ne')).congr_deriv ?_
+  ring
+
+/-- `m'' = (3/(4r²) − (1 − w²)) m` for `m = w √r`: the profile equation (1.3). -/
+theorem hasDerivAt_deriv_mul_sqrt (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
+    HasDerivAt (fun s ↦ deriv w s * √s + w s / (2 * √s))
+      ((3 / (4 * r ^ 2) - (1 - w r ^ 2)) * (w r * √r)) r := by
+  have ht : 0 < √r := Real.sqrt_pos.2 hr
+  have h := ((hw.hasDerivAt_deriv hr).mul (Real.hasDerivAt_sqrt hr.ne')).add
+    ((hw.hasDerivAt hr).div ((Real.hasDerivAt_sqrt hr.ne').const_mul 2) (by positivity))
+  refine h.congr_deriv ?_
+  rw [hw.deriv_deriv_eq hr]
+  have hsq : √r ^ 2 = r := Real.sq_sqrt hr.le
+  generalize √r = t at ht hsq ⊢
+  subst hsq
+  field_simp
+  ring
+
 end IsVortexProfile
 
 end GLSolvability

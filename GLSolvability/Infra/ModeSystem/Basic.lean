@@ -93,6 +93,13 @@ theorem IsModeSolution.smul (c : ℝ) (hu : IsModeSolution w k σ I f u u') :
   refine ⟨hu₁.const_smul c, (hu₂.const_smul c).congr_deriv ?_⟩
   simp only [Pi.smul_apply, map_smul, smul_add, smul_sub, smul_comm c]
 
+/-- A solution for the right-hand side `f` is one for any `g` equal to `f` on `I`. -/
+theorem IsModeSolution.congr_forcing (hu : IsModeSolution w k σ I f u u') (hfg : EqOn f g I) :
+    IsModeSolution w k σ I g u u' := by
+  intro r hr
+  obtain ⟨h1, h2⟩ := hu r hr
+  exact ⟨h1, by rwa [hfg hr] at h2⟩
+
 private theorem modeCoupling_eq_add_smul' (k : ℕ) (σ m : ℝ) :
     modeCoupling k σ m = modeCoupling k σ 0 + m • modeCoupling 0 0 1 := by
   refine ContinuousLinearMap.ext fun v ↦ ?_

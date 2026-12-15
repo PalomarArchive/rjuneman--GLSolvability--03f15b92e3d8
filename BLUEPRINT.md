@@ -3728,11 +3728,41 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### H8 — Paper Proposition 4.1, Corollary 4.2, Remark 4.9 at `k = 2`
-- **Lean:** `GLSolvability.mode_two_solvability` · `Infra/HigherModes/ModeTwo.lean`
+- **Lean:** `GLSolvability.mode_two_solvability`; public helpers for D2 and X1:
+  `IsVortexProfile.exists_modeCoeff_psi_bounds`, `IsSingleMode.polar_eq_modeProfile_modeCoeff`,
+  `IsVortexProfile.exists_highMode_particular`, `laplacian_finset_sum`,
+  `linearizedOp_finset_sum`, `IsVortexProfile.exists_solution_of_isModeSolution_sum`,
+  `IsVortexProfile.exists_solution_of_isModeSolution`, `IsVortexProfile.exists_highMode_solution`
+  · `Infra/HigherModes/ModeTwo.lean`
 - **Statement:** For locally Hölder mode-2 data of either type, there is `φ ∈ C²(ℝ²)` with
   `Lφ = h` and `sup_{x≠0}|ψ| ≤ C‖h‖_**`.
-- **Uses:** H7, K2, F4, E5, G4
-- **Status:** todo · **Risk:** low
+- **Uses:** H5, H6, H7, K2, F2, F4, E5, G4
+- **Design** (autonomous, 15 Dec 2026). T9's form for X1: `∃ C : ℝ, 0 ≤ C ∧ ∀ l h, LocallyHolder
+  h → normStarStar w h ≠ ⊤ → IsSingleMode (psi w h) 2 l (Ioi 0) → ∃ φ, ContDiff ℝ 2 φ ∧ (∀ x,
+  linearizedOp w φ x = h x) ∧ ∀ x ≠ 0, ‖psi w φ x‖ ≤ C * (normStarStar w h).toReal` (X1 turns it
+  into `‖φ‖_*` with T9's public `normStar_le_of_norm_psi_le`).
+- **Proof** (as T9's core, `Infra/ModeOne/TypeOne.lean`, whose steps are private and specific to
+  `k = 1`).
+  1. *Forcing.* From `IsSingleMode (psi w h) 2 l`, the coefficient `f` with `ψ = modeProfile 2 l
+     (f r)` on circles: read off at `θ = 0` and `θ = π/4` (type 1: `cos 0 = 1`, `sin(π/2) = 1`;
+     type 2 swapped), or as `modeCoeff`, with continuity from `h`. G4 bounds: `‖f‖ ≤ C H/r` on
+     `(0, 2]`, `|f₁| ≤ H/r²`, `|f₂| ≤ H` at `∞`.
+  2. *Radial solution.* Type 1: H5's symplectic basis, H6's particular solution `u =
+     variationOfParameters z (highModeCoeff w z f)`, H7's bound `|u| ≤ C A` on `(0, ∞)` (`k = 2`).
+     Type 2: K2 (`signFlip` keeps the forcing bounds) as in T9.
+  3. *Lift and origin.* F4 `linearizedOp_iW_modeLift` off `0`; `φ₀ = iW · modeLift 2 l u` is
+     bounded near `0`; E5 `linearizedOp_removable_origin_of_locallyHolder` gives `φ ∈ C²(ℝ²)` with
+     `Lφ = h`, equal to `φ₀` off `0`. `|ψ| = |modeLift 2 l u| ≤ ‖u‖` (`norm_modeLift_le`).
+  The audit should say whether steps 1 and 3 are better stated once for every `k ≥ 1` (public, for
+  T9, H8 and D2) than repeated.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written, proved in scratch (371 lines,
+  standard axioms). Steps 1 and 3 are stated once for every `k` and made public (for D2): G4
+  bounds for `modeCoeff (psi w h) k l` of any continuous `h` (not only single modes); the
+  particular solution bounded on `(0, ∞)` for every `k ≥ 2` (H7's factors are `≤ 1`); additivity
+  of `L` over finite sums; the lift of a finite sum of mode solutions `O(1)` at `0` (the form of
+  D1's output) to `φ ∈ C²(ℝ²)` with E5; and the solution for a single mode `k ≥ 2`.
+- **Size:** about 370 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ---
 

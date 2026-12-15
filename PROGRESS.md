@@ -409,7 +409,7 @@
 - **Autonomous batch 7** (15 Dec 2026): Z5, F7, Z6, Z7, R8, T2, H2, T4, H1, T5, T6, T7, T8, H3;
   all proved and pushed (mode zero and the annulus chapter complete).
 - **Autonomous batch 8** (15 Dec 2026): T9, T10, T11, H4–H8, D1, D2, D3. Proved so far: T9, T10,
-  T11, H4, H5, H6, H7, D1, D3. Stubs and designs of the others are uncommitted
+  T11, H4, H5, H6, H7, D1, D3, H8. Stubs and designs of the others are uncommitted
   (`dispatch/orch/node-<id>.md`).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
@@ -610,6 +610,11 @@ decision the author would normally approve is listed here for review.
   no orthogonality. D1 is stated for `k ≥ 2` and `σ² = 1` (injectivity for solutions `O(r⁻¹)` at
   `0`, surjectivity with a solution bounded at `0`). D3 adds a barrier form
   (`‖φ‖ ≤ C(R − |x|)` on the open disc) for D7, whose limits live on the open disc.
+- **H8 with `k`-general helpers.** `Infra/HigherModes/ModeTwo.lean` also publishes, for D2 and
+  X1: G4 bounds for `modeCoeff (psi w h) k l` of any continuous `h`; a particular solution of the
+  mode-`k` system (`k ≥ 2`, both types) bounded by `C A` on `(0, ∞)`; additivity of `L` over finite
+  sums (`laplacian_finset_sum` is a Mathlib candidate); the lift of a finite sum of mode solutions
+  `O(1)` at `0` to `φ ∈ C²(ℝ²)` (F4 and E5); the single-mode solution for any `k ≥ 2`.
 
 ## Remaining `sorry`s
 

@@ -19,6 +19,7 @@ import GLSolvability.Infra.Fourier.LowModes
 import GLSolvability.Infra.Fourier.LowModesBounds
 import GLSolvability.Infra.Fourier.ModeODE
 import GLSolvability.Infra.Fourier.Modes
+import GLSolvability.Infra.Fourier.Pairing
 import GLSolvability.Infra.Fourier.Reduction
 import GLSolvability.Infra.HighModes.Liouville
 import GLSolvability.Infra.ModeOne.Infinity

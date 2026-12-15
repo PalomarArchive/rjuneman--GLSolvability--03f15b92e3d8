@@ -2394,12 +2394,50 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
 ### F7 — Translation pairings by mode
-- **Lean:** `Infra/Fourier/Pairing.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.integral_inner_fderiv_vortex_one_eq`,
+  `integral_inner_fderiv_vortex_zero_eq`, `integral_inner_lowModeProjection_one`,
+  `integral_inner_lowModeProjection_two`, `integral_inner_lowModeProjection_cross`,
+  `integral_inner_modeZeroProjection`, `integral_inner_lowModeProjection_two_modes`,
+  `integral_inner_highModeRemainder` · `Infra/Fourier/Pairing.lean`
 - **Statement:** With `ζ = (1/r, −w'/w)` (the field `z₁₁` of T1, written out here because T1 is
   in a later layer) and `p = w²r`: `⟨h, ∂₂W⟩ = ⟨h¹₁, ∂₂W⟩ = π ∫₀^∞ p (h¹₁₁, h¹₁₂)·ζ dr`, and
   `⟨h, ∂₁W⟩ = ⟨h²₁, ∂₁W⟩ = −π ∫₀^∞ p (h²₁₁, −h²₁₂)·ζ dr`. All other mode pairings vanish.
-- **Uses:** G2, G3, F2, F6, M16
-- **Status:** todo · **Risk:** low
+- **Uses:** G3, F2, F6, M16
+- **Design** (autonomous, 15 Dec 2026). `∂ⱼW` is `fderiv ℝ (vortex w) x (single j 1)` with
+  `j = 0` for `∂₁` and `j = 1` for `∂₂`, as in `SatisfiesOrthogonality`; `(h¹₁₁, h¹₁₂)` is
+  `modeCoeff (psi w h) 1 .one r` and `(h²₁₁, h²₁₂)` is `modeCoeff (psi w h) 1 .two r` (F2). The two
+  identities take continuous `h` with `‖h‖_** < ∞`; the piece statements take `LocallyHolder h`
+  (the data of X1, T9, T10), so that the pieces are continuous with finite norm (F6).
+- **Proof.**
+  1. *Identities.* G3 `integrable_inner_fderiv_vortex` and M16
+     `EuclideanSpace.integral_eq_integral_polar_iterated` write `⟨h, ∂ⱼW⟩` as
+     `∫_{r>0} ∫_{−π<θ<π} r ⟪h, ∂ⱼW⟫(r cos θ, r sin θ)`. G3's polar forms
+     (`inner_fderiv_vortex_single_one_polar`: `w² (ψ₁ cos θ / r − ψ₂ (w'/w) sin θ)`;
+     `…_single_zero_polar`: `w² (−ψ₁ sin θ / r − ψ₂ (w'/w) cos θ)`) and linearity of the
+     `θ`-integral (each term is continuous in `θ` for `r > 0`, so integrable on `[−π, π]`; `Ioo`
+     and `-π..π` agree, `intervalIntegral.integral_of_le`, `integral_Ioc_eq_integral_Ioo`) give
+     `π (u₁/r − u₂ w'/w)` and `−π (u₁/r + u₂ w'/w)` by the definition of `modeCoeff`
+     (`π⁻¹ ∫ ψ₁ cos θ`, `π⁻¹ ∫ ψ₂ sin θ` for type 1; `π⁻¹ ∫ ψ₁ sin θ`, `π⁻¹ ∫ ψ₂ cos θ` for
+     type 2). Then `integral_const_mul` for the factor `π`.
+  2. *Pieces.* Each piece `g` is continuous (`LocallyHolder.continuous` with F6's
+     `locallyHolder_*`) with `‖g‖_** < ∞` (F6's `normStarStar_*_le`). Apply step 1 to `g`; its
+     mode-`1` coefficients on each circle are: F6 `psi_lowModeProjection_polar` with F2
+     `modeCoeff_modeProfile` for `h¹₁`, `h²₁` (the matching type gives `h`'s coefficients, the
+     other type `0`) and `h^l_2` (`0`); F6 `psi_modeZeroProjection_polar` for `h⁰` (constant in
+     `θ`, so its integrals against `cos θ`, `sin θ` vanish); F6
+     `hasModesAtLeast_highModeRemainder` with F2 `modeCoeff_eq_angularMode` for `H`
+     (`q̂_{±1} = 0`; continuity of `ψ_H` on circles from F6 `continuous_psi_polar`). Rewrite
+     under the `r`-integral with `setIntegral_congr_fun` on `Ioi 0`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; all eight statements true as written (signs and
+  `π` checked by hand and in Lean, and against the conditions in the proofs of Proposition 3.1 and
+  Corollary 3.2) and proved in scratch (253 lines, standard axioms). G2 dropped from Uses (unused).
+  Hand-offs checked: T9 gets `∫ w² r ⟪modeCoeff (psi w h) 1 .one r, translationSol w r⟫ = 0` in
+  four lines (`congr 1; simp [PiLp.inner_apply, Fin.sum_univ_two, translationSol]; ring`, then
+  `pi_ne_zero`), T10 the same with `signFlip`; X1 gets the orthogonality of each piece from
+  `satisfiesOrthogonality_iff`. Note for the port: `continuousOn_psi_sphere` is private in
+  `LowModes.lean`, so H's case reproves it (six lines).
+- **Size:** about 250 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### F8 — Fejér truncation (Note §6(d), second part)
 - **Lean:** `GLSolvability.fejerTruncation` · `Infra/Fourier/Fejer.lean`; results

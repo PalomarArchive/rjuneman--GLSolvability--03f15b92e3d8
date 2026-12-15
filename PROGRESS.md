@@ -404,11 +404,11 @@
   proved and pushed.
 - **Autonomous batch 5** (14 Dec 2026): G3, R6, R7, E8 part 2, F8, Z2, Z3; all proved and pushed.
 - **Autonomous batch 6** (14–15 Dec 2026): F6 (moved from batch 5), R2, R3, R4, R5, Z4, then T2,
-  T3, H1, H2. Proved: R4, R5, Z4, R2, R3, F6. **Paused on 15 Dec 2026 at about 00:10 UTC:** the
+  T3, H1, H2. Proved: R4, R5, Z4, R2, R3, F6, T3. **Paused on 15 Dec 2026 at about 00:10 UTC:** the
   subagent quota reached its weekly limit (it resets on 19 Dec 2026 at 10:00 UTC), so the
   fresh-subagent audits that every dispatch requires cannot run. The audits of T2 and Z5 were cut
-  off without a result. The stubs of T2, T3, Z5, H1, H2 and F7 (`Infra/ModeOne/Origin.lean`,
-  `Infra/ModeOne/Infinity.lean`, `Infra/ModeZero/Pair.lean`, `Infra/HigherModes/Origin.lean`,
+  off without a result (T3's finished, and T3 is proved). The stubs of T2, Z5, H1, H2 and F7
+  (`Infra/ModeOne/Origin.lean`, `Infra/ModeZero/Pair.lean`, `Infra/HigherModes/Origin.lean`,
   `Infra/HigherModes/Infinity.lean`, `Infra/Fourier/Pairing.lean`) and their designs
   (`dispatch/orch/node-<id>.md`) are ready, uncommitted, for a fresh audit each (batch 7).
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
@@ -535,7 +535,13 @@ decision the author would normally approve is listed here for review.
   hypotheses `hw`, `hr` of the two convolution identities and `hk` of
   `normStarStar_lowModeProjection_le` were dropped (so the first two lost the `IsVortexProfile.`
   prefix). **Z4** takes the audit's simpler maximum argument.
-- **T2, T3, Z5, H1, H2, F7 designs** (awaiting audit). T2: one theorem with the four (3.12)
+- **T3 proved from its audit** (about 2,900 lines in six files). The support files use the
+  namespace `GLSolvability.ModeOneInfinity`, which keeps generic helper names (`layer`, `green`,
+  `delta`, …) out of `GLSolvability`. T3's Uses dropped M18 and V9 (unused). The audit found that
+  E-1's column needs an extra `−r⁻³` in its second component (`q = −r⁻¹ − 2r⁻³ log r − r⁻³`);
+  the stated envelopes are unchanged.
+- **T2, T3, Z5, H1, H2, F7 designs** (T3 audited and proved; the others await audit). T2: one
+  theorem with the four (3.12)
   columns as perturbations of K3's `eulerBasis 1`, norm envelopes `(r, r|log r|, r³, r⁻¹)` and
   derivative
   envelopes `(1, |log r|, r², r⁻²)` on `(0, δ]`, `δ ≤ 1/2`, plus independence and span. T3: one

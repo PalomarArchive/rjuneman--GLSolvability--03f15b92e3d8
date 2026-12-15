@@ -3067,18 +3067,56 @@ at `0` from the right.
 - **Status:** todo · **Risk:** high
 
 ### T3 — Paper Lemma 3.6: infinity basis (corrected)
-- **Lean:** `Infra/ModeOne/Infinity.lean`
+- **Lean:** `GLSolvability.IsVortexProfile.exists_modeOne_infinity_basis` ·
+  `Infra/ModeOne/Infinity.lean`, with the support files
+  `Infra/ModeOne/Infinity{Green,Weights,Column,Algebraic,Exponential}.lean`
+  (namespace `GLSolvability.ModeOneInfinity`)
 - **Statement:** The decaying columns are `(r⁻¹ + O(r⁻³), −r⁻³ + O(r⁻⁵))` (namely `z₁₁`) and
   `r^{−5/2}e^{−√2r}(1 + O(r⁻¹)), r^{−1/2}e^{−√2r}(1 + O(r⁻¹))`. The growing columns are
   **`(r + O(r⁻¹ log r), −r⁻¹ + O(r⁻³ log r))`** (corrected) and the exponentially growing column.
   All come with derivative bounds.
-- **Uses:** T1, M2, M18, K1, V9, V12
+- **Uses:** T1, M2, K1, V12
 - **Proof:** Substituting `(r, −r⁻¹)` leaves the residual `4r⁻³ + O(r⁻⁵)` in the first equation.
   Since `r⁻¹` lies in the kernel of the Euler operator `E = ∂² + r⁻¹∂ − r⁻²` and
   `E[r⁻¹ log r] = −2r⁻³`, the correction is `2r⁻¹ log r`, not `O(r⁻¹)` (erratum E-1, approved
   12 Dec 2026; derivation in `ERRATA.md`). Proposition 3.4 uses only the envelopes `O(r)` and
   `O(r⁻¹)`, which are unaffected.
-- **Status:** todo · **Risk:** high
+- **Design** (autonomous, 15 Dec 2026). One theorem: four global solutions of (3.9)
+  (`IsModeSolution w 1 1 (Ioi 0) 0`), column `0` exactly T1's `translationSol`, and for `r ≥ R₀`
+  componentwise bounds (the two components of the exponential columns have different envelopes,
+  so a norm bound would lose the first): column 1 as corrected by E-1; columns 2 and 3 with
+  leading terms `(r^{−5/2}, r^{−1/2}) e^{±√2 r}`, relative errors `O(r⁻¹)`, and derivatives
+  `±√2 ×` the leading terms with the same relative errors. Plus independence and span (for T4, T5).
+- **Proof** (suggested route; the auditor may choose another).
+  1. *Equations.* With `β = w'/w` and `1 − w² = r⁻² + O(r⁻⁴)`, `β = r⁻³ + O(r⁻⁵)` (V9/V12
+     `exists_sharp_infinity`): (3.9) reads
+     `φ₁'' + (1/r + 2β) φ₁' − r⁻² φ₁ − 2r⁻² φ₂ = 0`,
+     `φ₂'' + (1/r + 2β) φ₂' − 2r⁻² φ₁ − (r⁻² + 2w²) φ₂ = 0`.
+  2. *Column 1 (algebraic growth).* Ansatz `φ = (r + 2r⁻¹ log r, −r⁻¹) + ρ` with a remainder solving
+     a Volterra equation on `[R₀, ∞)` (integrated from `∞` for the decaying directions and from
+     `R₀` for the growing ones; M18 `variationOfConstants` with the fundamental matrix of the
+     decoupled model `(E, ∂² + r⁻¹∂ − 2)`), weight `r⁻¹ log r` / `r⁻³ log r`. The residual of the
+     ansatz is `O(r⁻³ log r)` in the first equation and `O(r⁻³ log r)` in the second.
+  3. *Columns 2, 3 (exponential).* Liouville–Green as in Z3 (`φ₂ = y/(w√r)`-type substitution or
+     `r^{−1/2} e^{±√2 r} v`); `φ₁` from the first equation by variation of constants against
+     the Euler kernel (`φ₁ ≈ r⁻² φ₂`). The decaying column is integrated from `∞`; the growing one
+     from `R₀` (or obtained by reduction of order from the decaying one, via the Lagrange pairing
+     K4).
+  4. *Global solutions, independence, span.* K1 `exists_isModeSolution_extend` from `(R₀, ∞)` to
+     `(0, ∞)`; independence from the growth rates at `∞` (divide by `e^{√2 r} r^{−1/2}`, then by
+     `r`, `e^{−√2 r}`…); span by K1 `exists_eqOn_sum_of_isModeSolution`.
+- **Audit** (fresh subagent, 15 Dec 2026): true exactly as written and proved in scratch (about
+  2,800 lines in six files, standard axioms; `R₀ = 9 + 100 Cs` with `Cs` from V12). Adequate for
+  T4–T8 (T4 can reuse the growth argument of the independence proof). The proof uses neither M18
+  nor V9, so Uses is now T1, M2, K1, V12. Route: a generic column theorem (`exists_column`: Volterra
+  fixed point on `(R, ∞)` for the transformed system, Euler Green operator for the first component,
+  exponential Green operator for the second, weights rescaled by `8` or `1/8`), six weighted Green
+  bounds, and explicit ansätze. Column 1 needs an extra `−r⁻³` in the second component:
+  `p = r + 2r⁻¹ log r`, `q = −r⁻¹ − 2r⁻³ log r − r⁻³`, with residuals `O(r⁻⁵ log r)` (exact
+  identities `resid₁_alg`, `resid₂_alg`). Columns 2 and 3 are one lemma with `c² = 2`. The growing
+  integrals need `R ≥ 7`. Independence by growth at `∞` (`c₂`, then `c₁`, `c₀`, `c₃`).
+- **Size:** about 2,800 lines in six files.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** high
 
 ### T4 — Paper Lemma 3.3, proved without (A1)
 - **Lean:** `GLSolvability.mode_one_kernel` · `Infra/ModeOne/Nondegeneracy.lean`

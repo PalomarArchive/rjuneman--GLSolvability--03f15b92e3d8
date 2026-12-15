@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeOne.OriginColumn
+import GLSolvability.Infra.Elementary
 
 /-!
 # The origin basis of mode one
@@ -31,24 +32,6 @@ open OriginEuler ModeOneOrigin
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 variable {w : ℝ → ℝ}
-
-/-- A number bounded by `M r` for all small `r > 0` vanishes. -/
-private theorem eq_zero_of_abs_le_mul {x M δ : ℝ} (hδ : 0 < δ) (h : ∀ r ∈ Ioc 0 δ, |x| ≤ M * r) :
-    x = 0 := by
-  by_contra hx
-  have hx0 : 0 < |x| := abs_pos.mpr hx
-  have hM : 0 < M := by
-    rcases lt_or_ge 0 M with hM | hM
-    · exact hM
-    · have := h δ ⟨hδ, le_rfl⟩
-      nlinarith
-  have hr0 : 0 < min δ (|x| / (2 * M)) := lt_min hδ (by positivity)
-  have h1 := h _ ⟨hr0, min_le_left _ _⟩
-  have h2 : M * min δ (|x| / (2 * M)) ≤ |x| / 2 := by
-    calc M * min δ (|x| / (2 * M)) ≤ M * (|x| / (2 * M)) :=
-          mul_le_mul_of_nonneg_left (min_le_right _ _) hM.le
-      _ = |x| / 2 := by field_simp
-  linarith
 
 /-- Pointwise facts on `(0, δ]`, `δ ≤ 1/2`. -/
 private theorem log_facts {r δ : ℝ} (hδ2 : δ ≤ 1 / 2) (hr : r ∈ Ioc 0 δ) :
@@ -167,16 +150,6 @@ private theorem scalar_independence {c₀ c₁ c₂ c₃ C δ : ℝ} (hδ : 0 < 
     have hr' : |c₂| ≤ C * |c₂| * r ^ 2 := le_of_mul_le_mul_right (by linarith) hr0
     nlinarith [mul_le_mul_of_nonneg_left h2 (mul_nonneg hC hc)]
   exact ⟨rfl, rfl, h2, rfl⟩
-
-/-- `|x ± y| ≤ 2e` from `|x|, |y| ≤ e`, multiplied by `c`. -/
-private theorem abs_mul_add_le {c x y e : ℝ} (hx : |x| ≤ e) (hy : |y| ≤ e) :
-    |c * (x + y)| ≤ 2 * (|c| * e) ∧ |c * (x - y)| ≤ 2 * (|c| * e) := by
-  rw [abs_mul, abs_mul]
-  constructor
-  · nlinarith [abs_add_le x y, abs_nonneg c, mul_le_mul_of_nonneg_left
-      ((abs_add_le x y).trans (add_le_add hx hy)) (abs_nonneg c)]
-  · nlinarith [abs_sub x y, abs_nonneg c, mul_le_mul_of_nonneg_left
-      ((abs_sub x y).trans (add_le_add hx hy)) (abs_nonneg c)]
 
 /-- **Independence from the envelopes near `0`** (Lemma 3.5). -/
 private theorem independence_of_bounds {u : Fin 4 → ℝ → ℝ²} {δ C : ℝ} (hδ : 0 < δ) (hδ2 : δ ≤ 1 / 2)

@@ -7,6 +7,8 @@ import GLSolvability.Infra.ModeOne.Origin
 import GLSolvability.Infra.ModeOne.Infinity
 import GLSolvability.Infra.ModeOne.Translation
 import GLSolvability.Infra.ModeSystem.Positivity
+import GLSolvability.Infra.Elementary
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Nondegeneracy in mode one
@@ -51,38 +53,12 @@ private theorem eq_zero_of_eventually_le {l : Filter ℝ} [l.NeBot] {g : ℝ →
   rw [div_mul_cancel₀ _ hpos.ne'] at h3
   linarith
 
-/-- A component is bounded by the norm. -/
-private theorem abs_apply_le_norm (x : ℝ²) (j : Fin 2) : |x j| ≤ ‖x‖ := by
-  have := PiLp.norm_apply_le x j
-  rwa [Real.norm_eq_abs] at this
-
-/-- `‖x‖ ≤ |x₀| + |x₁|` on `ℝ²` (copied from T1, where it is private). -/
-private theorem norm_le_abs_add_abs (x : ℝ²) : ‖x‖ ≤ |x 0| + |x 1| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs]
-  rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ |x 0| + |x 1|)]
-  refine Real.sqrt_le_sqrt ?_
-  nlinarith [abs_nonneg (x 0), abs_nonneg (x 1)]
-
 /-- Components of a limit (copied from K5, where it is private). -/
 private theorem tendsto_component {l : Filter ℝ} {u : ℝ → ℝ²} (h : Tendsto u l (𝓝 0)) (i : Fin 2) :
     Tendsto (fun s ↦ u s i) l (𝓝 0) := by
   have h' := ((EuclideanSpace.proj i : ℝ² →L[ℝ] ℝ).continuous.tendsto 0).comp h
   rw [map_zero] at h'
   exact h'
-
-private theorem abs_le_of_abs_sub_le {a b e : ℝ} (h : |a - b| ≤ e) : |a| ≤ |b| + e := by
-  have := abs_sub_abs_le_abs_sub a b
-  linarith
-
-private theorem abs_ge_of_abs_sub_le {a b e : ℝ} (h : |a - b| ≤ e) : |b| - e ≤ |a| := by
-  have := abs_sub_abs_le_abs_sub b a
-  rw [abs_sub_comm] at this
-  linarith
-
-/-- `C e ≤ |C| K` for `0 ≤ e ≤ K`. -/
-private theorem mul_le_abs_mul {C e K : ℝ} (he : 0 ≤ e) (hK : e ≤ K) : C * e ≤ |C| * K :=
-  (mul_le_mul_of_nonneg_right (le_abs_self C) he).trans
-    (mul_le_mul_of_nonneg_left hK (abs_nonneg C))
 
 /-- Facts on `(0, 1]`. -/
 private theorem small_facts {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
@@ -120,8 +96,8 @@ private theorem euler_coeff {c : Fin 4 → ℝ}
     refine ⟨hr, ?_⟩
     rw [Real.norm_eq_abs, abs_of_pos (inv_pos.2 hr.1)] at hb
     obtain ⟨e00, e01, e10, e11, e20, e21, e30, e31⟩ := eulerBasis_one_apply r
-    have h0 := (abs_apply_le_norm _ 0).trans hb
-    have h1 := (abs_apply_le_norm _ 1).trans hb
+    have h0 := (EuclideanSpace.abs_apply_le_norm _ 0).trans hb
+    have h1 := (EuclideanSpace.abs_apply_le_norm _ 1).trans hb
     simp only [Fin.sum_univ_four, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, e00, e01, e10, e11,
       e20, e21, e30, e31] at h0 h1
     rw [abs_le] at h0 h1 ⊢
@@ -206,7 +182,7 @@ private theorem regular_column {u₂ : ℝ → ℝ²} {δ C : ℝ} (hδ : δ ∈
   have hcomp : ∀ r ∈ Ioc 0 δ, ∀ j : Fin 2, |u₂ r j - r| ≤ C * r ^ 3 := by
     intro r hr j
     obtain ⟨-, -, -, -, e20, e21, -, -⟩ := eulerBasis_one_apply r
-    have := (abs_apply_le_norm (u₂ r - eulerBasis 1 2 r) j).trans (hb r hr)
+    have := (EuclideanSpace.abs_apply_le_norm (u₂ r - eulerBasis 1 2 r) j).trans (hb r hr)
     rw [PiLp.sub_apply] at this
     fin_cases j
     · simpa [e20] using this
@@ -221,7 +197,7 @@ private theorem regular_column {u₂ : ℝ → ℝ²} {δ C : ℝ} (hδ : δ ∈
   · refine squeeze_zero_norm' ?_ hlim
     filter_upwards [Ioc_mem_nhdsGT hδ.1] with r hr
     have hr0 := hr.1
-    refine (norm_le_abs_add_abs _).trans ?_
+    refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
     have h0 := abs_le_of_abs_sub_le (hcomp r hr 0)
     have h1 := abs_le_of_abs_sub_le (hcomp r hr 1)
     rw [abs_of_pos hr0] at h0 h1
@@ -241,14 +217,6 @@ private theorem regular_column {u₂ : ℝ → ℝ²} {δ C : ℝ} (hδ : δ ∈
     exact ⟨by linarith, by linarith⟩
 
 /-! ### At infinity -/
-
-/-- Copied from T3, where it is private. -/
-private theorem tendsto_rpow_neg_half_mul_exp :
-    Tendsto (fun r : ℝ ↦ r ^ (-(1 / 2 : ℝ)) * exp (√2 * r)) atTop atTop := by
-  refine (tendsto_exp_mul_div_rpow_atTop (1 / 2) √2 (by positivity)).congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with r hr
-  rw [Real.rpow_neg hr.le]
-  ring
 
 /-- A component bounded by `p E + C q E` with `0 ≤ p, q ≤ 1` is at most `(1 + |C|) E`. -/
 private theorem abs_le_of_envelope {x p q C E : ℝ} (h : |x - p * E| ≤ C * (q * E)) (hp0 : 0 ≤ p)
@@ -283,7 +251,8 @@ theorem IsVortexProfile.modeOne_tendsto_atTop_of_isBigO_one (hw : IsVortexProfil
   have hev : ∀ᶠ r in atTop, R₀ ≤ r ∧ 2 * |C| + 1 ≤ r ∧ |v r 0| ≤ M ∧ |v r 1| ≤ M := by
     filter_upwards [eventually_ge_atTop R₀, eventually_ge_atTop (2 * |C| + 1), hM] with r h1 h2 h3
     rw [norm_one, mul_one] at h3
-    exact ⟨h1, h2, (abs_apply_le_norm _ 0).trans h3, (abs_apply_le_norm _ 1).trans h3⟩
+    exact ⟨h1, h2, (EuclideanSpace.abs_apply_le_norm _ 0).trans h3,
+      (EuclideanSpace.abs_apply_le_norm _ 1).trans h3⟩
   -- pointwise bounds for large `r`
   have bnd : ∀ r, R₀ ≤ r → 2 * |C| + 1 ≤ r →
       (∀ j : Fin 2, |translationSol w r j| ≤ Cz) ∧ |U 1 r 1| ≤ 1 + |C| ∧
@@ -297,7 +266,7 @@ theorem IsVortexProfile.modeOne_tendsto_atTop_of_isBigO_one (hw : IsVortexProfil
     obtain ⟨⟨a1, a2, -, -⟩, ⟨-, b2, -, -⟩, ⟨d1, d2, -, -⟩⟩ := hb r hrR
     have hE : 0 ≤ exp (-(√2 * r)) := (exp_pos _).le
     refine ⟨fun j ↦ ?_, ?_, fun j ↦ ?_, ?_, ?_⟩
-    · refine (abs_apply_le_norm _ j).trans ((hz r hr0).1.trans ?_)
+    · refine (EuclideanSpace.abs_apply_le_norm _ j).trans ((hz r hr0).1.trans ?_)
       exact div_le_self hCz hr1
     · have h := abs_le_of_abs_sub_le (a := U 1 r 1) (b := -r⁻¹) (e := C * log r / r ^ 3)
         (by rw [sub_neg_eq_add]; exact a2)
@@ -317,7 +286,7 @@ theorem IsVortexProfile.modeOne_tendsto_atTop_of_isBigO_one (hw : IsVortexProfil
           (rp _ (by norm_num)) hE
       · exact abs_le_of_envelope d2 (by positivity) (rp _ (by norm_num)) (by positivity)
           (rp _ (by norm_num)) hE
-    · have h := abs_ge_of_abs_sub_le b2
+    · have h := abs_sub_le_abs_of_abs_sub_le b2
       have hX : 0 < r ^ (-(1 / 2 : ℝ)) * exp (√2 * r) := by positivity
       rw [abs_of_pos hX] at h
       have e : r ^ (-(3 / 2 : ℝ)) * exp (√2 * r) = r⁻¹ * (r ^ (-(1 / 2 : ℝ)) * exp (√2 * r)) := by
@@ -332,7 +301,7 @@ theorem IsVortexProfile.modeOne_tendsto_atTop_of_isBigO_one (hw : IsVortexProfil
           rw [← div_eq_mul_inv, div_le_iff₀ hr0]; linarith
         linarith
       nlinarith
-    · have h := abs_ge_of_abs_sub_le a1
+    · have h := abs_sub_le_abs_of_abs_sub_le a1
       rw [abs_of_pos hr0] at h
       have h2 : log r / r ≤ 1 := by
         rw [div_le_one hr0]; exact ModeOneInfinity.log_le_self' hr0
@@ -409,7 +378,7 @@ theorem IsVortexProfile.modeOne_tendsto_atTop_of_isBigO_one (hw : IsVortexProfil
   have h1 : ‖translationSol w r‖ ≤ Cz * r⁻¹ := by
     rw [← div_eq_mul_inv]; exact (hz r hr0).1
   have h2 : ‖U 3 r‖ ≤ 2 * (1 + |C|) * exp (-(√2 * r)) :=
-    (norm_le_abs_add_abs _).trans (by linarith [b3 0, b3 1])
+    (EuclideanSpace.norm_le_abs_add_abs _).trans (by linarith [b3 0, b3 1])
   have := mul_le_mul_of_nonneg_left h1 (abs_nonneg (d 0))
   have := mul_le_mul_of_nonneg_left h2 (abs_nonneg (d 3))
   linarith
@@ -549,7 +518,7 @@ theorem IsVortexProfile.modeOne_eqOn_zero_of_isBigO_inv_sq (hw : IsVortexProfile
     refine eq_zero_of_eventually_le tendsto_id (M := M) ?_
     filter_upwards [eventually_gt_atTop 0, hM] with r hr hb
     have e : v r 0 = a * r⁻¹ := by rw [ha (show r ∈ Ioi 0 from hr)]; simp
-    have h := (abs_apply_le_norm _ 0).trans hb
+    have h := (EuclideanSpace.abs_apply_le_norm _ 0).trans hb
     rw [e, abs_mul, abs_of_pos (inv_pos.2 hr), Real.norm_eq_abs,
       abs_of_pos (by positivity : (0 : ℝ) < (r ^ 2)⁻¹)] at h
     have h2 := mul_le_mul_of_nonneg_right h (by positivity : (0 : ℝ) ≤ r ^ 2)

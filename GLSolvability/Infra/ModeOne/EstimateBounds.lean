@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeOne.Representation
+import GLSolvability.Infra.Elementary
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Bounds for the particular solution in mode one
@@ -29,19 +31,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 variable {w : ℝ → ℝ}
 
 /-! ### The plane -/
-
-/-- The real inner product of the plane in coordinates. -/
-private theorem inner_eq (x y : ℝ²) : inner ℝ x y = x 0 * y 0 + x 1 * y 1 := by
-  simp [PiLp.inner_apply, Fin.sum_univ_two]
-  ring
-
-/-- `‖x‖ ≤ |x₀| + |x₁|` in the plane. -/
-theorem norm_le_abs_add_abs (x : ℝ²) : ‖x‖ ≤ |x 0| + |x 1| := by
-  have h : 0 ≤ |x 0| + |x 1| := by positivity
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_le_left h]
-  simp only [Real.norm_eq_abs, sq_abs]
-  nlinarith [abs_nonneg (x 0), abs_nonneg (x 1), sq_abs (x 0), sq_abs (x 1),
-    mul_nonneg (abs_nonneg (x 0)) (abs_nonneg (x 1))]
 
 /-- The four-term combination `a x − b y + c z − d v` in norm. -/
 theorem norm_combo_le (a b c d : ℝ) (x y z v : ℝ²) :
@@ -149,7 +138,7 @@ theorem abs_integrand_le_origin {W s K A Z : ℝ} {x y : ℝ²} (hs : 0 < s) (hK
 theorem abs_integrand_le_infty {W s F₀ F₁ Z₀ Z₁ : ℝ} {x y : ℝ²} (hs : 0 < s) (hW : W ^ 2 ≤ 1)
     (hx₀ : |x 0| ≤ F₀) (hx₁ : |x 1| ≤ F₁) (hy₀ : |y 0| ≤ Z₀) (hy₁ : |y 1| ≤ Z₁) :
     |W ^ 2 * s * inner ℝ x y| ≤ s * (F₀ * Z₀ + F₁ * Z₁) := by
-  rw [inner_eq, abs_mul, abs_mul, abs_of_nonneg (sq_nonneg W), abs_of_pos hs]
+  rw [EuclideanSpace.inner_fin_two, abs_mul, abs_mul, abs_of_nonneg (sq_nonneg W), abs_of_pos hs]
   have h1 : |x 0 * y 0 + x 1 * y 1| ≤ F₀ * Z₀ + F₁ * Z₁ := by
     refine (abs_add_le _ _).trans ?_
     rw [abs_mul, abs_mul]
@@ -165,10 +154,6 @@ theorem rpow_neg_five_half {s : ℝ} (hs : 0 < s) : s ^ (-(5 / 2 : ℝ)) = (s ^ 
     ← Real.sqrt_eq_rpow]
   norm_cast
 
-/-- `s^{−1/2} = (√s)⁻¹` (copy of a private lemma of `Infra/ModeZero/Decay.lean`). -/
-private theorem rpow_neg_half {s : ℝ} (hs : 0 < s) : s ^ (-(1 / 2 : ℝ)) = (√s)⁻¹ := by
-  rw [Real.rpow_neg hs.le, ← Real.sqrt_eq_rpow]
-
 /-- The exponential integrand at infinity: with `|f₁| ≤ 8A/s²`, `|f₂| ≤ 2A` and the envelopes
 `(C s^{−5/2} E, C s^{−1/2} E)`, the bound of `abs_integrand_le_infty` is at most `130 A C √s E`. -/
 theorem exp_envelope_le {s A C E : ℝ} (hs : 1 / 2 ≤ s) (hA : 0 ≤ A) (hC : 0 ≤ C) (hE : 0 ≤ E) :
@@ -177,7 +162,7 @@ theorem exp_envelope_le {s A C E : ℝ} (hs : 1 / 2 ≤ s) (hA : 0 ≤ A) (hC : 
   have hs0 : 0 < s := by linarith
   have hq : 0 < √s := Real.sqrt_pos.2 hs0
   have hqq : √s * √s = s := Real.mul_self_sqrt hs0.le
-  rw [rpow_neg_five_half hs0, rpow_neg_half hs0]
+  rw [rpow_neg_five_half hs0, rpow_neg_one_half hs0]
   have e1 : s * (8 * A / s ^ 2 * (C * ((s ^ 2 * √s)⁻¹ * E))) =
       A * C * E * (8 / (s ^ 3 * √s)) := by
     field_simp
@@ -198,16 +183,6 @@ theorem exp_envelope_le {s A C E : ℝ} (hs : 1 / 2 ≤ s) (hA : 0 ≤ A) (hC : 
   nlinarith [mul_le_mul_of_nonneg_left h3 hX]
 
 /-! ### Weight integrals -/
-
-/-- Integral bound by an integrable majorant. -/
-private theorem abs_integral_le_of_le {g G : ℝ → ℝ} {S : Set ℝ} (hS : MeasurableSet S)
-    (hG : IntegrableOn G S) (h : ∀ s ∈ S, |g s| ≤ G s) :
-    |∫ s in S, g s| ≤ ∫ s in S, G s := by
-  rw [← Real.norm_eq_abs]
-  refine norm_integral_le_of_norm_le hG ((ae_restrict_iff' hS).2 (Eventually.of_forall ?_))
-  intro s hs
-  rw [Real.norm_eq_abs]
-  exact h s hs
 
 /-- Integrability from a continuous function and an integrable majorant. -/
 theorem integrableOn_of_le {g G : ℝ → ℝ} {S : Set ℝ} (hS : MeasurableSet S)
@@ -241,14 +216,9 @@ theorem abs_integral_Ioc_inv_le {g : ℝ → ℝ} {r M : ℝ} (hr : 0 < r) (hr2 
     have : log (1 / 2) < 0 := Real.log_neg (by norm_num) (by norm_num)
     linarith
   calc |∫ s in Ioc r (1 / 2), g s| ≤ ∫ s in Ioc r (1 / 2), M / s :=
-        abs_integral_le_of_le measurableSet_Ioc hint hg
+        abs_setIntegral_le_of_abs_le measurableSet_Ioc hint hg
     _ = M * log ((1 / 2) / r) := h2
     _ ≤ M * |log r| := mul_le_mul_of_nonneg_left h3 hM
-
-/-- `s^{−2} = 1/s²` (copy of a private lemma of `Infra/ModeZero/Decay.lean`). -/
-private theorem rpow_neg_two {s : ℝ} (hs : 0 < s) : s ^ (-2 : ℝ) = 1 / s ^ 2 := by
-  rw [Real.rpow_neg hs.le, one_div]
-  norm_cast
 
 /-- `|∫_r^∞ g| ≤ M / r` when `|g s| ≤ M / s²` (after `Infra/ModeZero/Decay.lean`), together with
 integrability when `g` is continuous. -/
@@ -258,11 +228,11 @@ theorem tail_inv_sq {g : ℝ → ℝ} {r M : ℝ} (hr : 0 < r) (hc : ContinuousO
   have hi : IntegrableOn (fun s ↦ M * s ^ (-2 : ℝ)) (Ioi r) :=
     (integrableOn_Ioi_rpow_of_lt (by norm_num) hr).const_mul M
   have hb : ∀ s ∈ Ioi r, |g s| ≤ M * s ^ (-2 : ℝ) := fun s hs ↦ by
-    rw [rpow_neg_two (hr.trans hs), mul_one_div]
+    rw [rpow_neg_two_eq_one_div (hr.trans hs), mul_one_div]
     exact hg s hs
   refine ⟨integrableOn_of_le measurableSet_Ioi hc hi hb, ?_⟩
   calc |∫ s in Ioi r, g s| ≤ ∫ s in Ioi r, M * s ^ (-2 : ℝ) :=
-        abs_integral_le_of_le measurableSet_Ioi hi hb
+        abs_setIntegral_le_of_abs_le measurableSet_Ioi hi hb
     _ = M / r := by
         rw [integral_const_mul, integral_Ioi_rpow_of_lt (by norm_num) hr]
         norm_num [Real.rpow_neg_one]
@@ -290,7 +260,7 @@ theorem abs_integral_Ioc_grow {g : ℝ → ℝ} {M r : ℝ} (hr : 0 < r) (hM : 0
     rw [Real.le_sqrt (by norm_num) (by norm_num)]
     norm_num
   calc |∫ s in Ioc 0 r, g s| ≤ ∫ s in Ioc 0 r, M * exp (√2 * s) :=
-        abs_integral_le_of_le measurableSet_Ioc hint hg
+        abs_setIntegral_le_of_abs_le measurableSet_Ioc hint hg
     _ = M * exp (√2 * r) / √2 - M / √2 := hval
     _ ≤ M * exp (√2 * r) / √2 := by
         have : 0 ≤ M / √2 := by positivity
@@ -359,7 +329,7 @@ theorem tail_decay {g : ℝ → ℝ} {M r : ℝ} (hM : 0 ≤ M) (hr : 1 / 2 ≤ 
   have hbI : IntegrableOn (fun s ↦ 4 * M * -G' s) (Ioi r) := hI.neg.const_mul (4 * M)
   refine ⟨integrableOn_of_le measurableSet_Ioi (hc.mono (Ioi_subset_Ioi hr0.le)) hbI hb, ?_⟩
   calc |∫ s in Ioi r, g s| ≤ ∫ s in Ioi r, 4 * M * -G' s :=
-        abs_integral_le_of_le measurableSet_Ioi hbI hb
+        abs_setIntegral_le_of_abs_le measurableSet_Ioi hbI hb
     _ = 4 * M * (√r * exp (-(√2 * r))) := by
         rw [MeasureTheory.integral_const_mul, MeasureTheory.integral_neg, hval]; ring
 

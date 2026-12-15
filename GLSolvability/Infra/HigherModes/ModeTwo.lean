@@ -11,6 +11,8 @@ import GLSolvability.Infra.Setup.Norms
 import GLSolvability.Infra.Setup.Holder
 import GLSolvability.Infra.ModeSystem.Conjugacy
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+import GLSolvability.Infra.Elementary
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Solvability in mode two
@@ -122,10 +124,6 @@ private theorem abs_modeCoeff_le {q : ℝ² → ℂ} {r : ℝ} (k : ℕ) (l : Mo
   · exact ⟨abs_inv_pi_mul_integral_le h₀ hc, abs_inv_pi_mul_integral_le h₁ hs⟩
   · exact ⟨abs_inv_pi_mul_integral_le h₀ hs, abs_inv_pi_mul_integral_le h₁ hc⟩
 
-/-- `‖v‖ ≤ |v₀| + |v₁|` on `ℝ²` (as `ModeOneEstimates.norm_le_abs_add_abs`). -/
-private theorem norm_le_abs_add_abs (v : ℝ²) : ‖v‖ ≤ |v 0| + |v 1| :=
-  ModeOneEstimates.norm_le_abs_add_abs v
-
 /-- **Step 1** (every `k`, both types): for continuous `h` with `‖h‖_** < ∞`, the mode
 coefficients `f = modeCoeff (psi w h) k l` are continuous on `(0, ∞)`, `|f| ≤ C‖h‖_**/r` on
 `(0, 2]`, and `|f₁| ≤ C‖h‖_** r⁻²`, `|f₂| ≤ C‖h‖_**` on `[2, ∞)` (G4). -/
@@ -155,7 +153,7 @@ theorem IsVortexProfile.exists_modeCoeff_psi_bounds (hw : IsVortexProfile w) :
       ring
     have hHr : 0 ≤ (normStarStar w h).toReal / r := div_nonneg hH0 hr.1.le
     rw [hsplit]
-    exact (norm_le_abs_add_abs _).trans (by linarith)
+    exact (EuclideanSpace.norm_le_abs_add_abs _).trans (by linarith)
   · have hH0 : 0 ≤ (normStarStar w h).toReal := ENNReal.toReal_nonneg
     have hr0 : 0 < r := by linarith
     have hn : ∀ θ, ‖EuclideanSpace.polar r θ‖ = r := EuclideanSpace.norm_polar_of_pos hr0
@@ -183,12 +181,6 @@ theorem IsSingleMode.polar_eq_modeProfile_modeCoeff {q : ℝ² → ℂ} {k : ℕ
   rw [hm, hv r hr θ]
 
 /-! ### Step 2: the radial solution (`k ≥ 2`) -/
-
-/-- `r |log r| ≤ 1` on `(0, 1]` (copy of a private lemma of `Infra/ModeOne/TypeOne.lean`). -/
-private theorem mul_abs_log_le_one {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) : r * |log r| ≤ 1 := by
-  have := Real.abs_log_mul_self_lt r hr hr1
-  rw [abs_mul, abs_of_pos hr] at this
-  linarith
 
 /-- The radial solution of type 1 for `k ≥ 2`: H5, H6 and H7, with H7's envelope on `(0, 1/2]`
 bounded by `1`. -/

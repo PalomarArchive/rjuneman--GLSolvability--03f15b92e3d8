@@ -6,6 +6,7 @@ Authors: Rowan Juneman
 import GLSolvability.Infra.ModeZero.Origin
 import GLSolvability.Infra.Profile.Infinity
 import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import GLSolvability.Infra.Elementary
 
 /-!
 # The decaying solution of mode zero at infinity
@@ -29,10 +30,6 @@ variable {w : ℝ → ℝ}
 
 /-! ### Elementary integrals on `(r, ∞)` -/
 
-private theorem rpow_neg_two {s : ℝ} (hs : 0 < s) : s ^ (-2 : ℝ) = 1 / s ^ 2 := by
-  rw [Real.rpow_neg hs.le, one_div]
-  norm_cast
-
 private theorem integral_Ioi_rpow_neg_two {r : ℝ} (hr : 0 < r) :
     ∫ s in Ioi r, s ^ (-2 : ℝ) = 1 / r := by
   rw [integral_Ioi_rpow_of_lt (by norm_num) hr]
@@ -47,7 +44,7 @@ private theorem abs_integral_Ioi_le {g : ℝ → ℝ} {r M : ℝ} (hr : 0 < r)
         rw [← Real.norm_eq_abs]
         refine norm_integral_le_of_norm_le hi ?_
         refine (ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun s hs ↦ ?_)
-        rw [Real.norm_eq_abs, rpow_neg_two (hr.trans hs), mul_one_div]
+        rw [Real.norm_eq_abs, rpow_neg_two_eq_one_div (hr.trans hs), mul_one_div]
         exact hg s hs
     _ = M / r := by rw [integral_const_mul, integral_Ioi_rpow_neg_two hr, mul_one_div]
 
@@ -57,7 +54,7 @@ private theorem integrableOn_Ioi_of_le {g : ℝ → ℝ} {a M : ℝ} (ha : 0 < a
   refine Integrable.mono' ((integrableOn_Ioi_rpow_of_lt (a := -2) (by norm_num) ha).const_mul M)
     (hc.aestronglyMeasurable measurableSet_Ioi) ?_
   refine (ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun s hs ↦ ?_)
-  rw [Real.norm_eq_abs, rpow_neg_two (ha.trans hs), mul_one_div]
+  rw [Real.norm_eq_abs, rpow_neg_two_eq_one_div (ha.trans hs), mul_one_div]
   exact hg s hs
 
 /-! ### The Volterra equation at infinity -/
@@ -250,9 +247,6 @@ private theorem exists_decay_core {q : ℝ → ℝ} {R K : ℝ} (hR : 0 < R) (hR
 
 /-! ### The Liouville substitution `z = y / m`, `m = w √r` -/
 
-private theorem rpow_neg_half {r : ℝ} (hr : 0 < r) : r ^ (-(1 / 2 : ℝ)) = (√r)⁻¹ := by
-  rw [Real.rpow_neg hr.le, ← Real.sqrt_eq_rpow]
-
 private theorem rpow_neg_three_half {r : ℝ} (hr : 0 < r) :
     r ^ (-(3 / 2 : ℝ)) = (√r ^ 2 * √r)⁻¹ := by
   rw [Real.rpow_neg hr.le, show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add hr,
@@ -442,7 +436,7 @@ theorem IsVortexProfile.exists_modeZero_decaying (hw : IsVortexProfile w) :
   have hrR : R < r := hR₀.trans_le hr
   have hr0 : 0 < r := hR.trans hrR
   have hr1 : 1 ≤ r := hR1.trans hrR.le
-  rw [← heq hrR, heq' r hrR, rpow_neg_half hr0, rpow_neg_three_half hr0]
+  rw [← heq hrR, heq' r hrR, rpow_neg_one_half hr0, rpow_neg_three_half hr0]
   obtain ⟨-, -, hv3, hv4⟩ := hv r hrR
   have hcwW : cw ≤ w r := by simpa [min_eq_right hr1] using (hbm r hr0).1
   have hW1 : w r ≤ 1 := (hw.lt_one hr0).le

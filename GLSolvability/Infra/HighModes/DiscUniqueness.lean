@@ -7,6 +7,7 @@ import GLSolvability.Infra.HighModes.BoundaryMap
 import GLSolvability.Infra.Fourier.ModeODE
 import GLSolvability.Infra.Fourier.Reduction
 import GLSolvability.Infra.ModeSystem.Conjugacy
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Uniqueness on discs for the high modes
@@ -55,13 +56,6 @@ private theorem abs_coeff_le {f : ℝ → ℝ} {M : ℝ} (hf : ∀ θ, |f θ| �
         mul_le_mul_of_nonneg_left h (inv_pos.mpr pi_pos).le
     _ = 2 * M := by field_simp
 
-/-- Copied from `Liouville.lean`, where it is private. -/
-private theorem norm_le_abs_add_abs (v : ℝ²) : ‖v‖ ≤ |v 0| + |v 1| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_le_iff]
-  refine ⟨by positivity, ?_⟩
-  simp only [Real.norm_eq_abs]
-  nlinarith [abs_nonneg (v 0), abs_nonneg (v 1)]
-
 /-- The mode coefficients at `r` of a function bounded by `M` on the circle of radius `r` are
 bounded by `4M` (adapted from `Liouville.lean`, where it is private). -/
 private theorem norm_modeCoeff_le {q : ℝ² → ℂ} {M r : ℝ} (hq : ∀ θ, ‖q (polar r θ)‖ ≤ M)
@@ -76,7 +70,7 @@ private theorem norm_modeCoeff_le {q : ℝ² → ℂ} {M r : ℝ} (hq : ∀ θ, 
       abs_nonneg (q (polar r θ)).im]
   have hcos : ∀ θ, |cos (k * θ)| ≤ 1 := fun θ ↦ abs_cos_le_one _
   have hsin : ∀ θ, |sin (k * θ)| ≤ 1 := fun θ ↦ abs_sin_le_one _
-  refine (norm_le_abs_add_abs _).trans ?_
+  refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
   cases l
   · have h0 := abs_coeff_le (hre _ hcos)
     have h1 := abs_coeff_le (him _ hsin)
@@ -136,7 +130,7 @@ private theorem tendsto_modeCoeff_nhdsLT {ψ : ℝ² → ℂ} {R : ℝ} (hR : 0 
   have hbim : ∀ x : ℝ², ‖x‖ = R → (ψ x).im = 0 := fun x hx ↦ by simp [hb x hx]
   have hcos : Continuous fun θ : ℝ ↦ cos (k * θ) := by fun_prop
   have hsin : Continuous fun θ : ℝ ↦ sin (k * θ) := by fun_prop
-  refine squeeze_zero_norm (fun r ↦ norm_le_abs_add_abs _) ?_
+  refine squeeze_zero_norm (fun r ↦ EuclideanSpace.norm_le_abs_add_abs _) ?_
   cases l
   · have t0 := tendsto_polar_integral hR hre hbre hcos
     have t1 := tendsto_polar_integral hR him hbim hsin

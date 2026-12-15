@@ -6,6 +6,7 @@ Authors: Rowan Juneman
 import GLSolvability.Infra.Fourier.ModeODE
 import GLSolvability.Infra.ModeSystem.Conjugacy
 import GLSolvability.Infra.ModeSystem.Euler
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # A Liouville theorem for the model operator
@@ -151,12 +152,6 @@ private theorem abs_coeff_le {f : ℝ → ℝ} {M : ℝ} (hf : ∀ θ, |f θ| �
         mul_le_mul_of_nonneg_left h (inv_pos.mpr pi_pos).le
     _ = 2 * M := by field_simp
 
-private theorem norm_le_abs_add_abs (v : ℝ²) : ‖v‖ ≤ |v 0| + |v 1| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_le_iff]
-  refine ⟨by positivity, ?_⟩
-  simp only [Real.norm_eq_abs]
-  nlinarith [abs_nonneg (v 0), abs_nonneg (v 1)]
-
 private theorem norm_modeCoeff_le {q : ℝ² → ℂ} {M : ℝ} (hM : ∀ x : ℝ², x ≠ 0 → ‖q x‖ ≤ M)
     (k : ℕ) (l : ModeType) {r : ℝ} (hr : 0 < r) : ‖modeCoeff q k l r‖ ≤ 4 * M := by
   have hq (θ : ℝ) : ‖q (polar r θ)‖ ≤ M := hM _ (by
@@ -172,7 +167,7 @@ private theorem norm_modeCoeff_le {q : ℝ² → ℂ} {M : ℝ} (hM : ∀ x : �
       abs_nonneg (q (polar r θ)).im]
   have hcos : ∀ θ, |cos (k * θ)| ≤ 1 := fun θ ↦ abs_cos_le_one _
   have hsin : ∀ θ, |sin (k * θ)| ≤ 1 := fun θ ↦ abs_sin_le_one _
-  refine (norm_le_abs_add_abs _).trans ?_
+  refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
   cases l
   · have h0 := abs_coeff_le (hre _ hcos)
     have h1 := abs_coeff_le (him _ hsin)

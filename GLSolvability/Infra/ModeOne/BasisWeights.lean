@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeOne.Nondegeneracy
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Asymptotic weights for the matched mode-one basis
@@ -38,21 +39,11 @@ variable {w : ℝ → ℝ}
 
 /-! ### Vectors in `ℝ²` -/
 
-private theorem abs_apply_le_norm (x : ℝ²) (j : Fin 2) : |x j| ≤ ‖x‖ := by
-  have := PiLp.norm_apply_le x j
-  rwa [Real.norm_eq_abs] at this
-
-/-- Copied from T1, where it is private. -/
-private theorem norm_le_abs_add_abs (x : ℝ²) : ‖x‖ ≤ |x 0| + |x 1| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs]
-  rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ |x 0| + |x 1|)]
-  refine Real.sqrt_le_sqrt ?_
-  nlinarith [abs_nonneg (x 0), abs_nonneg (x 1)]
-
 /-- A component of a vector-valued function inherits its norm bound. -/
 theorem isBigO_apply {l : Filter ℝ} {v : ℝ → ℝ²} {g : ℝ → ℝ} (h : v =O[l] g) (j : Fin 2) :
     (fun r ↦ v r j) =O[l] g :=
-  (isBigO_of_le l fun r ↦ by rw [Real.norm_eq_abs]; exact abs_apply_le_norm (v r) j).trans h
+  (isBigO_of_le l fun r ↦ by
+    rw [Real.norm_eq_abs]; exact EuclideanSpace.abs_apply_le_norm (v r) j).trans h
 
 /-- Big-O bounds on both components give a bound for the vector-valued function. -/
 theorem isBigO_of_apply {l : Filter ℝ} {v : ℝ → ℝ²} {g : ℝ → ℝ}
@@ -60,7 +51,7 @@ theorem isBigO_of_apply {l : Filter ℝ} {v : ℝ → ℝ²} {g : ℝ → ℝ}
   refine (isBigO_of_le l fun r ↦ ?_).trans (h0.norm_left.add h1.norm_left)
   rw [Real.norm_eq_abs (‖v r 0‖ + ‖v r 1‖), abs_of_nonneg (by positivity), Real.norm_eq_abs,
     Real.norm_eq_abs]
-  exact norm_le_abs_add_abs (v r)
+  exact EuclideanSpace.norm_le_abs_add_abs (v r)
 
 /-- Evaluation at a component preserves continuity on a set. -/
 theorem continuousOn_apply {v : ℝ → ℝ²} {s : Set ℝ} (hv : ContinuousOn v s) (j : Fin 2) :
@@ -98,7 +89,7 @@ theorem eulerBasisDeriv_one_apply (r : ℝ) :
 /-- `‖x‖ ≤ 2 |a|` when the components of `x` are `±a`. -/
 theorem norm_le_of_apply {x : ℝ²} {a : ℝ} (h0 : |x 0| = |a|) (h1 : |x 1| = |a|) :
     ‖x‖ ≤ 2 * |a| := by
-  have := norm_le_abs_add_abs x
+  have := EuclideanSpace.norm_le_abs_add_abs x
   linarith
 
 /-! ### Compactness: from a bound near an end to a bound on `(0, 1/2]` or `[1/2, ∞)` -/

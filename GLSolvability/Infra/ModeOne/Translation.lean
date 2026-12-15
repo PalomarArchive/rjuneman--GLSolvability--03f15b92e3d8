@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeSystem.Basic
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # The translation solution of the mode-one system
@@ -42,18 +43,22 @@ noncomputable def translationSol (w : ℝ → ℝ) (r : ℝ) : ℝ² :=
 noncomputable def translationSolDeriv (w : ℝ → ℝ) (r : ℝ) : ℝ² :=
   !₂[-(r ^ 2)⁻¹, -deriv (fun s ↦ deriv w s / w s) r]
 
+/-- The first component of the translation solution is `r⁻¹`. -/
 @[simp]
 theorem translationSol_apply_zero (r : ℝ) : translationSol w r 0 = r⁻¹ := by
   rfl
 
+/-- The second component of the translation solution is `−w'/w`. -/
 @[simp]
 theorem translationSol_apply_one (r : ℝ) : translationSol w r 1 = -(deriv w r / w r) := by
   rfl
 
+/-- The first component of the derivative of the translation solution is `−r⁻²`. -/
 @[simp]
 theorem translationSolDeriv_apply_zero (r : ℝ) : translationSolDeriv w r 0 = -(r ^ 2)⁻¹ := by
   rfl
 
+/-- The second component of the derivative of the translation solution is `−(w'/w)'`. -/
 @[simp]
 theorem translationSolDeriv_apply_one (r : ℝ) :
     translationSolDeriv w r 1 = -deriv (fun s ↦ deriv w s / w s) r := by
@@ -136,13 +141,6 @@ theorem IsVortexProfile.exists_translationSol_infinity (hw : IsVortexProfile w) 
         -(deriv (fun s ↦ deriv w s / w s) r + 3 / r ^ 4) by ring, abs_neg]
     exact h2
 
-/-- `‖v‖ ≤ |v₀| + |v₁|` on `ℝ²`. -/
-private theorem norm_le_abs_add_abs (v : ℝ²) : ‖v‖ ≤ |v 0| + |v 1| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs]
-  rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ |v 0| + |v 1|)]
-  refine Real.sqrt_le_sqrt ?_
-  nlinarith [abs_nonneg (v 0), abs_nonneg (v 1)]
-
 /-- **Global envelopes** (blueprint T1): `|z₁₁| ≤ C/r` and `|z₁₁'| ≤ C/r²` on `(0, ∞)`. -/
 theorem IsVortexProfile.exists_norm_translationSol_le (hw : IsVortexProfile w) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ r, 0 < r →
@@ -151,13 +149,13 @@ theorem IsVortexProfile.exists_norm_translationSol_le (hw : IsVortexProfile w) :
   refine ⟨2 + |C₀|, by positivity, fun r hr ↦ ⟨?_, ?_⟩⟩
   · have hβ0 := hw.logDeriv_pos hr
     have hβ1 := hw.logDeriv_lt_inv hr
-    refine (norm_le_abs_add_abs _).trans ?_
+    refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
     rw [translationSol_apply_zero, translationSol_apply_one, abs_neg, abs_of_pos hβ0,
       abs_of_pos (inv_pos.mpr hr)]
     have : (2 : ℝ) / r ≤ (2 + |C₀|) / r := by gcongr; linarith [abs_nonneg C₀]
     rw [one_div] at hβ1
     linarith [show (2 : ℝ) / r = r⁻¹ + r⁻¹ by ring]
-  · refine (norm_le_abs_add_abs _).trans ?_
+  · refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
     rw [translationSolDeriv_apply_zero, translationSolDeriv_apply_one, abs_neg, abs_neg,
       abs_of_pos (inv_pos.mpr (pow_pos hr 2))]
     set b := deriv (fun s ↦ deriv w s / w s) r

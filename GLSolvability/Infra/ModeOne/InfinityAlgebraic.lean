@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeOne.InfinityColumn
+import GLSolvability.Infra.Elementary
 
 /-!
 # The algebraic column at infinity
@@ -47,10 +48,6 @@ theorem rpow_neg_five_halves' {s : ℝ} (hs : 0 < s) : s ^ (-(5 / 2 : ℝ)) = (�
 /-- The power with exponent −3/2 written using the reciprocal square root. -/
 theorem rpow_neg_three_halves' {s : ℝ} (hs : 0 < s) : s ^ (-(3 / 2 : ℝ)) = (√s)⁻¹ ^ 3 := by
   rw [← rpow_neg_half hs 3]; norm_num
-
-/-- The power with exponent −1/2 is the reciprocal square root. -/
-theorem rpow_neg_one_half {s : ℝ} (hs : 0 < s) : s ^ (-(1 / 2 : ℝ)) = (√s)⁻¹ := by
-  rw [← pow_one (√s)⁻¹, ← rpow_neg_half hs 1]; norm_num
 
 /-- A negative integer real power is the reciprocal of the natural power. -/
 theorem rpow_neg_natCast' {s : ℝ} (hs : 0 < s) (k : ℕ) : s ^ (-(k : ℝ)) = (s ^ k)⁻¹ := by

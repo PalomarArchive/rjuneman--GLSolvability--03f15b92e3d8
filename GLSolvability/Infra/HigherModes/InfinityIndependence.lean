@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeOne.InfinityAlgebraic
+import GLSolvability.Infra.Elementary
 
 /-!
 # Independence of the basis of mode `k ≥ 2` at infinity
@@ -26,33 +27,11 @@ open GLSolvability.ModeOneInfinity
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-private theorem eq_zero_of_abs_mul_le {a M R : ℝ} {g : ℝ → ℝ} (hg : Tendsto g atTop atTop)
-    (h : ∀ r, R < r → |a| * g r ≤ M) : a = 0 := by
-  by_contra ha
-  have hpos : 0 < |a| := abs_pos.2 ha
-  obtain ⟨r, hr1, hr2⟩ := ((hg.eventually_gt_atTop ((M + 1) / |a|)).and
-    (eventually_gt_atTop R)).exists
-  have h1 := h r hr2
-  have h2 : (M + 1) / |a| * |a| < g r * |a| := mul_lt_mul_of_pos_right hr1 hpos
-  rw [div_mul_cancel₀ _ hpos.ne'] at h2
-  linarith
-
 /-- An upper bound from an asymptotic expansion. -/
 private theorem abs_le_of_sub {a X C Y : ℝ} (h : |a - X| ≤ C * Y) (hY : 0 ≤ Y) :
     |a| ≤ |X| + |C| * Y := by
   have h1 := abs_sub_abs_le_abs_sub a X
   have h2 : C * Y ≤ |C| * Y := mul_le_mul_of_nonneg_right (le_abs_self C) hY
-  linarith
-
-/-- A lower bound from an asymptotic expansion with a small relative error. -/
-private theorem half_le_of_sub {a X C ρ : ℝ} (h : |a - X| ≤ C * (ρ * X)) (hX : 0 ≤ X)
-    (hρ : 0 ≤ ρ) (hCρ : |C| * ρ ≤ 1 / 2) : X / 2 ≤ |a| := by
-  have h1 := abs_sub_abs_le_abs_sub X a
-  rw [abs_sub_comm, abs_of_nonneg hX] at h1
-  have h2 : C * (ρ * X) ≤ |C| * ρ * X := by
-    rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (le_abs_self C) hρ) hX
-  have h3 : |C| * ρ * X ≤ 1 / 2 * X := mul_le_mul_of_nonneg_right hCρ hX
   linarith
 
 private theorem rpow_sub_two_eq {r : ℝ} (hr : 0 < r) (a : ℝ) :
@@ -158,7 +137,8 @@ theorem highMode_independent {k : ℕ} (hk : 1 ≤ k) {R C₀ C₁ C₂ C₃ : �
     have e3 : r ^ (-(3 / 2 : ℝ)) * exp (√2 * r) = r⁻¹ * (r ^ (-(1 / 2 : ℝ)) * exp (√2 * r)) := by
       rw [← rpow_neg_one' r, ← mul_assoc,
         rpow_mul_rpow_of_add hr0 (show (-1 : ℝ) + -(1 / 2) = -(3 / 2) by norm_num)]
-    have hlow := half_le_of_sub ((h₂ r hrR).trans_eq (by rw [e3])) hY.le (inv_pos.2 hr0).le
+    have hlow := half_le_abs_of_abs_sub_le ((h₂ r hrR).trans_eq (by rw [e3])) hY.le
+      (inv_pos.2 hr0).le
       (by rw [← div_eq_mul_inv, div_le_iff₀ hr0]; linarith)
     have h1 := mul_le_mul_of_nonneg_left hlow (abs_nonneg (c 2))
     have hrk := rpos r hrR (k : ℝ)
@@ -189,7 +169,7 @@ theorem highMode_independent {k : ℕ} (hk : 1 ≤ k) {R C₀ C₁ C₂ C₃ : �
     have hr1 := one_le r hrR
     have hρ : |C₁| * (r ^ 2)⁻¹ ≤ 1 / 2 := by
       rw [← div_eq_mul_inv, div_le_iff₀ (by positivity)]; nlinarith
-    have hlow := half_le_of_sub ((h₁ r hrR).1.trans_eq (by rw [rpow_sub_two_eq hr0]))
+    have hlow := half_le_abs_of_abs_sub_le ((h₁ r hrR).1.trans_eq (by rw [rpow_sub_two_eq hr0]))
       (rpos r hrR _).le (by positivity) hρ
     have := mul_le_mul_of_nonneg_left hlow (abs_nonneg (c 1))
     linarith
@@ -211,7 +191,7 @@ theorem highMode_independent {k : ℕ} (hk : 1 ≤ k) {R C₀ C₁ C₂ C₃ : �
     have hr1 := one_le r hrR
     have hρ : |C₀| * (r ^ 2)⁻¹ ≤ 1 / 2 := by
       rw [← div_eq_mul_inv, div_le_iff₀ (by positivity)]; nlinarith
-    have hlow := half_le_of_sub ((h₀ r hrR).1.trans_eq (by rw [rpow_sub_two_eq hr0]))
+    have hlow := half_le_abs_of_abs_sub_le ((h₀ r hrR).1.trans_eq (by rw [rpow_sub_two_eq hr0]))
       (rpos r hrR _).le (by positivity) hρ
     have h1 := mul_le_mul_of_nonneg_left hlow (abs_nonneg (c 0))
     have hE : 0 < exp (√2 * r) := exp_pos _
@@ -239,7 +219,7 @@ theorem highMode_independent {k : ℕ} (hk : 1 ≤ k) {R C₀ C₁ C₂ C₃ : �
           rpow_mul_rpow_of_add hr0 (show (-1 : ℝ) + -(1 / 2) = -(3 / 2) by norm_num)]
       have hρ : |C₃| * r⁻¹ ≤ 1 / 2 := by
         rw [← div_eq_mul_inv, div_le_iff₀ hr0]; have := abs_nonneg C₃; linarith
-      have hlow := half_le_of_sub ((h₃ r hrR).2.trans_eq (by rw [e3])) hY.le
+      have hlow := half_le_abs_of_abs_sub_le ((h₃ r hrR).2.trans_eq (by rw [e3])) hY.le
         (inv_pos.2 hr0).le hρ
       have : 0 < |z₃ r 1| := by linarith
       exact abs_pos.1 this

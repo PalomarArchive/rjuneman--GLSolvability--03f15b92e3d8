@@ -7,6 +7,7 @@ import GLSolvability.Infra.Annulus.Massive
 import GLSolvability.Infra.Annulus.Massless
 import GLSolvability.Infra.Annulus.Operators
 import GLSolvability.Infra.Assembly
+import GLSolvability.Infra.Elementary
 import GLSolvability.Infra.Elliptic.AnnulusDirichlet
 import GLSolvability.Infra.Elliptic.Barrier
 import GLSolvability.Infra.Elliptic.Compactness
@@ -142,6 +143,7 @@ import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialGradHolder
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialHolder
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.RemovablePoisson

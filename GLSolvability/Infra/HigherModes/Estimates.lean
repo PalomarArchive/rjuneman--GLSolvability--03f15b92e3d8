@@ -5,6 +5,7 @@ Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.HigherModes.Representation
 import GLSolvability.Infra.ModeOne.EstimateBounds
+import GLSolvability.Infra.Elementary
 
 /-!
 # Estimates for the particular solution in the higher modes
@@ -35,40 +36,6 @@ open ModeOneEstimates
 
 /-! ### Elementary lemmas -/
 
-/-- `s^{−1/2} = (√s)⁻¹` (copy of a private lemma of `Infra/ModeZero/Decay.lean`). -/
-private theorem rpow_neg_half {s : ℝ} (hs : 0 < s) : s ^ (-(1 / 2 : ℝ)) = (√s)⁻¹ := by
-  rw [Real.rpow_neg hs.le, ← Real.sqrt_eq_rpow]
-
-/-- `|log r| ≥ 1/2` on `(0, 1/2]` (copy of a private lemma of `Infra/ModeOne/Estimates.lean`). -/
-private theorem half_le_abs_log {r : ℝ} (hr : 0 < r) (hr2 : r ≤ 1 / 2) :
-    1 / 2 ≤ |log r| := by
-  rw [abs_of_neg (Real.log_neg hr (by linarith)), ← Real.log_inv]
-  have h : log 2 ≤ log r⁻¹ :=
-    Real.log_le_log (by norm_num) (by rw [le_inv_comm₀ (by norm_num) hr]; linarith)
-  linarith [Real.log_two_gt_d9]
-
-/-- Product of an exponential coefficient bound and an exponential envelope (copy of a private
-lemma of `Infra/ModeOne/Estimates.lean`). -/
-private theorem prod_le {a Z B C q ρ E E' c : ℝ} (hB : 0 ≤ B) (hC : 0 ≤ C) (hq : 0 ≤ q)
-    (hE : 0 ≤ E) (ha : |a| ≤ B * (q * E)) (hZ : |Z| ≤ C * (ρ * E'))
-    (hEE : E * E' = 1) (hqρ : q * ρ ≤ c) : |a| * |Z| ≤ B * C * c := by
-  calc |a| * |Z| ≤ B * (q * E) * (C * (ρ * E')) :=
-        mul_le_mul ha hZ (abs_nonneg _) (by positivity)
-    _ = B * C * (q * ρ) * (E * E') := by ring
-    _ = B * C * (q * ρ) := by rw [hEE, mul_one]
-    _ ≤ B * C * c := mul_le_mul_of_nonneg_left hqρ (by positivity)
-
-/-- Integral bound by an integrable majorant (copy of a private lemma of
-`Infra/ModeOne/EstimateBounds.lean`). -/
-private theorem abs_integral_le_of_le {g G : ℝ → ℝ} {S : Set ℝ} (hS : MeasurableSet S)
-    (hG : IntegrableOn G S) (h : ∀ s ∈ S, |g s| ≤ G s) :
-    |∫ s in S, g s| ≤ ∫ s in S, G s := by
-  rw [← Real.norm_eq_abs]
-  refine norm_integral_le_of_norm_le hG ((ae_restrict_iff' hS).2 (Eventually.of_forall ?_))
-  intro s hs
-  rw [Real.norm_eq_abs]
-  exact h s hs
-
 /-- `|∫_r^b g| ≤ M / r` when `|g s| ≤ M / s²` on `(r, b]`, `0 < r ≤ b`. -/
 private theorem abs_integral_Ioc_inv_sq_le {g : ℝ → ℝ} {r b M : ℝ} (hr : 0 < r) (hrb : r ≤ b)
     (hM : 0 ≤ M) (hg : ∀ s ∈ Ioc r b, |g s| ≤ M / s ^ 2) :
@@ -89,7 +56,7 @@ private theorem abs_integral_Ioc_inv_sq_le {g : ℝ → ℝ} {r b M : ℝ} (hr :
     ring
   have hb : 0 ≤ M / b := div_nonneg hM (hr.trans_le hrb).le
   calc |∫ s in Ioc r b, g s| ≤ ∫ s in Ioc r b, M / s ^ 2 :=
-        abs_integral_le_of_le measurableSet_Ioc hint hg
+        abs_setIntegral_le_of_abs_le measurableSet_Ioc hint hg
     _ = M / r - M / b := h2
     _ ≤ M / r := by linarith
 
@@ -424,7 +391,7 @@ private theorem large {r : ℝ} (hr : 1 / 2 ≤ r) :
     rw [this]
     exact hr2
   have e1 : √r * r ^ (-(1 / 2 : ℝ)) ≤ 1 := by
-    rw [rpow_neg_half hr0, mul_inv_cancel₀ hqpos.ne']
+    rw [rpow_neg_one_half hr0, mul_inv_cancel₀ hqpos.ne']
   have eP : exp (-(√2 * r)) * exp (√2 * r) = 1 := by
     rw [← exp_add, neg_add_cancel, exp_zero]
   have eM : exp (√2 * r) * exp (-(√2 * r)) = 1 := by
@@ -440,9 +407,9 @@ private theorem large {r : ℝ} (hr : 1 / 2 ≤ r) :
             mul_le_mul b0 z10 (abs_nonneg _) (by positivity)
         _ = _ := by field_simp
     have p3 : |highModeCoeff w z f 3 r| * |z 2 r 0| ≤ 520 * A * C₀ * C₀ * 4 :=
-      prod_le (by positivity) hC hq (exp_pos _).le b3 z20 eP e5
+      abs_mul_abs_le_of_envelope (by positivity) hC hq (exp_pos _).le b3 z20 eP e5
     have p2 : |highModeCoeff w z f 2 r| * |z 3 r 0| ≤ 2 * (K + 130) * A * C₀ * C₀ * 4 :=
-      prod_le (by positivity) hC hq (exp_pos _).le b2 z30 eM e5
+      abs_mul_abs_le_of_envelope (by positivity) hC hq (exp_pos _).le b2 z30 eM e5
     nlinarith
   · refine (abs_combo_apply_le _ _ _ _ _ _ _ _ 1).trans ?_
     have p1 : |highModeCoeff w z f 1 r| * |z 0 r 1| ≤ 4 * (K + 10) * A * C₀ ^ 2 := by
@@ -458,16 +425,16 @@ private theorem large {r : ℝ} (hr : 1 / 2 ≤ r) :
         _ ≤ 10 * A * C₀ ^ 2 * 4 := mul_le_mul_of_nonneg_left hr2 (by positivity)
         _ = _ := by ring
     have p3 : |highModeCoeff w z f 3 r| * |z 2 r 1| ≤ 520 * A * C₀ * C₀ * 1 :=
-      prod_le (by positivity) hC hq (exp_pos _).le b3 z21 eP e1
+      abs_mul_abs_le_of_envelope (by positivity) hC hq (exp_pos _).le b3 z21 eP e1
     have p2 : |highModeCoeff w z f 2 r| * |z 3 r 1| ≤ 2 * (K + 130) * A * C₀ * C₀ * 1 :=
-      prod_le (by positivity) hC hq (exp_pos _).le b2 z31 eM e1
+      abs_mul_abs_le_of_envelope (by positivity) hC hq (exp_pos _).le b2 z31 eM e1
     nlinarith
 
 /-- The norm on `[1/2, ∞)`. -/
 private theorem large_norm {r : ℝ} (hr : 1 / 2 ≤ r) :
     ‖variationOfParameters z (highModeCoeff w z f) r‖ ≤ (15 * K + 4000) * A * C₀ ^ 2 := by
   obtain ⟨c0, c1⟩ := H.large hr
-  refine (norm_le_abs_add_abs _).trans ?_
+  refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
   have : 0 ≤ A * C₀ ^ 2 := by have := H.hA; positivity
   nlinarith
 

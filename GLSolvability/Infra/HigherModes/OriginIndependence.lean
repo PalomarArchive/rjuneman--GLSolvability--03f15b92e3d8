@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.HigherModes.OriginColumns
+import GLSolvability.Infra.Elementary
 
 /-!
 # Independence of the origin columns for the modes `k ≥ 2`
@@ -26,25 +27,6 @@ open Set Filter Topology Real
 namespace GLSolvability.HigherModeOrigin
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
-
-/-- A number bounded by `M r` for all small `r > 0` vanishes. (Copied from the private
-`eq_zero_of_abs_le_mul` of `Infra/ModeOne/Origin.lean`.) -/
-private theorem eq_zero_of_abs_le_mul {x M δ : ℝ} (hδ : 0 < δ) (h : ∀ r ∈ Ioc 0 δ, |x| ≤ M * r) :
-    x = 0 := by
-  by_contra hx
-  have hx0 : 0 < |x| := abs_pos.mpr hx
-  have hM : 0 < M := by
-    rcases lt_or_ge 0 M with hM | hM
-    · exact hM
-    · have := h δ ⟨hδ, le_rfl⟩
-      nlinarith
-  have hr0 : 0 < min δ (|x| / (2 * M)) := lt_min hδ (by positivity)
-  have h1 := h _ ⟨hr0, min_le_left _ _⟩
-  have h2 : M * min δ (|x| / (2 * M)) ≤ |x| / 2 := by
-    calc M * min δ (|x| / (2 * M)) ≤ M * (|x| / (2 * M)) :=
-          mul_le_mul_of_nonneg_left (min_le_right _ _) hM.le
-      _ = |x| / 2 := by field_simp
-  linarith
 
 /-- The envelope sum `B(r)` of the independence argument. -/
 private noncomputable def envSum (c₀ c₁ c₂ c₃ C x L r : ℝ) : ℝ :=
@@ -211,17 +193,6 @@ private theorem scalar_independence {c₀ c₁ c₂ c₃ C δ : ℝ} {X L : ℝ 
       _ ≤ C * (S * r) := mul_le_mul_of_nonneg_left hin hC
       _ = C * S * r := by ring
   exact ⟨rfl, rfl, h2, rfl⟩
-
-/-- `|x ± y| ≤ 2e` from `|x|, |y| ≤ e`, multiplied by `c`. (Copied from the private
-`abs_mul_add_le` of `Infra/ModeOne/Origin.lean`.) -/
-private theorem abs_mul_add_le {c x y e : ℝ} (hx : |x| ≤ e) (hy : |y| ≤ e) :
-    |c * (x + y)| ≤ 2 * (|c| * e) ∧ |c * (x - y)| ≤ 2 * (|c| * e) := by
-  rw [abs_mul, abs_mul]
-  constructor
-  · nlinarith [abs_add_le x y, abs_nonneg c, mul_le_mul_of_nonneg_left
-      ((abs_add_le x y).trans (add_le_add hx hy)) (abs_nonneg c)]
-  · nlinarith [abs_sub x y, abs_nonneg c, mul_le_mul_of_nonneg_left
-      ((abs_sub x y).trans (add_le_add hx hy)) (abs_nonneg c)]
 
 /-- The envelope factor of column 0: `|log r|` at `k = 2`, `1` otherwise. -/
 theorem logFactor_facts {k : ℕ} {r : ℝ} (hr0 : 0 < r) (hr2 : r ≤ 1 / 2) :

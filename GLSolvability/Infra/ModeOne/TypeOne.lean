@@ -12,6 +12,8 @@ import GLSolvability.Infra.Setup.Norms
 import GLSolvability.Infra.Setup.Holder
 import GLSolvability.Infra.ModeSystem.Conjugacy
 import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+import GLSolvability.Infra.Elementary
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Solvability in mode one, type 1
@@ -124,7 +126,7 @@ private theorem modeOne_forcing (hw : IsVortexProfile w) :
     have hsplit : (2 * C₀ + 1) * H / r = 2 * (C₀ * H / r) + H / r := by ring
     have hHr : 0 ≤ H / r := div_nonneg hH0 hr.1.le
     rw [hsplit]
-    exact (ModeOneEstimates.norm_le_abs_add_abs _).trans (by linarith)
+    exact (EuclideanSpace.norm_le_abs_add_abs _).trans (by linarith)
   · intro r hr
     have hr0 : 0 < r := by linarith
     have hn : ∀ θ, ‖EuclideanSpace.polar r θ‖ = r := EuclideanSpace.norm_polar_of_pos hr0
@@ -138,18 +140,6 @@ private theorem modeOne_forcing (hw : IsVortexProfile w) :
     exact a1.trans (by nlinarith)
 
 /-! ### Step 2: the radial solution -/
-
-/-- The real inner product of the plane in coordinates (copy of a private lemma of
-`Infra/ModeOne/EstimateBounds.lean`). -/
-private theorem inner_eq (x y : ℝ²) : inner ℝ x y = x 0 * y 0 + x 1 * y 1 := by
-  simp [PiLp.inner_apply, Fin.sum_univ_two]
-  ring
-
-/-- `r |log r| ≤ 1` on `(0, 1]`. -/
-private theorem mul_abs_log_le_one {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) : r * |log r| ≤ 1 := by
-  have := Real.abs_log_mul_self_lt r hr hr1
-  rw [abs_mul, abs_of_pos hr] at this
-  linarith
 
 /-- The radial solution of type 1: T6, T7 and T8. -/
 private theorem modeOne_ode_one (hw : IsVortexProfile w) :
@@ -175,7 +165,7 @@ private theorem modeOne_ode_one (hw : IsVortexProfile w) :
     intro r hr
     obtain ⟨a, b⟩ := hf₁ r hr
     have : A / r ^ 2 ≤ A := div_le_self hA (by nlinarith)
-    exact (ModeOneEstimates.norm_le_abs_add_abs _).trans (by linarith)
+    exact (EuclideanSpace.norm_le_abs_add_abs _).trans (by linarith)
   obtain ⟨e₀, e₁, e₂⟩ := hest f A hfc hf₀ hf₁
   have hsmall : ∀ r ∈ Ioc (0 : ℝ) (1 / 2),
       ‖variationOfParameters z (modeOneCoeff w z f) r‖ ≤ C * A := by
@@ -188,7 +178,7 @@ private theorem modeOne_ode_one (hw : IsVortexProfile w) :
   intro horth r hr
   have horth' : (∫ s in Ioi 0, w s ^ 2 * s * inner ℝ (f s) (z 0 s)) = 0 := by
     refine (setIntegral_congr_fun measurableSet_Ioi fun s _ ↦ ?_).trans horth
-    rw [hz.2.1, inner_eq, translationSol_apply_zero, translationSol_apply_one]
+    rw [hz.2.1, EuclideanSpace.inner_fin_two, translationSol_apply_zero, translationSol_apply_one]
     ring
   rcases le_or_gt r (1 / 2) with h | h
   · exact hsmall r ⟨hr, h⟩
@@ -310,7 +300,7 @@ theorem IsVortexProfile.exists_modeOne_solution (hw : IsVortexProfile w) :
     · have := b₀ ‖x‖ ⟨hxp, h1⟩
       linarith
     · obtain ⟨c0, c1⟩ := b₁ ‖x‖ h1.le
-      refine (ModeOneEstimates.norm_le_abs_add_abs _).trans ?_
+      refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
       nlinarith [mul_nonneg hA (sub_nonneg.mpr hx2)]
   · have hx0 : x ≠ 0 := norm_pos_iff.mp (by linarith)
     rw [hψ x hx0, e3]

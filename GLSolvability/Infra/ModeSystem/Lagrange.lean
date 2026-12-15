@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeSystem.Basic
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Lagrange pairing and variation of parameters
@@ -376,5 +377,58 @@ theorem isSymplecticBasis_smul {z z' : Fin 4 → ℝ → ℝ²} {r₀ c₁ c₃ 
       r₀ := by
   simp [IsSymplecticBasis, lagrangePairing_smul_left, lagrangePairing_smul_right, h01, h23, h02,
     h03, h12, h13]
+
+/-! ### Bounds on the pairing -/
+
+/-- The pairing at infinity, from componentwise bounds (`w ≤ 1`). -/
+theorem abs_lagrangePairing_le_comp (hw : IsVortexProfile w) {u u' v v' : ℝ → ℝ²}
+    {r a b : ℝ} (hr : 0 < r)
+    (hu : |u r 0| ≤ a ∧ |u r 1| ≤ a ∧ |u' r 0| ≤ a ∧ |u' r 1| ≤ a)
+    (hv : |v r 0| ≤ b ∧ |v r 1| ≤ b ∧ |v' r 0| ≤ b ∧ |v' r 1| ≤ b) :
+    |lagrangePairing w u u' v v' r| ≤ r * (4 * (a * b)) := by
+  obtain ⟨hu0, hu1, hu0', hu1'⟩ := hu
+  obtain ⟨hv0, hv1, hv0', hv1'⟩ := hv
+  have ha : 0 ≤ a := (abs_nonneg _).trans hu0
+  have hb : 0 ≤ b := (abs_nonneg _).trans hv0
+  have hw1 : w r ^ 2 ≤ 1 := by
+    have := hw.pos hr; have := hw.lt_one hr; nlinarith
+  have h1 : |inner ℝ (u r) (v' r)| ≤ 2 * (a * b) := by
+    refine (EuclideanSpace.abs_inner_fin_two_le _ _).trans ?_
+    have := mul_le_mul hu0 hv0' (abs_nonneg _) ha
+    have := mul_le_mul hu1 hv1' (abs_nonneg _) ha
+    linarith
+  have h2 : |inner ℝ (u' r) (v r)| ≤ 2 * (a * b) := by
+    refine (EuclideanSpace.abs_inner_fin_two_le _ _).trans ?_
+    have := mul_le_mul hu0' hv0 (abs_nonneg _) ha
+    have := mul_le_mul hu1' hv1 (abs_nonneg _) ha
+    linarith
+  rw [lagrangePairing, abs_mul, abs_mul, abs_of_nonneg (sq_nonneg _), abs_of_pos hr]
+  calc w r ^ 2 * r * |inner ℝ (u r) (v' r) - inner ℝ (u' r) (v r)|
+      ≤ 1 * r * (2 * (a * b) + 2 * (a * b)) := by
+        refine mul_le_mul (mul_le_mul_of_nonneg_right hw1 hr.le) ?_ (abs_nonneg _)
+          (by linarith)
+        exact (abs_sub _ _).trans (add_le_add h1 h2)
+    _ = r * (4 * (a * b)) := by ring
+
+/-- The pairing near the origin, from norm bounds and `w ≤ K r`. -/
+theorem abs_lagrangePairing_le_norm (hw : IsVortexProfile w) {u u' v v' : ℝ → ℝ²}
+    {r K a a' b b' : ℝ} (hr : 0 < r) (hwK : w r ≤ K * r) (hu : ‖u r‖ ≤ a) (hu' : ‖u' r‖ ≤ a')
+    (hv : ‖v r‖ ≤ b) (hv' : ‖v' r‖ ≤ b') :
+    |lagrangePairing w u u' v v' r| ≤ K ^ 2 * r ^ 3 * (a * b' + a' * b) := by
+  have ha : 0 ≤ a := (norm_nonneg _).trans hu
+  have ha' : 0 ≤ a' := (norm_nonneg _).trans hu'
+  have hwK2 : w r ^ 2 ≤ K ^ 2 * r ^ 2 := by
+    rw [← mul_pow]; exact pow_le_pow_left₀ (hw.pos hr).le hwK 2
+  have h1 : |inner ℝ (u r) (v' r)| ≤ a * b' :=
+    (abs_real_inner_le_norm _ _).trans (mul_le_mul hu hv' (norm_nonneg _) ha)
+  have h2 : |inner ℝ (u' r) (v r)| ≤ a' * b :=
+    (abs_real_inner_le_norm _ _).trans (mul_le_mul hu' hv (norm_nonneg _) ha')
+  rw [lagrangePairing, abs_mul, abs_mul, abs_of_nonneg (sq_nonneg _), abs_of_pos hr]
+  calc w r ^ 2 * r * |inner ℝ (u r) (v' r) - inner ℝ (u' r) (v r)|
+      ≤ K ^ 2 * r ^ 2 * r * (a * b' + a' * b) := by
+        refine mul_le_mul (mul_le_mul_of_nonneg_right hwK2 hr.le) ?_ (abs_nonneg _)
+          (by positivity)
+        exact (abs_sub _ _).trans (add_le_add h1 h2)
+    _ = K ^ 2 * r ^ 3 * (a * b' + a' * b) := by ring
 
 end GLSolvability

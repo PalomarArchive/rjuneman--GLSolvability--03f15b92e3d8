@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeOne.EstimateBounds
+import GLSolvability.Infra.Elementary
 
 /-!
 # Estimates for the particular solution in mode one
@@ -31,10 +32,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 variable {w : ℝ → ℝ}
 
-/-- `s^{−1/2} = (√s)⁻¹` (copy of a private lemma of `Infra/ModeZero/Decay.lean`). -/
-private theorem rpow_neg_half {s : ℝ} (hs : 0 < s) : s ^ (-(1 / 2 : ℝ)) = (√s)⁻¹ := by
-  rw [Real.rpow_neg hs.le, ← Real.sqrt_eq_rpow]
-
 /-- `s |log s| ≤ r |log r| + r` for `0 < s ≤ r ≤ 1/2`. -/
 private theorem mul_abs_log_le {s r : ℝ} (hs : 0 < s) (hsr : s ≤ r) (hr : r ≤ 1 / 2) :
     s * |log s| ≤ r * |log r| + r := by
@@ -49,14 +46,6 @@ private theorem mul_abs_log_le {s r : ℝ} (hs : 0 < s) (hsr : s ≤ r) (hr : r 
     exact mul_le_mul_of_nonneg_left (by linarith) hs.le
   nlinarith [mul_le_mul_of_nonneg_right hsr h3]
 
-/-- `|log r| ≥ 1/2` on `(0, 1/2]`. -/
-private theorem half_le_abs_log {r : ℝ} (hr : 0 < r) (hr2 : r ≤ 1 / 2) :
-    1 / 2 ≤ |log r| := by
-  rw [abs_of_neg (Real.log_neg hr (by linarith)), ← Real.log_inv]
-  have h : log 2 ≤ log r⁻¹ :=
-    Real.log_le_log (by norm_num) (by rw [le_inv_comm₀ (by norm_num) hr]; linarith)
-  linarith [Real.log_two_gt_d9]
-
 /-- The coefficients `0, 1, 2` of (3.17). -/
 private theorem modeOneCoeff_of_ne {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ²} {i : Fin 4}
     (hi : i ≠ 3) (r : ℝ) :
@@ -67,16 +56,6 @@ private theorem modeOneCoeff_of_ne {z : Fin 4 → ℝ → ℝ²} {f : ℝ → �
 private theorem modeOneCoeff_three {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ²} (r : ℝ) :
     modeOneCoeff w z f 3 r = -∫ s in Ioi r, w s ^ 2 * s * inner ℝ (f s) (z 3 s) := by
   rw [modeOneCoeff, if_pos rfl]
-
-/-- Product of an exponential coefficient bound and an exponential envelope. -/
-private theorem prod_le {a Z B C q ρ E E' c : ℝ} (hB : 0 ≤ B) (hC : 0 ≤ C) (hq : 0 ≤ q)
-    (hE : 0 ≤ E) (ha : |a| ≤ B * (q * E)) (hZ : |Z| ≤ C * (ρ * E'))
-    (hEE : E * E' = 1) (hqρ : q * ρ ≤ c) : |a| * |Z| ≤ B * C * c := by
-  calc |a| * |Z| ≤ B * (q * E) * (C * (ρ * E')) :=
-        mul_le_mul ha hZ (abs_nonneg _) (by positivity)
-    _ = B * C * (q * ρ) * (E * E') := by ring
-    _ = B * C * (q * ρ) := by rw [hEE, mul_one]
-    _ ≤ B * C * c := mul_le_mul_of_nonneg_left hqρ (by positivity)
 
 /-- The hypotheses of T8 that the proof uses. -/
 private structure Setting (w : ℝ → ℝ) (z : Fin 4 → ℝ → ℝ²) (f : ℝ → ℝ²) (K C₀ A : ℝ) : Prop where
@@ -399,7 +378,7 @@ private theorem large {r I : ℝ} (hr : 1 / 2 ≤ r) (hI : 0 ≤ I)
     rw [this]
     exact hr2
   have e1 : √r * r ^ (-(1 / 2 : ℝ)) ≤ 1 := by
-    rw [rpow_neg_half hr0, mul_inv_cancel₀ hqpos.ne']
+    rw [rpow_neg_one_half hr0, mul_inv_cancel₀ hqpos.ne']
   have eP : exp (-(√2 * r)) * exp (√2 * r) = 1 := by
     rw [← exp_add, neg_add_cancel, exp_zero]
   have eM : exp (√2 * r) * exp (-(√2 * r)) = 1 := by
@@ -416,9 +395,9 @@ private theorem large {r I : ℝ} (hr : 1 / 2 ≤ r) (hI : 0 ≤ I)
             mul_le_mul h0 z10 (abs_nonneg _) (by positivity)
         _ = _ := by field_simp
     have p3 : |modeOneCoeff w z f 3 r| * |z 2 r 0| ≤ 520 * A * C₀ * C₀ * 4 :=
-      prod_le (by positivity) hC hq (exp_pos _).le b3 z20 eP e5
+      abs_mul_abs_le_of_envelope (by positivity) hC hq (exp_pos _).le b3 z20 eP e5
     have p2 : |modeOneCoeff w z f 2 r| * |z 3 r 0| ≤ 2 * (K + 130) * A * C₀ * C₀ * 4 :=
-      prod_le (by positivity) hC hq (exp_pos _).le b2 z30 eM e5
+      abs_mul_abs_le_of_envelope (by positivity) hC hq (exp_pos _).le b2 z30 eM e5
     nlinarith
   · refine (abs_combo_apply_le _ _ _ _ _ _ _ _ 1).trans ?_
     have p1 : |modeOneCoeff w z f 1 r| * |z 0 r 1| ≤ 4 * (K + 10) * A * C₀ ^ 2 := by
@@ -435,9 +414,9 @@ private theorem large {r I : ℝ} (hr : 1 / 2 ≤ r) (hI : 0 ≤ I)
             gcongr
         _ = _ := by ring
     have p3 : |modeOneCoeff w z f 3 r| * |z 2 r 1| ≤ 520 * A * C₀ * C₀ * 1 :=
-      prod_le (by positivity) hC hq (exp_pos _).le b3 z21 eP e1
+      abs_mul_abs_le_of_envelope (by positivity) hC hq (exp_pos _).le b3 z21 eP e1
     have p2 : |modeOneCoeff w z f 2 r| * |z 3 r 1| ≤ 2 * (K + 130) * A * C₀ * C₀ * 1 :=
-      prod_le (by positivity) hC hq (exp_pos _).le b2 z31 eM e1
+      abs_mul_abs_le_of_envelope (by positivity) hC hq (exp_pos _).le b2 z31 eM e1
     nlinarith
 
 /-- The three estimates of T8 under `Setting`, with `C = C₀² (20 K + 7000)`. -/
@@ -478,7 +457,7 @@ private theorem main :
       rw [horth, sub_zero] at this
       linarith
     obtain ⟨c0, c1⟩ := H.large hr le_rfl h0
-    refine (norm_le_abs_add_abs _).trans ?_
+    refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
     nlinarith
 
 end Setting

@@ -6,6 +6,7 @@ Authors: Rowan Juneman
 import GLSolvability.Infra.ModeSystem.OriginGreen
 import GLSolvability.Infra.ModeSystem.Basic
 import GLSolvability.Infra.Profile.Origin
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Gauge reduction of the mode systems near the origin
@@ -165,13 +166,6 @@ theorem exists_gauge_bounds (hw : IsVortexProfile w) :
     _ = (α + C) ^ 2 * r ^ 2 := by ring
     _ ≤ K * r ^ 2 := by gcongr
 
-/-- `‖v‖ ≤ |v₀| + |v₁|` on `ℝ²`. -/
-private theorem norm_le_abs_add_abs (v : ℝ²) : ‖v‖ ≤ |v 0| + |v 1| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs]
-  rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ |v 0| + |v 1|)]
-  refine Real.sqrt_le_sqrt ?_
-  nlinarith [abs_nonneg (v 0), abs_nonneg (v 1)]
-
 /-- **From the `(p, q)` bounds to the bounds of `φ = g (p + q, p − q)`** against the leading term
 `(Y₁ + Y₂, Y₁ − Y₂)` (T2, H1). -/
 theorem gauge_pair_bounds {g g' p p' q q' Y₁ Y₁' Y₂ Y₂' e e' K r : ℝ} (hK : 0 ≤ K) (hr : 0 ≤ r)
@@ -197,7 +191,7 @@ theorem gauge_pair_bounds {g g' p p' q q' Y₁ Y₁' Y₂ Y₂' e e' K r : ℝ} 
   have hKr2 : 0 ≤ K * r ^ 2 := by positivity
   have hKr : 0 ≤ K * r := by positivity
   constructor
-  · refine (norm_le_abs_add_abs _).trans ?_
+  · refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
     simp only [PiLp.sub_apply]
     simp
     have c0 : g * (p + q) - (Y₁ + Y₂) = (g - 1) * (Y₁ + Y₂) + g * ((p - Y₁) + (q - Y₂)) := by ring
@@ -210,7 +204,7 @@ theorem gauge_pair_bounds {g g' p p' q q' Y₁ Y₁' Y₂ Y₂' e e' K r : ℝ} 
     have := abs_add_le ((g - 1) * (Y₁ + Y₂)) (g * ((p - Y₁) + (q - Y₂)))
     have := abs_add_le ((g - 1) * (Y₁ - Y₂)) (g * ((p - Y₁) - (q - Y₂)))
     linarith
-  · refine (norm_le_abs_add_abs _).trans ?_
+  · refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
     simp only [PiLp.sub_apply]
     simp
     have c0 : g' * (p + q) + g * (p' + q') - (Y₁' + Y₂') = g' * (Y₁ + Y₂) +

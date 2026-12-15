@@ -445,6 +445,13 @@
     `Fourier/Lift.lean`; the exponential building blocks (`fpow`, `expQ`, …) in
     `ModeOne/InfinityAlgebraic.lean`; `rpow_neg_five_halves`, `rpow_neg_three_halves`,
     `continuousOn_delta` made public in `ModeOne/InfinityColumn.lean`.
+  - elementary bounds: the new `Infra/Elementary.lean` (real inequalities such as
+    `abs_le_of_abs_sub_le`, `eq_zero_of_abs_mul_le`, `half_le_abs_log`, `rpow_neg_one_half`) and
+    the Mathlib mirror `Mathlib/Analysis/InnerProductSpace/PiL2.lean`
+    (`EuclideanSpace.norm_le_abs_add_abs`, `abs_apply_le_norm`, `inner_fin_two`,
+    `abs_inner_fin_two_le`), replacing about forty private copies in twenty files; the bounds on
+    the Lagrange pairing of S1 and H5 (`abs_lagrangePairing_le_comp`, `_norm`) in
+    `ModeSystem/Lagrange.lean`.
 
 ## Autonomous Decisions
 

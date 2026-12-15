@@ -6,6 +6,7 @@ Authors: Rowan Juneman
 import GLSolvability.Infra.HigherModes.Basis
 import GLSolvability.Infra.ModeSystem.Lagrange
 import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # The representation formula in the higher modes
@@ -42,15 +43,6 @@ noncomputable def highModeCoeff (w : ℝ → ℝ) (z : Fin 4 → ℝ → ℝ²) 
   else ∫ s in Ioc 0 r, w s ^ 2 * s * inner ℝ (f s) (z i s)
 
 /-! ### Copies of private helpers -/
-
-/-- Copy (T6 `Infra/ModeOne/Symplectic.lean`): `|u·v| ≤ |u₀| |v₀| + |u₁| |v₁|`. -/
-private theorem abs_inner_le_comp (u v : ℝ²) :
-    |inner ℝ u v| ≤ |u 0| * |v 0| + |u 1| * |v 1| := by
-  have h : inner ℝ u v = u 0 * v 0 + u 1 * v 1 := by
-    simp only [PiLp.inner_apply, Fin.sum_univ_two, RCLike.inner_apply, conj_trivial]
-    ring
-  rw [h, ← abs_mul, ← abs_mul]
-  exact abs_add_le _ _
 
 /-! ### The integrands -/
 
@@ -169,7 +161,7 @@ theorem IsHighModeBasis.integrableOn_Ioi_highMode (hw : IsVortexProfile w) (hk :
     have a2' : |z 0 s 1| ≤ C * s ^ (-4 : ℤ) :=
       a2.trans (mul_le_mul_of_nonneg_left (zpow_le_zpow_right₀ hs1 (by omega)) hC)
     have hin : |inner ℝ (f s) (z 0 s)| ≤ A / s ^ 2 * (C * s ^ (-2 : ℤ)) + A * (C * s ^ (-4 : ℤ)) :=
-      (abs_inner_le_comp _ _).trans (add_le_add
+      (EuclideanSpace.abs_inner_fin_two_le _ _).trans (add_le_add
         (mul_le_mul f0 a1' (abs_nonneg _) (by positivity))
         (mul_le_mul f1 a2' (abs_nonneg _) hA))
     have e : s * (A / s ^ 2 * (C * s ^ (-2 : ℤ)) + A * (C * s ^ (-4 : ℤ))) =
@@ -201,7 +193,7 @@ theorem IsHighModeBasis.integrableOn_Ioi_highMode (hw : IsVortexProfile w) (hk :
     have e1 : |z 3 s 1| ≤ C * E := d2.trans (hrp _ (by norm_num))
     have f0' : |f s 0| ≤ A := f0.trans (div_le_self hA (one_le_pow₀ hs1))
     have hin : |inner ℝ (f s) (z 3 s)| ≤ 2 * A * (C * E) := by
-      refine (abs_inner_le_comp _ _).trans ?_
+      refine (EuclideanSpace.abs_inner_fin_two_le _ _).trans ?_
       have := mul_le_mul f0' e0 (abs_nonneg _) hA
       have := mul_le_mul f1 e1 (abs_nonneg _) hA
       linarith

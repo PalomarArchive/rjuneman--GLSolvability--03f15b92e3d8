@@ -5,6 +5,7 @@ Authors: Rowan Juneman
 -/
 import GLSolvability.Infra.ModeOne.InfinityExponential
 import GLSolvability.Infra.ModeOne.Translation
+import GLSolvability.Infra.Elementary
 
 /-!
 # The basis of mode one at infinity
@@ -93,33 +94,6 @@ private theorem exists_column_decay (hw : IsVortexProfile w) {R Cs : ℝ} (hR : 
   exact this
 
 /-! ### Independence -/
-
-private theorem eq_zero_of_abs_mul_le {a M R : ℝ} {g : ℝ → ℝ} (hg : Tendsto g atTop atTop)
-    (h : ∀ r, R < r → |a| * g r ≤ M) : a = 0 := by
-  by_contra ha
-  have hpos : 0 < |a| := abs_pos.2 ha
-  obtain ⟨r, hr1, hr2⟩ := ((hg.eventually_gt_atTop ((M + 1) / |a|)).and
-    (eventually_gt_atTop R)).exists
-  have h1 := h r hr2
-  have h2 : (M + 1) / |a| * |a| < g r * |a| := mul_lt_mul_of_pos_right hr1 hpos
-  rw [div_mul_cancel₀ _ hpos.ne'] at h2
-  linarith
-
-private theorem tendsto_rpow_neg_half_mul_exp :
-    Tendsto (fun r : ℝ ↦ r ^ (-(1 / 2 : ℝ)) * exp (√2 * r)) atTop atTop := by
-  refine (tendsto_exp_mul_div_rpow_atTop (1 / 2) √2 (by positivity)).congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with r hr
-  rw [Real.rpow_neg hr.le]
-  ring
-
-private theorem abs_le_of_abs_sub_le {a b e : ℝ} (h : |a - b| ≤ e) : |a| ≤ |b| + e := by
-  have := abs_sub_abs_le_abs_sub a b
-  linarith
-
-private theorem abs_ge_of_abs_sub_le {a b e : ℝ} (h : |a - b| ≤ e) : |b| - e ≤ |a| := by
-  have := abs_sub_abs_le_abs_sub b a
-  rw [abs_sub_comm] at this
-  linarith
 
 /-- **Paper Lemma 3.6, corrected** (blueprint T3): four solutions `u i` of (3.9) on `(0, ∞)`:
 `u 0 = z₁₁` (T1), and for `r ≥ R₀` componentwise
@@ -277,7 +251,7 @@ theorem IsVortexProfile.exists_modeOne_infinity_basis (hw : IsVortexProfile w) :
       have hrR : R < r := (le_max_left _ _).trans_lt hr
       have hrC : 2 * |C₂| < r := (le_max_right _ _).trans_lt hr
       have hr0 := hR0.trans hrR
-      have h := abs_ge_of_abs_sub_le (hb₂' r hrR).2.1
+      have h := abs_sub_le_abs_of_abs_sub_le (hb₂' r hrR).2.1
       have hX : 0 < r ^ (-(1 / 2 : ℝ)) * exp (√2 * r) := by positivity
       rw [abs_of_pos hX] at h
       have e : r ^ (-(3 / 2 : ℝ)) * exp (√2 * r) = r⁻¹ * (r ^ (-(1 / 2 : ℝ)) * exp (√2 * r)) := by
@@ -295,7 +269,7 @@ theorem IsVortexProfile.exists_modeOne_infinity_basis (hw : IsVortexProfile w) :
       have hrR : R < r := (le_max_left _ _).trans_lt hr
       have hrC : 2 * |C₁| < r := (le_max_right _ _).trans_lt hr
       have hr0 := hR0.trans hrR
-      have h := abs_ge_of_abs_sub_le (hb₁' r hrR).1
+      have h := abs_sub_le_abs_of_abs_sub_le (hb₁' r hrR).1
       rw [abs_of_pos hr0] at h
       have h2 : log r / r ≤ 1 := by
         rw [div_le_one hr0]; exact log_le_self' hr0
@@ -363,7 +337,7 @@ theorem IsVortexProfile.exists_modeOne_infinity_basis (hw : IsVortexProfile w) :
       have e := hsum r hr0 0
       rw [c2, c1, c0, zero_mul, zero_mul, zero_mul, zero_add, zero_add, zero_add] at e
       have hz : z₃ r 0 ≠ 0 := by
-        have h := abs_ge_of_abs_sub_le (hb₃' r hrR).1
+        have h := abs_sub_le_abs_of_abs_sub_le (hb₃' r hrR).1
         have hY : 0 < r ^ (-(5 / 2 : ℝ)) * exp (-(√2 * r)) := by positivity
         rw [abs_of_pos hY] at h
         have eY : r ^ (-(7 / 2 : ℝ)) * exp (-(√2 * r)) =

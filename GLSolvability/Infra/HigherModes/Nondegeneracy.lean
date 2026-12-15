@@ -7,6 +7,8 @@ import GLSolvability.Infra.HigherModes.Origin
 import GLSolvability.Infra.HigherModes.Infinity
 import GLSolvability.Infra.ModeSystem.Energy
 import GLSolvability.Infra.ModeSystem.Conjugacy
+import GLSolvability.Infra.Elementary
+import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Nondegeneracy in the higher modes
@@ -41,48 +43,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 variable {w : ℝ → ℝ} {k : ℕ} {v v' : ℝ → ℝ²}
 
 /-! ### Elementary helpers -/
-
-/-- `‖x‖ ≤ |x₀| + |x₁|` on `ℝ²` (copied from T4, where it is private). -/
-private theorem norm_le_abs_add_abs (x : ℝ²) : ‖x‖ ≤ |x 0| + |x 1| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs]
-  rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ |x 0| + |x 1|)]
-  refine Real.sqrt_le_sqrt ?_
-  nlinarith [abs_nonneg (x 0), abs_nonneg (x 1)]
-
-/-- A component is bounded by the norm (copied from T4, where it is private). -/
-private theorem abs_apply_le_norm (x : ℝ²) (j : Fin 2) : |x j| ≤ ‖x‖ := by
-  have := PiLp.norm_apply_le x j
-  rwa [Real.norm_eq_abs] at this
-
-/-- `C e ≤ |C| K` for `0 ≤ e ≤ K` (copied from T4, where it is private). -/
-private theorem mul_le_abs_mul {C e K : ℝ} (he : 0 ≤ e) (hK : e ≤ K) : C * e ≤ |C| * K :=
-  (mul_le_mul_of_nonneg_right (le_abs_self C) he).trans
-    (mul_le_mul_of_nonneg_left hK (abs_nonneg C))
-
-/-- A number `a` with `|a| g ≤ M` beyond `R`, where `g → ∞`, vanishes (copied from H2's
-`InfinityIndependence`, where it is private). -/
-private theorem eq_zero_of_abs_mul_le {a M R : ℝ} {g : ℝ → ℝ} (hg : Tendsto g atTop atTop)
-    (h : ∀ r, R < r → |a| * g r ≤ M) : a = 0 := by
-  by_contra ha
-  have hpos : 0 < |a| := abs_pos.2 ha
-  obtain ⟨r, hr1, hr2⟩ := ((hg.eventually_gt_atTop ((M + 1) / |a|)).and
-    (eventually_gt_atTop R)).exists
-  have h1 := h r hr2
-  have h2 : (M + 1) / |a| * |a| < g r * |a| := mul_lt_mul_of_pos_right hr1 hpos
-  rw [div_mul_cancel₀ _ hpos.ne'] at h2
-  linarith
-
-/-- A lower bound from an asymptotic expansion with a small relative error (copied from H2's
-`InfinityIndependence`, where it is private). -/
-private theorem half_le_of_sub {a X C ρ : ℝ} (h : |a - X| ≤ C * (ρ * X)) (hX : 0 ≤ X)
-    (hρ : 0 ≤ ρ) (hCρ : |C| * ρ ≤ 1 / 2) : X / 2 ≤ |a| := by
-  have h1 := abs_sub_abs_le_abs_sub X a
-  rw [abs_sub_comm, abs_of_nonneg hX] at h1
-  have h2 : C * (ρ * X) ≤ |C| * ρ * X := by
-    rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (le_abs_self C) hρ) hX
-  have h3 : |C| * ρ * X ≤ 1 / 2 * X := mul_le_mul_of_nonneg_right hCρ hX
-  linarith
 
 /-- An upper bound from an asymptotic expansion: `|a − X| ≤ C Y`, `|X| ≤ A Z`, `0 ≤ Y ≤ Z` and
 `A + |C| ≤ K` give `|a| ≤ K Z`. -/
@@ -140,7 +100,7 @@ theorem IsVortexProfile.highMode_bound_origin_of_isBigO (hw : IsVortexProfile w)
   have mono : ∀ {i j : ℤ}, i ≤ j → r ^ j ≤ r ^ i := fun h ↦
     zpow_le_zpow_right_of_le_one₀ hr0 hr1 h
   have tl : ∀ a b : ℝ, ‖(!₂[a, b] : ℝ²)‖ ≤ |a| + |b| := fun a b ↦ by
-    simpa using norm_le_abs_add_abs (!₂[a, b] : ℝ²)
+    simpa using EuclideanSpace.norm_le_abs_add_abs (!₂[a, b] : ℝ²)
   have nE1 : ‖eulerBasis k 1 r‖ ≤ 2 * r ^ ((k : ℤ) - 2) := by
     have : eulerBasis k 1 r = !₂[r ^ ((k : ℤ) - 2), -r ^ ((k : ℤ) - 2)] := by
       ext i; fin_cases i <;> simp [eulerBasis, hk1]
@@ -294,7 +254,7 @@ private theorem col1_bounds {k : ℕ} {C r x0 x1 : ℝ} (hr1 : 1 ≤ r) (hrC : 2
     exact mul_le_mul_of_nonneg_left (zlek _ (by omega)) hkpos
   · have e : r ^ ((k : ℤ) - 2) = (r ^ 2)⁻¹ * r ^ (k : ℤ) := by
       rw [zpow_sub₀ hr0.ne', div_eq_inv_mul, zpow_two, pow_two]
-    refine half_le_of_sub (b0.trans_eq (by rw [e])) (zp _).le (by positivity) ?_
+    refine half_le_abs_of_abs_sub_le (b0.trans_eq (by rw [e])) (zp _).le (by positivity) ?_
     have hr2 : r ≤ r ^ 2 := by rw [sq]; exact le_mul_of_one_le_left hr0.le hr1
     rw [← div_eq_mul_inv, div_le_iff₀ (by positivity)]
     linarith [abs_nonneg C]
@@ -307,7 +267,7 @@ private theorem col2_ge {C r x1 : ℝ} (hr1 : 1 ≤ r) (hrC : 2 * |C| + 1 ≤ r)
   have e3 : r ^ (-(3 / 2 : ℝ)) * exp (√2 * r) = r⁻¹ * (r ^ (-(1 / 2 : ℝ)) * exp (√2 * r)) := by
     rw [← ModeOneInfinity.rpow_neg_one' r, ← mul_assoc,
       ModeOneInfinity.rpow_mul_rpow_of_add hr0 (show (-1 : ℝ) + -(1 / 2) = -(3 / 2) by norm_num)]
-  refine half_le_of_sub (g1.trans_eq (by rw [e3])) (by positivity) (inv_pos.2 hr0).le ?_
+  refine half_le_abs_of_abs_sub_le (g1.trans_eq (by rw [e3])) (by positivity) (inv_pos.2 hr0).le ?_
   rw [← div_eq_mul_inv, div_le_iff₀ hr0]
   linarith
 
@@ -363,8 +323,8 @@ private theorem highMode_bound_atTop_of_isBigO_one (hw : IsVortexProfile w) (hk 
     rw [norm_one, mul_one] at h
     exact ⟨col0_le (by omega) hr1 a0 a1 a0' a1', col3_le hr1 e0 e1 e0' e1',
       col1_bounds hr1 hrC b0 b1,
-      col2_ge hr1 hrC g1, (abs_apply_le_norm _ 0).trans (h.trans (le_abs_self M)),
-      (abs_apply_le_norm _ 1).trans (h.trans (le_abs_self M))⟩
+      col2_ge hr1 hrC g1, (EuclideanSpace.abs_apply_le_norm _ 0).trans (h.trans (le_abs_self M)),
+      (EuclideanSpace.abs_apply_le_norm _ 1).trans (h.trans (le_abs_self M))⟩
   -- the coefficient of the growing exponential vanishes
   have hd2 : d 2 = 0 := by
     set N := |M| + (|d 0| + |d 1| + |d 3|) * K with hN
@@ -431,7 +391,7 @@ private theorem highMode_bound_atTop_of_isBigO_one (hw : IsVortexProfile w) (hk 
       y 1 = d 0 * x1 + d 3 * z1 → |x0| ≤ K * r⁻¹ → |x1| ≤ K * r⁻¹ → |z0| ≤ K * r⁻¹ →
       |z1| ≤ K * r⁻¹ → ‖y‖ ≤ 2 * ((|d 0| + |d 3|) * K) * r⁻¹ := by
     intro y x0 x1 z0 z1 hy0 hy1 h0 h1 h2 h3
-    refine (norm_le_abs_add_abs y).trans ?_
+    refine (EuclideanSpace.norm_le_abs_add_abs y).trans ?_
     rw [hy0, hy1]
     have q0 := abs_add_le (d 0 * x0) (d 3 * z0)
     have q1 := abs_add_le (d 0 * x1) (d 3 * z1)

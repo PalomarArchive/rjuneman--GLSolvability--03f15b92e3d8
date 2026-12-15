@@ -530,9 +530,8 @@ decision the author would normally approve is listed here for review.
   `exists_modeZero_regular_quarter`; added the span lemma `exists_eqOn_add_smul` (Z4 needs it)
   and public helpers (combinations, uniqueness, extension, reduction of order for Z5).
   **Z3** follows the audit's route `z = y/(w√r)`, which removes the first-order term.
-- **Tooling.** Lake 5.0.0 has no `LAKE_JOBS` variable (it is not among the variables Lake
-  reads), so setting it has no effect; the memory lock `flock .lake/gl-build.lock` remains the
-  guard, and full builds have stayed within memory.
+- **Tooling.** Heavy Lean commands (`lake build`, `lake env lean`) are serialized by
+  `flock .lake/gl-build.lock` and by nothing else; full builds have stayed within memory.
 - **Batch 6 statements.** R2–R5 hold for every `C²(A) ∩ C(Ā)` solution with `C = π²/3` (R2, R3)
   and `C = 1` (R4, R5); the audits found all of them true as written. `norm_polar_of_pos` is now
   public as `EuclideanSpace.norm_polar_of_pos` (in `PolarRepresentation.lean`), instead of yet

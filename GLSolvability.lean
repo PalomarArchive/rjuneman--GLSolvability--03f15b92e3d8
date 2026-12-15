@@ -40,6 +40,7 @@ import GLSolvability.Infra.HigherModes.OriginColumn
 import GLSolvability.Infra.HigherModes.OriginColumns
 import GLSolvability.Infra.HigherModes.OriginIndependence
 import GLSolvability.Infra.HigherModes.OriginWeights
+import GLSolvability.Infra.HigherModes.Representation
 import GLSolvability.Infra.HigherModes.Symplectic
 import GLSolvability.Infra.ModeOne.Basis
 import GLSolvability.Infra.ModeOne.BasisColumns

@@ -3683,9 +3683,25 @@ at `0` from the right.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### H6 — Paper Proposition 4.8: representation formula
-- **Lean:** `GLSolvability.higher_mode_representation` · `Infra/HigherModes/Representation.lean`
-- **Uses:** H5, K4, K1
-- **Status:** todo · **Risk:** low
+- **Lean:** `GLSolvability.highModeCoeff` (definition), `IsHighModeBasis.integrableOn_Ioc_highMode`,
+  `IsHighModeBasis.integrableOn_Ioi_highMode`, `IsHighModeBasis.hasDerivAt_highModeCoeff`,
+  `IsVortexProfile.higher_mode_representation` · `Infra/HigherModes/Representation.lean`
+- **Uses:** H4, K4, K1, V12
+- **Design** (autonomous, 15 Dec 2026). As T7. The coefficients of (4.16) in K4's
+  `variationOfParameters z a = a₁z₀ − a₀z₁ + a₃z₂ − a₂z₃`: `a₀ = −∫ᵣ^∞ p f·z₀`, `a₁ = ∫₀ʳ p f·z₁`,
+  `a₂ = ∫₀ʳ p f·z₂`, `a₃ = −∫ᵣ^∞ p f·z₃` (`p = w² s`). The forcing has G4's componentwise bounds at
+  `∞` (`|f₁| ≤ A/r²`, `|f₂| ≤ A`): with only `‖f‖ ≤ A`, `p f·z₀ ≈ A s^{1−k}` is not integrable at
+  `k = 2`.
+- **Proof** (as T7). Near `0` (`p ≤ K s³`): `p f·z₁ = O(s^k)`, `p f·z₂ = O(s^{k+2})`. At `∞`
+  (`p ≤ s`): `|p f·z₀| ≤ s(A s^{−2} C s^{−k} + A C s^{−k−2}) = 2AC s^{−k−1}`; `p f·z₃` decays
+  exponentially. On `[r, 2]` continuity. FTC as in T7; then K4
+  `isModeSolution_variationOfParameters` with `I = Ioi 0`, `r₀ = 1`.
+- **Audit** (fresh subagent, 15 Dec 2026): ready; true as written for every `k ≥ 2` (at `k = 2`
+  the componentwise bound is needed: `|p f·z₀| ≤ 2AC s^{−3}` with it, `≈ AC/s` without), proved
+  in scratch (275 lines, standard axioms). Fix applied: `integrableOn_Ioi_highMode` drops the
+  unused `‖f‖ ≤ A/r` hypothesis (as T7's `integrableOn_Ioi_modeOne_three`).
+- **Size:** about 280 lines.
+- **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 ### H7 — Estimates (4.16)–(4.18), both types
 - **Lean:** `Infra/HigherModes/Estimates.lean`

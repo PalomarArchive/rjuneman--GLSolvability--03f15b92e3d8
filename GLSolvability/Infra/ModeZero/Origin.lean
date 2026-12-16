@@ -49,7 +49,9 @@ def IsModeZeroSolution (w : ℝ → ℝ) (I : Set ℝ) (z z' : ℝ → ℝ) : Pr
   ∀ r ∈ I, HasDerivAt z (z' r) r ∧
     HasDerivAt z' (2 * w r ^ 2 * z r - (r⁻¹ + 2 * (deriv w r / w r)) * z' r) r
 
-private theorem isModeZeroSolution_of_isModeSolution {I : Set ℝ} (hI₀ : I ⊆ Ioi 0)
+/-- The second component of a solution of the homogeneous mode-`0` system of K1 solves (2.6)
+(blueprint Z2; Z8 applies it to the amplitude of a mode-`0` kernel element). -/
+theorem isModeZeroSolution_of_isModeSolution {I : Set ℝ} (hI₀ : I ⊆ Ioi 0)
     {u u' : ℝ → ℝ²} (hu : IsModeSolution w 0 1 I 0 u u') :
     IsModeZeroSolution w I (fun r ↦ u r 1) (fun r ↦ u' r 1) := by
   intro r hr

@@ -103,9 +103,10 @@ private theorem isModeZeroSolution_neg {z z' : ℝ → ℝ} (hz : IsModeZeroSolu
   obtain ⟨h1, h2⟩ := hz r hr
   exact ⟨h1.neg, h2.neg.congr_deriv (by ring)⟩
 
-/-- The flux `p z' = w² r z'` has derivative `2 p w² z`. -/
-private theorem hasDerivAt_flux (hw : IsVortexProfile w) {z z' : ℝ → ℝ}
-    (hz : IsModeZeroSolution w (Ioi 0) z z') {r : ℝ} (hr : 0 < r) :
+/-- The flux `p z' = w² r z'` of a solution of (2.6) has derivative `2 p w² z` (blueprint Z4;
+also used by Z8). -/
+theorem IsVortexProfile.hasDerivAt_flux_of_isModeZeroSolution (hw : IsVortexProfile w)
+    {z z' : ℝ → ℝ} (hz : IsModeZeroSolution w (Ioi 0) z z') {r : ℝ} (hr : 0 < r) :
     HasDerivAt (fun s ↦ w s ^ 2 * s * z' s) (2 * w r ^ 4 * r * z r) r := by
   have hwr : w r ≠ 0 := (hw.pos hr).ne'
   have hr0 : r ≠ 0 := hr.ne'
@@ -134,9 +135,10 @@ private theorem false_of_tendsto_pos (hw : IsVortexProfile w) {z z' : ℝ → �
   have hu0 : 0 < u := hu
   have hgmono : StrictMonoOn g (Ioo 0 u) := by
     refine strictMonoOn_of_deriv_pos (convex_Ioo 0 u) (fun r hr ↦
-      (hasDerivAt_flux hw hz hr.1).continuousAt.continuousWithinAt) fun r hr ↦ ?_
+      (hw.hasDerivAt_flux_of_isModeZeroSolution hz hr.1).continuousAt.continuousWithinAt)
+      fun r hr ↦ ?_
     rw [interior_Ioo] at hr
-    rw [(hasDerivAt_flux hw hz hr.1).deriv]
+    rw [(hw.hasDerivAt_flux_of_isModeZeroSolution hz hr.1).deriv]
     have := hw.pos hr.1
     have : 0 < z r := hu' hr
     have := hr.1

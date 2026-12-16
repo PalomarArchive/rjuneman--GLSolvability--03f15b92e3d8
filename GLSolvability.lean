@@ -58,6 +58,7 @@ import GLSolvability.Infra.HigherModes.OriginIndependence
 import GLSolvability.Infra.HigherModes.OriginWeights
 import GLSolvability.Infra.HigherModes.Representation
 import GLSolvability.Infra.HigherModes.Symplectic
+import GLSolvability.Infra.Kernel
 import GLSolvability.Infra.ModeOne.Basis
 import GLSolvability.Infra.ModeOne.BasisColumns
 import GLSolvability.Infra.ModeOne.BasisWeights
@@ -90,6 +91,7 @@ import GLSolvability.Infra.ModeSystem.OriginGreen
 import GLSolvability.Infra.ModeSystem.Positivity
 import GLSolvability.Infra.ModeZero.Decay
 import GLSolvability.Infra.ModeZero.Green
+import GLSolvability.Infra.ModeZero.Kernel
 import GLSolvability.Infra.ModeZero.Nondegeneracy
 import GLSolvability.Infra.ModeZero.Origin
 import GLSolvability.Infra.ModeZero.OriginSingular

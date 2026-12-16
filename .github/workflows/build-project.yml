@@ -60,6 +60,9 @@ jobs:
             exit 1
           }
 
+      - name: Check that every Lean file is a module, and the file sizes
+        run: python3 scripts/check_layout.py
+
       - name: Check that GLSolvability.lean is up to date
         run: |
           ~/.elan/bin/lake exe mk_all --check || {

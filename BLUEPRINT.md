@@ -4698,6 +4698,9 @@ files are as before. No definition or statement changed; `Challenge.lean.sha256`
   `scripts/StatementFingerprint.lean` is a module importing only `Lean`;
   `scripts/check_statements.sh` appends its body (after `@[expose] public section`) to the files it
   checks.
+- `scripts/check_layout.py` (run by CI) checks that every `.lean` file opens with `module`, with no
+  docstring before it, and has fewer than 10,000 lines, and that `Challenge.lean` has fewer than
+  1,000 lines and less than 100 KiB.
 
 ## 4. Changes from the 24 November LaTeX blueprint
 

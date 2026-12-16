@@ -100,6 +100,7 @@ lake build                             # build the library
 lake env lean Solution.lean            # compile the solution
 ./scripts/check_statements.sh          # Statements/ matches Challenge.lean
 ./scripts/check_solution.sh            # the five theorems use only the standard axioms
+python3 scripts/check_layout.py        # every file starts with `module`; size limits
 sha256sum --check Challenge.lean.sha256
 ```
 

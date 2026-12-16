@@ -41,8 +41,9 @@ The target is Theorem 1.1 of that paper. The human author supervises; you write 
    never hidden inside a proof or definition.
 4. **Mathematical problems come to the author.** If a step in the paper looks wrong,
    incomplete or ambiguous, stop and describe it. Do not work around it silently.
-5. **Build before every commit.** Run `lake build` and fix all errors. Run `lake exe mk_all`
-   after adding or removing files, so `GLSolvability.lean` imports everything (CI checks this).
+5. **Build before every commit.** Run `lake build` and fix all errors. Run
+   `lake exe mk_all --lib GLSolvability` after adding or removing files, so `GLSolvability.lean`
+   imports everything (CI checks this).
 6. **Small commits.** One task per commit, with a plain message such as
    "Add mode k = 0 ODE lemmas". Do not push; the author reviews and pushes.
 7. **Keep `PROGRESS.md` up to date**: what was done, what is next, and every remaining `sorry`.
@@ -123,5 +124,8 @@ and verifies and commits their work. Workers never commit.
 
 - `lake exe cache get`: download precompiled Mathlib.
 - `lake build`: build the project.
-- `lake exe mk_all`: regenerate the import list in `GLSolvability.lean` (module style, inferred
-  from the existing file; `--module` forces it).
+- `lake exe mk_all --lib GLSolvability`: regenerate the import list in `GLSolvability.lean`
+  (module style, inferred from the existing file; `--module` forces it). Always pass
+  `--lib GLSolvability`: `Challenge` and `Solution` are libraries too, and a bare `mk_all` fails
+  looking for folders `Challenge/` and `Solution/`.
+- `lake build Challenge Solution`: build the two modules the comparator compares.

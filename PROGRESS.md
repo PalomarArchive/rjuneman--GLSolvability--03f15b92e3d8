@@ -431,8 +431,10 @@
   (four on 15 Dec 2026, five since 16 Dec) depend only on `propext`, `Classical.choice`,
   `Quot.sound`.
 - **Left for the author:** run the external comparator (no comparator tool is installed here).
-  `comparator.json` is written (16 Dec 2026, X6); running it also needs `lean_lib` entries for
-  `Challenge` and `Solution` in `lakefile.toml`, which await the author's approval.
+  `comparator.json` is written (16 Dec 2026, X6), and `lakefile.toml` declares `Challenge` and
+  `Solution` as libraries (16 Dec 2026, approved), so `lake build Challenge` and
+  `lake build Solution` both build. `lake exe mk_all` now needs `--lib GLSolvability` (CI passes
+  it).
 - **Cleanup pass** (15 Dec 2026, at the author's request; no statement in `Statements/` or
   `Challenge.lean` changed). CI compiles `Solution.lean` and checks its axioms; the `LAKE_JOBS`
   note is gone (the build lock is the only guard). Shared code:
@@ -516,6 +518,11 @@
   using it into `sorry`.
   `GLSolvability.lean` comes from `lake exe mk_all --module`; the statement fingerprint is a module
   whose body `check_statements.sh` appends.
+- **Comparator targets** (16 Dec 2026, approved by the author). `lakefile.toml` gained
+  `[[lean_lib]]` entries `Challenge` and `Solution`, so the comparator's `lake build Challenge` and
+  `lake build Solution` resolve; both build (`Challenge` with its five `sorry` warnings). A bare
+  `lake exe mk_all` now also looks for folders `Challenge/` and `Solution/` and fails, so CI and
+  `CLAUDE.md` use `mk_all --lib GLSolvability`. The default target is still `GLSolvability`.
 
 ## Autonomous Decisions
 

@@ -66,8 +66,9 @@ It states the inclusion of the bounded kernel in the span. The converse, that `i
   theorem was added at the author's request on 16 Dec 2026. Its SHA-256 is recorded in
   [`Challenge.lean.sha256`](Challenge.lean.sha256).
 - [`comparator.json`](comparator.json) configures the
-  [comparator](https://github.com/leanprover/comparator) for the five theorems. It has not been
-  run yet.
+  [comparator](https://github.com/leanprover/comparator) for the five theorems. `lakefile.toml`
+  declares `Challenge` and `Solution` as libraries, so `lake build Challenge Solution` builds the
+  two modules it compares. The comparator has not been run yet.
 
 ## Repository layout
 

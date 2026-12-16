@@ -4557,8 +4557,10 @@ All constants are independent of `ρ` and `R` and of the number of modes.
   comparator checks only the type of a listed definition. The eight definitions of
   `Challenge.lean` are reached from the theorem statements, so the comparator compares them in
   full (checked with a closure computation over the statements). To run it, `lake build Challenge`
-  and `lake build Solution` must resolve, which needs `lean_lib` entries in `lakefile.toml` (not
-  added; the lake files change only with the author's approval).
+  and `lake build Solution` must resolve: `lakefile.toml` declares both as libraries (16 Dec 2026,
+  with the author's approval), and both build. `Challenge` gives its five `sorry` warnings,
+  `Solution` none. Since then `mk_all` needs `--lib GLSolvability`, as a bare `mk_all` also
+  looks for folders `Challenge/` and `Solution/`.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 
@@ -4661,7 +4663,8 @@ approved on 13 Dec 2026).
 
 **Decision 7: CI** (implemented in `.github/workflows/build-project.yml`). It:
 - checks the SHA-256 of `Challenge.lean`;
-- fails if `GLSolvability.lean` is out of date (`mk_all --check` without the `|| echo`);
+- fails if `GLSolvability.lean` is out of date (`mk_all --check --lib GLSolvability`, without
+  the `|| echo`);
 - builds the library;
 - compiles `Challenge.lean`;
 - runs `scripts/check_statements.sh`.
@@ -4701,7 +4704,7 @@ files are as before. No definition or statement changed; `Challenge.lean.sha256`
   that use it `sorry` (a warning, not an error). The two hypothesis bundles of T8 and H7 used this
   way became public: `ModeOneSetting` (renamed from `Setting`, `ModeOne/Estimates.lean`) and
   `HighModeEstimates.Setting` (`HigherModes/Estimates.lean`).
-- `GLSolvability.lean` is generated with `lake exe mk_all --module`.
+- `GLSolvability.lean` is generated with `lake exe mk_all --module --lib GLSolvability`.
   `scripts/StatementFingerprint.lean` is a module importing only `Lean`;
   `scripts/check_statements.sh` appends its body (after `@[expose] public section`) to the files it
   checks.

@@ -4666,6 +4666,8 @@ approved on 13 Dec 2026).
 - fails if `GLSolvability.lean` is out of date (`mk_all --check --lib GLSolvability`, without
   the `|| echo`);
 - builds the library;
+- builds `Challenge` and `Solution` as Lake targets, as the comparator does
+  (`lake build Challenge Solution`);
 - compiles `Challenge.lean`;
 - runs `scripts/check_statements.sh`.
 

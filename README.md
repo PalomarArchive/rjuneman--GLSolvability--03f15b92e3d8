@@ -102,6 +102,7 @@ The project uses Lean `v4.33.1` and Mathlib `v4.33.1`. With a working
 ```bash
 lake exe cache get                     # download precompiled Mathlib
 lake build                             # build the library
+lake build Challenge Solution          # the two modules the comparator builds
 lake env lean Solution.lean            # compile the solution
 ./scripts/check_statements.sh          # Statements/ matches Challenge.lean
 ./scripts/check_solution.sh            # the five theorems use only the standard axioms

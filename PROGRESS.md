@@ -523,6 +523,7 @@
   `lake build Solution` resolve; both build (`Challenge` with its five `sorry` warnings). A bare
   `lake exe mk_all` now also looks for folders `Challenge/` and `Solution/` and fails, so CI and
   `CLAUDE.md` use `mk_all --lib GLSolvability`. The default target is still `GLSolvability`.
+  CI builds both targets (`lake build Challenge Solution`, after the library).
 
 ## Autonomous Decisions
 

@@ -80,6 +80,9 @@ jobs:
       - name: Build project
         run: ~/.elan/bin/lake build GLSolvability
 
+      - name: Build Challenge and Solution as Lake targets (as the comparator does)
+        run: ~/.elan/bin/lake build Challenge Solution
+
       - name: Compile Challenge.lean
         run: ~/.elan/bin/lake env lean Challenge.lean
 

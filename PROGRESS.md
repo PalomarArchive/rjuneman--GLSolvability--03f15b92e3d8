@@ -431,6 +431,8 @@
   (four on 15 Dec 2026, five since 16 Dec) depend only on `propext`, `Classical.choice`,
   `Quot.sound`.
 - **Left for the author:** run the external comparator (no comparator tool is installed here).
+  `comparator.json` is written (16 Dec 2026, X6); running it also needs `lean_lib` entries for
+  `Challenge` and `Solution` in `lakefile.toml`, which await the author's approval.
 - **Cleanup pass** (15 Dec 2026, at the author's request; no statement in `Statements/` or
   `Challenge.lean` changed). CI compiles `Solution.lean` and checks its axioms; the `LAKE_JOBS`
   note is gone (the build lock is the only guard). Shared code:

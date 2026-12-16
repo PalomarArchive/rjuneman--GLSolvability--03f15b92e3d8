@@ -65,7 +65,9 @@ It states the inclusion of the bounded kernel in the span. The converse, that `i
 - `Challenge.lean` is frozen: the author approved its statements on 12 Dec 2026, and the fifth
   theorem was added at the author's request on 16 Dec 2026. Its SHA-256 is recorded in
   [`Challenge.lean.sha256`](Challenge.lean.sha256).
-- No external comparator has been run on `Challenge.lean` and `Solution.lean`.
+- [`comparator.json`](comparator.json) configures the
+  [comparator](https://github.com/leanprover/comparator) for the five theorems. It has not been
+  run yet.
 
 ## Repository layout
 
@@ -86,6 +88,8 @@ It states the inclusion of the bounded kernel in the span. The converse, that `i
 - [`ERRATA.md`](ERRATA.md): the approved errata in the paper.
 - [`notes/informal-statements.tex`](notes/informal-statements.tex): the informal specification that
   `Challenge.lean` translates.
+- [`comparator.json`](comparator.json): the comparator configuration (challenge and solution
+  modules, the five theorems, the permitted axioms).
 - [`scripts/`](scripts): the checks below.
 - [`CLAUDE.md`](CLAUDE.md): instructions for the AI assistants that write the Lean code.
 

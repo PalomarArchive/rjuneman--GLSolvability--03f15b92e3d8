@@ -4551,7 +4551,14 @@ All constants are independent of `ρ` and `R` and of the number of modes.
   these axioms with `scripts/check_solution.sh` (15 Dec 2026); the external comparator is not
   installed here and has not been run. **16 Dec 2026:** the fifth theorem (S13) is closed the
   same way, `GLSolvability.nondegeneracy w ((isVortexProfile_iff_library w).1 hw) φ hφ hbdd hL`,
-  and `check_solution.sh` checks all five.
+  and `check_solution.sh` checks all five. `comparator.json` (16 Dec 2026) names the modules
+  `Challenge` and `Solution`, the five theorems and the axioms `propext`, `Quot.sound`,
+  `Classical.choice`. It has no `definition_names`: that key is for `sorry` holes, and the
+  comparator checks only the type of a listed definition. The eight definitions of
+  `Challenge.lean` are reached from the theorem statements, so the comparator compares them in
+  full (checked with a closure computation over the statements). To run it, `lake build Challenge`
+  and `lake build Solution` must resolve, which needs `lean_lib` entries in `lakefile.toml` (not
+  added; the lake files change only with the author's approval).
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
 

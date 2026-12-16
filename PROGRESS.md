@@ -427,8 +427,9 @@
 - `Solution.lean` (node X6) is written and committed: `Challenge.lean` verbatim plus
   `import GLSolvability`, `isVortexProfile_iff_library`, and one-line bridges from
   `GLSolvability.theoremV`, `corollaryV`, `theoremA`, `theoremB`.
-- **CI** compiles `Solution.lean` and checks with `scripts/check_solution.sh` that its four
-  theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (15 Dec 2026).
+- **CI** compiles `Solution.lean` and checks with `scripts/check_solution.sh` that its theorems
+  (four on 15 Dec 2026, five since 16 Dec) depend only on `propext`, `Classical.choice`,
+  `Quot.sound`.
 - **Left for the author:** run the external comparator (no comparator tool is installed here).
 - **Cleanup pass** (15 Dec 2026, at the author's request; no statement in `Statements/` or
   `Challenge.lean` changed). CI compiles `Solution.lean` and checks its axioms; the `LAKE_JOBS`
@@ -482,6 +483,26 @@
   `ModeOne/Estimates.lean` and `HigherModes/Estimates.lean` (same text over two different
   structures), and helpers whose statements differ (`log_facts`, `continuous_slice` of
   `Fourier/ModeODE.lean`).
+- **Nondegeneracy as a fifth target** (16 Dec 2026, at the author's request; Decision 9 in
+  `BLUEPRINT.md`). `Challenge.lean` states `GLChallenge.exists_eq_of_linearizedOp_eq_zero`
+  (S13): every bounded `φ ∈ C²(ℝ²)` with `L_W[φ] = 0` is `a iW + b ∂_{x₁}W + c ∂_{x₂}W` with
+  real `a, b, c`, the inclusion half of (A1) of the note. `Challenge.lean.sha256` is regenerated;
+  the frozen copy is `GLSolvability.Nondegeneracy` (`Statements/Nondegeneracy.lean`), checked by
+  `scripts/check_statements.sh`. Proof (audited by a fresh subagent before any code):
+  - Z8 (`Infra/ModeZero/Kernel.lean`): the bounded kernel in mode `0` is `(a, 0)`. The phase has
+    constant flux `w² r z'`, which must vanish since `z = O(r⁻¹)`; the amplitude is a multiple of
+    Z5's positive solution, which grows linearly at `∞`. Z2's bridge
+    `isModeZeroSolution_of_isModeSolution` and Z4's flux derivative
+    (`IsVortexProfile.hasDerivAt_flux_of_isModeZeroSolution`) are now public.
+  - X7 (`Infra/Kernel.lean`): `ψ = φ/(iW)` has `O(r⁻¹)`, `O(1)` mode coefficients; H3 kills the
+    modes `k ≥ 2`, T4 (and K2 for type 2) gives the mode-`1` kernel, Z8 the mode-`0` kernel;
+    G2 identifies them with `Φ = a iW − b ∂_{x₁}W + c ∂_{x₂}W`, and Fourier uniqueness (F5) plus
+    density at the origin give `φ = Φ`. New public helpers: `norm_modeZeroCoeff_le_of_circle`,
+    `modeCoeff_eq_add_of_slice`, `modeZeroCoeff_eq_add_of_slice`, `modeCoeff_const`,
+    `modeZeroCoeff_const`, `IsVortexProfile.mode_one_kernel_two`.
+  - X8 (`Proofs/Nondegeneracy.lean`): `GLSolvability.nondegeneracy : Nondegeneracy`. Solution.lean
+    closes the fifth theorem by a one-line bridge; `check_solution.sh` checks all five (standard
+    axioms only). The reverse inclusion (the span lies in the bounded kernel) is not stated.
 
 ## Autonomous Decisions
 
@@ -698,7 +719,8 @@ decision the author would normally approve is listed here for review.
 
 - `Challenge.lean`: `GLChallenge.isVortexProfile_exists_unique` (Theorem V),
   `GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero` (Corollary V′),
-  `GLChallenge.exists_solution_of_orthogonal` (Theorem A) and `GLChallenge.exists_solution`
-  (Theorem B). These are the challenge statements and stay `sorry` by design; `Solution.lean`
-  proves all four (standard axioms only).
+  `GLChallenge.exists_solution_of_orthogonal` (Theorem A), `GLChallenge.exists_solution`
+  (Theorem B) and `GLChallenge.exists_eq_of_linearizedOp_eq_zero` (nondegeneracy, 16 Dec 2026).
+  These are the challenge statements and stay `sorry` by design; `Solution.lean` proves all five
+  (standard axioms only).
 - The library (`GLSolvability/`) has no `sorry`: only finished modules are committed.

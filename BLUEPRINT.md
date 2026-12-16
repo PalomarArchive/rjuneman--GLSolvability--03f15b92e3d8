@@ -7,7 +7,8 @@
 - No proof modules may be dispatched until the author gives the go-ahead.
 
 This file is the **single source of truth** for planning: the dependency map from Mathlib to the
-four frozen statements in `Challenge.lean`. The LaTeX blueprint was retired (Decision 6). The
+five frozen statements in `Challenge.lean` (the fifth added on 16 Dec 2026, Decision 9). The
+LaTeX blueprint was retired (Decision 6). The
 per-node status ledger is `AXIOM_STATUS.md`, and the errata in the paper are in `ERRATA.md`.
 
 Sources:
@@ -41,7 +42,9 @@ formalisation effort and the mathematical uncertainty.
    - This removes the external citation, not a cycle. In the paper, Lemma 3.3 rests only on [14].
    - Because Propositions 3.4 and 4.4 use Lemmas 3.3 and 4.3, T4 and H3 may use only the endpoint
      bases (T2, T3, H1, H2) and must not use T5 or H4.
-   - The whole-plane classification (A1) is never needed (Note §5 (A1) permits this).
+   - The whole-plane classification (A1) is never needed for Theorems A and B (Note §5 (A1)
+     permits this). Since 16 Dec 2026 its kernel inclusion is a separate target (S13, X7, X8),
+     derived from the mode-wise nodes (Decision 9).
 3. **Uniform constants.** Constants in X1–X3 depend only on `w`. The ODE constants `C_k` in chapter
    H are used only for `k = 2` and for finite-mode constructions, and are never summed over `k`. The
    estimates in R2–R8 and D9 are uniform in the radii and in the Fourier cutoff `N`.
@@ -69,7 +72,7 @@ The layout follows `CLAUDE.md`; every file stays under about 1,000 lines.
 | 5 | `GLSolvability/Infra/HigherModes/` | H: paper §4 |
 | 6 | `GLSolvability/Infra/Annulus/` | R: paper Lemmas 5.2–5.4, Proposition 5.5 |
 | 6 | `GLSolvability/Infra/HighModes/` | D: paper Propositions 5.6, 5.1; Note §6(e)–(f) |
-| 7 | `GLSolvability/Infra/Assembly.lean`, `GLSolvability/Proofs/` | X: assembly and the four targets |
+| 7 | `GLSolvability/Infra/Assembly.lean`, `Infra/Kernel.lean`, `GLSolvability/Proofs/` | X: assembly and the five targets |
 | 8 | `Solution.lean` (top level) | X6: restates `Challenge.lean`, checked by the comparator |
 
 Layers are indicative, not strict: some edges join chapters on the same layer (for example, G uses
@@ -81,16 +84,17 @@ proofs, because a file depends only on the statements it imports.
 
 ## Chapter S — Frozen statements (layer 0)
 
-The eight definitions and four theorem statements of `Challenge.lean`, frozen by the author on
-12 Dec 2026 (Decision 1). They exist in two places.
+The eight definitions and five theorem statements of `Challenge.lean`, frozen by the author on
+12 Dec 2026 (Decision 1); the fifth statement (S13) was added at the author's request on
+16 Dec 2026 (Decision 9). They exist in two places.
 
 - **`Challenge.lean`** (namespace `GLChallenge`), and later **`Solution.lean`**, which repeats it
   verbatim (X6).
 - **`GLSolvability/Statements/`** (namespace `GLSolvability`), one declaration per file, built in
   `lake build` (Decision 5, implemented 12 Dec 2026):
   - a verbatim copy of each definition;
-  - one `Prop`-valued definition per theorem (`TheoremV`, `CorollaryV`, `TheoremA`, `TheoremB`),
-    whose body is the theorem's statement with the same binders.
+  - one `Prop`-valued definition per theorem (`TheoremV`, `CorollaryV`, `TheoremA`, `TheoremB`,
+    `Nondegeneracy`), whose body is the theorem's statement with the same binders.
 
   The whole library is stated in terms of these copies.
 
@@ -187,6 +191,21 @@ A negative test (changing `β < 1` to `β ≤ 1`, and a radius `2` to `3`) was c
 - **Lean:** `GLChallenge.exists_solution`; `GLSolvability.TheoremB` · `Statements/TheoremB.lean`
 - **Uses:** S1, S2, S4, S5, S7
 - **Status:** stated · **Risk:** low
+
+### S13 — Nondegeneracy statement (Note (A1), kernel inclusion)
+- **Lean:** `GLChallenge.exists_eq_of_linearizedOp_eq_zero` (`Challenge.lean`);
+  `GLSolvability.Nondegeneracy` · `Statements/Nondegeneracy.lean`
+- **Statement:** For every `w` with `IsVortexProfile w`, every bounded `φ ∈ C²(ℝ²)` with
+  `L_W[φ] = 0` on `ℝ²` is `a iW + b ∂_{x₁}W + c ∂_{x₂}W` on `ℝ²` for some `a, b, c ∈ ℝ`: the
+  inclusion "bounded classical kernel ⊆ real span" of (A1).
+- **Uses:** S2, S3, S4
+- **Design** (16 Dec 2026, added at the author's request; Decision 9). Boundedness is
+  `∃ M : ℝ, ∀ x, ‖φ x‖ ≤ M`; the partial derivatives are written as in `SatisfiesOrthogonality`,
+  `fderiv ℝ (vortex w) x (EuclideanSpace.single j 1)`; the coefficients are reals cast to `ℂ`.
+  The reverse inclusion (the three functions are bounded kernel elements) is not stated.
+- **Audit** (fresh subagent, 16 Dec 2026): faithful to (A1) as an inclusion; the statement uses
+  only Mathlib and the definitions of `Challenge.lean`; the fingerprint check covers it.
+- **Status:** stated (16 Dec 2026) · **Risk:** low
 
 ---
 
@@ -3119,6 +3138,50 @@ at `0` from the right.
 - **Size:** about 250 lines.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
+### Z8 — Bounded kernel in mode 0 (for X7)
+- **Lean:** `GLSolvability.IsVortexProfile.mode_zero_kernel`,
+  `IsVortexProfile.exists_const_of_modeZero_phase`,
+  `IsVortexProfile.eqOn_zero_of_isModeZeroSolution_of_isBigO` · `Infra/ModeZero/Kernel.lean`
+- **Statement:** A solution `u = (u₁, u₂)` of the homogeneous mode-`0` system on `(0, ∞)` (the
+  homogeneous (2.4) and (2.6)) that is `O(r⁻¹)` at `0` and bounded at `∞` is `(a, 0)` for a
+  constant `a`.
+- **Uses:** K1, Z2, Z4, Z5, V5, V12, F4
+- **Design** (16 Dec 2026). As T4: `IsModeSolution w 0 1 (Ioi 0) 0 u u'`,
+  `u =O[𝓝[>] 0] fun r ↦ r⁻¹`, `u =O[atTop] fun _ ↦ 1`; conclusion
+  `∃ a, EqOn u (fun _ ↦ !₂[a, 0]) (Ioi 0)`. One public scalar lemma per component. Z2's private
+  bridge `isModeZeroSolution_of_isModeSolution` and Z4's private `hasDerivAt_flux` become public.
+- **Proof.**
+  1. *Components.* `(M_{0,1}(m) v)₁ = 0` and `(M_{0,1}(m) v)₂ = 2m v₂` (F4 `modeCoupling_apply`),
+     so `z = u₁` satisfies `z'' = −(1/r + 2w'/w) z'`, that is `(p z')' = 0` with `p = w² r`, and
+     `u₂` solves (2.6) (the Z2 bridge). Both are `O(r⁻¹)` at `0` and `O(1)` at `∞` (`|uᵢ| ≤ ‖u‖`).
+  2. *Phase (`u₁`).* `p z'` has derivative `0` on `(0, ∞)`, so `p z' = κ` there. Suppose `κ ≠ 0`;
+     replacing `z` by `−z`, `κ > 0`. With `w ≤ C r` on `(0, 1]` (V12 `exists_bound_min`),
+     `z' = κ/(w² r) ≥ κ/(C² r³)` there, so `h = z + κ/(2C² r²)` is monotone on `(0, 1]` and
+     `z(r) ≤ h(1) − κ/(2C² r²)`. With `z ≥ −K/r` near `0` this gives `κ/(2C²) ≤ h(1) r² + K r`,
+     whose right side tends to `0`: a contradiction. So `κ = 0`, `z' = 0` (`w > 0`), and `z` is
+     constant on `(0, ∞)`.
+  3. *Amplitude (`y = u₂`): span at `0`.* Z2 `exists_modeZero_regular` gives `z_reg → 1`,
+     `|z_reg'| ≤ C r` near `0`; Z4 `exists_modeZero_decaying_pos` gives `z₂` with `r² z₂ → b > 0`.
+     Z2 `exists_eqOn_add_smul` (with `z₂/b`) writes `y = α z_reg + β z₂/b`. Since `y = O(r⁻¹)`,
+     `r² y → 0`; also `r² z_reg → 0`; so `β = 0` and `y = α z_reg`.
+  4. *Growth.* Z5's `z₁` is positive with `z₁ ≤ C` and `|z₁'| ≤ C r` on `(0, 1]`; Z2
+     `exists_eqOn_smul_of_bounded` gives `z₁ = c z_reg` with `c ≠ 0`, so `y = λ z₁`. The flux
+     `F = p z₁'` has `F' = 2 w⁴ r z₁ > 0` (Z4 `hasDerivAt_flux`) and `|F| ≤ C r²` on `(0, 1]`
+     (`w < 1`, V5), so `F` is strictly increasing from the limit `0` at `0⁺`: `F > 0`, hence
+     `z₁' > 0` and `z₁` is increasing. For `s ≥ 1`, `w(s) ≥ c` (V12) and `z₁(s) ≥ z₁(1)`, so
+     `F' ≥ κ := 2c⁴ z₁(1) > 0` and `F(s) ≥ κ(s − 1)`; then `z₁' = F/(w² s) ≥ κ(s − 1)/s ≥ κ/2`
+     for `s ≥ 2`, and `z₁(s) ≥ z₁(2) + κ(s − 2)/2 → ∞`.
+  5. *Conclusion.* `y = λ z₁` is bounded at `∞`, so `λ = 0` by step 4 and `y = 0`; with step 2,
+     `u = (a, 0)`.
+- **Audit** (fresh subagent, 16 Dec 2026): ready with glue fixes. The Z2 bridge and the Z4 flux
+  lemma become public (`isModeZeroSolution_of_isModeSolution`,
+  `IsVortexProfile.hasDerivAt_flux_of_isModeZeroSolution`); there is no
+  `IsModeZeroSolution.const_mul`, so the rescaling `z₂/b` is written inline.
+- **Size:** 357 lines (three public theorems, three private helpers).
+- **Mathlib:** `IsOpen.exists_is_const_of_deriv_eq_zero`, `monotoneOn_of_deriv_nonneg`,
+  `strictMonoOn_of_deriv_pos`, `Asymptotics.IsBigO.bound`
+- **Status:** proved (16 Dec 2026), axioms std · **Risk:** low
+
 ---
 
 ## Chapter T — Mode `k = 1` (layer 5, `Infra/ModeOne/`, paper §3)
@@ -4474,15 +4537,68 @@ All constants are independent of `ρ` and `R` and of the number of modes.
   already guarantees the precondition: importing the library leaves `Challenge.lean`'s terms
   unchanged. The bridge was tested on 12 Dec 2026 against hypotheses
   `TheoremV`, `CorollaryV`, `TheoremA` and `TheoremB`.
-- **Uses:** X2, X3, X4, X5
+- **Uses:** X2, X3, X4, X5, X8
 - **Design** (autonomous, 15 Dec 2026). Written by the orchestrator as specified:
   `Challenge.lean` verbatim plus `import GLSolvability`, the lemma `isVortexProfile_iff_library`
   after the structure, and the four one-line bridges (`diff Challenge.lean Solution.lean` shows
   nothing else). `lake env lean Solution.lean` compiles, and `#print axioms` of the four theorems
   shows only `propext`, `Classical.choice`, `Quot.sound`. CI compiles `Solution.lean` and checks
   these axioms with `scripts/check_solution.sh` (15 Dec 2026); the external comparator is not
-  installed here and has not been run.
+  installed here and has not been run. **16 Dec 2026:** the fifth theorem (S13) is closed the
+  same way, `GLSolvability.nondegeneracy w ((isVortexProfile_iff_library w).1 hw) φ hφ hbdd hL`,
+  and `check_solution.sh` checks all five.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
+
+
+### X7 — Whole-plane nondegeneracy (Note (A1))
+- **Lean:** `GLSolvability.IsVortexProfile.exists_eq_of_linearizedOp_eq_zero`,
+  `IsVortexProfile.mode_one_kernel_two`, `norm_modeZeroCoeff_le_of_circle`,
+  `modeCoeff_eq_add_of_slice`, `modeZeroCoeff_eq_add_of_slice`, `modeCoeff_const`,
+  `modeZeroCoeff_const` · `Infra/Kernel.lean`
+- **Statement:** If `φ ∈ C²(ℝ²)` is bounded and `Lφ = 0` on `ℝ²`, then
+  `φ = a iW + b ∂_{x₁}W + c ∂_{x₂}W` on `ℝ²` for some real `a, b, c`.
+- **Uses:** K1, F1, F2, F3, F5, G2, V10, V12, V14, Z8, T1, T4, K2, H3
+- **Design** (16 Dec 2026). X7 proves the body of `Nondegeneracy` for one profile, so X8 is one
+  line. The mode-1 type-2 kernel (T4 through K2) is a public lemma of this file.
+- **Proof.**
+  1. *Bounds.* For `x ≠ 0`, `|ψ(x)| = |φ(x)|/w(|x|) ≤ M/(c min(|x|, 1))` (V14 `norm_vortex_eq`,
+     V12 `exists_bound_min`). The mode coefficients at radius `r` (means over the circle against
+     `cos kθ`, `sin kθ` or `1`) have norm `≤ 4M/(c min(r, 1))` (F2 `norm_modeCoeff_le_of_circle`;
+     likewise for `modeZeroCoeff`), so they are `O(r⁻¹)` at `0` and `O(1)` at `∞`.
+  2. *Mode equations* (as in D5, step 3). F1 `linearizedOp_eq_iff` with `h = 0` gives
+     `reducedOp (w'/w) w² ψ = 0` off `0`, and `ψ` is `C²` there (`contDiffAt_psi`). F3
+     `hasDerivAt_modeCoeff_of_reducedOp` on `Ioi 0` makes `modeCoeff ψ k l` a solution of
+     `IsModeSolution w k l.sign (Ioi 0) 0`, and `hasDerivAt_modeZeroCoeff_of_reducedOp` makes
+     `modeZeroCoeff ψ` one of `IsModeSolution w 0 1 (Ioi 0) 0`.
+  3. *Modes `k ≥ 2`* vanish by H3 `higher_mode_kernel_trivial_of_sq_eq_one`.
+  4. *Mode `1`.* Type 1: T4 `mode_one_kernel` gives `modeCoeff ψ 1 one = c • z₁₁` (T1
+     `translationSol`). Type 2: K2 `isModeSolution_two_iff` makes `J ∘ u` a type-1 solution with
+     the same norms (`norm_signFlip`), so `modeCoeff ψ 1 two = b • J z₁₁`.
+  5. *Mode `0`.* Z8: `modeZeroCoeff ψ = (a, 0)`.
+  6. *The candidate.* `Φ = a iW − b ∂_{x₁}W + c ∂_{x₂}W` is smooth (V10). By G2, at `r e^{iθ}`,
+     `Φ/(iW) = a + modeProfile 1 one (c • z₁₁ r) θ + modeProfile 1 two (b • J z₁₁ r) θ`:
+     `−b ∂_{x₁}W/(iW) = b r⁻¹ sin θ + i b (w'/w) cos θ` with `J z₁₁ = (r⁻¹, w'/w)`, and
+     `c ∂_{x₂}W/(iW) = c r⁻¹ cos θ − i c (w'/w) sin θ` with `z₁₁ = (r⁻¹, −w'/w)`.
+  7. *Fourier uniqueness.* `χ = φ − Φ` is `C²` and `χ/(iW) = ψ − Φ/(iW)` off `0`. The mode
+     coefficients are linear on functions continuous on the circle. F2 `modeCoeff_modeProfile`
+     and the means of a constant (`∫ cos kθ = ∫ sin kθ = 0` over `[−π, π]` for `k ≥ 1`) give the
+     coefficients of `Φ/(iW)`: `(a, 0)` in mode `0`, `c • z₁₁` and `b • J z₁₁` in mode `1`,
+     `0` otherwise. These are those of `ψ`, so every coefficient of `χ/(iW)` vanishes at every
+     `r > 0`, F5 `eq_zero_of_modeCoeff_eq_zero` gives `χ/(iW) = 0`, and `χ = 0` off `0`.
+  8. *Origin.* `χ` is continuous and vanishes on the dense set `ℝ² \ {0}`, so `χ = 0`.
+     The witness of the statement is `(a, −b, c)`.
+- **Audit** (fresh subagent, 16 Dec 2026): ready with glue fixes: a `modeZeroCoeff` bound and the
+  linearity and constant-slice lemmas are new (written here); `ψ` is `C²` off `0` by
+  `contDiffAt_psi`.
+- **Size:** 347 lines.
+- **Status:** proved (16 Dec 2026), axioms std · **Risk:** low
+
+### X8 — Nondegeneracy
+- **Lean:** `GLSolvability.nondegeneracy : Nondegeneracy` · `Proofs/Nondegeneracy.lean`
+- **Uses:** X7, S13
+- **Design** (16 Dec 2026). Written by the orchestrator:
+  `fun _ hw _ hφ hb hL ↦ hw.exists_eq_of_linearizedOp_eq_zero hφ hb hL`.
+- **Status:** proved (16 Dec 2026), axioms std · **Risk:** low
 
 ---
 
@@ -4547,10 +4663,22 @@ Matrices act through `Matrix.toEuclideanCLM`, and vectors are written `!₂[a, b
 types are the inductive `ModeType` (`one`, `two`), with `ModeType.sign` the `σ` of global
 invariant 4.
 
+**Decision 9: the nondegeneracy (A1) as a fifth target** (author request, 16 Dec 2026). The
+author asked for (A1) of the note, in its kernel-inclusion form, as a fifth public theorem of
+`Challenge.lean`: every bounded `φ ∈ C²(ℝ²)` with `L_W[φ] = 0` is `a iW + b ∂_{x₁}W + c ∂_{x₂}W`
+with `a, b, c ∈ ℝ`.
+- `Challenge.lean` gained the theorem `exists_eq_of_linearizedOp_eq_zero` (no new definitions or
+  imports), and `Challenge.lean.sha256` and `AXIOM_STATUS.md` record the new hash. The existing
+  definitions and statements are unchanged.
+- Its copy is `GLSolvability.Nondegeneracy` (`Statements/Nondegeneracy.lean`), compared by
+  `scripts/check_statements.sh` (one more statement pair in `scripts/StatementFingerprint.lean`).
+- Nodes S13, Z8, X7 and X8; `Solution.lean` closes it as in X6.
+
 ## 4. Changes from the 24 November LaTeX blueprint
 
 - The five assumption nodes (P) and (A1)–(A4) become chapters V and E plus the mode-wise
-  nondegeneracy nodes Z4, T4, H3, D5. (A1) is no longer used anywhere.
+  nondegeneracy nodes Z4, T4, H3, D5. (A1) is no longer used anywhere; since 16 Dec 2026 it is
+  proved as a fifth target (S13, Z8, X7, X8; Decision 9).
 - Ten not-ready nodes:
   - `lem:removable` → E5, with a full sketch;
   - `lem:scalar-decay` → Z3/Z4, with a maximum-principle proof;
@@ -4633,3 +4761,10 @@ node's text, which ends with an **Audit** bullet.
     general lemma (`GlobalExistence.lean`); it no longer uses V2.
   - M18 is new, shared by T2, T3, H1, H2, V9, Z2 and Z3 (added to their Uses).
   - E6 notes about 100 lines of glue from M15 (real-valued) to E4 (vector-valued).
+
+**16 Dec 2026, design audit of the nondegeneracy nodes** (Decision 9). S13, Z8, X7 and X8 got a
+Lean-oriented design and then a fresh-subagent audit (no file edits; scratch Lean proofs of the
+type-2 mode-1 kernel, the polar form of `Φ/(iW)`, the density step at the origin and coefficient
+linearity). Verdict: ready with glue fixes, no mathematical finding. The fixes (two helpers made
+public, the K1 edges, a `modeZeroCoeff` bound, the linearity and constant-slice lemmas, the
+witness `(a, −b, c)`, the new `Challenge.lean` hash) are folded into the nodes.

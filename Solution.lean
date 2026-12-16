@@ -10,8 +10,9 @@ import GLSolvability
 # The degree-one vortex and solvability of the linearised Ginzburg–Landau equation
 
 This file states Theorem V, Corollary V′, Theorem A and Theorem B of
-`notes/informal-statements.tex` ("the note") using only Mathlib. Theorems A and B are
-Theorem 1.1 and Remark 1.2 of
+`notes/informal-statements.tex` ("the note") using only Mathlib, and the nondegeneracy of the
+vortex, (A1) of the note (the inclusion of the bounded kernel of `L_W` in the span of `iW`,
+`∂_{x₁}W`, `∂_{x₂}W`). Theorems A and B are Theorem 1.1 and Remark 1.2 of
 
 > M. del Pino, R. Juneman, M. Musso, *Solvability for the Ginzburg-Landau equation
 > linearized at the degree-one vortex*, J. Funct. Anal. 289 (2025) 111105.
@@ -169,6 +170,21 @@ theorem exists_solution (w : ℝ → ℝ) (hw : IsVortexProfile w) :
           ‖(psi w φ x).re‖ₑ ≤ C * ‖x‖ₑ * normStarStar w h ∧
           ‖(psi w φ x).im‖ₑ ≤ C * normStarStar w h := by
   exact GLSolvability.theoremB w ((isVortexProfile_iff_library w).1 hw)
+
+/-! ## Section 5: Nondegeneracy -/
+
+/-- **Nondegeneracy** of the degree-one vortex ((A1) of the note; Pacard–Rivière [14, Theorem 3.2]
+in the paper), the inclusion of the bounded kernel in the span. For every `w` with
+`IsVortexProfile w`, every bounded `φ ∈ C²(ℝ²)` with `L_W[φ] = 0` on `ℝ²` is a real linear
+combination of `iW`, `∂_{x₁}W` and `∂_{x₂}W`: there are `a, b, c ∈ ℝ` with
+`φ = a iW + b ∂_{x₁}W + c ∂_{x₂}W` on `ℝ²`. -/
+theorem exists_eq_of_linearizedOp_eq_zero (w : ℝ → ℝ) (hw : IsVortexProfile w) (φ : ℝ² → ℂ)
+    (hφ : ContDiff ℝ 2 φ) (hbdd : ∃ M : ℝ, ∀ x, ‖φ x‖ ≤ M)
+    (hL : ∀ x, linearizedOp w φ x = 0) :
+    ∃ a b c : ℝ, ∀ x, φ x = (a : ℂ) * (Complex.I * vortex w x)
+      + (b : ℂ) * fderiv ℝ (vortex w) x (EuclideanSpace.single 0 1)
+      + (c : ℂ) * fderiv ℝ (vortex w) x (EuclideanSpace.single 1 1) := by
+  exact GLSolvability.nondegeneracy w ((isVortexProfile_iff_library w).1 hw) φ hφ hbdd hL
 
 end GLChallenge
 

@@ -20,7 +20,7 @@ node's Lean code. Last full check: **12 Dec 2026**, Lean `v4.33.1`, Mathlib `v4.
 
 | File | SHA-256 | State |
 |---|---|---|
-| `Challenge.lean` | `47e7de221d65cb3b80c1412f615c6587d7fc796d87d75cc4db461e64d3e71602` | **frozen** by the author, 12 Dec 2026 (BLUEPRINT.md, Decision 1); hash in `Challenge.lean.sha256`, checked by CI |
+| `Challenge.lean` | `239d2bac5e56d31941909e2f8814b65f9656627f8b92c02572af61ab50ad3625` | **frozen** by the author, 12 Dec 2026 (BLUEPRINT.md, Decision 1); fifth theorem added at the author's request on 16 Dec 2026 (Decision 9), hash regenerated; hash in `Challenge.lean.sha256`, checked by CI |
 | `notes/informal-statements.tex` | `476b607a30fb20feef43f467b1d5d747c769cd47b2aec149a70416e63371bc59` | 27 Nov 2026, author-approved specification |
 | `notes/paper.pdf` | `19479ecfa19e2b6998888f779face5da1ed56ecdceb4d2b2bbbf10bad078425e` | JFA 289 (2025) 111105 |
 
@@ -61,17 +61,21 @@ CI checks:
 - CI (Decision 7) checks the hash, `mk_all`, the build, `lake env lean Challenge.lean` and the
   statement check.
 
+**16 Dec 2026** (Decision 9): `Challenge.lean` gains `exists_eq_of_linearizedOp_eq_zero`
+(nondegeneracy, S13); it compiles with exactly five `sorry` warnings (lines 76, 91, 144, 156,
+172), and `scripts/check_statements.sh` compares 33 entries.
+
 ## Counts
 
 | | Nodes |
 |---|---:|
-| Total | 123 |
-| `stated` (in `Challenge.lean`) | 12 |
+| Total | 127 |
+| `stated` (in `Challenge.lean`) | 13 |
 | `todo` | 0 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 111 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F7, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, R8, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X1, X2, X3, X4, X5, X6, Z1, Z2, Z3, Z4, Z5, Z6, Z7, H1, H2, H3, H4, H5, H6, H7, H8) |
-| Remaining `sorry` in the repository | 4 (`Challenge.lean`, by design) |
+| Proved | 114 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F7, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, R8, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X1, X2, X3, X4, X5, X6, X7, X8, Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, H1, H2, H3, H4, H5, H6, H7, H8) |
+| Remaining `sorry` in the repository | 5 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
 
@@ -94,6 +98,7 @@ written). Axioms is the `#print axioms` output.
 | S10 | Corollary V′ statement | stated | yes | std + `sorryAx` | frozen in `Challenge.lean`; copy in `Statements/` (std) |
 | S11 | Theorem A statement (paper Theorem 1.1) | stated | yes | std + `sorryAx` | frozen in `Challenge.lean`; copy in `Statements/` (std) |
 | S12 | Theorem B statement (paper Remark 1.2, plus a bound near the origin) | stated | yes | std + `sorryAx` | frozen in `Challenge.lean`; copy in `Statements/` (std) |
+| S13 | Nondegeneracy statement (Note (A1), kernel inclusion) | stated | yes | std + `sorryAx` | 16 Dec 2026, author request (Decision 9); frozen in `Challenge.lean`; copy in `Statements/` (std) |
 
 ### Chapter M — General results for `GLSolvability/Mathlib/`
 
@@ -196,6 +201,7 @@ written). Axioms is the `#print axioms` output.
 | Z5 | Paper Lemma 2.2: fundamental pair | proved | no | std | 15 Dec 2026: `exists_modeZero_fundamental_pair` in `Infra/ModeZero/Pair.lean` (positive pair, Wronskian 1, envelopes for Z6); audited |
 | Z6 | Green formula for (2.5), sign corrected | proved | no | std | 15 Dec 2026: `exists_modeZero_imag_solution` in `Infra/ModeZero/Green.lean` (E-3 sign; abstract source, `|ψ|, |ψ'| ≤ CA`); audited |
 | Z7 | Paper Proposition 2.1 | proved | no | std | 15 Dec 2026: `mode_zero_solvability` in `Infra/ModeZero/Solvability.lean` (Theorem A's form for mode-0 data); audited |
+| Z8 | Bounded kernel in mode 0 (for X7) | proved | no | std | 16 Dec 2026: `mode_zero_kernel`, `exists_const_of_modeZero_phase`, `eqOn_zero_of_isModeZeroSolution_of_isBigO` in `Infra/ModeZero/Kernel.lean`; audited |
 
 ### Chapter T — Mode `k = 1`
 
@@ -264,4 +270,6 @@ written). Axioms is the `#print axioms` output.
 | X3 | Theorem B | proved | no | std | 15 Dec 2026: `theoremB` in `Proofs/TheoremB.lean` |
 | X4 | Theorem V | proved | no | std | 14 Dec 2026: `theoremV : TheoremV` (`Proofs/TheoremV.lean`); bridge to `GLChallenge.isVortexProfile_exists_unique` checked in scratch |
 | X5 | Corollary V′ | proved | no | std | 13 Dec 2026: `GLSolvability.corollaryV : CorollaryV` (`Proofs/CorollaryV.lean`); bridge to `Challenge.lean` checked in a scratch copy |
-| X6 | `Solution.lean` and comparator check | proved | no | std | 15 Dec 2026: `Solution.lean` closes the four theorems of `Challenge.lean`; axioms std |
+| X6 | `Solution.lean` and comparator check | proved | no | std | 15 Dec 2026: `Solution.lean` closes the four theorems of `Challenge.lean`; axioms std. 16 Dec 2026: five theorems |
+| X7 | Whole-plane nondegeneracy (Note (A1)) | proved | no | std | 16 Dec 2026: `IsVortexProfile.exists_eq_of_linearizedOp_eq_zero`, `mode_one_kernel_two` in `Infra/Kernel.lean`; audited |
+| X8 | Nondegeneracy | proved | no | std | 16 Dec 2026: `GLSolvability.nondegeneracy : Nondegeneracy` (`Proofs/Nondegeneracy.lean`) |

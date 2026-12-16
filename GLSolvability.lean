@@ -166,6 +166,7 @@ import GLSolvability.Mathlib.Topology.MetricSpace.Holder
 import GLSolvability.Mathlib.Topology.UniformSpace.AscoliExhaustion
 import GLSolvability.Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import GLSolvability.Proofs.CorollaryV
+import GLSolvability.Proofs.Nondegeneracy
 import GLSolvability.Proofs.TheoremA
 import GLSolvability.Proofs.TheoremB
 import GLSolvability.Proofs.TheoremV
@@ -173,6 +174,7 @@ import GLSolvability.Statements.CorollaryV
 import GLSolvability.Statements.IsVortexProfile
 import GLSolvability.Statements.LinearizedOp
 import GLSolvability.Statements.LocallyHolder
+import GLSolvability.Statements.Nondegeneracy
 import GLSolvability.Statements.NormStar
 import GLSolvability.Statements.NormStarStar
 import GLSolvability.Statements.Psi

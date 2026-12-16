@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compile Solution.lean and check that its four theorems (the statements of Challenge.lean) depend
+# Compile Solution.lean and check that its five theorems (the statements of Challenge.lean) depend
 # only on the axioms propext, Classical.choice and Quot.sound: in particular not on sorryAx.
 # See BLUEPRINT.md, node X6. Run `lake build` first.
 set -euo pipefail
@@ -11,6 +11,7 @@ theorems=(
   GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero
   GLChallenge.exists_solution_of_orthogonal
   GLChallenge.exists_solution
+  GLChallenge.exists_eq_of_linearizedOp_eq_zero
 )
 
 { cat Solution.lean

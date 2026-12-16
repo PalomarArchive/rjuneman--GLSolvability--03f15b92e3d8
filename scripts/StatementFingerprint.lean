@@ -12,7 +12,7 @@ to three files and compares their outputs:
 
 * `Challenge.lean` itself;
 * `import GLSolvability`, whose `GLSolvability/Statements/` holds verbatim copies of the definitions
-  of `Challenge.lean` in the namespace `GLSolvability`, and `Prop`-valued copies of its four
+  of `Challenge.lean` in the namespace `GLSolvability`, and `Prop`-valued copies of its five
   theorem statements;
 * `Challenge.lean` with `import GLSolvability` added, which is how `Solution.lean` will begin.
 
@@ -77,7 +77,8 @@ def statementPairs : List (String × Name × Name) := [
   ("TheoremV", `isVortexProfile_exists_unique, `TheoremV),
   ("CorollaryV", `IsVortexProfile.pos_and_vortex_ne_zero, `CorollaryV),
   ("TheoremA", `exists_solution_of_orthogonal, `TheoremA),
-  ("TheoremB", `exists_solution, `TheoremB)]
+  ("TheoremB", `exists_solution, `TheoremB),
+  ("Nondegeneracy", `exists_eq_of_linearizedOp_eq_zero, `Nondegeneracy)]
 
 /-- Write a fingerprint to `$GL_FINGERPRINT_DIR/<label>.txt`. The definitions are read from the
 namespace `ns`. The statements are the types of the theorems of `Challenge.lean`, or, with

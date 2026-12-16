@@ -3,13 +3,15 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeZero.Green
-import GLSolvability.Infra.ModeZero.Real
-import GLSolvability.Infra.Fourier.Lift
-import GLSolvability.Infra.Elliptic.RemovableOrigin
-import GLSolvability.Infra.Setup.Norms
-import GLSolvability.Infra.Setup.Holder
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+module
+
+public import GLSolvability.Infra.ModeZero.Green
+public import GLSolvability.Infra.ModeZero.Real
+public import GLSolvability.Infra.Fourier.Lift
+public import GLSolvability.Infra.Elliptic.RemovableOrigin
+public import GLSolvability.Infra.Setup.Norms
+public import GLSolvability.Infra.Setup.Holder
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Solvability in mode zero
@@ -24,6 +26,8 @@ removable (E5).
 
 * `GLSolvability.mode_zero_solvability`
 -/
+
+@[expose] public section
 
 open Set Real
 open scoped NNReal ENNReal

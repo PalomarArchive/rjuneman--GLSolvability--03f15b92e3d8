@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Statements.LocallyHolder
+module
+
+public import GLSolvability.Statements.LocallyHolder
 
 /-!
 # Continuity of locally Hölder fields
@@ -15,6 +17,8 @@ and B) is continuous, hence measurable. Used by F6, F7 and F8 of `BLUEPRINT.md`.
 
 * `GLSolvability.LocallyHolder.continuous`
 -/
+
+@[expose] public section
 
 namespace GLSolvability
 

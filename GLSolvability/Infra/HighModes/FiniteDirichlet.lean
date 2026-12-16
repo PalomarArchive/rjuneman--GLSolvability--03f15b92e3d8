@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HighModes.BoundaryMap
-import GLSolvability.Infra.HighModes.LiftSum
-import GLSolvability.Infra.HigherModes.ModeTwo
+module
+
+public import GLSolvability.Infra.HighModes.BoundaryMap
+public import GLSolvability.Infra.HighModes.LiftSum
+public import GLSolvability.Infra.HigherModes.ModeTwo
 
 /-!
 # The finite-mode Dirichlet problem on discs
@@ -26,6 +28,8 @@ nodes D5–D10 use it.
 * `GLSolvability.IsVortexProfile.finite_mode_dirichlet`
 * `GLSolvability.linearizedOp_smul`, `GLSolvability.IsDiscSolution.smul`: real scaling, for D9.
 -/
+
+@[expose] public section
 
 open Set Metric Filter Topology Asymptotics
 

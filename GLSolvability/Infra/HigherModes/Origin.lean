@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.OriginIndependence
+module
+
+public import GLSolvability.Infra.HigherModes.OriginIndependence
 
 /-!
 # The origin basis of the modes `k ≥ 2`
@@ -20,6 +22,8 @@ order `r^{−k}` in the direction `(1, −1)` meets the indicial root `2 − k =
 
 * `GLSolvability.IsVortexProfile.exists_highMode_origin_basis`
 -/
+
+@[expose] public section
 
 open Set Real
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Statements.Vortex
+module
+
+public import GLSolvability.Statements.Vortex
 
 /-!
 # The orthogonality conditions (1.12)
@@ -15,6 +17,8 @@ under the library's namespace. The library is stated in terms of this copy. `Sol
 definitions unfold to the same term. Do not edit; CI compares it with the original
 (`scripts/check_statements.sh`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal NNReal Topology ComplexConjugate InnerProductSpace Laplacian

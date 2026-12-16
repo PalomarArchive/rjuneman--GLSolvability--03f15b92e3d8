@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Fourier.AddCircle
+module
+
+public import Mathlib.Analysis.Fourier.AddCircle
 
 /-!
 # The Fejér kernel
@@ -30,6 +32,8 @@ convolution is normalized as `(σ_N g)(θ) = (2π)⁻¹ ∫_{-π}^{π} F_N(t) g(
 * `fejerKernel_le_of_abs_ge`, `fejerMean_sub`
 * `tendstoUniformly_fejerMean`
 -/
+
+@[expose] public section
 
 open Real Set Filter MeasureTheory
 open scoped Topology

@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.GreenLayers
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import GLSolvability.Infra.ModeSystem.GreenLayers
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 /-!
 # Green operators at infinity
@@ -30,6 +32,8 @@ nested layers (`green`) are those of `Infra/ModeSystem/GreenLayers.lean`, shared
 * `expGreen_mixed`
 * `EulerGreen.isWeightedGreen`, `ExpGreen.isWeightedGreen`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.ODE.Volterra
-import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import GLSolvability.Mathlib.Analysis.ODE.Volterra
+public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Green operators shared by the mode systems
@@ -33,6 +35,8 @@ The Green-operator machinery common to nodes T2, T3, H1 and H2 of `BLUEPRINT.md`
 * `layer_spec`, `green_spec`, `green_sub`
 * `exists_fixed_pair`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

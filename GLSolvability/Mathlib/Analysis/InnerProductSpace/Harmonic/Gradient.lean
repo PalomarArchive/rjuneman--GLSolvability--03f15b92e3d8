@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.Complex.Harmonic.Poisson
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Complex.Harmonic.Poisson
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Interior gradient bound for harmonic functions in the plane
@@ -23,6 +25,8 @@ Herglotz–Riesz integral, and differentiates that integral at the centre.
 * `laplacian_comp_linearIsometryEquiv`, `InnerProductSpace.HarmonicAt.comp_linearIsometryEquiv`
 * `norm_gradient_le_of_harmonicOnNhd`
 -/
+
+@[expose] public section
 
 open InnerProductSpace Metric Filter Set
 open scoped Laplacian Topology

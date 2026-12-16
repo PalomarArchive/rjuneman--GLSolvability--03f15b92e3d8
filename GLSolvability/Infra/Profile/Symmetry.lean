@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.LocalUniqueness
+module
+
+public import GLSolvability.Infra.Profile.LocalUniqueness
 
 /-!
 # Symmetries of the profile equation
@@ -18,6 +20,8 @@ statements for the global shooting family are part of V3 (`Continuation.lean`).
 * `GLSolvability.SolvesProfileODE.neg`, `GLSolvability.solvesProfileODE_zero`
 * `GLSolvability.eqOn_zero_of_solvesProfileODE`, `GLSolvability.eqOn_neg_of_solvesProfileODE`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

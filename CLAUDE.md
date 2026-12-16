@@ -51,7 +51,9 @@ The target is Theorem 1.1 of that paper. The human author supervises; you write 
 
 - Follow Mathlib style: naming conventions, `theorem` for propositions, docstrings on every
   public definition and theorem.
-- Every new file starts with:
+- Every new file starts with the copyright comment, then `module`, its imports as
+  `public import`, the module docstring and `@[expose] public section` (left open to the end of
+  the file); no docstring may come before `module`:
 
   ```lean
   /-
@@ -59,7 +61,17 @@ The target is Theorem 1.1 of that paper. The human author supervises; you write 
   Released under Apache 2.0 license as described in the file LICENSE.
   Authors: Rowan Juneman
   -/
+  module
+
+  public import Mathlib.Analysis.Calculus.Deriv.Basic
+
+  /-!
+  # Title
+  -/
+
+  @[expose] public section
   ```
+- A private declaration cannot appear in a public statement or a public definition's body.
 - Keep files under about 1,000 lines; split them by topic.
 - Refer to the paper's numbering in docstrings, e.g. "Lemma 3.5 of the paper".
 - Prefer existing Mathlib results to new ones; search before proving.
@@ -111,4 +123,5 @@ and verifies and commits their work. Workers never commit.
 
 - `lake exe cache get`: download precompiled Mathlib.
 - `lake build`: build the project.
-- `lake exe mk_all`: regenerate the import list in `GLSolvability.lean`.
+- `lake exe mk_all`: regenerate the import list in `GLSolvability.lean` (module style, inferred
+  from the existing file; `--module` forces it).

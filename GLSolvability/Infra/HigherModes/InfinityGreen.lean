@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.InfinityWeights
-import GLSolvability.Infra.ModeSystem.GreenLayers
+module
+
+public import GLSolvability.Infra.ModeOne.InfinityWeights
+public import GLSolvability.Infra.ModeSystem.GreenLayers
 
 /-!
 # Green operators of the Euler operators `E_k` at infinity
@@ -23,6 +25,8 @@ Weight integrals: `∫_t^∞ s^b e^{−cs} ≤ (2/c) t^b e^{−ct}` for every `b
 * `integral_Ioi_rpow_mul_exp_le'`
 * `integral_Ioc_rpow_le`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 
@@ -75,7 +79,7 @@ private theorem hasDerivAt_pow' (k : ℕ) {r : ℝ} (hr : r ≠ 0) :
     field_simp
 
 /-- The sign `±1` making `eulerKOp` a right inverse (`−1` when the two layers differ). -/
-private def layerSign₂ (b₁ b₂ : Bool) : ℝ := layerSign b₁ * layerSign b₂
+def layerSign₂ (b₁ b₂ : Bool) : ℝ := layerSign b₁ * layerSign b₂
 
 /-- The Euler inverse `± r^k ∫ t^{−2k−1} ∫ s^{k+1} h` (inner layer of type `b₁`, outer `b₂`). -/
 noncomputable def eulerKOp (k : ℕ) (b₁ b₂ : Bool) (R : ℝ) : (ℝ → ℝ) → ℝ → ℝ :=

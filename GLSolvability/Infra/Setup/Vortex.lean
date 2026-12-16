@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
-import GLSolvability.Statements.Vortex
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
+public import GLSolvability.Statements.Vortex
 
 /-!
 # Polar form and symmetries of the vortex
@@ -21,6 +23,8 @@ the origin for a profile `w`, is `GLSolvability.IsVortexProfile.vortex_ne_zero`
 * `GLSolvability.vortex_planeRotation`
 * `GLSolvability.vortex_planeReflection`
 -/
+
+@[expose] public section
 
 open scoped ComplexConjugate
 

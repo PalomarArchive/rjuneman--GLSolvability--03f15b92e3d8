@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.ProfileODE
+module
+
+public import GLSolvability.Infra.Profile.ProfileODE
 
 /-!
 # Smoothness of solutions of the profile equation
@@ -21,6 +23,8 @@ Differentiating the equation once gives the third derivative,
 * `GLSolvability.SolvesProfileODE.deriv_deriv_deriv`
 * `GLSolvability.IsVortexProfile.contDiffOn_infty`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped ContDiff

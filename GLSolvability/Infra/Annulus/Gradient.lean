@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Annulus.Operators
-import GLSolvability.Infra.Elliptic.Barrier
-import GLSolvability.Infra.Elliptic.InteriorGradientScaled
+module
+
+public import GLSolvability.Infra.Annulus.Operators
+public import GLSolvability.Infra.Elliptic.Barrier
+public import GLSolvability.Infra.Elliptic.InteriorGradientScaled
 
 /-!
 # Gradient bounds on annuli
@@ -26,6 +28,8 @@ exterior-disc barrier (E7, disc of radius `s` tangent to the nearest circle) giv
 * `GLSolvability.IsVortexProfile.exists_norm_fderiv_le_massless`
 * `GLSolvability.IsVortexProfile.exists_norm_fderiv_le_massive`
 -/
+
+@[expose] public section
 
 open Set Metric
 

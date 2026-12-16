@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HighModes.FiniteDirichlet
+module
+
+public import GLSolvability.Infra.HighModes.FiniteDirichlet
 
 /-!
 # Blow-up sequences for the uniform estimate
@@ -23,6 +25,8 @@ sequence cannot keep a point where `|φₙ/(iW)| ≥ 1/2`; D9 derives the unifor
 * `GLSolvability.IsBlowupSeq.norm_le_one`: `|φₙ| ≤ 1` on `B_{Rₙ}` (including the origin, by
   continuity), the bound E6 needs in D5, D7 and D8.
 -/
+
+@[expose] public section
 
 open Set Filter Topology Metric
 

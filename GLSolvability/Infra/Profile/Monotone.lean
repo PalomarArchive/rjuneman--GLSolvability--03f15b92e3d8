@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Positivity
-import GLSolvability.Infra.Profile.Origin
-import GLSolvability.Infra.Profile.ShootingBounds
-import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+module
+
+public import GLSolvability.Infra.Profile.Positivity
+public import GLSolvability.Infra.Profile.Origin
+public import GLSolvability.Infra.Profile.ShootingBounds
+public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 
 /-!
 # Every profile is increasing
@@ -25,6 +27,8 @@ This contradicts `0 < w(r₂) < w(T)`.
 * `GLSolvability.IsVortexProfile.deriv_pos`
 * `GLSolvability.IsVortexProfile.strictMonoOn`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

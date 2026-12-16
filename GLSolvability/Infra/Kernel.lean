@@ -3,13 +3,15 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeZero.Kernel
-import GLSolvability.Infra.ModeOne.Nondegeneracy
-import GLSolvability.Infra.HigherModes.Nondegeneracy
-import GLSolvability.Infra.ModeSystem.Conjugacy
-import GLSolvability.Infra.Fourier.ModeODE
-import GLSolvability.Infra.Fourier.Reduction
-import GLSolvability.Infra.Setup.PartialVortex
+module
+
+public import GLSolvability.Infra.ModeZero.Kernel
+public import GLSolvability.Infra.ModeOne.Nondegeneracy
+public import GLSolvability.Infra.HigherModes.Nondegeneracy
+public import GLSolvability.Infra.ModeSystem.Conjugacy
+public import GLSolvability.Infra.Fourier.ModeODE
+public import GLSolvability.Infra.Fourier.Reduction
+public import GLSolvability.Infra.Setup.PartialVortex
 
 /-!
 # Nondegeneracy of the vortex in `L^∞`
@@ -29,6 +31,8 @@ mode `0` is a constant phase (Z8). These are the modes of `(a iW + b ∂_{x₁}W
 * `GLSolvability.IsVortexProfile.mode_one_kernel_two`: T4 for type 2.
 * `GLSolvability.IsVortexProfile.exists_eq_of_linearizedOp_eq_zero`: (A1), the kernel inclusion.
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real Asymptotics
 open EuclideanSpace (polar)

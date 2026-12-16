@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Elliptic.GradientLaplace
+module
+
+public import GLSolvability.Infra.Elliptic.GradientLaplace
 
 /-!
 # Interior gradient estimate for systems with drift
@@ -21,6 +23,8 @@ The proof applies E1 to each component of `u` on the discs `B(x, ε d(x))`, wher
 
 * `GLSolvability.interior_gradient_estimate`
 -/
+
+@[expose] public section
 
 open Metric Set Function InnerProductSpace
 open scoped Laplacian RealInnerProductSpace

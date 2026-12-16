@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeZero.Real
-import GLSolvability.Infra.ModeSystem.Basic
-import GLSolvability.Infra.Profile.Origin
-import GLSolvability.Mathlib.Analysis.ODE.Volterra
+module
+
+public import GLSolvability.Infra.ModeZero.Real
+public import GLSolvability.Infra.ModeSystem.Basic
+public import GLSolvability.Infra.Profile.Origin
+public import GLSolvability.Mathlib.Analysis.ODE.Volterra
 
 /-!
 # The imaginary part of mode zero: the equation and the regular solution
@@ -33,6 +35,8 @@ regular solution `1 + O(r²)` near `0`: the fixed point of `z = 1 + T(2w² z)` o
 * `GLSolvability.IsVortexProfile.exists_modeZero_regular_quarter`
 * `GLSolvability.IsVortexProfile.exists_modeZero_regular`
 -/
+
+@[expose] public section
 
 open Set Filter Topology MeasureTheory intervalIntegral
 

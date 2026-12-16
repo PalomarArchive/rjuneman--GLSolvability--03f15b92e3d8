@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import Mathlib.Topology.MetricSpace.Holder
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Topology.MetricSpace.Holder
 
 /-!
 # The logarithmic potential of a Hölder density
@@ -28,6 +30,8 @@ gives `Δ N f = f`.
 
 * `contDiffAt_logPotential_of_holderOnWith`
 -/
+
+@[expose] public section
 
 open Filter InnerProductSpace MeasureTheory Metric Real Set
 open scoped ContDiff Laplacian NNReal Topology

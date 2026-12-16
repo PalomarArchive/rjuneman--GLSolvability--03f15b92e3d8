@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Fourier.AddCircle
-import Mathlib.Analysis.Normed.Group.Bounded
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.Normed.Group.Bounded
 
 /-!
 # Fourier coefficients of periodic functions on the circle
@@ -27,6 +29,8 @@ function `f : ℝ → ℂ` (blueprint, global invariant 4). This file proves:
 * `fourierCoeffOn_deriv`
 * `hasDerivAt_fourierCoeffOn_of_contDiffOn`
 -/
+
+@[expose] public section
 
 open Real Set MeasureTheory Filter Topology
 

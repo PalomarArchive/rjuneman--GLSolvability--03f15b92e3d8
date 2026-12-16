@@ -3,12 +3,14 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.Origin
-import GLSolvability.Infra.ModeOne.Infinity
-import GLSolvability.Infra.ModeOne.Translation
-import GLSolvability.Infra.ModeSystem.Positivity
-import GLSolvability.Infra.Elementary
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.ModeOne.Origin
+public import GLSolvability.Infra.ModeOne.Infinity
+public import GLSolvability.Infra.ModeOne.Translation
+public import GLSolvability.Infra.ModeSystem.Positivity
+public import GLSolvability.Infra.Elementary
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Nondegeneracy in mode one
@@ -32,6 +34,8 @@ Both spans contain `z₁₁`; if they were equal, the regular column `r(1,1) + O
 * `GLSolvability.IsVortexProfile.modeOne_tendsto_atTop_of_isBigO_one`: bounded solutions decay
   at infinity.
 -/
+
+@[expose] public section
 
 open Set Filter Topology Asymptotics Real
 

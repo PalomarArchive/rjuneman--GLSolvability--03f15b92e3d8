@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.TheoremV
-import GLSolvability.Statements.CorollaryV
+module
+
+public import GLSolvability.Infra.Profile.TheoremV
+public import GLSolvability.Statements.CorollaryV
 
 /-!
 # Proof of Corollary V′
@@ -13,6 +15,8 @@ Node X5 of `BLUEPRINT.md`: the frozen statement `GLSolvability.CorollaryV` (the 
 `GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero` in `Challenge.lean`) holds. It combines V6
 (`IsVortexProfile.pos`) and V14 (`IsVortexProfile.vortex_ne_zero`).
 -/
+
+@[expose] public section
 
 namespace GLSolvability
 

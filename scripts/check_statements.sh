@@ -7,22 +7,24 @@ cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 frag=scripts/StatementFingerprint.lean
+# The fragment's body: everything after its header and its `@[expose] public section` line.
+body() { sed '1,/^@\[expose\] public section$/d' "$frag"; }
 
 # 1. Challenge.lean as it is.
-{ cat Challenge.lean "$frag"
+{ cat Challenge.lean; body
   echo '#eval GLStatementCheck.fingerprint "challenge-normalized" `GLChallenge false true'
   echo '#eval GLStatementCheck.fingerprint "challenge-exact" `GLChallenge false false'
 } > "$tmp/ChallengeSide.lean"
 # 2. The library's copies.
 { echo 'import GLSolvability'
-  cat "$frag"
+  body
   echo '#eval GLStatementCheck.fingerprint "library-normalized" `GLSolvability true true'
 } > "$tmp/LibrarySide.lean"
 # 3. Challenge.lean with the library imported, as at the start of Solution.lean.
-grep -qx 'import Mathlib' Challenge.lean ||
-  { echo "::error::Challenge.lean has no 'import Mathlib' line"; exit 1; }
-{ sed 's/^import Mathlib$/import Mathlib\nimport GLSolvability/' Challenge.lean
-  cat "$frag"
+grep -qx 'public import Mathlib' Challenge.lean ||
+  { echo "::error::Challenge.lean has no 'public import Mathlib' line"; exit 1; }
+{ sed 's/^public import Mathlib$/public import Mathlib\npublic import GLSolvability/' Challenge.lean
+  body
   echo '#eval GLStatementCheck.fingerprint "solution-exact" `GLChallenge false false'
 } > "$tmp/SolutionSide.lean"
 

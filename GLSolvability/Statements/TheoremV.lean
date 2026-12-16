@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Statements.IsVortexProfile
+module
+
+public import GLSolvability.Statements.IsVortexProfile
 
 /-!
 # Statement of Theorem V
@@ -14,6 +16,8 @@ library's copies of the definitions. `Proofs/` proves `GLSolvability.TheoremV`, 
 closes the theorem of `Challenge.lean` with that proof. Do not edit; CI compares the two statements
 (`scripts/check_statements.sh`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal NNReal Topology ComplexConjugate InnerProductSpace Laplacian

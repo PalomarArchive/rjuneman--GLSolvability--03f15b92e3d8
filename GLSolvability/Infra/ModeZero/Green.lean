@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeZero.Pair
-import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import GLSolvability.Infra.Elementary
+module
+
+public import GLSolvability.Infra.ModeZero.Pair
+public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import GLSolvability.Infra.Elementary
 
 /-!
 # The Green formula for the imaginary part of mode zero
@@ -22,6 +24,8 @@ solves `ψ'' + (1/r + 2w'/w) ψ' − 2w² ψ = f` ((2.5)), and `ψ` and `ψ'` ar
 
 * `GLSolvability.IsVortexProfile.exists_modeZero_imag_solution`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory intervalIntegral
 

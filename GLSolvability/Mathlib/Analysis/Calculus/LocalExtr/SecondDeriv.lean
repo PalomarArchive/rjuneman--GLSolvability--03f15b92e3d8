@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Calculus.DerivativeTest
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
 
 /-!
 # Second-derivative conditions at local extrema
@@ -19,6 +21,8 @@ This is the one-dimensional part of node M3 of `BLUEPRINT.md`.
 * `IsLocalMax.deriv_deriv_nonpos`: at a local maximum of a function continuous there, `f'' ≤ 0`.
 * `IsLocalMin.deriv_deriv_nonneg`: at a local minimum of a function continuous there, `f'' ≥ 0`.
 -/
+
+@[expose] public section
 
 open Filter Topology
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.InfinityAlgebraic
+module
+
+public import GLSolvability.Infra.HigherModes.InfinityAlgebraic
 
 /-!
 # The exponential columns of mode `k ≥ 2` at infinity
@@ -16,6 +18,8 @@ and `exists_columnK` corrects it with relative errors `O(r⁻¹)`.
 
 * `exists_column_growK`, `exists_column_decayK`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

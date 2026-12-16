@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Basic
-import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+module
+
+public import GLSolvability.Infra.Profile.Basic
+public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 
 /-!
 # Bounds for vortex profiles
@@ -21,6 +23,8 @@ interior minimum gives `w'' < 0`.
 
 * `IsVortexProfile.abs_lt_one`: `|w r| < 1` for `r > 0` (blueprint V5).
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

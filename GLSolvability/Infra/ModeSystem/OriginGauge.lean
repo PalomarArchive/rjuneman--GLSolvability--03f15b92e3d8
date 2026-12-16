@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.OriginGreen
-import GLSolvability.Infra.ModeSystem.Basic
-import GLSolvability.Infra.Profile.Origin
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.ModeSystem.OriginGreen
+public import GLSolvability.Infra.ModeSystem.Basic
+public import GLSolvability.Infra.Profile.Origin
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Gauge reduction of the mode systems near the origin
@@ -28,6 +30,8 @@ The coupling is bounded (`|2w² − 1| ≤ 1`, `w² ≤ K r²`): it gains `r²` 
 * `exists_gauge_bounds`
 * `gauge_pair_bounds`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

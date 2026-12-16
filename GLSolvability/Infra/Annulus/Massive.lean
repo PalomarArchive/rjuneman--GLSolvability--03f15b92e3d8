@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Annulus.Operators
-import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+module
+
+public import GLSolvability.Infra.Annulus.Operators
+public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Estimates for the massive annular operator
@@ -23,6 +25,8 @@ gives the weighted bound `sup r²|v| ≤ sup r²|f|` for zero boundary data (R5)
 * `GLSolvability.IsVortexProfile.exists_annulus_massive_estimate`
 * `GLSolvability.IsVortexProfile.exists_annulus_massive_weighted_estimate`
 -/
+
+@[expose] public section
 
 open Set Filter
 open scoped Laplacian

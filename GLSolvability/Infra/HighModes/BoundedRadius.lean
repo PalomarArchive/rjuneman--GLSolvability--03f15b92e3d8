@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HighModes.Blowup
-import GLSolvability.Infra.HighModes.Limits
-import GLSolvability.Infra.HighModes.DiscUniqueness
-import GLSolvability.Infra.Elliptic.Barrier
-import GLSolvability.Infra.Setup.Norms
+module
+
+public import GLSolvability.Infra.HighModes.Blowup
+public import GLSolvability.Infra.HighModes.Limits
+public import GLSolvability.Infra.HighModes.DiscUniqueness
+public import GLSolvability.Infra.Elliptic.Barrier
+public import GLSolvability.Infra.Setup.Norms
 
 /-!
 # Blow-up sequences with bounded radii
@@ -22,6 +24,8 @@ satisfies the barrier form of D3 on `B_{R'}` and vanishes. The case `R' = 1` is 
 
 * `GLSolvability.IsVortexProfile.blowup_tendsto_zero_of_tendsto`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Metric
 open scoped Laplacian InnerProductSpace

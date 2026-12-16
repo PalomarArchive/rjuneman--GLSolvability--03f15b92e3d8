@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeZero.Origin
-import GLSolvability.Infra.Profile.Infinity
-import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import GLSolvability.Infra.Elementary
+module
+
+public import GLSolvability.Infra.ModeZero.Origin
+public import GLSolvability.Infra.Profile.Infinity
+public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import GLSolvability.Infra.Elementary
 
 /-!
 # The decaying solution of mode zero at infinity
@@ -21,6 +23,8 @@ Node Z3 of `BLUEPRINT.md` (Section 2 of the paper). The equation (2.6),
 
 * `GLSolvability.IsVortexProfile.exists_modeZero_decaying`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

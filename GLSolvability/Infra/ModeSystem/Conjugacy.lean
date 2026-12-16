@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.Basic
+module
+
+public import GLSolvability.Infra.ModeSystem.Basic
 
 /-!
 # Sign conjugacy of the mode systems
@@ -25,6 +27,8 @@ transfer.
 * `GLSolvability.isModeSolution_neg_iff`
 * `GLSolvability.isModeSolution_two_iff`
 -/
+
+@[expose] public section
 
 namespace GLSolvability
 

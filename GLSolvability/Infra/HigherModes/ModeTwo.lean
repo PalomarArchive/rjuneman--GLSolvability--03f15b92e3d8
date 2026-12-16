@@ -3,16 +3,18 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.Symplectic
-import GLSolvability.Infra.HigherModes.Estimates
-import GLSolvability.Infra.Fourier.Lift
-import GLSolvability.Infra.Elliptic.RemovableOrigin
-import GLSolvability.Infra.Setup.Norms
-import GLSolvability.Infra.Setup.Holder
-import GLSolvability.Infra.ModeSystem.Conjugacy
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
-import GLSolvability.Infra.Elementary
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.HigherModes.Symplectic
+public import GLSolvability.Infra.HigherModes.Estimates
+public import GLSolvability.Infra.Fourier.Lift
+public import GLSolvability.Infra.Elliptic.RemovableOrigin
+public import GLSolvability.Infra.Setup.Norms
+public import GLSolvability.Infra.Setup.Holder
+public import GLSolvability.Infra.ModeSystem.Conjugacy
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Infra.Elementary
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Solvability in mode two
@@ -38,6 +40,8 @@ The supporting results for D2 are stated for general `k`, with mode restrictions
 * `IsVortexProfile.exists_solution_of_isModeSolution`
 * `IsVortexProfile.exists_highMode_solution`
 -/
+
+@[expose] public section
 
 open Set Real MeasureTheory Filter Topology
 open scoped NNReal ENNReal Laplacian InnerProductSpace

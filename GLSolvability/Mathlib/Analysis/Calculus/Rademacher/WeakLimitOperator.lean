@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimit
+module
+
+public import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimit
 
 /-!
 # Derivatives of locally uniform limits against operator weights
@@ -25,6 +27,8 @@ The proof expands in an orthonormal basis `b` of `F`:
 
 * `tendsto_integral_smul_fderiv_of_tendstoLocallyUniformlyOn`
 -/
+
+@[expose] public section
 
 open Filter MeasureTheory Topology Set Metric
 open scoped NNReal InnerProductSpace

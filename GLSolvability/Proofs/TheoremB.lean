@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Assembly
-import GLSolvability.Statements.TheoremB
+module
+
+public import GLSolvability.Infra.Assembly
+public import GLSolvability.Statements.TheoremB
 
 /-!
 # Proof of Theorem B
@@ -13,6 +15,8 @@ Node X3 of `BLUEPRINT.md`: the frozen statement `GLSolvability.TheoremB` (the co
 `GLChallenge.exists_solution` in `Challenge.lean`, Remark 1.2 of the paper with a bound near the
 origin) holds. It is X1's `IsVortexProfile.exists_solution` for each profile.
 -/
+
+@[expose] public section
 
 namespace GLSolvability
 

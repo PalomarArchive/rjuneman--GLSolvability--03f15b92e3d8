@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Fourier.Reduction
-import GLSolvability.Infra.Fourier.Modes
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+module
+
+public import GLSolvability.Infra.Fourier.Reduction
+public import GLSolvability.Infra.Fourier.Modes
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # The reduced operator in coefficient form under rescaling
@@ -26,6 +28,8 @@ its rescaling identity, and continuity and Hölder bounds for the coefficients.
 * `continuousOn_redB`, `continuousOn_redQ`
 * `contDiffAt_redB_inv`, `holder_redB_inv`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Metric
 open scoped Laplacian ContDiff NNReal

@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Fourier.LowModes
+module
+
+public import GLSolvability.Infra.Fourier.LowModes
 
 /-!
 # Bounds for the low-mode projections
@@ -18,6 +20,8 @@ bounded separately, through the convolution form of the pieces.
 * `GLSolvability.locallyHolder_lowModeProjection` and companions
 * `GLSolvability.IsVortexProfile.normStarStar_lowModeProjection_le` and companions
 -/
+
+@[expose] public section
 
 open Set Real
 open EuclideanSpace (polar planeRotation planeReflection)

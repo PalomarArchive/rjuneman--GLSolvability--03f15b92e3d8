@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Fourier.Lift
-import GLSolvability.Mathlib.Analysis.Fourier.Circle
+module
+
+public import GLSolvability.Infra.Fourier.Lift
+public import GLSolvability.Mathlib.Analysis.Fourier.Circle
 
 /-!
 # The mode equations
@@ -25,6 +27,8 @@ derivatives are integrated by parts on the circle (M4), using the polar form of 
 * `GLSolvability.hasDerivAt_modeCoeff_of_reducedOp`
 * `GLSolvability.hasDerivAt_modeZeroCoeff_of_reducedOp`
 -/
+
+@[expose] public section
 
 open Real Set Filter Topology MeasureTheory
 open EuclideanSpace (polar)

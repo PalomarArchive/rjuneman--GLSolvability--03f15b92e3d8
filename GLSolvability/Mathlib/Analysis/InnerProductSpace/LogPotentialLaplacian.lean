@@ -3,13 +3,15 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotential
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotential
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
 # The logarithmic potential solves `Δ N f = f` in the sense of distributions
@@ -25,6 +27,8 @@ logarithmic potential satisfies `∫ N f Δη = ∫ f η` for every compactly su
 * `integral_log_norm_mul_laplacian`
 * `integral_logPotential_mul_laplacian`
 -/
+
+@[expose] public section
 
 open MeasureTheory Metric Real Set Filter InnerProductSpace Function
 open scoped Laplacian RealInnerProductSpace Topology

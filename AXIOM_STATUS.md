@@ -20,7 +20,7 @@ node's Lean code. Last full check: **12 Dec 2026**, Lean `v4.33.1`, Mathlib `v4.
 
 | File | SHA-256 | State |
 |---|---|---|
-| `Challenge.lean` | `239d2bac5e56d31941909e2f8814b65f9656627f8b92c02572af61ab50ad3625` | **frozen** by the author, 12 Dec 2026 (BLUEPRINT.md, Decision 1); fifth theorem added at the author's request on 16 Dec 2026 (Decision 9), hash regenerated; hash in `Challenge.lean.sha256`, checked by CI |
+| `Challenge.lean` | `1d586de0230cd45088b3979f5d0efc324580ef58f981ef41f4866c3bef3b3439` | **frozen** by the author, 12 Dec 2026 (BLUEPRINT.md, Decision 1); fifth theorem added at the author's request on 16 Dec 2026 (Decision 9); converted to a Lean module at the author's request on 16 Dec 2026 (Decision 10, header only), hash regenerated; hash in `Challenge.lean.sha256`, checked by CI |
 | `notes/informal-statements.tex` | `476b607a30fb20feef43f467b1d5d747c769cd47b2aec149a70416e63371bc59` | 27 Nov 2026, author-approved specification |
 | `notes/paper.pdf` | `19479ecfa19e2b6998888f779face5da1ed56ecdceb4d2b2bbbf10bad078425e` | JFA 289 (2025) 111105 |
 
@@ -64,6 +64,10 @@ CI checks:
 **16 Dec 2026** (Decision 9): `Challenge.lean` gains `exists_eq_of_linearizedOp_eq_zero`
 (nondegeneracy, S13); it compiles with exactly five `sorry` warnings (lines 76, 91, 144, 156,
 172), and `scripts/check_statements.sh` compares 33 entries.
+
+**16 Dec 2026** (Decision 10): every `.lean` file is a Lean module. `Challenge.lean` changed only in
+its header (`module`, `public import Mathlib`, `@[expose] public section`); it still compiles with
+exactly five `sorry` warnings, and `scripts/check_statements.sh` still compares 33 entries.
 
 ## Counts
 

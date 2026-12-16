@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeZero.Pair
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.ModeZero.Pair
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # The bounded kernel in mode `0`
@@ -23,6 +25,8 @@ without bound at `∞`.
   component.
 * `GLSolvability.IsVortexProfile.mode_zero_kernel`: the mode-`0` system.
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real Asymptotics
 

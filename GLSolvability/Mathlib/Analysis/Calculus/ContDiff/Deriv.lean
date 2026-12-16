@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-!
 # `C²` from two derivatives
@@ -16,6 +18,8 @@ A function on an open set of `ℝ` with a derivative `u'`, which in turn has a c
 
 * `contDiffOn_two_of_hasDerivAt`
 -/
+
+@[expose] public section
 
 open Set
 

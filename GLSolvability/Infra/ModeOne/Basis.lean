@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.BasisColumns
+module
+
+public import GLSolvability.Infra.ModeOne.BasisColumns
 
 /-!
 # The matched global basis of mode one
@@ -28,6 +30,8 @@ middle), so that T8 can split at `1/2`.
 * `GLSolvability.IsModeOneBasis`: the conclusion, as a predicate (T6–T8 use it).
 * `GLSolvability.IsVortexProfile.mode_one_fundamental_system`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Asymptotics Real
 

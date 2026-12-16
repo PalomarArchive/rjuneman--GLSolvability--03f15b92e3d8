@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Annulus.FourierBound
+module
+
+public import GLSolvability.Infra.Annulus.FourierBound
 
 /-!
 # The estimate for the massless annular operator
@@ -18,6 +20,8 @@ difference solves `D₀ = 0` and is bounded by its boundary values (maximum prin
 
 * `GLSolvability.IsVortexProfile.annulus_massless_estimate`
 -/
+
+@[expose] public section
 
 open Set Real
 open EuclideanSpace (polar)

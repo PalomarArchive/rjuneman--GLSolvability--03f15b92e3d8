@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.ProfileODE
+module
+
+public import GLSolvability.Infra.Profile.ProfileODE
 
 /-!
 # Solutions of the profile equation vanishing at the origin
@@ -20,6 +22,8 @@ difference.
 * `GLSolvability.exists_tendsto_div_of_solvesProfileODE`
 * `GLSolvability.eventuallyEq_of_solvesProfileODE`
 -/
+
+@[expose] public section
 
 open Set Filter Topology MeasureTheory
 open scoped NNReal

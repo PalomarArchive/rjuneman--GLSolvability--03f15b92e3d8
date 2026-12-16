@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # Interior gradient bound for the Poisson equation
@@ -22,6 +24,8 @@ M9 bounds the potential and its gradient.
 
 * `GLSolvability.gradient_le_of_laplacian`
 -/
+
+@[expose] public section
 
 open Metric Set Filter MeasureTheory InnerProductSpace Function
 open scoped Laplacian Topology ContDiff

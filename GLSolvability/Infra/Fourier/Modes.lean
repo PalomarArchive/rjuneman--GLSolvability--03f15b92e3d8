@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.Fourier.Circle
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Mathlib.Analysis.Fourier.Circle
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Angular Fourier modes
@@ -40,6 +42,8 @@ with real coefficient vectors `(q^l_{k1}, q^l_{k2}) ∈ ℝ² = EuclideanSpace �
 * `GLSolvability.eq_zero_of_angularMode_eq_zero`, `GLSolvability.eq_zero_of_modeCoeff_eq_zero`:
   Fourier uniqueness on a circle (F5).
 -/
+
+@[expose] public section
 
 open Real Set Metric MeasureTheory Function
 open EuclideanSpace (polar)

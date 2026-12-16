@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Infinity
-import GLSolvability.Infra.Profile.Origin
+module
+
+public import GLSolvability.Infra.Profile.Infinity
+public import GLSolvability.Infra.Profile.Origin
 
 /-!
 # Uniqueness of the profile
@@ -22,6 +24,8 @@ identically, hence so does `F'`, and `w₁² = w₂²`.
 
 * `GLSolvability.IsVortexProfile.eqOn_Ici`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.InfinityColumn
-import GLSolvability.Infra.ModeOne.InfinityAlgebraic
+module
+
+public import GLSolvability.Infra.HigherModes.InfinityColumn
+public import GLSolvability.Infra.ModeOne.InfinityAlgebraic
 
 /-!
 # The algebraic columns of mode `k ≥ 2` at infinity
@@ -20,6 +22,8 @@ the `∂² − 2` inverse gains no power on differentiation.
 
 * `exists_column_algK`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

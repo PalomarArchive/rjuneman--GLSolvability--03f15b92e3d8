@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder
-import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
+module
+
+public import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder
+public import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
 
 /-!
 # The Dirichlet problem for second-order linear ODEs
@@ -20,6 +22,8 @@ existence is linear shooting with global existence (M1) for the coefficients ext
 * `eqOn_of_dirichlet_secondOrder`
 * `exists_dirichlet_secondOrder`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

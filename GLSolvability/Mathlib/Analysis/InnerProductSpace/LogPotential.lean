@@ -3,16 +3,18 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Haar.Unique
+module
+
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-!
 # The logarithmic potential of a bounded density in the plane
@@ -36,6 +38,8 @@ in later files.
 * `exists_bound_logPotential`
 -/
 
+@[expose] public section
+
 open MeasureTheory Metric Real Set Filter InnerProductSpace
 open scoped Topology
 
@@ -50,7 +54,7 @@ def logPotentialGrad (f : EuclideanSpace ℝ (Fin 2) → ℝ) (x : EuclideanSpac
     EuclideanSpace ℝ (Fin 2) :=
   (2 * π)⁻¹ • ∫ y, (f y / ‖x - y‖ ^ 2) • (x - y)
 
-private abbrev Plane := EuclideanSpace ℝ (Fin 2)
+local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 
 /-- Convolution with a scalar density, before multiplication by the normalizing constant. -/
 private def potential {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -75,8 +79,8 @@ private theorem support_preimage_ball {x : Plane} {a R : ℝ} (hx : x ∈ ball 0
 /-- The inverse radial distance is locally integrable in two dimensions. -/
 private theorem integrableOn_inv_norm (R : ℝ) :
     IntegrableOn (fun z : Plane ↦ ‖z‖⁻¹) (ball 0 R) := by
-  refine integrableOn_ball_of_norm_le_rpow (by simp [Plane]) (α := 1) (C := 1)
-    (by simp [Plane]) ?_ ((continuous_norm.measurable.inv).aestronglyMeasurable)
+  refine integrableOn_ball_of_norm_le_rpow (by simp) (α := 1) (C := 1)
+    (by simp) ?_ ((continuous_norm.measurable.inv).aestronglyMeasurable)
   exact Eventually.of_forall fun z ↦ by
     rw [Real.norm_eq_abs, abs_of_nonneg (by positivity), one_mul, Real.rpow_neg_one]
 

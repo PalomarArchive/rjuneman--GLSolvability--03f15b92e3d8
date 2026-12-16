@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.Order.Compact
+module
+
+public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Topology.Order.Compact
 
 /-!
 # The one-dimensional maximum principle
@@ -27,6 +29,8 @@ The comparison form: if `L u ≥ L v` on `(a, b)` and `u ≤ v` at `a` and `b`, 
 * `le_max_of_secondOrder_nonneg`: the weak maximum principle.
 * `le_of_secondOrder_comparison`: the comparison principle.
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

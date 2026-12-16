@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Statements.IsVortexProfile
+module
+
+public import GLSolvability.Statements.IsVortexProfile
 
 /-!
 # Basic facts about vortex profiles
@@ -17,6 +19,8 @@ solved for `w''`, and continuity at `0` from the right.
 * `IsVortexProfile.contDiffAt`, `IsVortexProfile.hasDerivAt`, `IsVortexProfile.hasDerivAt_deriv`
 * `IsVortexProfile.deriv_deriv_eq`: `w'' = w / r² - w' / r - (1 - w²) w` for `r > 0`.
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

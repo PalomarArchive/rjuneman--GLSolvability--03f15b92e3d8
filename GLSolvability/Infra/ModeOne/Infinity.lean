@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.InfinityExponential
-import GLSolvability.Infra.ModeOne.Translation
-import GLSolvability.Infra.Elementary
+module
+
+public import GLSolvability.Infra.ModeOne.InfinityExponential
+public import GLSolvability.Infra.ModeOne.Translation
+public import GLSolvability.Infra.Elementary
 
 /-!
 # The basis of mode one at infinity
@@ -24,6 +26,8 @@ each with derivative bounds, built by Volterra perturbation (M2).
 
 * `GLSolvability.IsVortexProfile.exists_modeOne_infinity_basis`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real
 

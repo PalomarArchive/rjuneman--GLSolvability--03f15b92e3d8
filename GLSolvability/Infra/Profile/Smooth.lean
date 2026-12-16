@@ -3,12 +3,14 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Bootstrap
-import GLSolvability.Infra.Profile.Origin
-import GLSolvability.Infra.Setup.Vortex
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+module
+
+public import GLSolvability.Infra.Profile.Bootstrap
+public import GLSolvability.Infra.Profile.Origin
+public import GLSolvability.Infra.Setup.Vortex
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Smoothness of the vortex and the vortex equation
@@ -30,6 +32,8 @@ Node V10 of `BLUEPRINT.md` ((P5) of the note). For a profile `w`, the vortex
 * `GLSolvability.IsVortexProfile.contDiff_vortex`
 * `GLSolvability.IsVortexProfile.laplacian_vortex`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped ContDiff Laplacian

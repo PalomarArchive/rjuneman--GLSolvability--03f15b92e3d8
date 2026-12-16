@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.Basis
-import GLSolvability.Infra.ModeSystem.Lagrange
-import GLSolvability.Infra.Elementary
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.ModeOne.Basis
+public import GLSolvability.Infra.ModeSystem.Lagrange
+public import GLSolvability.Infra.Elementary
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Symplectic normalization of the mode-one basis
@@ -23,6 +25,8 @@ unchanged.
 * `GLSolvability.IsModeOneBasis.exists_isSymplecticBasis`
 * `GLSolvability.IsVortexProfile.exists_modeOne_symplecticBasis`
 -/
+
+@[expose] public section
 
 open Set Real Filter Topology
 

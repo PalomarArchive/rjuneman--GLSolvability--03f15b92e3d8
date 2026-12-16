@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The degree-one vortex
@@ -14,6 +16,8 @@ of this copy. `Solution.lean` repeats `Challenge.lean` verbatim and closes its t
 library, which typechecks because the two definitions unfold to the same term. Do not edit; CI
 compares it with the original (`scripts/check_statements.sh`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal NNReal Topology ComplexConjugate InnerProductSpace Laplacian

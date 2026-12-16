@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Continuation
-import GLSolvability.Infra.Profile.ShootingBounds
+module
+
+public import GLSolvability.Infra.Profile.Continuation
+public import GLSolvability.Infra.Profile.ShootingBounds
 
 /-!
 # Existence of the profile by shooting
@@ -22,6 +24,8 @@ and `W α*` is increasing with values in `(0, 1)`, so it tends to `1` and is a p
 
 * `GLSolvability.exists_isVortexProfile`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

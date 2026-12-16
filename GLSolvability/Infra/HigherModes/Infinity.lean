@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.InfinityExponential
-import GLSolvability.Infra.HigherModes.InfinityIndependence
+module
+
+public import GLSolvability.Infra.HigherModes.InfinityExponential
+public import GLSolvability.Infra.HigherModes.InfinityIndependence
 
 /-!
 # The basis of the modes `k ≥ 2` at infinity
@@ -23,6 +25,8 @@ each with derivative bounds. There is no resonance at the first correction, sinc
 
 * `GLSolvability.IsVortexProfile.exists_highMode_infinity_basis`
 -/
+
+@[expose] public section
 
 open Set Real
 

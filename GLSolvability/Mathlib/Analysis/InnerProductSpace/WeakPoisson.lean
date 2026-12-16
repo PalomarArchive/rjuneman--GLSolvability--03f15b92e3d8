@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
 
 /-!
 # Weak solutions of the Poisson equation with a bounded right-hand side
@@ -22,6 +24,8 @@ disc.
 
 * `exists_harmonicOnNhd_eqOn_add_logPotential`
 -/
+
+@[expose] public section
 
 open MeasureTheory Metric Set
 open scoped ContDiff Laplacian

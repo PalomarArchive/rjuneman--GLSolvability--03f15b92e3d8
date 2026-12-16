@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Kernel
-import GLSolvability.Statements.Nondegeneracy
+module
+
+public import GLSolvability.Infra.Kernel
+public import GLSolvability.Statements.Nondegeneracy
 
 /-!
 # Proof of the nondegeneracy of the vortex
@@ -13,6 +15,8 @@ Node X8 of `BLUEPRINT.md`: the frozen statement `GLSolvability.Nondegeneracy` (t
 `GLChallenge.exists_eq_of_linearizedOp_eq_zero` in `Challenge.lean`, (A1) of the note) holds. It
 is X7's `IsVortexProfile.exists_eq_of_linearizedOp_eq_zero` for each profile.
 -/
+
+@[expose] public section
 
 namespace GLSolvability
 

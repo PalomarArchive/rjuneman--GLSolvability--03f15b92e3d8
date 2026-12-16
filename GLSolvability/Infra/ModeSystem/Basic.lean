@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Fourier.Lift
-import GLSolvability.Infra.Profile.Estimates
-import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
+module
+
+public import GLSolvability.Infra.Fourier.Lift
+public import GLSolvability.Infra.Profile.Estimates
+public import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
 
 /-!
 # Global theory of the mode systems
@@ -37,6 +39,8 @@ data at `r₀ ∈ I`, are unique given the data, are `C²`, and the homogeneous 
 * `GLSolvability.IsModeSolution.add`, `GLSolvability.IsModeSolution.smul`,
   `GLSolvability.IsModeSolution.sub`, `GLSolvability.IsModeSolution.mono`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

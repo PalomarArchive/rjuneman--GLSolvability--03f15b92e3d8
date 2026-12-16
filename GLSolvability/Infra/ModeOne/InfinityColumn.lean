@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.InfinityWeights
-import GLSolvability.Infra.ModeSystem.Basic
-import GLSolvability.Mathlib.Analysis.ODE.Volterra
+module
+
+public import GLSolvability.Infra.ModeOne.InfinityWeights
+public import GLSolvability.Infra.ModeSystem.Basic
+public import GLSolvability.Mathlib.Analysis.ODE.Volterra
 
 /-!
 # One column of the basis at infinity
@@ -25,6 +27,8 @@ weights `ν₁`, `ν₂`, the remainder solves a fixed-point problem for the inv
 * `isModeSolution_ansatz`
 * `exists_column`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

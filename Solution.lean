@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib
-import GLSolvability
+module
+
+public import Mathlib
+public import GLSolvability
 
 /-!
 # The degree-one vortex and solvability of the linearised Ginzburg–Landau equation
@@ -29,6 +31,8 @@ vortex, (A1) of the note (the inclusion of the bounded kernel of `L_W` in the sp
 * Quantities with values in `[0, ∞]` are in `ℝ≥0∞`, with `‖·‖ₑ` the norm in `ℝ≥0∞`; constants
   are in `ℝ≥0`.
 -/
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal NNReal Topology ComplexConjugate InnerProductSpace Laplacian

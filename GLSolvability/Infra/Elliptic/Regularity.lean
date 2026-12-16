@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialGradHolder
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialHolder
-import GLSolvability.Mathlib.Topology.MetricSpace.Holder
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialGradHolder
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialHolder
+public import GLSolvability.Mathlib.Topology.MetricSpace.Holder
 
 /-!
 # Regularity of Lipschitz weak solutions
@@ -29,6 +31,8 @@ the a.e. derivative in the drift term.
 
 * `GLSolvability.contDiffOn_of_weak_solution`
 -/
+
+@[expose] public section
 
 open Filter InnerProductSpace MeasureTheory Metric Set
 open scoped ContDiff ENNReal Laplacian NNReal Topology

@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Statements.IsVortexProfile
+module
+
+public import GLSolvability.Statements.IsVortexProfile
 
 /-!
 # The profile equation on a set of radii
@@ -17,6 +19,8 @@ the profile equation (1.3) of the paper, `w'' + w'/r − w/r² + (1 − w²) w =
 * `GLSolvability.IsVortexProfile.solvesProfileODE`: a profile solves (1.3) on `(0, ∞)`.
 * `GLSolvability.SolvesProfileODE.mono`: restriction to a smaller set.
 -/
+
+@[expose] public section
 
 open Set
 

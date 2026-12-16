@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HighModes.Contradiction
-import GLSolvability.Infra.HighModes.BoundedRadius
-import GLSolvability.Infra.HighModes.Origin
+module
+
+public import GLSolvability.Infra.HighModes.Contradiction
+public import GLSolvability.Infra.HighModes.BoundedRadius
+public import GLSolvability.Infra.HighModes.Origin
 
 /-!
 # The estimate uniform in the radius and the number of modes
@@ -21,6 +23,8 @@ tend to `0` (excluded by D8), stay in a compact annulus while `Rₙ → ∞` (D5
 
 * `GLSolvability.IsVortexProfile.finite_mode_uniform_estimate`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Metric
 

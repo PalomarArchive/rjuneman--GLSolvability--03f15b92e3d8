@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Topology.MetricSpace.Thickening
 
 /-!
 # Smoothness of averages along rays
@@ -20,6 +22,8 @@ regular solutions of the profile equation.
 
 * `contDiffOn_integral_mul_comp_mul`
 -/
+
+@[expose] public section
 
 open Filter MeasureTheory Metric Set
 open scoped ContDiff Topology

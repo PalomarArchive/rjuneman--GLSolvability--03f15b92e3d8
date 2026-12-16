@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.ODE.Dirichlet
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
-import GLSolvability.Infra.Annulus.Operators
-import GLSolvability.Infra.Fourier.Lift
+module
+
+public import GLSolvability.Mathlib.Analysis.ODE.Dirichlet
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
+public import GLSolvability.Infra.Annulus.Operators
+public import GLSolvability.Infra.Fourier.Lift
 
 /-!
 # Finite-mode Dirichlet problems on annuli
@@ -33,6 +35,8 @@ the weak maximum principle (M8) with R1's drift bound.
 * `GLSolvability.IsVortexProfile.eqOn_annulus_of_annularScalarOp`
 * `GLSolvability.IsVortexProfile.exists_annulus_dirichlet`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped Real

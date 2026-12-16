@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Fourier.LowModesBounds
-import GLSolvability.Infra.Setup.Pairing
-import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
+module
+
+public import GLSolvability.Infra.Fourier.LowModesBounds
+public import GLSolvability.Infra.Setup.Pairing
+public import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
 
 /-!
 # The translation pairings by mode
@@ -28,6 +30,8 @@ Both follow from G3's polar forms of the integrands, integrated over each circle
 * `GLSolvability.IsVortexProfile.integral_inner_modeZeroProjection` and the other vanishing
   pairings
 -/
+
+@[expose] public section
 
 open Set Real MeasureTheory
 open scoped InnerProductSpace

@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Fourier.Reduction
-import GLSolvability.Infra.Profile.Estimates
+module
+
+public import GLSolvability.Infra.Fourier.Reduction
+public import GLSolvability.Infra.Profile.Estimates
 
 /-!
 # The scalar annular operators
@@ -31,6 +33,8 @@ They are written in the form of the maximum principle M8, `Δv + Dv(b) + c v` wi
 * `GLSolvability.IsVortexProfile.annularPotential_mem_Icc`
 * `GLSolvability.reducedOp_re_eq_annularScalarOp`, `GLSolvability.reducedOp_im_eq_annularScalarOp`
 -/
+
+@[expose] public section
 
 open Set
 open scoped Laplacian

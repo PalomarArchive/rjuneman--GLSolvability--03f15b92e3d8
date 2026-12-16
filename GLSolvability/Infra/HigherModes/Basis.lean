@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.BasisColumns
+module
+
+public import GLSolvability.Infra.HigherModes.BasisColumns
 
 /-!
 # The matched global basis of the higher modes
@@ -31,6 +33,8 @@ The envelopes at `0` hold on `(0, 1/2]` and those at `∞` on `[1/2, ∞)`, so t
 * `GLSolvability.IsHighModeBasis`: the conclusion, as a predicate (H5–H7 use it).
 * `GLSolvability.IsVortexProfile.higher_mode_fundamental_system`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Asymptotics Real
 

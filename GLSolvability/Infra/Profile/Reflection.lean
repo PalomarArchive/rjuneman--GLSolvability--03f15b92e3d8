@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The reflection comparison
@@ -25,6 +27,8 @@ last zero `e^{T₀}` of a profile `w`.
 
 * `GLSolvability.reflection_comparison`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Setup.Norms
-import GLSolvability.Infra.Setup.PartialVortex
-import GLSolvability.Statements.SatisfiesOrthogonality
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+module
+
+public import GLSolvability.Infra.Setup.Norms
+public import GLSolvability.Infra.Setup.PartialVortex
+public import GLSolvability.Statements.SatisfiesOrthogonality
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 
 /-!
 # Integrability of the real pairing
@@ -27,6 +29,8 @@ measurable `h`) and `|⟨h, ∂ⱼW⟩| ≤ C H`.
 * `GLSolvability.IsVortexProfile.exists_abs_integral_inner_fderiv_vortex_le`
 * `GLSolvability.IsVortexProfile.satisfiesOrthogonality_iff`
 -/
+
+@[expose] public section
 
 open MeasureTheory
 open scoped InnerProductSpace

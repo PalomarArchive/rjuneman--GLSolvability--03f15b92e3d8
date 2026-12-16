@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.Nondegeneracy
-import GLSolvability.Infra.ModeOne.BasisWeights
+module
+
+public import GLSolvability.Infra.HigherModes.Nondegeneracy
+public import GLSolvability.Infra.ModeOne.BasisWeights
 
 /-!
 # Asymptotic weights for the matched higher-mode basis
@@ -32,6 +34,8 @@ exponential envelopes `r^p e^{±√2 r}`; the columns of H1 at `0⁺` and of H2 
 * `col1_atTop`
 * `colExp_atTop`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Asymptotics Real
 

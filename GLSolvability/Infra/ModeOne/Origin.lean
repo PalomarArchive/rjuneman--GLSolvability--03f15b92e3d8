@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.OriginColumn
-import GLSolvability.Infra.Elementary
+module
+
+public import GLSolvability.Infra.ModeOne.OriginColumn
+public import GLSolvability.Infra.Elementary
 
 /-!
 # The origin basis of mode one
@@ -22,6 +24,8 @@ removes the first-order perturbation.
 
 * `GLSolvability.IsVortexProfile.exists_modeOne_origin_basis`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real
 

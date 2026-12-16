@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.LocalRegular
-import GLSolvability.Infra.Profile.LocalUniqueness
-import GLSolvability.Infra.Profile.Truncated
-import GLSolvability.Mathlib.Analysis.ODE.GlobalExistence
+module
+
+public import GLSolvability.Infra.Profile.LocalRegular
+public import GLSolvability.Infra.Profile.LocalUniqueness
+public import GLSolvability.Infra.Profile.Truncated
+public import GLSolvability.Mathlib.Analysis.ODE.GlobalExistence
 
 /-!
 # The shooting family
@@ -28,6 +30,8 @@ uses.
 
 * `GLSolvability.exists_shootingFamily`
 -/
+
+@[expose] public section
 
 open Filter Set Topology
 open scoped ContDiff NNReal

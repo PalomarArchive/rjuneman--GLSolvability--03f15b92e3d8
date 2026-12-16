@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.OriginColumn
-import GLSolvability.Infra.ModeSystem.Euler
+module
+
+public import GLSolvability.Infra.HigherModes.OriginColumn
+public import GLSolvability.Infra.ModeSystem.Euler
 
 /-!
 # The four columns of the modes `k ≥ 2` near the origin
@@ -31,6 +33,8 @@ needs, so as to avoid the resonances (e.g. `s^{1−k}` rather than `s^{2−k}` i
 
 * `column_zero`, `column_one`, `column_two`, `column_three`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.Nondegeneracy
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.ModeOne.Nondegeneracy
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Asymptotic weights for the matched mode-one basis
@@ -28,6 +30,8 @@ The bounds use the following comparisons and compactness arguments.
 * `nonneg_of_isLittleO`
 * `eventually_pos_of_isLittleO`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Asymptotics Real
 

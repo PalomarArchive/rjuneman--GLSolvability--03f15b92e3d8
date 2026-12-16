@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.Basis
-import GLSolvability.Infra.ModeSystem.Lagrange
-import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.HigherModes.Basis
+public import GLSolvability.Infra.ModeSystem.Lagrange
+public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # The representation formula in the higher modes
@@ -26,6 +28,8 @@ componentwise bound is needed for `a₀` to converge).
 * `GLSolvability.IsHighModeBasis.hasDerivAt_highModeCoeff`
 * `GLSolvability.IsVortexProfile.higher_mode_representation`
 -/
+
+@[expose] public section
 
 open Set Real MeasureTheory Filter Topology
 

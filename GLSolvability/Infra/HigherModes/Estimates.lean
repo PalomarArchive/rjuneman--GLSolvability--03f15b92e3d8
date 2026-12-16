@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.Representation
-import GLSolvability.Infra.ModeOne.EstimateBounds
-import GLSolvability.Infra.Elementary
+module
+
+public import GLSolvability.Infra.HigherModes.Representation
+public import GLSolvability.Infra.ModeOne.EstimateBounds
+public import GLSolvability.Infra.Elementary
 
 /-!
 # Estimates for the particular solution in the higher modes
@@ -21,6 +23,8 @@ orthogonality condition is needed. Type 2 follows by K2 where the estimates are 
 
 * `GLSolvability.IsHighModeBasis.exists_highMode_estimates`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 
@@ -79,7 +83,7 @@ private theorem highModeCoeff_two {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ
   rw [highModeCoeff, if_neg (by decide)]
 
 /-- The hypotheses of H7 that the proof uses, for `k = m + 2`. -/
-private structure Setting (w : ℝ → ℝ) (m : ℕ) (z : Fin 4 → ℝ → ℝ²) (f : ℝ → ℝ²) (K C₀ A : ℝ) :
+structure Setting (w : ℝ → ℝ) (m : ℕ) (z : Fin 4 → ℝ → ℝ²) (f : ℝ → ℝ²) (K C₀ A : ℝ) :
     Prop where
   hK : 0 ≤ K
   hC : 0 ≤ C₀

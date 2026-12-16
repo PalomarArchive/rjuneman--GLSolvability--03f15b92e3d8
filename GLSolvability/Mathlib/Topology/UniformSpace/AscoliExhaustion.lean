@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
 /-!
 # A diagonal Arzelà–Ascoli theorem on an open set
@@ -26,6 +28,8 @@ defined on open sets `Ω n` such that every compact `K ⊆ Ω` lies in `Ω n` fo
 
 * `exists_tendstoLocallyUniformlyOn_subseq`
 -/
+
+@[expose] public section
 
 open Filter Topology Set
 open scoped NNReal BoundedContinuousFunction

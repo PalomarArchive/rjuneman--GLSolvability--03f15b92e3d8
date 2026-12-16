@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
-import Mathlib.Analysis.Complex.Isometry
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
+public import Mathlib.Analysis.Complex.Isometry
 
 /-!
 # Rotations and the reflection of the Euclidean plane
@@ -25,6 +27,8 @@ transported from `rotation` and `Complex.conjLIE` on `ℂ` through
 * `EuclideanSpace.planeRotation_add`, `EuclideanSpace.planeRotation_symm`
 * `EuclideanSpace.continuous_planeRotation_apply`
 -/
+
+@[expose] public section
 
 open Real
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+module
+
+public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Rotation derivatives of finite angular sums
@@ -23,6 +25,8 @@ R8 of `BLUEPRINT.md`.
 * `IsVortexProfile.exists_annulus_dirichlet_rotDeriv`: angular differentiation commutes with the
   annular Dirichlet solution operator for finite-mode data.
 -/
+
+@[expose] public section
 
 open Set Real Filter Topology
 open EuclideanSpace (polar planeRotation)

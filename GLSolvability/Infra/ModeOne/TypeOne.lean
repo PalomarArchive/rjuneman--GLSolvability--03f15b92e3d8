@@ -3,17 +3,19 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.Symplectic
-import GLSolvability.Infra.ModeOne.Estimates
-import GLSolvability.Infra.Fourier.Pairing
-import GLSolvability.Infra.Fourier.Lift
-import GLSolvability.Infra.Elliptic.RemovableOrigin
-import GLSolvability.Infra.Setup.Norms
-import GLSolvability.Infra.Setup.Holder
-import GLSolvability.Infra.ModeSystem.Conjugacy
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
-import GLSolvability.Infra.Elementary
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.ModeOne.Symplectic
+public import GLSolvability.Infra.ModeOne.Estimates
+public import GLSolvability.Infra.Fourier.Pairing
+public import GLSolvability.Infra.Fourier.Lift
+public import GLSolvability.Infra.Elliptic.RemovableOrigin
+public import GLSolvability.Infra.Setup.Norms
+public import GLSolvability.Infra.Setup.Holder
+public import GLSolvability.Infra.ModeSystem.Conjugacy
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Infra.Elementary
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Solvability in mode one, type 1
@@ -33,6 +35,8 @@ the origin (F4), and the origin is removable (E5).
 * `normStar_le_of_norm_psi_le` bounds `‖φ‖_*` from a pointwise bound on `ψ`.
 * `ofReal_mul_toReal` converts real bounds involving finite extended nonnegative reals.
 -/
+
+@[expose] public section
 
 open Set Real MeasureTheory
 open scoped NNReal ENNReal InnerProductSpace

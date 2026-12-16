@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Interval integrability up to the origin
@@ -15,6 +17,8 @@ Used by the Green operators of mode `0` (`Infra/ModeZero/`).
 
 * `ContinuousOn.intervalIntegrable_zero_of_bounded`
 -/
+
+@[expose] public section
 
 open Set MeasureTheory
 

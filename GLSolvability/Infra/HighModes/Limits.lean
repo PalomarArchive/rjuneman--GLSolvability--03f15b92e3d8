@@ -3,13 +3,15 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Elliptic.Compactness
-import GLSolvability.Infra.Fourier.Modes
-import GLSolvability.Infra.Profile.Smooth
-import GLSolvability.Infra.Profile.TheoremV
-import GLSolvability.Statements.LocallyHolder
-import GLSolvability.Statements.LinearizedOp
-import GLSolvability.Statements.Psi
+module
+
+public import GLSolvability.Infra.Elliptic.Compactness
+public import GLSolvability.Infra.Fourier.Modes
+public import GLSolvability.Infra.Profile.Smooth
+public import GLSolvability.Infra.Profile.TheoremV
+public import GLSolvability.Statements.LocallyHolder
+public import GLSolvability.Statements.LinearizedOp
+public import GLSolvability.Statements.Psi
 
 /-!
 # Compactness for the linearized operator and limits of modes
@@ -28,6 +30,8 @@ functions (D5, D7, D10).
 * `GLSolvability.angularMode_comp_smul` (for D8's rescaling)
 * `GLSolvability.LocallyHolder.holder_nhds` (E6's Hölder hypothesis from `LocallyHolder`, for D10)
 -/
+
+@[expose] public section
 
 open Set Filter Topology Metric Real
 open scoped NNReal InnerProductSpace Laplacian

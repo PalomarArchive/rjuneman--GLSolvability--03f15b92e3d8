@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.BasisWeights
-import GLSolvability.Infra.ModeSystem.Positivity
+module
+
+public import GLSolvability.Infra.HigherModes.BasisWeights
+public import GLSolvability.Infra.ModeSystem.Positivity
 
 /-!
 # Coefficients of the matched higher-mode basis
@@ -27,6 +29,8 @@ Node H4 of `BLUEPRINT.md` (Proposition 4.4 of the paper).
 * `e3_ne_zero`
 * `coeff1_ne_zero`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Asymptotics Real
 

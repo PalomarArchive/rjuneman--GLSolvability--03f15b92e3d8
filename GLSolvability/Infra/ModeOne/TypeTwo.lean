@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.TypeOne
-import GLSolvability.Infra.ModeSystem.Conjugacy
+module
+
+public import GLSolvability.Infra.ModeOne.TypeOne
+public import GLSolvability.Infra.ModeSystem.Conjugacy
 
 /-!
 # Solvability in mode one, type 2
@@ -19,6 +21,8 @@ orthogonal to `∂W/∂x₁`, the equation `Lφ = h` has a solution `φ ∈ C²(
 
 * `GLSolvability.mode_one_type_two_solvability`
 -/
+
+@[expose] public section
 
 open Set Real MeasureTheory
 open scoped NNReal ENNReal InnerProductSpace

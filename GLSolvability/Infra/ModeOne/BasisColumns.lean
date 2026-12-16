@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.BasisWeights
+module
+
+public import GLSolvability.Infra.ModeOne.BasisWeights
 
 /-!
 # Columns and coefficients of the matched mode-one basis
@@ -26,6 +28,8 @@ Node T5 of `BLUEPRINT.md` (Proposition 3.4 of the paper).
 * `d22_ne_zero`
 * `e3_ne_zero`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Asymptotics Real
 

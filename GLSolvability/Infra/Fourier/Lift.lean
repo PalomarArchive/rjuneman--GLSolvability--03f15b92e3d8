@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Fourier.Modes
-import GLSolvability.Infra.Fourier.Reduction
-import GLSolvability.Mathlib.Analysis.Calculus.ContDiff.Deriv
+module
+
+public import GLSolvability.Infra.Fourier.Modes
+public import GLSolvability.Infra.Fourier.Reduction
+public import GLSolvability.Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-!
 # Lifting radial solutions to the plane
@@ -36,6 +38,8 @@ The angular factors are written without an angle function: at `x = r e^{iθ}`,
   `GLSolvability.continuousOn_modeLift`, `GLSolvability.psi_iW_mul`: the API used by the
   solvability results (bounds, identification with the data, continuity)
 -/
+
+@[expose] public section
 
 open Real Set Filter Topology
 open EuclideanSpace (polar)

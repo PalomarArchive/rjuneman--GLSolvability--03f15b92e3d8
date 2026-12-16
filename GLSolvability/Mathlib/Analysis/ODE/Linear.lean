@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.ODE.ExistUnique
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
 # Linear ODEs on an open interval
@@ -22,6 +24,8 @@ existence time does not depend on the initial value, so local solutions extend t
 * `eqOn_of_hasDerivAt_linearODE`: uniqueness on `I`.
 * `exists_hasDerivAt_linearODE`: existence on all of `I`.
 -/
+
+@[expose] public section
 
 open Set
 open scoped NNReal Topology

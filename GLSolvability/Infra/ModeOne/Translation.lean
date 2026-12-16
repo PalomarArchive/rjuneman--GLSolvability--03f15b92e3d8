@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.Basic
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.ModeSystem.Basic
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # The translation solution of the mode-one system
@@ -26,6 +28,8 @@ is `(r⁻¹, −r⁻³ + O(r⁻⁵))`, with derivatives; globally `|z₁₁| ≤
 * `GLSolvability.IsVortexProfile.exists_translationSol_infinity`
 * `GLSolvability.IsVortexProfile.exists_norm_translationSol_le`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

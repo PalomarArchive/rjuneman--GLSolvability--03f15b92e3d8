@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Smooth
-import GLSolvability.Infra.Profile.TheoremV
-import GLSolvability.Statements.LinearizedOp
-import GLSolvability.Statements.Psi
+module
+
+public import GLSolvability.Infra.Profile.Smooth
+public import GLSolvability.Infra.Profile.TheoremV
+public import GLSolvability.Statements.LinearizedOp
+public import GLSolvability.Statements.Psi
 
 /-!
 # Polar reduction of the linearised operator
@@ -36,6 +38,8 @@ turns the last term into `−(1 − w²)ψ`, which cancels against `(1 − |W|²
 * `GLSolvability.reducedOp_re`, `GLSolvability.reducedOp_im`: (5.4)–(5.5).
 * `GLSolvability.reducedOp_polar`, `GLSolvability.linearizedOp_eq_iff`.
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real
 open scoped ContDiff Laplacian InnerProductSpace ComplexConjugate

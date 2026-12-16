@@ -3,12 +3,14 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Statements.LocallyHolder
-import GLSolvability.Statements.IsVortexProfile
-import GLSolvability.Statements.LinearizedOp
-import GLSolvability.Statements.NormStar
-import GLSolvability.Statements.NormStarStar
-import GLSolvability.Statements.SatisfiesOrthogonality
+module
+
+public import GLSolvability.Statements.LocallyHolder
+public import GLSolvability.Statements.IsVortexProfile
+public import GLSolvability.Statements.LinearizedOp
+public import GLSolvability.Statements.NormStar
+public import GLSolvability.Statements.NormStarStar
+public import GLSolvability.Statements.SatisfiesOrthogonality
 
 /-!
 # Statement of Theorem A (Theorem 1.1 of the paper)
@@ -19,6 +21,8 @@ library's copies of the definitions. `Proofs/` proves `GLSolvability.TheoremA`, 
 closes the theorem of `Challenge.lean` with that proof. Do not edit; CI compares the two statements
 (`scripts/check_statements.sh`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal NNReal Topology ComplexConjugate InnerProductSpace Laplacian

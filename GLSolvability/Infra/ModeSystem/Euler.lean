@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # The Euler model systems
@@ -34,6 +36,8 @@ decouples into two scalar Euler equations, with indicial roots `k, −k − 2` a
 * `GLSolvability.exists_eqOn_sum_eulerBasis`: every solution on an open interval in `(0, ∞)` is a
   linear combination of the basis, with the same combination for the derivatives.
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.OriginGreen
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import GLSolvability.Infra.ModeSystem.OriginGreen
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # Weighted Green operators near the origin for the modes `k ≥ 2`
@@ -27,6 +29,8 @@ Two families of Green operators for `∂² + (3/r)∂ − c/r²` on `(0, δ)`, b
 * `exists_originGreen_zpow`
 * `exists_originGreen_log`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

@@ -3,12 +3,14 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.Origin
-import GLSolvability.Infra.HigherModes.Infinity
-import GLSolvability.Infra.ModeSystem.Energy
-import GLSolvability.Infra.ModeSystem.Conjugacy
-import GLSolvability.Infra.Elementary
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.HigherModes.Origin
+public import GLSolvability.Infra.HigherModes.Infinity
+public import GLSolvability.Infra.ModeSystem.Energy
+public import GLSolvability.Infra.ModeSystem.Conjugacy
+public import GLSolvability.Infra.Elementary
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Nondegeneracy in the higher modes
@@ -31,6 +33,8 @@ By the origin basis (H1), such a solution is a combination of the columns `r^{kâ
 * `GLSolvability.IsVortexProfile.higher_mode_kernel_trivial`
 * `GLSolvability.IsVortexProfile.higher_mode_kernel_trivial_of_sq_eq_one`: both types (K2).
 -/
+
+@[expose] public section
 
 open Set Filter Topology Asymptotics Real
 

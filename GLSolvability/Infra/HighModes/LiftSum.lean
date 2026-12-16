@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Fourier.Lift
-import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+module
+
+public import GLSolvability.Infra.Fourier.Lift
+public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Finite sums of mode lifts
@@ -33,6 +35,8 @@ angular sum with modes `≥ m` is the `liftSum` of its own mode coefficients (re
 * `liftSum_eq_zero`
 * `eq_liftSum_modeCoeff`
 -/
+
+@[expose] public section
 
 open Real Set
 open EuclideanSpace (polar)

@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.Nondegeneracy
+module
+
+public import GLSolvability.Infra.HigherModes.Nondegeneracy
 
 /-!
 # The regular boundary map
@@ -20,6 +22,8 @@ a 2-dimensional space by H1). Type 2 reduces to type 1 by the isometry `J(v₁, 
 * `GLSolvability.IsVortexProfile.exists_regular_highMode_solution`: surjectivity, with a solution
   bounded near `0`.
 -/
+
+@[expose] public section
 
 open Set Filter Topology Asymptotics
 

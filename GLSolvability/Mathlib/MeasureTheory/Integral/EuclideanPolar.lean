@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+module
+
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 /-!
 # Integrals over the Euclidean plane in polar coordinates
@@ -27,6 +29,8 @@ The point `(r cos θ, r sin θ)` is written `!₂[r * cos θ, r * sin θ]`, whic
 * `EuclideanSpace.integrableOn_comp_polar_iff`
 * `EuclideanSpace.integral_eq_integral_polar_iterated`
 -/
+
+@[expose] public section
 
 open MeasureTheory Set Real
 

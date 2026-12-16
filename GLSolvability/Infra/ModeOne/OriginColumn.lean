@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.OriginGauge
-import GLSolvability.Infra.ModeOne.OriginWeights
-import GLSolvability.Infra.ModeSystem.Euler
+module
+
+public import GLSolvability.Infra.ModeSystem.OriginGauge
+public import GLSolvability.Infra.ModeOne.OriginWeights
+public import GLSolvability.Infra.ModeSystem.Euler
 
 /-!
 # The four columns of mode one near the origin
@@ -24,6 +26,8 @@ The four columns of Lemma 3.5 near `0`, each a solution on
 * `column_two`
 * `column_three`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

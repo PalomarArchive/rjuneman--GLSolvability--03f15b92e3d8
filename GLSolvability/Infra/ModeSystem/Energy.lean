@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.Basic
+module
+
+public import GLSolvability.Infra.ModeSystem.Basic
 
 /-!
 # Energy identity for `k ≥ 2`
@@ -26,6 +28,8 @@ A solution on `(0, R)` that is continuous up to `R` extends to `(0, ∞)` (K1
   `GLSolvability.IsVortexProfile.eqOn_zero_of_isModeSolution_dirichlet_Ioo`
 * `GLSolvability.IsVortexProfile.eqOn_zero_of_isModeSolution_decay`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

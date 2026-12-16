@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.InnerProductSpace.Laplacian
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # Basic facts about the Laplacian
@@ -21,6 +23,8 @@ Laplacian `Δ` on a finite-dimensional real inner product space. These complemen
 * `laplacian_comp_add_left`, `laplacian_comp_sub_left`, `laplacian_comp_add_smul`: the Laplacian
   of `z ↦ f (y + z)`, `z ↦ f (y - z)` and `z ↦ f (y + ρ • z)`.
 -/
+
+@[expose] public section
 
 open Set Filter Function InnerProductSpace
 open scoped Laplacian Topology

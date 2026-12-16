@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Positivity
-import GLSolvability.Statements.Vortex
+module
+
+public import GLSolvability.Infra.Profile.Positivity
+public import GLSolvability.Statements.Vortex
 
 /-!
 # Theorem V and Corollary V′
@@ -18,6 +20,8 @@ satisfies `|W(x)| = w(|x|) > 0` for `x ≠ 0`. Node V13 (Theorem V) will be adde
 * `GLSolvability.IsVortexProfile.norm_vortex_eq`: `‖vortex w x‖ = w ‖x‖` for a profile.
 * `GLSolvability.IsVortexProfile.vortex_ne_zero`: `vortex w x ≠ 0` for `x ≠ 0`.
 -/
+
+@[expose] public section
 
 open Set
 

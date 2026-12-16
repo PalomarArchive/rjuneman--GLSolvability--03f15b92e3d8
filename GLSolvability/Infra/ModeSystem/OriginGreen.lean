@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.GreenLayers
-import GLSolvability.Mathlib.Analysis.ODE.Volterra
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import GLSolvability.Infra.ModeSystem.GreenLayers
+public import GLSolvability.Mathlib.Analysis.ODE.Volterra
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Green operators for Euler equations near the origin
@@ -31,6 +33,8 @@ here depends on `w` or on `k`.
 * `exists_perturbedEuler_column`
 -/
 
+@[expose] public section
+
 open Set Filter Topology Real MeasureTheory
 
 namespace GLSolvability.OriginEuler
@@ -43,7 +47,7 @@ open GreenLayers (layerSign abs_layerSign layerSign_mul_self IsWeightedGreen exi
 def originLayerSet (b : Bool) (δ t : ℝ) : Set ℝ := bif b then Ioo t δ else Ioc 0 t
 
 /-- A layer on `(0, δ)`: `∫_t^δ f` (tail, `b = true`) or `∫_0^t f` (head). -/
-private noncomputable def originLayer (b : Bool) (δ : ℝ) (f : ℝ → ℝ) (t : ℝ) : ℝ :=
+noncomputable def originLayer (b : Bool) (δ : ℝ) (f : ℝ → ℝ) (t : ℝ) : ℝ :=
   ∫ s in originLayerSet b δ t, f s
 
 private theorem originLayerSet_subset {b : Bool} {δ t : ℝ} (ht : t ∈ Ioo 0 δ) :
@@ -135,11 +139,11 @@ private theorem originLayer_sub {b : Bool} {δ t : ℝ} {f g : ℝ → ℝ}
 /-! ### Two nested layers -/
 
 /-- Two nested layers: `A(r) · layer₂(B · layer₁(C · h))(r)`. -/
-private noncomputable def originGreen (b₁ b₂ : Bool) (δ : ℝ) (A B C h : ℝ → ℝ) (r : ℝ) : ℝ :=
+noncomputable def originGreen (b₁ b₂ : Bool) (δ : ℝ) (A B C h : ℝ → ℝ) (r : ℝ) : ℝ :=
   A r * originLayer b₂ δ (fun t ↦ B t * originLayer b₁ δ (fun s ↦ C s * h s) t) r
 
 /-- The derivative of `originGreen`. -/
-private noncomputable def originGreenDeriv (b₁ b₂ : Bool) (δ : ℝ) (A A' B C h : ℝ → ℝ)
+noncomputable def originGreenDeriv (b₁ b₂ : Bool) (δ : ℝ) (A A' B C h : ℝ → ℝ)
     (r : ℝ) : ℝ :=
   A' r * originLayer b₂ δ (fun t ↦ B t * originLayer b₁ δ (fun s ↦ C s * h s) t) r +
     layerSign b₂ * (A r * B r) * originLayer b₁ δ (fun s ↦ C s * h s) r

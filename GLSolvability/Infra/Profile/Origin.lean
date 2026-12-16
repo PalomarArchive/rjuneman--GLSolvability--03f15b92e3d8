@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.LocalRegular
-import GLSolvability.Infra.Profile.Positivity
-import GLSolvability.Infra.Profile.Symmetry
+module
+
+public import GLSolvability.Infra.Profile.LocalRegular
+public import GLSolvability.Infra.Profile.Positivity
+public import GLSolvability.Infra.Profile.Symmetry
 
 /-!
 # Asymptotics of a profile at the origin
@@ -23,6 +25,8 @@ Then `α ≥ 0` because `w > 0` (V6), and `α ≠ 0` because the solution with `
 * `GLSolvability.IsVortexProfile.exists_origin_expansion`
 * `GLSolvability.IsVortexProfile.exists_origin_bounds`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped ContDiff

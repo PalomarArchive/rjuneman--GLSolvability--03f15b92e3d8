@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Elliptic.CompactnessAux
-import GLSolvability.Infra.Elliptic.Regularity
-import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimitOperator
-import GLSolvability.Mathlib.Topology.UniformSpace.AscoliExhaustion
-import GLSolvability.Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+module
+
+public import GLSolvability.Infra.Elliptic.CompactnessAux
+public import GLSolvability.Infra.Elliptic.Regularity
+public import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimitOperator
+public import GLSolvability.Mathlib.Topology.UniformSpace.AscoliExhaustion
+public import GLSolvability.Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
 /-!
 # Elliptic compactness
@@ -32,6 +34,8 @@ limit equation, and E4 makes it a `C²` classical solution.
 
 * `GLSolvability.elliptic_compactness`
 -/
+
+@[expose] public section
 
 open Filter InnerProductSpace MeasureTheory Metric Set
 open scoped ContDiff Laplacian NNReal Topology

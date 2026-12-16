@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Basic
+module
+
+public import GLSolvability.Infra.Profile.Basic
 
 /-!
 # The profile in the logarithmic variable, and its reflection
@@ -23,6 +25,8 @@ the two equations of the reflection comparison (blueprint V15).
 * `IsVortexProfile.contDiff_logProfile`, `IsVortexProfile.deriv_deriv_logProfile`
 * `contDiff_reflect`, `deriv_reflect`, `deriv_deriv_reflect`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.ODE.Volterra
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import GLSolvability.Mathlib.Analysis.ODE.Volterra
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Global existence for globally Lipschitz fields on a half-line
@@ -26,6 +28,8 @@ Used by blueprint V3 (the shooting family for the truncated profile equation).
 
 * `exists_hasDerivWithinAt_Ici_of_lipschitzWith`
 -/
+
+@[expose] public section
 
 open Filter MeasureTheory Set
 open scoped NNReal Topology

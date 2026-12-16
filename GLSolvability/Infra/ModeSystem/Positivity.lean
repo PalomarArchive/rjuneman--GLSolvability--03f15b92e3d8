@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.Basic
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.ModeSystem.Basic
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Positivity propagation for the type-1 mode systems
@@ -26,6 +28,8 @@ Hence:
 * `GLSolvability.IsModeSolution.pos_of_tendsto_atTop`
 * `GLSolvability.IsModeSolution.false_of_tendsto_zero_of_pos`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

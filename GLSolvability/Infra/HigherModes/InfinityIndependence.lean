@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.InfinityAlgebraic
-import GLSolvability.Infra.Elementary
+module
+
+public import GLSolvability.Infra.ModeOne.InfinityAlgebraic
+public import GLSolvability.Infra.Elementary
 
 /-!
 # Independence of the basis of mode `k ≥ 2` at infinity
@@ -18,6 +20,8 @@ Node H2 of `BLUEPRINT.md` (Lemma 4.6 of the paper). Four functions with the lead
 
 * `highMode_independent`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real
 

@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
 /-!
 # Derivatives of locally uniform limits, tested against continuous functions
@@ -26,6 +28,8 @@ values, and for every continuous `g` with compact support in `Ω` and every dire
 * `ae_differentiableAt_of_tendstoLocallyUniformlyOn`
 * `tendsto_integral_fderiv_mul_of_tendstoLocallyUniformlyOn`
 -/
+
+@[expose] public section
 
 open Filter MeasureTheory Topology Set Metric
 open scoped NNReal

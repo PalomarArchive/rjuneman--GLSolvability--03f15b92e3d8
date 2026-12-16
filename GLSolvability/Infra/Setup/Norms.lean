@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Estimates
-import GLSolvability.Infra.Profile.TheoremV
-import GLSolvability.Statements.NormStar
-import GLSolvability.Statements.NormStarStar
+module
+
+public import GLSolvability.Infra.Profile.Estimates
+public import GLSolvability.Infra.Profile.TheoremV
+public import GLSolvability.Statements.NormStar
+public import GLSolvability.Statements.NormStarStar
 
 /-!
 # Norm calculus
@@ -36,6 +38,8 @@ Node G4 of `BLUEPRINT.md`. For the norms `‖φ‖_*` (`normStar`, (1.15) of the
 * `GLSolvability.IsVortexProfile.norm_le_of_normStarStar`
 * `GLSolvability.IsVortexProfile.exists_norm_psi_le_of_normStarStar`
 -/
+
+@[expose] public section
 
 open Set
 open scoped ENNReal

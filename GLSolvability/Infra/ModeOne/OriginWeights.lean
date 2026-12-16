@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.OriginGreen
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import GLSolvability.Infra.ModeSystem.OriginGreen
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 /-!
 # Weighted Green operators for mode one near the origin
@@ -30,6 +32,8 @@ Lemma 3.5, with explicit weights. `L = −log r`.
 * `exists_originGreen_E`
 * `exists_originGreen_F`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

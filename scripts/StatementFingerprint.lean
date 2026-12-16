@@ -3,18 +3,22 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
+module
+
+public import Lean
 
 /-!
 # Statement fingerprint
 
-This is a fragment, not a module, and it has no `import`. `scripts/check_statements.sh` appends it
-to three files and compares their outputs:
+This module only imports `Lean`, so it compiles on its own. `scripts/check_statements.sh` appends
+its body (everything after the line `@[expose] public section`) to three files and compares their
+outputs:
 
 * `Challenge.lean` itself;
 * `import GLSolvability`, whose `GLSolvability/Statements/` holds verbatim copies of the definitions
   of `Challenge.lean` in the namespace `GLSolvability`, and `Prop`-valued copies of its five
   theorem statements;
-* `Challenge.lean` with `import GLSolvability` added, which is how `Solution.lean` will begin.
+* `Challenge.lean` with `public import GLSolvability` added, which is how `Solution.lean` begins.
 
 Two comparisons are made.
 
@@ -32,6 +36,8 @@ Two comparisons are made.
 Terms are always compared up to the names of bound variables. Binder information (explicit or
 implicit) is compared.
 -/
+
+@[expose] public section
 
 namespace GLStatementCheck
 

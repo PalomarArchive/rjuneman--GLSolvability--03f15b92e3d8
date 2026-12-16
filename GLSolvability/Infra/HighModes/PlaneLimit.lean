@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HighModes.Uniform
-import GLSolvability.Infra.Fourier.Fejer
+module
+
+public import GLSolvability.Infra.HighModes.Uniform
+public import GLSolvability.Infra.Fourier.Fejer
 
 /-!
 # Solvability in the high modes
@@ -19,6 +21,8 @@ are bounded uniformly by D9 and F8; a subsequence converges (D11) to the solutio
 
 * `GLSolvability.IsVortexProfile.high_mode_solvability`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Metric
 

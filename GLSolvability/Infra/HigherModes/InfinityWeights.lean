@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.InfinityGreen
+module
+
+public import GLSolvability.Infra.HigherModes.InfinityGreen
 
 /-!
 # Weighted Green operators of mode `k` at infinity
@@ -23,6 +25,8 @@ Node H2 of `BLUEPRINT.md` (Lemma 4.6 of the paper). The instances of `EulerKGree
 * `eulerKGreen_exp_grow`, `eulerKGreen_exp_decay`
 * `expGreen_rpow`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

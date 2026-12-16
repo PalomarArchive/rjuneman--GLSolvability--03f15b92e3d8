@@ -3,13 +3,15 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Gradient
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
-import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Complex.Harmonic.MeanValue
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Gradient
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
+public import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
 
 /-!
 # Weyl's lemma in the plane
@@ -27,6 +29,8 @@ while they converge to `u` almost everywhere.
 
 * `exists_harmonicOnNhd_ae_eq_of_integral_mul_laplacian_eq_zero`
 -/
+
+@[expose] public section
 
 open MeasureTheory Metric Set Filter Function InnerProductSpace Real ContinuousLinearMap
 open scoped Laplacian ContDiff Convolution Topology

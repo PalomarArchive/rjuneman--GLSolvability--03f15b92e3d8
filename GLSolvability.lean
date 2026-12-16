@@ -1,185 +1,187 @@
-import GLSolvability.Example
-import GLSolvability.Infra.Annulus.AngularDeriv
-import GLSolvability.Infra.Annulus.Coupled
-import GLSolvability.Infra.Annulus.FourierBound
-import GLSolvability.Infra.Annulus.Gradient
-import GLSolvability.Infra.Annulus.Massive
-import GLSolvability.Infra.Annulus.Massless
-import GLSolvability.Infra.Annulus.Operators
-import GLSolvability.Infra.Assembly
-import GLSolvability.Infra.Elementary
-import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-import GLSolvability.Infra.Elliptic.Barrier
-import GLSolvability.Infra.Elliptic.Compactness
-import GLSolvability.Infra.Elliptic.CompactnessAux
-import GLSolvability.Infra.Elliptic.GradientLaplace
-import GLSolvability.Infra.Elliptic.InteriorGradient
-import GLSolvability.Infra.Elliptic.InteriorGradientScaled
-import GLSolvability.Infra.Elliptic.Regularity
-import GLSolvability.Infra.Elliptic.RemovableOrigin
-import GLSolvability.Infra.Fourier.Fejer
-import GLSolvability.Infra.Fourier.Lift
-import GLSolvability.Infra.Fourier.LowModes
-import GLSolvability.Infra.Fourier.LowModesBounds
-import GLSolvability.Infra.Fourier.ModeODE
-import GLSolvability.Infra.Fourier.Modes
-import GLSolvability.Infra.Fourier.Pairing
-import GLSolvability.Infra.Fourier.Reduction
-import GLSolvability.Infra.HighModes.Blowup
-import GLSolvability.Infra.HighModes.BoundaryMap
-import GLSolvability.Infra.HighModes.BoundedRadius
-import GLSolvability.Infra.HighModes.Contradiction
-import GLSolvability.Infra.HighModes.DiscUniqueness
-import GLSolvability.Infra.HighModes.FiniteDirichlet
-import GLSolvability.Infra.HighModes.LiftSum
-import GLSolvability.Infra.HighModes.Limits
-import GLSolvability.Infra.HighModes.Liouville
-import GLSolvability.Infra.HighModes.Origin
-import GLSolvability.Infra.HighModes.PlaneLimit
-import GLSolvability.Infra.HighModes.Rescaling
-import GLSolvability.Infra.HighModes.Uniform
-import GLSolvability.Infra.HigherModes.Basis
-import GLSolvability.Infra.HigherModes.BasisColumns
-import GLSolvability.Infra.HigherModes.BasisWeights
-import GLSolvability.Infra.HigherModes.Estimates
-import GLSolvability.Infra.HigherModes.Infinity
-import GLSolvability.Infra.HigherModes.InfinityAlgebraic
-import GLSolvability.Infra.HigherModes.InfinityColumn
-import GLSolvability.Infra.HigherModes.InfinityExponential
-import GLSolvability.Infra.HigherModes.InfinityGreen
-import GLSolvability.Infra.HigherModes.InfinityIndependence
-import GLSolvability.Infra.HigherModes.InfinityWeights
-import GLSolvability.Infra.HigherModes.ModeTwo
-import GLSolvability.Infra.HigherModes.Nondegeneracy
-import GLSolvability.Infra.HigherModes.Origin
-import GLSolvability.Infra.HigherModes.OriginColumn
-import GLSolvability.Infra.HigherModes.OriginColumns
-import GLSolvability.Infra.HigherModes.OriginIndependence
-import GLSolvability.Infra.HigherModes.OriginWeights
-import GLSolvability.Infra.HigherModes.Representation
-import GLSolvability.Infra.HigherModes.Symplectic
-import GLSolvability.Infra.Kernel
-import GLSolvability.Infra.ModeOne.Basis
-import GLSolvability.Infra.ModeOne.BasisColumns
-import GLSolvability.Infra.ModeOne.BasisWeights
-import GLSolvability.Infra.ModeOne.EstimateBounds
-import GLSolvability.Infra.ModeOne.Estimates
-import GLSolvability.Infra.ModeOne.Infinity
-import GLSolvability.Infra.ModeOne.InfinityAlgebraic
-import GLSolvability.Infra.ModeOne.InfinityColumn
-import GLSolvability.Infra.ModeOne.InfinityExponential
-import GLSolvability.Infra.ModeOne.InfinityGreen
-import GLSolvability.Infra.ModeOne.InfinityWeights
-import GLSolvability.Infra.ModeOne.NoOrthogonality
-import GLSolvability.Infra.ModeOne.Nondegeneracy
-import GLSolvability.Infra.ModeOne.Origin
-import GLSolvability.Infra.ModeOne.OriginColumn
-import GLSolvability.Infra.ModeOne.OriginWeights
-import GLSolvability.Infra.ModeOne.Representation
-import GLSolvability.Infra.ModeOne.Symplectic
-import GLSolvability.Infra.ModeOne.Translation
-import GLSolvability.Infra.ModeOne.TypeOne
-import GLSolvability.Infra.ModeOne.TypeTwo
-import GLSolvability.Infra.ModeSystem.Basic
-import GLSolvability.Infra.ModeSystem.Conjugacy
-import GLSolvability.Infra.ModeSystem.Energy
-import GLSolvability.Infra.ModeSystem.Euler
-import GLSolvability.Infra.ModeSystem.GreenLayers
-import GLSolvability.Infra.ModeSystem.Lagrange
-import GLSolvability.Infra.ModeSystem.OriginGauge
-import GLSolvability.Infra.ModeSystem.OriginGreen
-import GLSolvability.Infra.ModeSystem.Positivity
-import GLSolvability.Infra.ModeZero.Decay
-import GLSolvability.Infra.ModeZero.Green
-import GLSolvability.Infra.ModeZero.Kernel
-import GLSolvability.Infra.ModeZero.Nondegeneracy
-import GLSolvability.Infra.ModeZero.Origin
-import GLSolvability.Infra.ModeZero.OriginSingular
-import GLSolvability.Infra.ModeZero.Pair
-import GLSolvability.Infra.ModeZero.Real
-import GLSolvability.Infra.ModeZero.Solvability
-import GLSolvability.Infra.Profile.Basic
-import GLSolvability.Infra.Profile.Bootstrap
-import GLSolvability.Infra.Profile.Bounds
-import GLSolvability.Infra.Profile.Continuation
-import GLSolvability.Infra.Profile.Estimates
-import GLSolvability.Infra.Profile.ExistsUnique
-import GLSolvability.Infra.Profile.Infinity
-import GLSolvability.Infra.Profile.LocalRegular
-import GLSolvability.Infra.Profile.LocalUniqueness
-import GLSolvability.Infra.Profile.LogVariable
-import GLSolvability.Infra.Profile.Monotone
-import GLSolvability.Infra.Profile.Origin
-import GLSolvability.Infra.Profile.Positivity
-import GLSolvability.Infra.Profile.ProfileODE
-import GLSolvability.Infra.Profile.Reflection
-import GLSolvability.Infra.Profile.Shooting
-import GLSolvability.Infra.Profile.ShootingBounds
-import GLSolvability.Infra.Profile.Smooth
-import GLSolvability.Infra.Profile.Symmetry
-import GLSolvability.Infra.Profile.TheoremV
-import GLSolvability.Infra.Profile.Truncated
-import GLSolvability.Infra.Profile.Uniqueness
-import GLSolvability.Infra.Setup.Holder
-import GLSolvability.Infra.Setup.Norms
-import GLSolvability.Infra.Setup.Pairing
-import GLSolvability.Infra.Setup.PartialVortex
-import GLSolvability.Infra.Setup.Vortex
-import GLSolvability.Mathlib.Analysis.Calculus.ContDiff.Deriv
-import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.Laplacian
-import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
-import GLSolvability.Mathlib.Analysis.Calculus.ParametricIntegral
-import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimit
-import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimitOperator
-import GLSolvability.Mathlib.Analysis.Fourier.Circle
-import GLSolvability.Mathlib.Analysis.Fourier.Fejer
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.CircleMean
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Gradient
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.RemovablePoint
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotential
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialGradHolder
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialHolder
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.RemovablePoisson
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
-import GLSolvability.Mathlib.Analysis.ODE.Dirichlet
-import GLSolvability.Mathlib.Analysis.ODE.GlobalExistence
-import GLSolvability.Mathlib.Analysis.ODE.Linear
-import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder
-import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
-import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
-import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
-import GLSolvability.Mathlib.Analysis.ODE.VariationOfConstants
-import GLSolvability.Mathlib.Analysis.ODE.Volterra
-import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
-import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import GLSolvability.Mathlib.Topology.MetricSpace.Holder
-import GLSolvability.Mathlib.Topology.UniformSpace.AscoliExhaustion
-import GLSolvability.Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import GLSolvability.Proofs.CorollaryV
-import GLSolvability.Proofs.Nondegeneracy
-import GLSolvability.Proofs.TheoremA
-import GLSolvability.Proofs.TheoremB
-import GLSolvability.Proofs.TheoremV
-import GLSolvability.Statements.CorollaryV
-import GLSolvability.Statements.IsVortexProfile
-import GLSolvability.Statements.LinearizedOp
-import GLSolvability.Statements.LocallyHolder
-import GLSolvability.Statements.Nondegeneracy
-import GLSolvability.Statements.NormStar
-import GLSolvability.Statements.NormStarStar
-import GLSolvability.Statements.Psi
-import GLSolvability.Statements.SatisfiesOrthogonality
-import GLSolvability.Statements.TheoremA
-import GLSolvability.Statements.TheoremB
-import GLSolvability.Statements.TheoremV
-import GLSolvability.Statements.Vortex
+module  -- shake: keep-all --deprecated_module: ignore
+
+public import GLSolvability.Example
+public import GLSolvability.Infra.Annulus.AngularDeriv
+public import GLSolvability.Infra.Annulus.Coupled
+public import GLSolvability.Infra.Annulus.FourierBound
+public import GLSolvability.Infra.Annulus.Gradient
+public import GLSolvability.Infra.Annulus.Massive
+public import GLSolvability.Infra.Annulus.Massless
+public import GLSolvability.Infra.Annulus.Operators
+public import GLSolvability.Infra.Assembly
+public import GLSolvability.Infra.Elementary
+public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
+public import GLSolvability.Infra.Elliptic.Barrier
+public import GLSolvability.Infra.Elliptic.Compactness
+public import GLSolvability.Infra.Elliptic.CompactnessAux
+public import GLSolvability.Infra.Elliptic.GradientLaplace
+public import GLSolvability.Infra.Elliptic.InteriorGradient
+public import GLSolvability.Infra.Elliptic.InteriorGradientScaled
+public import GLSolvability.Infra.Elliptic.Regularity
+public import GLSolvability.Infra.Elliptic.RemovableOrigin
+public import GLSolvability.Infra.Fourier.Fejer
+public import GLSolvability.Infra.Fourier.Lift
+public import GLSolvability.Infra.Fourier.LowModes
+public import GLSolvability.Infra.Fourier.LowModesBounds
+public import GLSolvability.Infra.Fourier.ModeODE
+public import GLSolvability.Infra.Fourier.Modes
+public import GLSolvability.Infra.Fourier.Pairing
+public import GLSolvability.Infra.Fourier.Reduction
+public import GLSolvability.Infra.HighModes.Blowup
+public import GLSolvability.Infra.HighModes.BoundaryMap
+public import GLSolvability.Infra.HighModes.BoundedRadius
+public import GLSolvability.Infra.HighModes.Contradiction
+public import GLSolvability.Infra.HighModes.DiscUniqueness
+public import GLSolvability.Infra.HighModes.FiniteDirichlet
+public import GLSolvability.Infra.HighModes.LiftSum
+public import GLSolvability.Infra.HighModes.Limits
+public import GLSolvability.Infra.HighModes.Liouville
+public import GLSolvability.Infra.HighModes.Origin
+public import GLSolvability.Infra.HighModes.PlaneLimit
+public import GLSolvability.Infra.HighModes.Rescaling
+public import GLSolvability.Infra.HighModes.Uniform
+public import GLSolvability.Infra.HigherModes.Basis
+public import GLSolvability.Infra.HigherModes.BasisColumns
+public import GLSolvability.Infra.HigherModes.BasisWeights
+public import GLSolvability.Infra.HigherModes.Estimates
+public import GLSolvability.Infra.HigherModes.Infinity
+public import GLSolvability.Infra.HigherModes.InfinityAlgebraic
+public import GLSolvability.Infra.HigherModes.InfinityColumn
+public import GLSolvability.Infra.HigherModes.InfinityExponential
+public import GLSolvability.Infra.HigherModes.InfinityGreen
+public import GLSolvability.Infra.HigherModes.InfinityIndependence
+public import GLSolvability.Infra.HigherModes.InfinityWeights
+public import GLSolvability.Infra.HigherModes.ModeTwo
+public import GLSolvability.Infra.HigherModes.Nondegeneracy
+public import GLSolvability.Infra.HigherModes.Origin
+public import GLSolvability.Infra.HigherModes.OriginColumn
+public import GLSolvability.Infra.HigherModes.OriginColumns
+public import GLSolvability.Infra.HigherModes.OriginIndependence
+public import GLSolvability.Infra.HigherModes.OriginWeights
+public import GLSolvability.Infra.HigherModes.Representation
+public import GLSolvability.Infra.HigherModes.Symplectic
+public import GLSolvability.Infra.Kernel
+public import GLSolvability.Infra.ModeOne.Basis
+public import GLSolvability.Infra.ModeOne.BasisColumns
+public import GLSolvability.Infra.ModeOne.BasisWeights
+public import GLSolvability.Infra.ModeOne.EstimateBounds
+public import GLSolvability.Infra.ModeOne.Estimates
+public import GLSolvability.Infra.ModeOne.Infinity
+public import GLSolvability.Infra.ModeOne.InfinityAlgebraic
+public import GLSolvability.Infra.ModeOne.InfinityColumn
+public import GLSolvability.Infra.ModeOne.InfinityExponential
+public import GLSolvability.Infra.ModeOne.InfinityGreen
+public import GLSolvability.Infra.ModeOne.InfinityWeights
+public import GLSolvability.Infra.ModeOne.NoOrthogonality
+public import GLSolvability.Infra.ModeOne.Nondegeneracy
+public import GLSolvability.Infra.ModeOne.Origin
+public import GLSolvability.Infra.ModeOne.OriginColumn
+public import GLSolvability.Infra.ModeOne.OriginWeights
+public import GLSolvability.Infra.ModeOne.Representation
+public import GLSolvability.Infra.ModeOne.Symplectic
+public import GLSolvability.Infra.ModeOne.Translation
+public import GLSolvability.Infra.ModeOne.TypeOne
+public import GLSolvability.Infra.ModeOne.TypeTwo
+public import GLSolvability.Infra.ModeSystem.Basic
+public import GLSolvability.Infra.ModeSystem.Conjugacy
+public import GLSolvability.Infra.ModeSystem.Energy
+public import GLSolvability.Infra.ModeSystem.Euler
+public import GLSolvability.Infra.ModeSystem.GreenLayers
+public import GLSolvability.Infra.ModeSystem.Lagrange
+public import GLSolvability.Infra.ModeSystem.OriginGauge
+public import GLSolvability.Infra.ModeSystem.OriginGreen
+public import GLSolvability.Infra.ModeSystem.Positivity
+public import GLSolvability.Infra.ModeZero.Decay
+public import GLSolvability.Infra.ModeZero.Green
+public import GLSolvability.Infra.ModeZero.Kernel
+public import GLSolvability.Infra.ModeZero.Nondegeneracy
+public import GLSolvability.Infra.ModeZero.Origin
+public import GLSolvability.Infra.ModeZero.OriginSingular
+public import GLSolvability.Infra.ModeZero.Pair
+public import GLSolvability.Infra.ModeZero.Real
+public import GLSolvability.Infra.ModeZero.Solvability
+public import GLSolvability.Infra.Profile.Basic
+public import GLSolvability.Infra.Profile.Bootstrap
+public import GLSolvability.Infra.Profile.Bounds
+public import GLSolvability.Infra.Profile.Continuation
+public import GLSolvability.Infra.Profile.Estimates
+public import GLSolvability.Infra.Profile.ExistsUnique
+public import GLSolvability.Infra.Profile.Infinity
+public import GLSolvability.Infra.Profile.LocalRegular
+public import GLSolvability.Infra.Profile.LocalUniqueness
+public import GLSolvability.Infra.Profile.LogVariable
+public import GLSolvability.Infra.Profile.Monotone
+public import GLSolvability.Infra.Profile.Origin
+public import GLSolvability.Infra.Profile.Positivity
+public import GLSolvability.Infra.Profile.ProfileODE
+public import GLSolvability.Infra.Profile.Reflection
+public import GLSolvability.Infra.Profile.Shooting
+public import GLSolvability.Infra.Profile.ShootingBounds
+public import GLSolvability.Infra.Profile.Smooth
+public import GLSolvability.Infra.Profile.Symmetry
+public import GLSolvability.Infra.Profile.TheoremV
+public import GLSolvability.Infra.Profile.Truncated
+public import GLSolvability.Infra.Profile.Uniqueness
+public import GLSolvability.Infra.Setup.Holder
+public import GLSolvability.Infra.Setup.Norms
+public import GLSolvability.Infra.Setup.Pairing
+public import GLSolvability.Infra.Setup.PartialVortex
+public import GLSolvability.Infra.Setup.Vortex
+public import GLSolvability.Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.Laplacian
+public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+public import GLSolvability.Mathlib.Analysis.Calculus.ParametricIntegral
+public import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimit
+public import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimitOperator
+public import GLSolvability.Mathlib.Analysis.Fourier.Circle
+public import GLSolvability.Mathlib.Analysis.Fourier.Fejer
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.CircleMean
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Gradient
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.RemovablePoint
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotential
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialGradHolder
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialHolder
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.RemovablePoisson
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
+public import GLSolvability.Mathlib.Analysis.ODE.Dirichlet
+public import GLSolvability.Mathlib.Analysis.ODE.GlobalExistence
+public import GLSolvability.Mathlib.Analysis.ODE.Linear
+public import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder
+public import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
+public import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
+public import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
+public import GLSolvability.Mathlib.Analysis.ODE.VariationOfConstants
+public import GLSolvability.Mathlib.Analysis.ODE.Volterra
+public import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
+public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import GLSolvability.Mathlib.Topology.MetricSpace.Holder
+public import GLSolvability.Mathlib.Topology.UniformSpace.AscoliExhaustion
+public import GLSolvability.Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import GLSolvability.Proofs.CorollaryV
+public import GLSolvability.Proofs.Nondegeneracy
+public import GLSolvability.Proofs.TheoremA
+public import GLSolvability.Proofs.TheoremB
+public import GLSolvability.Proofs.TheoremV
+public import GLSolvability.Statements.CorollaryV
+public import GLSolvability.Statements.IsVortexProfile
+public import GLSolvability.Statements.LinearizedOp
+public import GLSolvability.Statements.LocallyHolder
+public import GLSolvability.Statements.Nondegeneracy
+public import GLSolvability.Statements.NormStar
+public import GLSolvability.Statements.NormStarStar
+public import GLSolvability.Statements.Psi
+public import GLSolvability.Statements.SatisfiesOrthogonality
+public import GLSolvability.Statements.TheoremA
+public import GLSolvability.Statements.TheoremB
+public import GLSolvability.Statements.TheoremV
+public import GLSolvability.Statements.Vortex

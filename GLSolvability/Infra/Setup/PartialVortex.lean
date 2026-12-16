@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Setup.Vortex
-import GLSolvability.Infra.Profile.Smooth
-import GLSolvability.Infra.Profile.TheoremV
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
-import GLSolvability.Statements.Psi
+module
+
+public import GLSolvability.Infra.Setup.Vortex
+public import GLSolvability.Infra.Profile.Smooth
+public import GLSolvability.Infra.Profile.TheoremV
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
+public import GLSolvability.Statements.Psi
 
 /-!
 # Translation derivatives of the vortex
@@ -29,6 +31,8 @@ From `∂_r W = w' e^{iθ}` and `∂_θ W = iW` (G1 and M6), since
 * `GLSolvability.IsVortexProfile.psi_fderiv_vortex_single_zero`,
   `GLSolvability.IsVortexProfile.psi_fderiv_vortex_single_one`
 -/
+
+@[expose] public section
 
 open Set Real
 open EuclideanSpace (polar)

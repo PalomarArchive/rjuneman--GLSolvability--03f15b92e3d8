@@ -425,7 +425,7 @@
 - **Variation of constants:** T2, T3, H1, H2, V9, Z2 and Z3 should build their solutions with
   M18 (`VariationOfConstants.lean`) and M2, not with new copies.
 - `Solution.lean` (node X6) is written and committed: `Challenge.lean` verbatim plus
-  `import GLSolvability`, `isVortexProfile_iff_library`, and one-line bridges from
+  `public import GLSolvability`, `isVortexProfile_iff_library`, and one-line bridges from
   `GLSolvability.theoremV`, `corollaryV`, `theoremA`, `theoremB`.
 - **CI** compiles `Solution.lean` and checks with `scripts/check_solution.sh` that its theorems
   (four on 15 Dec 2026, five since 16 Dec) depend only on `propext`, `Classical.choice`,
@@ -503,6 +503,17 @@
   - X8 (`Proofs/Nondegeneracy.lean`): `GLSolvability.nondegeneracy : Nondegeneracy`. Solution.lean
     closes the fifth theorem by a one-line bridge; `check_solution.sh` checks all five (standard
     axioms only). The reverse inclusion (the span lies in the bounded kernel) is not stated.
+- **Module system** (16 Dec 2026, at the author's request; Decision 10 in `BLUEPRINT.md`). Every
+  `.lean` file, `Challenge.lean`, `Solution.lean` and `Statements/` included, is a Lean module:
+  copyright comment, `module`, `public import`s, module docstring, `@[expose] public section`.
+  No definition or statement changed; `Challenge.lean.sha256` is regenerated. Four private helpers
+  that appear in public definitions became public (`originLayer`, `originGreen`,
+  `originGreenDeriv`, `layerSign₂`), `Plane` in `LogPotential.lean` became a local notation, and
+  the hypothesis bundles of T8 and H7 became public (`ModeOneSetting`, renamed from `Setting`, and
+  `HighModeEstimates.Setting`): a private type in a `variable` binder silently turns the theorems
+  using it into `sorry`.
+  `GLSolvability.lean` comes from `lake exe mk_all --module`; the statement fingerprint is a module
+  whose body `check_statements.sh` appends.
 
 ## Autonomous Decisions
 

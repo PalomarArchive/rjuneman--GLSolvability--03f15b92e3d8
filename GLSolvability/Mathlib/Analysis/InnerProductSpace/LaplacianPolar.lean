@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
 # The Laplacian in polar coordinates
@@ -31,6 +33,8 @@ The codomain `F` is any real normed space, so the results apply to complex-value
 * `hasDerivAt_comp_polar_radial`, `hasDerivAt_comp_polar_angular`: `U_r` and `U_θ`.
 * `laplacian_eq_polar`: the Laplacian in polar coordinates.
 -/
+
+@[expose] public section
 
 open Real
 open scoped Laplacian Topology ContDiff

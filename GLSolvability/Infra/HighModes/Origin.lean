@@ -3,13 +3,15 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HighModes.Blowup
-import GLSolvability.Infra.HighModes.Limits
-import GLSolvability.Infra.HighModes.Rescaling
-import GLSolvability.Infra.HighModes.Liouville
-import GLSolvability.Infra.Fourier.Reduction
-import GLSolvability.Infra.Elliptic.Compactness
-import GLSolvability.Infra.Setup.Norms
+module
+
+public import GLSolvability.Infra.HighModes.Blowup
+public import GLSolvability.Infra.HighModes.Limits
+public import GLSolvability.Infra.HighModes.Rescaling
+public import GLSolvability.Infra.HighModes.Liouville
+public import GLSolvability.Infra.Fourier.Reduction
+public import GLSolvability.Infra.Elliptic.Compactness
+public import GLSolvability.Infra.Setup.Norms
 
 /-!
 # No concentration at the origin
@@ -25,6 +27,8 @@ along a subsequence.
 
 * `GLSolvability.IsVortexProfile.blowup_no_concentration`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Metric
 open scoped Laplacian NNReal

@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.InfinityWeights
-import GLSolvability.Infra.ModeOne.InfinityColumn
+module
+
+public import GLSolvability.Infra.HigherModes.InfinityWeights
+public import GLSolvability.Infra.ModeOne.InfinityColumn
 
 /-!
 # One column of the mode-`k` basis at infinity
@@ -22,6 +24,8 @@ with `E_k = ∂² + r⁻¹∂ − k² r⁻²` and `δ = 1 − w² − r⁻² = O
 * `isModeSolution_ansatzK`
 * `exists_columnK`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

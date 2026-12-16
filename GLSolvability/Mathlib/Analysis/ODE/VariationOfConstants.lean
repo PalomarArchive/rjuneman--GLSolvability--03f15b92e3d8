@@ -3,12 +3,14 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Variation of constants with a projection
@@ -33,6 +35,8 @@ system (`Φ̃ = D⁻¹ Φ`, `Ψ̃ = Ψ D`, `B̃ = D⁻¹ B D`).
 
 Node M18 of `BLUEPRINT.md`, shared by T2, T3, H1, H2, V9, Z2 and Z3.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set Filter Topology
 

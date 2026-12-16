@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # Green's identity against compactly supported test functions
@@ -16,6 +18,8 @@ If `u` is `C²` on an open set `U` of a finite-dimensional real inner product sp
 
 * `integral_mul_laplacian_eq_integral_laplacian_mul`
 -/
+
+@[expose] public section
 
 open MeasureTheory Set Filter Function InnerProductSpace
 open scoped Laplacian

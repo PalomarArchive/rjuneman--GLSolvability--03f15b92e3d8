@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeZero.Origin
+module
+
+public import GLSolvability.Infra.ModeZero.Origin
 
 /-!
 # The imaginary part of mode zero: the singular solution and the span
@@ -20,6 +22,8 @@ tending to `1` and one with `r² z → 1`, and bounded solutions are multiples o
 * `GLSolvability.IsVortexProfile.exists_eqOn_add_smul`
 * `GLSolvability.IsVortexProfile.exists_eqOn_smul_of_bounded`
 -/
+
+@[expose] public section
 
 open Set Filter Topology MeasureTheory intervalIntegral
 

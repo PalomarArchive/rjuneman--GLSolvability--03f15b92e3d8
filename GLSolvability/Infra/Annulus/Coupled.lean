@@ -3,12 +3,14 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Annulus.Massless
-import GLSolvability.Infra.Annulus.Massive
-import GLSolvability.Infra.Annulus.Gradient
-import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
-import GLSolvability.Infra.Annulus.AngularDeriv
+module
+
+public import GLSolvability.Infra.Annulus.Massless
+public import GLSolvability.Infra.Annulus.Massive
+public import GLSolvability.Infra.Annulus.Gradient
+public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
+public import GLSolvability.Infra.Annulus.AngularDeriv
 
 /-!
 # The coupled annular estimate
@@ -28,6 +30,8 @@ bound them, and R3, R4 bound `ψ̃₁`, `ψ̃₂`.
 
 * `GLSolvability.IsVortexProfile.annulus_coupled_estimate`
 -/
+
+@[expose] public section
 
 open Set Real
 open EuclideanSpace (polar)

@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Coordinates in real Euclidean space
@@ -19,6 +21,8 @@ Coordinate bounds for `EuclideanSpace ℝ ι`, and the inner product and norm of
 * `EuclideanSpace.abs_inner_fin_two_le`
 * `EuclideanSpace.tendsto_apply_of_tendsto_zero`
 -/
+
+@[expose] public section
 
 open Filter Topology
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeZero.Decay
-import GLSolvability.Infra.ModeZero.OriginSingular
-import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+module
+
+public import GLSolvability.Infra.ModeZero.Decay
+public import GLSolvability.Infra.ModeZero.OriginSingular
+public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
 
 /-!
 # Nondegeneracy in mode zero
@@ -25,6 +27,8 @@ is then `≍ r⁻²` at `0`. Applied to Z3's decaying solution this gives `z₂,
 * `GLSolvability.IsVortexProfile.exists_tendsto_of_isModeZeroSolution`
 * `GLSolvability.IsVortexProfile.exists_modeZero_decaying_pos`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real
 

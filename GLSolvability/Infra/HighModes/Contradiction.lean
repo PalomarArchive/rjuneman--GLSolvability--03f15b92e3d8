@@ -3,14 +3,16 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HighModes.Blowup
-import GLSolvability.Infra.HighModes.Limits
-import GLSolvability.Infra.HigherModes.Nondegeneracy
-import GLSolvability.Infra.Annulus.Coupled
-import GLSolvability.Infra.Fourier.ModeODE
-import GLSolvability.Infra.Fourier.Reduction
-import GLSolvability.Infra.Setup.Norms
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.HighModes.Blowup
+public import GLSolvability.Infra.HighModes.Limits
+public import GLSolvability.Infra.HigherModes.Nondegeneracy
+public import GLSolvability.Infra.Annulus.Coupled
+public import GLSolvability.Infra.Fourier.ModeODE
+public import GLSolvability.Infra.Fourier.Reduction
+public import GLSolvability.Infra.Setup.Norms
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Blow-up sequences with radii tending to infinity
@@ -28,6 +30,8 @@ uniformly on `ρ₀ ≤ |x| < Rₙ` (D6: R8 with the inner trace from D5 and the
 * `GLSolvability.IsVortexProfile.blowup_tendsto_zero_of_tendsto_atTop`: D5 and D6 combined, in the
   form of D7 (for D9)
 -/
+
+@[expose] public section
 
 open Set Filter Topology Metric Real Asymptotics
 open EuclideanSpace (polar)

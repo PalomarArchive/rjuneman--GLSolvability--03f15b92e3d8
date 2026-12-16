@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeZero.Nondegeneracy
-import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import GLSolvability.Infra.ModeZero.Nondegeneracy
+public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # The fundamental pair of mode zero
@@ -19,6 +21,8 @@ gives `z₁,₀ = z₂,₀ ∫₀^r (p z₂,₀²)⁻¹`: the integrand is `O(r)
 
 * `GLSolvability.IsVortexProfile.exists_modeZero_fundamental_pair`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory intervalIntegral
 

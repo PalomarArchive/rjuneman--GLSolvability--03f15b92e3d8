@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HighModes.BoundaryMap
-import GLSolvability.Infra.Fourier.ModeODE
-import GLSolvability.Infra.Fourier.Reduction
-import GLSolvability.Infra.ModeSystem.Conjugacy
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.HighModes.BoundaryMap
+public import GLSolvability.Infra.Fourier.ModeODE
+public import GLSolvability.Infra.Fourier.Reduction
+public import GLSolvability.Infra.ModeSystem.Conjugacy
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Uniqueness on discs for the high modes
@@ -24,6 +26,8 @@ vanishes by D1, and F5 recovers `ψ = 0` on each circle. Both types are covered 
 * `GLSolvability.IsVortexProfile.eqOn_zero_of_disc_of_le`: the same with the boundary condition
   in barrier form `‖φ‖ ≤ C (R − |x|)` on the open disc (the form D7 obtains for limits).
 -/
+
+@[expose] public section
 
 open Set Metric Filter Topology Asymptotics Real
 open EuclideanSpace (polar)

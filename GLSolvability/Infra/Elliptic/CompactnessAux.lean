@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Elliptic.InteriorGradientScaled
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
+module
+
+public import GLSolvability.Infra.Elliptic.InteriorGradientScaled
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
 
 /-!
 # Ingredients of elliptic compactness
@@ -30,6 +32,8 @@ Node E6 of `BLUEPRINT.md`, first part.
 * `GLSolvability.eventually_norm_fderiv_le`
 * `GLSolvability.eventually_lipschitzOnWith`
 -/
+
+@[expose] public section
 
 open Filter InnerProductSpace MeasureTheory Metric Set
 open scoped ContDiff Laplacian NNReal Topology

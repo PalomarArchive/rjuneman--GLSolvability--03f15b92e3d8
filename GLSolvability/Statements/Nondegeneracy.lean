@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Statements.IsVortexProfile
-import GLSolvability.Statements.LinearizedOp
+module
+
+public import GLSolvability.Statements.IsVortexProfile
+public import GLSolvability.Statements.LinearizedOp
 
 /-!
 # Statement of the nondegeneracy of the vortex ((A1) of the note)
@@ -15,6 +17,8 @@ with the library's copies of the definitions. `Proofs/` proves `GLSolvability.No
 `Solution.lean` closes the theorem of `Challenge.lean` with that proof. Do not edit; CI compares
 the two statements (`scripts/check_statements.sh`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal NNReal Topology ComplexConjugate InnerProductSpace Laplacian

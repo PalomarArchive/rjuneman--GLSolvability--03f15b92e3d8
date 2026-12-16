@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotential
-import Mathlib.Topology.MetricSpace.Holder
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotential
+public import Mathlib.Topology.MetricSpace.Holder
 
 /-!
 # Hölder continuity of the gradient of the logarithmic potential
@@ -21,6 +23,8 @@ The proof uses the inversion identity `|z/|z|² - z'/|z'|²| = |z - z'| / (|z| |
 
 * `exists_holderWith_logPotentialGrad`
 -/
+
+@[expose] public section
 
 open MeasureTheory Metric Set Filter Real
 open scoped NNReal

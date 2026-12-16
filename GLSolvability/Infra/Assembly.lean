@@ -3,16 +3,18 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeZero.Solvability
-import GLSolvability.Infra.ModeOne.TypeOne
-import GLSolvability.Infra.ModeOne.TypeTwo
-import GLSolvability.Infra.ModeOne.NoOrthogonality
-import GLSolvability.Infra.HigherModes.ModeTwo
-import GLSolvability.Infra.HighModes.PlaneLimit
-import GLSolvability.Infra.Fourier.LowModesBounds
-import GLSolvability.Infra.Fourier.Pairing
-import GLSolvability.Statements.SatisfiesOrthogonality
-import GLSolvability.Statements.NormStar
+module
+
+public import GLSolvability.Infra.ModeZero.Solvability
+public import GLSolvability.Infra.ModeOne.TypeOne
+public import GLSolvability.Infra.ModeOne.TypeTwo
+public import GLSolvability.Infra.ModeOne.NoOrthogonality
+public import GLSolvability.Infra.HigherModes.ModeTwo
+public import GLSolvability.Infra.HighModes.PlaneLimit
+public import GLSolvability.Infra.Fourier.LowModesBounds
+public import GLSolvability.Infra.Fourier.Pairing
+public import GLSolvability.Statements.SatisfiesOrthogonality
+public import GLSolvability.Statements.NormStar
 
 /-!
 # Assembly of the modes
@@ -30,6 +32,8 @@ of Theorem B, using `log² r ≤ C r` for `r ≥ 2`.
 * `GLSolvability.IsVortexProfile.exists_solution_of_orthogonal`: Theorem A for one profile.
 * `GLSolvability.IsVortexProfile.exists_solution`: Theorem B for one profile.
 -/
+
+@[expose] public section
 
 open Set Real MeasureTheory
 open scoped NNReal ENNReal InnerProductSpace

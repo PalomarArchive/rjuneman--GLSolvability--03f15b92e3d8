@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.InfinityColumn
-import GLSolvability.Infra.Elementary
+module
+
+public import GLSolvability.Infra.ModeOne.InfinityColumn
+public import GLSolvability.Infra.Elementary
 
 /-!
 # The algebraic column at infinity
@@ -20,6 +22,8 @@ The second column of Lemma 3.6 as corrected by erratum E-1: the explicit pair
 
 * `exists_column_alg`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
-import Mathlib.NumberTheory.ZetaValues
+module
+
+public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
+public import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import Mathlib.NumberTheory.ZetaValues
 
 /-!
 # The Fourier bound for the massless annular operator
@@ -23,6 +25,8 @@ the constant `S/j²` is a barrier when `r² |f̂_j| ≤ S` (one-dimensional maxi
 * `GLSolvability.IsVortexProfile.norm_le_of_isAnnularModeSolution_massless`
 * `GLSolvability.IsVortexProfile.abs_le_of_annularScalarOp_massless`
 -/
+
+@[expose] public section
 
 open Set Real Filter Topology
 open EuclideanSpace (polar)

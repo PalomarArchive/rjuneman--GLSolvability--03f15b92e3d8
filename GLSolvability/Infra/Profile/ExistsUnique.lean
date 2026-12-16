@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Shooting
-import GLSolvability.Infra.Profile.Uniqueness
+module
+
+public import GLSolvability.Infra.Profile.Shooting
+public import GLSolvability.Infra.Profile.Uniqueness
 
 /-!
 # Theorem V: existence and uniqueness of the profile
@@ -16,6 +18,8 @@ by shooting) and is unique on `[0, ∞)` (V11).
 
 * `GLSolvability.isVortexProfile_exists_unique`
 -/
+
+@[expose] public section
 
 open Set
 

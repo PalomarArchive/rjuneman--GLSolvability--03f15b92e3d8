@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Fourier.ModeODE
-import GLSolvability.Infra.ModeSystem.Conjugacy
-import GLSolvability.Infra.ModeSystem.Euler
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.Fourier.ModeODE
+public import GLSolvability.Infra.ModeSystem.Conjugacy
+public import GLSolvability.Infra.ModeSystem.Euler
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # A Liouville theorem for the model operator
@@ -23,6 +25,8 @@ punctured plane, with modes `≥ 3` only, solving `Δq + (2/r)∂_r q + (2i/r²)
 * `GLSolvability.eq_zero_of_bounded_euler`
 * `GLSolvability.eq_zero_of_reducedOp_model_eq_zero`
 -/
+
+@[expose] public section
 
 open Real Set
 open EuclideanSpace (polar)

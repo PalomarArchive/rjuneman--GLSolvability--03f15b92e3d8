@@ -29,8 +29,9 @@ for this vortex:
 ## Main theorems
 
 [`Challenge.lean`](Challenge.lean) states five theorems using only Mathlib, in namespace
-`GLChallenge`. [`Solution.lean`](Solution.lean) is the same file with `import GLSolvability` and
-the proofs filled in.
+`GLChallenge`. [`Solution.lean`](Solution.lean) is the same file with `public import GLSolvability`
+and the proofs filled in. Every Lean file in the repository uses Lean's module system (`module`,
+`public import`, `@[expose] public section`).
 
 | | Lean name | Statement |
 |---|---|---|

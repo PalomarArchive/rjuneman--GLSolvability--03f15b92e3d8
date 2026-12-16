@@ -3,12 +3,14 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Fourier.Modes
-import GLSolvability.Infra.Setup.Norms
-import GLSolvability.Infra.Setup.Vortex
-import GLSolvability.Mathlib.Analysis.Fourier.Fejer
-import GLSolvability.Infra.Setup.Holder
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+module
+
+public import GLSolvability.Infra.Fourier.Modes
+public import GLSolvability.Infra.Setup.Norms
+public import GLSolvability.Infra.Setup.Vortex
+public import GLSolvability.Mathlib.Analysis.Fourier.Fejer
+public import GLSolvability.Infra.Setup.Holder
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Fejér truncation of the high-mode datum
@@ -33,6 +35,8 @@ Hölder with the exponent of `H`, `‖H_N‖_** ≤ ‖H‖_**`, and `H_N → H`
 * `GLSolvability.IsVortexProfile.normStarStar_fejerTruncation_le`
 * `GLSolvability.tendstoLocallyUniformly_fejerTruncation`
 -/
+
+@[expose] public section
 
 open Set Metric Filter Real
 open EuclideanSpace (polar planeRotation)

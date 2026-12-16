@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.OriginWeights
-import GLSolvability.Infra.ModeSystem.OriginGauge
+module
+
+public import GLSolvability.Infra.HigherModes.OriginWeights
+public import GLSolvability.Infra.ModeSystem.OriginGauge
 
 /-!
 # One column of the modes `k ≥ 2` near the origin
@@ -24,6 +26,8 @@ column of erratum E-2 (`Λ = −log r`).
 * `HSetup`, `exists_hSetup`
 * `column_of`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

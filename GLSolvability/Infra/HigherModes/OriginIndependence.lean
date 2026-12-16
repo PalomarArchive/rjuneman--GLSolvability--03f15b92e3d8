@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.HigherModes.OriginColumns
-import GLSolvability.Infra.Elementary
+module
+
+public import GLSolvability.Infra.HigherModes.OriginColumns
+public import GLSolvability.Infra.Elementary
 
 /-!
 # Independence of the origin columns for the modes `k ≥ 2`
@@ -21,6 +23,8 @@ four coefficients vanish in the order `c₃, c₀, c₁, c₂`.
 * `singular_coeffs_eq_zero`
 * `independence_of_bounds`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real
 

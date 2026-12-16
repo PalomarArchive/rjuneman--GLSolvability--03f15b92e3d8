@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.CircleMean
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.CircleMean
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-!
 # Removable point for bounded harmonic functions in the plane
@@ -24,6 +26,8 @@ gives the harmonic extension.
 
 * `exists_harmonicOnNhd_eqOn_of_bounded`
 -/
+
+@[expose] public section
 
 open Metric Set Filter MeasureTheory Function InnerProductSpace Real
 open scoped Topology Laplacian ContDiff

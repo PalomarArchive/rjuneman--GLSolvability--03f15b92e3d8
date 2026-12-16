@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Estimates
-import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import GLSolvability.Infra.Profile.Estimates
+public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Mode 0, real part
@@ -25,6 +27,8 @@ mode-`0` equation is `(p ψ')' = p f`, i.e. `ψ'' + (1/r + 2w'/w) ψ' = f` on `(
 * `GLSolvability.IsVortexProfile.hasDerivAt_modeZeroRealSol`
 * `GLSolvability.IsVortexProfile.exists_modeZeroRealSol_bound`
 -/
+
+@[expose] public section
 
 open Filter MeasureTheory Set Topology intervalIntegral
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Weighted contractions and linear integral equations
@@ -24,6 +26,8 @@ Node M2 of `BLUEPRINT.md`. Let `I ⊆ ℝ` and let `ω > 0` be a weight on `I`. 
   on `I` when `g` is, and `K` is continuous in `r` for almost every `s`, with an integrable
   majorant.
 -/
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped Topology

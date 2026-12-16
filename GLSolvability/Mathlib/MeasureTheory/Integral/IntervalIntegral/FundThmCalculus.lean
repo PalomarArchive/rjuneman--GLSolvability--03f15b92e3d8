@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Derivatives of tail and head integrals on the real line
@@ -17,6 +19,8 @@ used throughout `BLUEPRINT.md` (modes `0`, `1` and `k ≥ 2`).
 * `hasDerivAt_integral_Ioi`: the tail integral has derivative `−f r`.
 * `hasDerivAt_integral_Ioc`: the head integral has derivative `f r`.
 -/
+
+@[expose] public section
 
 open Set MeasureTheory Filter Topology
 

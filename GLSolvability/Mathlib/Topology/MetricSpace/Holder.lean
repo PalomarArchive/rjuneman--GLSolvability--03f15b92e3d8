@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Topology.MetricSpace.Holder
+module
+
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Topology.MetricSpace.Holder
 
 /-!
 # Hölder maps on a set
@@ -12,6 +14,8 @@ import Mathlib.Topology.MetricSpace.Holder
 Distance bounds, algebraic operations, and applying a bounded Hölder operator to a bounded
 Hölder vector.
 -/
+
+@[expose] public section
 
 open Set
 open scoped ENNReal NNReal

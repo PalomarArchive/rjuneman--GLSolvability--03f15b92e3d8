@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 /-!
 # Every point of the plane in polar coordinates
@@ -16,6 +18,8 @@ Every `x : EuclideanSpace ℝ (Fin 2)` is `polar ‖x‖ θ` for some angle `θ`
 
 * `EuclideanSpace.exists_polar`, `EuclideanSpace.exists_polar_of_ne_zero`
 -/
+
+@[expose] public section
 
 namespace EuclideanSpace
 

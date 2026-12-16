@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
 # The exterior-disc boundary barrier
@@ -23,6 +25,8 @@ at `y`, and compares `±v` with the exponential barrier
 
 * `GLSolvability.boundary_distance_barrier`
 -/
+
+@[expose] public section
 
 open Metric Set Filter InnerProductSpace
 open scoped Laplacian Topology RealInnerProductSpace

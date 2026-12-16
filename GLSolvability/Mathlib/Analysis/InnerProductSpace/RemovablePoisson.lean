@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.RemovablePoint
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
+module
+
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.RemovablePoint
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
 
 /-!
 # Removable point for the Poisson equation with bounded data
@@ -27,6 +29,8 @@ A candidate for Mathlib next to the removable-singularity results for harmonic f
 
 * `exists_contDiffOn_eqOn_of_laplacian_bounded`
 -/
+
+@[expose] public section
 
 open Filter MeasureTheory Metric Set Topology
 open scoped ContDiff Laplacian

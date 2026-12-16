@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.ProfileODE
+module
+
+public import GLSolvability.Infra.Profile.ProfileODE
 
 /-!
 # Comparison bounds for the shooting argument
@@ -33,6 +35,8 @@ Bessel functions.
 * `GLSolvability.SolvesProfileODE.deriv_pos_of_first_eq_one`
 * `GLSolvability.SolvesProfileODE.tendsto_one_of_deriv_pos`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

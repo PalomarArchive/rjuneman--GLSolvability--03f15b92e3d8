@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder
+module
+
+public import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder
 
 /-!
 # The solution space of a homogeneous linear ODE
@@ -25,6 +27,8 @@ isomorphic to `E` through `u ↦ u(t₀)`. We state this in the two forms used d
 * `eqOn_sum_of_linearODE`
 * `eqOn_sum_of_secondOrder_linearODE`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

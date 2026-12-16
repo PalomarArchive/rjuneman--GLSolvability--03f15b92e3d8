@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.Basis
-import GLSolvability.Infra.ModeSystem.Lagrange
-import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import GLSolvability.Infra.ModeOne.Basis
+public import GLSolvability.Infra.ModeSystem.Lagrange
+public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The representation formula in mode one
@@ -25,6 +27,8 @@ forcing `f` with `‖f‖ ≤ A/r` on `(0, 2]` and `‖f‖ ≤ A` on `[2, ∞)`
 * `GLSolvability.IsModeOneBasis.hasDerivAt_modeOneCoeff`
 * `GLSolvability.IsVortexProfile.mode_one_representation`
 -/
+
+@[expose] public section
 
 open Set Real MeasureTheory Filter Topology
 

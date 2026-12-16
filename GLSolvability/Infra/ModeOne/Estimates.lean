@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.EstimateBounds
-import GLSolvability.Infra.Elementary
+module
+
+public import GLSolvability.Infra.ModeOne.EstimateBounds
+public import GLSolvability.Infra.Elementary
 
 /-!
 # Estimates for the particular solution in mode one
@@ -21,6 +23,8 @@ and the continuity of `z 0`, `z 3` (from the `IsModeSolution` clause) are used.
 
 * `GLSolvability.IsModeOneBasis.exists_modeOne_estimates`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 
@@ -58,7 +62,7 @@ private theorem modeOneCoeff_three {z : Fin 4 → ℝ → ℝ²} {f : ℝ → �
   rw [modeOneCoeff, if_pos rfl]
 
 /-- The hypotheses of T8 that the proof uses. -/
-private structure Setting (w : ℝ → ℝ) (z : Fin 4 → ℝ → ℝ²) (f : ℝ → ℝ²) (K C₀ A : ℝ) : Prop where
+structure ModeOneSetting (w : ℝ → ℝ) (z : Fin 4 → ℝ → ℝ²) (f : ℝ → ℝ²) (K C₀ A : ℝ) : Prop where
   hK : 0 ≤ K
   hC : 0 ≤ C₀
   hA : 0 ≤ A
@@ -76,9 +80,9 @@ private structure Setting (w : ℝ → ℝ) (z : Fin 4 → ℝ → ℝ²) (f : �
     (|z 3 r 0| ≤ C₀ * (r ^ (-(5 / 2 : ℝ)) * exp (-(√2 * r))) ∧
       |z 3 r 1| ≤ C₀ * (r ^ (-(1 / 2 : ℝ)) * exp (-(√2 * r))))
 
-namespace Setting
+namespace ModeOneSetting
 
-variable {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ²} {K C₀ A : ℝ} (H : Setting w z f K C₀ A)
+variable {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ²} {K C₀ A : ℝ} (H : ModeOneSetting w z f K C₀ A)
 include H
 
 /-! ### Pointwise bounds -/
@@ -419,7 +423,7 @@ private theorem large {r I : ℝ} (hr : 1 / 2 ≤ r) (hI : 0 ≤ I)
       abs_mul_abs_le_of_envelope (by positivity) hC hq (exp_pos _).le b2 z31 eM e1
     nlinarith
 
-/-- The three estimates of T8 under `Setting`, with `C = C₀² (20 K + 7000)`. -/
+/-- The three estimates of T8 under `ModeOneSetting`, with `C = C₀² (20 K + 7000)`. -/
 private theorem main :
     (∀ r ∈ Ioc (0 : ℝ) (1 / 2), ‖variationOfParameters z (modeOneCoeff w z f) r‖ ≤
       C₀ ^ 2 * (20 * K + 7000) * A * (r * |log r|)) ∧
@@ -460,7 +464,7 @@ private theorem main :
     refine (EuclideanSpace.norm_le_abs_add_abs _).trans ?_
     nlinarith
 
-end Setting
+end ModeOneSetting
 
 /-- **Estimates (3.18), (3.19) and Remark 3.9 of the paper** (blueprint T8): for a matched
 mode-one basis there is `C ≥ 0` such that, for every continuous forcing `f` with `‖f‖ ≤ A/r` on
@@ -492,7 +496,7 @@ theorem IsModeOneBasis.exists_modeOne_estimates (hw : IsVortexProfile w)
   have hcw : ContinuousOn w (Ioi 0) := fun x hx ↦ (hw.continuousAt hx).continuousWithinAt
   have hzc : ∀ i, ContinuousOn (z i) (Ioi 0) := fun i r hr ↦
     (hsol i r hr).1.continuousAt.continuousWithinAt
-  exact Setting.main
+  exact ModeOneSetting.main
     { hK := hK, hC := hC₀, hA := hA, wsq := hwK, wone := fun s hs ↦ sq_le_one hw hs
       gc := fun i ↦ ((hcw.pow 2).mul continuousOn_id).mul (hfc.inner (hzc i))
       f0 := hf₀, finf := fun s hs ↦ forcing_bounds hf₀ hf₁ hs

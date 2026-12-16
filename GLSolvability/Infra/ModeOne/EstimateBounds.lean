@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.Representation
-import GLSolvability.Infra.Elementary
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.ModeOne.Representation
+public import GLSolvability.Infra.Elementary
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Bounds for the particular solution in mode one
@@ -21,6 +23,8 @@ V6. The proof also uses forcing bounds on `[1/2, ∞)`, pointwise bounds for the
 * `abs_integral_Ioc_inv_le` and `abs_integral_Ioc_grow` bound integrals on bounded intervals.
 * `tail_inv_sq` and `tail_decay` give integrability and bounds on the tails.
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

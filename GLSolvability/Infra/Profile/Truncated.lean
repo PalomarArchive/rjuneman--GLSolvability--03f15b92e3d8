@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.ProfileODE
-import Mathlib.Analysis.ODE.ExistUnique
+module
+
+public import GLSolvability.Infra.Profile.ProfileODE
+public import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
 # The truncated profile equation
@@ -32,6 +34,8 @@ nothing there and makes `g` globally Lipschitz: `g(x) = −3x + 4c(x) − c(x)³
 * `GLSolvability.eqOn_of_solvesTruncatedProfileODE`: uniqueness for the initial value problem at
   any `r₀ > 0`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

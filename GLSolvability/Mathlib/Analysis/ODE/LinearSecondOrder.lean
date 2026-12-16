@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.ODE.Linear
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Normed.Operator.Prod
+module
+
+public import GLSolvability.Mathlib.Analysis.ODE.Linear
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Normed.Operator.Prod
 
 /-!
 # Second-order linear ODEs on an open interval
@@ -24,6 +26,8 @@ A solution is a pair `(u, u')` with `u` having derivative `u'` and `u'` having d
 * `exists_secondOrder_linearODE`
 * `eqOn_of_secondOrder_linearODE`
 -/
+
+@[expose] public section
 
 open Set
 

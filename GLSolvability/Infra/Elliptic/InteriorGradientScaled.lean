@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Elliptic.InteriorGradient
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+module
+
+public import GLSolvability.Infra.Elliptic.InteriorGradient
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # Interior gradient estimate with drift at scale `s`
@@ -17,6 +19,8 @@ The proof applies E2 to `z ↦ u (x + s z)` on the unit disc.
 
 * `GLSolvability.interior_gradient_estimate_scaled`
 -/
+
+@[expose] public section
 
 open Metric Set Function InnerProductSpace
 open scoped Laplacian

@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import Mathlib.Order.Filter.AtTopBot.Basic
+module
+
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-!
 # Locally uniform convergence along a subsequence
@@ -16,6 +18,8 @@ A candidate for `Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean`.
 * `TendstoLocallyUniformlyOn.comp_strictMono`: locally uniform convergence passes to
   subsequences.
 -/
+
+@[expose] public section
 
 open Filter
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.ExistsUnique
-import GLSolvability.Statements.TheoremV
+module
+
+public import GLSolvability.Infra.Profile.ExistsUnique
+public import GLSolvability.Statements.TheoremV
 
 /-!
 # Proof of Theorem V
@@ -13,6 +15,8 @@ Node X4 of `BLUEPRINT.md`: the frozen statement `GLSolvability.TheoremV` (the co
 `GLChallenge.isVortexProfile_exists_unique` in `Challenge.lean`) holds. It is V13
 (`isVortexProfile_exists_unique`): existence by shooting (V4) and uniqueness (V11).
 -/
+
+@[expose] public section
 
 namespace GLSolvability
 

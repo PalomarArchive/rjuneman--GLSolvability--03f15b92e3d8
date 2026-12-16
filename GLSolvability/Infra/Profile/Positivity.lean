@@ -3,10 +3,12 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Bounds
-import GLSolvability.Infra.Profile.LogVariable
-import GLSolvability.Infra.Profile.Reflection
-import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
+module
+
+public import GLSolvability.Infra.Profile.Bounds
+public import GLSolvability.Infra.Profile.LogVariable
+public import GLSolvability.Infra.Profile.Reflection
+public import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
 
 /-!
 # Every profile is positive
@@ -29,6 +31,8 @@ The proof is the reflection argument of Hervé–Hervé [9, Prop. 3] and Chen–
 
 * `GLSolvability.IsVortexProfile.pos`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

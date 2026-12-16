@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
-import Mathlib.Analysis.InnerProductSpace.Laplacian
+module
+
+public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # Second-derivative conditions at local extrema in several variables
@@ -19,6 +21,8 @@ then `D²u(x)(v, v) ≤ 0` for every vector `v`: restrict `u` to the line `t ↦
 * `IsLocalMax.iteratedFDeriv_two_nonpos`, `IsLocalMin.iteratedFDeriv_two_nonneg`
 * `IsLocalMax.laplacian_nonpos`, `IsLocalMin.laplacian_nonneg`
 -/
+
+@[expose] public section
 
 open scoped Laplacian Topology
 

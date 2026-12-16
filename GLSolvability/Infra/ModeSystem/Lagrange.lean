@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeSystem.Basic
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import GLSolvability.Infra.ModeSystem.Basic
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Lagrange pairing and variation of parameters
@@ -33,6 +35,8 @@ Cramer's-rule computation in Proposition 3.8 of the paper.
 * `GLSolvability.IsVortexProfile.lagrangePairing_eq_of_tendsto`,
   `GLSolvability.isSymplecticBasis_smul` (for T6 and H5)
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

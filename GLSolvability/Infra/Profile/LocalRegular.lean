@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.ProfileODE
-import GLSolvability.Mathlib.Analysis.Calculus.ParametricIntegral
-import GLSolvability.Mathlib.Analysis.ODE.Volterra
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import GLSolvability.Infra.Profile.ProfileODE
+public import GLSolvability.Mathlib.Analysis.Calculus.ParametricIntegral
+public import GLSolvability.Mathlib.Analysis.ODE.Volterra
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
 # Local regular solutions of the profile equation near the origin
@@ -26,6 +28,8 @@ The converse (every solution vanishing at `0` is regular) is in `LocalUniqueness
 
 * `GLSolvability.exists_regular_local_solution`
 -/
+
+@[expose] public section
 
 open Filter MeasureTheory Set Topology
 open scoped ContDiff

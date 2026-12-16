@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import Mathlib.Analysis.ODE.ExistUnique
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
 # Uniqueness for second-order linear ODEs
@@ -23,6 +25,8 @@ The derivatives are one-sided (`HasDerivWithinAt … (Ici t) t` for `t ∈ [a, b
 
 * `eqOn_zero_of_secondOrderLinear`
 -/
+
+@[expose] public section
 
 open Set
 open scoped NNReal

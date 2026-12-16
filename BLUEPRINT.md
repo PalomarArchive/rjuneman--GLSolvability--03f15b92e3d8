@@ -60,7 +60,7 @@ The layout follows `CLAUDE.md`; every file stays under about 1,000 lines.
 
 | Layer | Directory | Chapters |
 |---|---|---|
-| 0 | `GLSolvability/Statements/` | S: definitions and the four statements (author-approved) |
+| 0 | `GLSolvability/Statements/` | S: definitions and the five statements (author-approved) |
 | 1 | `GLSolvability/Mathlib/` (mirrors Mathlib paths) | M: general analysis results |
 | 2 | `GLSolvability/Infra/Elliptic/` | E: 2D elliptic toolkit, Note §5 (A2)–(A4), §6(a)–(c) |
 | 2 | `GLSolvability/Infra/Profile/` | V: the radial profile, Note §5 (S1)–(S2), (P2)–(P5) |
@@ -74,6 +74,9 @@ The layout follows `CLAUDE.md`; every file stays under about 1,000 lines.
 | 6 | `GLSolvability/Infra/HighModes/` | D: paper Propositions 5.6, 5.1; Note §6(e)–(f) |
 | 7 | `GLSolvability/Infra/Assembly.lean`, `Infra/Kernel.lean`, `GLSolvability/Proofs/` | X: assembly and the five targets |
 | 8 | `Solution.lean` (top level) | X6: restates `Challenge.lean`, checked by the comparator |
+
+Every `.lean` file is a module (Decision 10): the copyright comment, `module`, `public import`
+lines, the module docstring, then `@[expose] public section`, left open to the end of the file.
 
 Layers are indicative, not strict: some edges join chapters on the same layer (for example, G uses
 V, and D6 uses R8), and E5 and E8 (layer 2) use V10 and V12. The `Uses` lines are authoritative.
@@ -113,8 +116,9 @@ theorems.
 
 1. Each copy, and each `Prop`-valued statement, is the same term as in `Challenge.lean`, up to the
    namespace and to proofs (proof irrelevance).
-2. `Challenge.lean` compiled with `import GLSolvability` added has exactly the same definitions and
-   statements as `Challenge.lean` alone. This is the precondition for `Solution.lean`.
+2. `Challenge.lean` compiled with `public import GLSolvability` added has exactly the same
+   definitions and statements as `Challenge.lean` alone. This is the precondition for
+   `Solution.lean`.
 
 A negative test (changing `β < 1` to `β ≤ 1`, and a radius `2` to `3`) was caught by check 1.
 
@@ -4524,8 +4528,8 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ### X6 — `Solution.lean` and comparator check
 - **Lean:** `Solution.lean` (top level)
-- **Statement:** `Solution.lean` is `Challenge.lean` verbatim, with `import GLSolvability` added
-  after `import Mathlib`, and each `sorry` replaced by a short bridge from X2–X5.
+- **Statement:** `Solution.lean` is `Challenge.lean` verbatim, with `public import GLSolvability`
+  added after `public import Mathlib`, and each `sorry` replaced by a short bridge from X2–X5.
   - The bridge for Theorems A and B and Corollary V′ is
     `GLSolvability.theoremA w ((isVortexProfile_iff_library w).1 hw)`, and similarly for the
     others. Theorem V converts `IsVortexProfile` in both directions.
@@ -4539,7 +4543,8 @@ All constants are independent of `ρ` and `R` and of the number of modes.
   `TheoremV`, `CorollaryV`, `TheoremA` and `TheoremB`.
 - **Uses:** X2, X3, X4, X5, X8
 - **Design** (autonomous, 15 Dec 2026). Written by the orchestrator as specified:
-  `Challenge.lean` verbatim plus `import GLSolvability`, the lemma `isVortexProfile_iff_library`
+  `Challenge.lean` verbatim plus `import GLSolvability` (`public import` since Decision 10), the
+  lemma `isVortexProfile_iff_library`
   after the structure, and the four one-line bridges (`diff Challenge.lean Solution.lean` shows
   nothing else). `lake env lean Solution.lean` compiles, and `#print axioms` of the four theorems
   shows only `propext`, `Classical.choice`, `Quot.sound`. CI compiles `Solution.lean` and checks
@@ -4673,6 +4678,26 @@ with `a, b, c ∈ ℝ`.
 - Its copy is `GLSolvability.Nondegeneracy` (`Statements/Nondegeneracy.lean`), compared by
   `scripts/check_statements.sh` (one more statement pair in `scripts/StatementFingerprint.lean`).
 - Nodes S13, Z8, X7 and X8; `Solution.lean` closes it as in X6.
+
+**Decision 10: Lean's module system** (author request, 16 Dec 2026). Every `.lean` file, including
+`Challenge.lean`, `Solution.lean` and `GLSolvability/Statements/`, is a module: after the copyright
+comment come `module`, the imports as `public import`, the module docstring and
+`@[expose] public section` (left open to the end of the file), so visibility and unfolding across
+files are as before. No definition or statement changed; `Challenge.lean.sha256` and
+`AXIOM_STATUS.md` record the new hash.
+- A private declaration may not appear in a public signature or an exposed body. Four helpers
+  became public for this (`originLayer`, `originGreen`, `originGreenDeriv` in
+  `ModeSystem/OriginGreen.lean`, `layerSign₂` in `HigherModes/InfinityGreen.lean`), and the private
+  abbreviation `Plane` of `Mathlib/Analysis/InnerProductSpace/LogPotential.lean` became a local
+  notation.
+- A private type in a `variable` binder inside the public section silently makes the theorems
+  that use it `sorry` (a warning, not an error). The two hypothesis bundles of T8 and H7 used this
+  way became public: `ModeOneSetting` (renamed from `Setting`, `ModeOne/Estimates.lean`) and
+  `HighModeEstimates.Setting` (`HigherModes/Estimates.lean`).
+- `GLSolvability.lean` is generated with `lake exe mk_all --module`.
+  `scripts/StatementFingerprint.lean` is a module importing only `Lean`;
+  `scripts/check_statements.sh` appends its body (after `@[expose] public section`) to the files it
+  checks.
 
 ## 4. Changes from the 24 November LaTeX blueprint
 

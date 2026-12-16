@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Positivity
-import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
+module
+
+public import GLSolvability.Infra.Profile.Positivity
+public import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
 
 /-!
 # Asymptotics of the profile at infinity
@@ -25,6 +27,8 @@ bound for `w''` follows from the equation.
 * `GLSolvability.abs_le_div_pow_of_massive`
 * `GLSolvability.IsVortexProfile.exists_infinity_bounds`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 

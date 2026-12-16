@@ -3,8 +3,10 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.TypeOne
-import GLSolvability.Infra.ModeSystem.Conjugacy
+module
+
+public import GLSolvability.Infra.ModeOne.TypeOne
+public import GLSolvability.Infra.ModeSystem.Conjugacy
 
 /-!
 # Mode one without orthogonality
@@ -19,6 +21,8 @@ equation `Lφ = h` has a solution `φ ∈ C²(ℝ²)` with the bounds of Theorem
 
 * `GLSolvability.mode_one_without_orthogonality`
 -/
+
+@[expose] public section
 
 open Set Real
 open scoped NNReal ENNReal

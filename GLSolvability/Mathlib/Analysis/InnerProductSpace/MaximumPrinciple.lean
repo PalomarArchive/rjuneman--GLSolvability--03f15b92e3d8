@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.Laplacian
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+
+public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.Laplacian
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Topology.MetricSpace.ProperSpace
 
 /-!
 # The weak maximum principle
@@ -26,6 +28,8 @@ M3) at an interior positive maximum of `v`; then `ε → 0`.
 * `le_of_laplacian_comparison`: the comparison principle (hence uniqueness for the Dirichlet
   problem).
 -/
+
+@[expose] public section
 
 open Set
 open scoped Laplacian InnerProductSpace

@@ -3,11 +3,13 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Elliptic.Regularity
-import GLSolvability.Infra.Profile.Smooth
-import GLSolvability.Mathlib.Analysis.InnerProductSpace.RemovablePoisson
-import GLSolvability.Statements.LinearizedOp
-import GLSolvability.Statements.LocallyHolder
+module
+
+public import GLSolvability.Infra.Elliptic.Regularity
+public import GLSolvability.Infra.Profile.Smooth
+public import GLSolvability.Mathlib.Analysis.InnerProductSpace.RemovablePoisson
+public import GLSolvability.Statements.LinearizedOp
+public import GLSolvability.Statements.LocallyHolder
 
 /-!
 # Removable origin for the linearised operator
@@ -28,6 +30,8 @@ imaginary parts of `φ` extend to `C¹` functions solving the equation weakly ac
 * `GLSolvability.linearizedOp_removable_origin`
 * `GLSolvability.linearizedOp_removable_origin_of_locallyHolder`: the global form used downstream.
 -/
+
+@[expose] public section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ContDiff Laplacian NNReal InnerProductSpace

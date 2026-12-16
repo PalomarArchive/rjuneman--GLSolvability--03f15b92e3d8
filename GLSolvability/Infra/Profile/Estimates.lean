@@ -3,9 +3,11 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.Profile.Infinity
-import GLSolvability.Infra.Profile.Monotone
-import GLSolvability.Infra.Profile.Bootstrap
+module
+
+public import GLSolvability.Infra.Profile.Infinity
+public import GLSolvability.Infra.Profile.Monotone
+public import GLSolvability.Infra.Profile.Bootstrap
 
 /-!
 # Profile bounds used downstream
@@ -34,6 +36,8 @@ Node V12 of `BLUEPRINT.md`. For every profile `w`:
 * `GLSolvability.IsVortexProfile.exists_logDeriv_bounds`
 * `GLSolvability.IsVortexProfile.exists_sharp_infinity`
 -/
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped ContDiff

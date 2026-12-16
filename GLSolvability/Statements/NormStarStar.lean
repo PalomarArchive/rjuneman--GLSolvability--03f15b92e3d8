@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Statements.Psi
+module
+
+public import GLSolvability.Statements.Psi
 
 /-!
 # The norm `‖·‖_**` of (1.16)
@@ -14,6 +16,8 @@ is stated in terms of this copy. `Solution.lean` repeats `Challenge.lean` verbat
 theorems from the library, which typechecks because the two definitions unfold to the same term. Do
 not edit; CI compares it with the original (`scripts/check_statements.sh`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal NNReal Topology ComplexConjugate InnerProductSpace Laplacian

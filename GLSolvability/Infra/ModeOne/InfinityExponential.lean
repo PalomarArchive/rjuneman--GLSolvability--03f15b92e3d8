@@ -3,7 +3,9 @@ Copyright (c) 2026 Rowan Juneman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rowan Juneman
 -/
-import GLSolvability.Infra.ModeOne.InfinityAlgebraic
+module
+
+public import GLSolvability.Infra.ModeOne.InfinityAlgebraic
 
 /-!
 # The exponential columns at infinity
@@ -18,6 +20,8 @@ The third and fourth columns of Lemma 3.6: with `c = ±√2` and `E = e^{c r}`, 
 
 * `exists_column_exp`
 -/
+
+@[expose] public section
 
 open Set Filter Topology Real MeasureTheory
 

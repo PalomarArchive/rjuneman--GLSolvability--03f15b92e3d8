@@ -5,7 +5,7 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Proof.HighModes.Uniform
+public import GLSolvability.Proof.ModeRemainder.Uniform
 public import GLSolvability.Proof.Fourier.Fejer
 
 /-!

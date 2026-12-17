@@ -254,17 +254,17 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| D1 | Regular boundary map (Note §6(e)) | proved | no | std | 15 Dec 2026: `eqOn_zero_of_regular_of_eq_zero` and `exists_regular_highMode_solution` in `Proof/HighModes/BoundaryMap.lean` (`k ≥ 2`, both types); audited |
-| D2 | Finite-mode Dirichlet problem on discs (Note §6(e)) | proved | no | std | 15 Dec 2026: `IsDiscSolution`, `finite_mode_dirichlet` and `IsDiscSolution.smul` in `Proof/HighModes/FiniteDirichlet.lean`, with `LiftSum.lean`; audited |
-| D3 | Uniqueness on discs for high modes | proved | no | std | 15 Dec 2026: `eqOn_zero_of_disc` and the barrier form `eqOn_zero_of_disc_of_le` in `Proof/HighModes/DiscUniqueness.lean`; audited |
-| D4 | Liouville theorem for the model (5.20) | proved | no | std | 14 Dec 2026: `eq_zero_of_bounded_euler`, `eq_zero_of_reducedOp_model_eq_zero` (`Proof/HighModes/Liouville.lean`); audited |
-| D5 | Vanishing of whole-plane limits (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `IsBlowupSeq` (`Proof/HighModes/Blowup.lean`) and `blowup_tendstoUniformlyOn_of_tendsto_atTop`, `blowup_tendsto_zero_of_tendsto_atTop` in `Proof/HighModes/Contradiction.lean`; audited |
-| D6 | Outer vanishing (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `exists_blowup_outer` in `Proof/HighModes/Contradiction.lean` (R8 with D5's inner trace); audited |
-| D7 | Bounded-radius case | proved | no | std | 15 Dec 2026: `blowup_tendsto_zero_of_tendsto` in `Proof/HighModes/BoundedRadius.lean` (E7 barrier, D3); audited |
-| D8 | No concentration at the origin | proved | no | std | 15 Dec 2026: `blowup_no_concentration` in `Proof/HighModes/Origin.lean`, with `Rescaling.lean` (`reducedOp` in E6's form and under rescaling); audited |
-| D9 | Paper Proposition 5.6: estimate uniform in `R` and `N` | proved | no | std | 15 Dec 2026: `finite_mode_uniform_estimate` in `Proof/HighModes/Uniform.lean`; audited |
-| D10 | Paper Proposition 5.1 (existence part), Note §6(f) | proved | no | std | 15 Dec 2026: `high_mode_solvability` in `Proof/HighModes/PlaneLimit.lean`; audited |
-| D11 | Compactness for `L` and limits of modes (glue for D5–D10) | proved | no | std | 15 Dec 2026: `linearizedOp_compactness`, `tendstoLocallyUniformlyOn_psi`, `hasModesAtLeast_of_tendstoLocallyUniformlyOn` in `Proof/HighModes/Limits.lean` (new node); audited |
+| D1 | Regular boundary map (Note §6(e)) | proved | no | std | 15 Dec 2026: `eqOn_zero_of_regular_of_eq_zero` and `exists_regular_highMode_solution` in `Proof/ModeRemainder/BoundaryMap.lean` (`k ≥ 2`, both types); audited |
+| D2 | Finite-mode Dirichlet problem on discs (Note §6(e)) | proved | no | std | 15 Dec 2026: `IsDiscSolution`, `finite_mode_dirichlet` and `IsDiscSolution.smul` in `Proof/ModeRemainder/FiniteDirichlet.lean`, with `LiftSum.lean`; audited |
+| D3 | Uniqueness on discs for high modes | proved | no | std | 15 Dec 2026: `eqOn_zero_of_disc` and the barrier form `eqOn_zero_of_disc_of_le` in `Proof/ModeRemainder/DiscUniqueness.lean`; audited |
+| D4 | Liouville theorem for the model (5.20) | proved | no | std | 14 Dec 2026: `eq_zero_of_bounded_euler`, `eq_zero_of_reducedOp_model_eq_zero` (`Proof/ModeRemainder/Liouville.lean`); audited |
+| D5 | Vanishing of whole-plane limits (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `IsBlowupSeq` (`Proof/ModeRemainder/Blowup.lean`) and `blowup_tendstoUniformlyOn_of_tendsto_atTop`, `blowup_tendsto_zero_of_tendsto_atTop` in `Proof/ModeRemainder/Contradiction.lean`; audited |
+| D6 | Outer vanishing (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `exists_blowup_outer` in `Proof/ModeRemainder/Contradiction.lean` (R8 with D5's inner trace); audited |
+| D7 | Bounded-radius case | proved | no | std | 15 Dec 2026: `blowup_tendsto_zero_of_tendsto` in `Proof/ModeRemainder/BoundedRadius.lean` (E7 barrier, D3); audited |
+| D8 | No concentration at the origin | proved | no | std | 15 Dec 2026: `blowup_no_concentration` in `Proof/ModeRemainder/Origin.lean`, with `Rescaling.lean` (`reducedOp` in E6's form and under rescaling); audited |
+| D9 | Paper Proposition 5.6: estimate uniform in `R` and `N` | proved | no | std | 15 Dec 2026: `finite_mode_uniform_estimate` in `Proof/ModeRemainder/Uniform.lean`; audited |
+| D10 | Paper Proposition 5.1 (existence part), Note §6(f) | proved | no | std | 15 Dec 2026: `high_mode_solvability` in `Proof/ModeRemainder/PlaneLimit.lean`; audited |
+| D11 | Compactness for `L` and limits of modes (glue for D5–D10) | proved | no | std | 15 Dec 2026: `linearizedOp_compactness`, `tendstoLocallyUniformlyOn_psi`, `hasModesAtLeast_of_tendstoLocallyUniformlyOn` in `Proof/ModeRemainder/Limits.lean` (new node); audited |
 
 ### Chapter X — Assembly and targets
 

@@ -73,7 +73,7 @@ Every file stays under about 1,000 lines.
 | 5 | `GLSolvability/Proof/ModeOne/` | T: paper §3 |
 | 5 | `GLSolvability/Proof/HigherModes/` | H: paper §4 |
 | 6 | `GLSolvability/Proof/Annulus/` | R: paper Lemmas 5.2–5.4, Proposition 5.5 |
-| 6 | `GLSolvability/Proof/HighModes/` | D: paper Propositions 5.6, 5.1; Note §6(e)–(f) |
+| 6 | `GLSolvability/Proof/ModeRemainder/` | D: paper Propositions 5.6, 5.1; Note §6(e)–(f) |
 | 7 | `GLSolvability/Proof/Assembly.lean`, `Proof/Kernel.lean`, `GLSolvability/MainTheorems/` | X: assembly and the five targets |
 | 8 | `Solution.lean` (top level) | X6: restates `Challenge.lean`, checked by the comparator |
 
@@ -4124,11 +4124,11 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ---
 
-## Chapter D — Disc problems and passage to the plane (layer 6, `Proof/HighModes/`)
+## Chapter D — Disc problems and passage to the plane (layer 6, `Proof/ModeRemainder/`)
 
 ### D1 — Regular boundary map (Note §6(e))
 - **Lean:** `GLSolvability.IsVortexProfile.eqOn_zero_of_regular_of_eq_zero`,
-  `IsVortexProfile.exists_regular_highMode_solution` · `Proof/HighModes/BoundaryMap.lean`
+  `IsVortexProfile.exists_regular_highMode_solution` · `Proof/ModeRemainder/BoundaryMap.lean`
 - **Statement:** For `k ≥ 3`, `σ = ±1` and `R > 0`, `u ↦ u(R)` is an isomorphism from the
   2-dimensional space of regular homogeneous solutions of `Q_{k,σ}u = 0` onto `ℝ²`.
 - **Uses:** H1, H3, K6, K1, K2
@@ -4153,8 +4153,8 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 ### D2 — Finite-mode Dirichlet problem on discs (Note §6(e))
 - **Lean:** `GLSolvability.IsDiscSolution` (definition),
   `GLSolvability.IsVortexProfile.finite_mode_dirichlet`, `linearizedOp_smul`,
-  `IsDiscSolution.smul` · `Proof/HighModes/FiniteDirichlet.lean`; lift sums ·
-  `Proof/HighModes/LiftSum.lean`
+  `IsDiscSolution.smul` · `Proof/ModeRemainder/FiniteDirichlet.lean`; lift sums ·
+  `Proof/ModeRemainder/LiftSum.lean`
 - **Statement:** Let `R > 1` and `N ≥ 3`, and let `G` be locally Hölder with `‖G‖_** < ∞` and
   `G/(iW)` a finite sum of modes `3..N`. Then there is `φ ∈ C²(B_R) ∩ C(B̄_R)` with `Lφ = G` in
   `B_R`, `φ = 0` on `∂B_R`, and `φ/(iW)` a finite sum of modes `3..N` that is bounded near `0`.
@@ -4194,7 +4194,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ### D3 — Uniqueness on discs for high modes
 - **Lean:** `GLSolvability.IsVortexProfile.eqOn_zero_of_disc`,
-  `IsVortexProfile.eqOn_zero_of_disc_of_le` · `Proof/HighModes/DiscUniqueness.lean`
+  `IsVortexProfile.eqOn_zero_of_disc_of_le` · `Proof/ModeRemainder/DiscUniqueness.lean`
 - **Statement:** If `φ ∈ C²(B_R) ∩ C(B̄_R)`, `Lφ = 0`, `φ = 0` on `∂B_R`, and `φ/(iW)` is bounded
   with modes `≥ 3` only (finitely many or not), then `φ = 0`. Both types are covered.
 - **Uses:** F1, F2, F3, F5, D1, K1, K2, K6
@@ -4231,7 +4231,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ### D4 — Liouville theorem for the model (5.20)
 - **Lean:** `GLSolvability.eq_zero_of_bounded_euler`, `eq_zero_of_reducedOp_model_eq_zero` ·
-  `Proof/HighModes/Liouville.lean`
+  `Proof/ModeRemainder/Liouville.lean`
 - **Statement:** A bounded `q ∈ C²(ℝ² \ {0})` with modes `≥ 3` solving
   `Δq + (2/r)∂_r q + (2i/r²)∂_θ q = 0` is zero.
 - **Uses:** K3, F3, F5, K2
@@ -4276,14 +4276,14 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ### D5 — Vanishing of whole-plane limits (radii `→ ∞`)
 - **Lean:** `GLSolvability.IsBlowupSeq` (definition), `IsBlowupSeq.comp_strictMono`,
-  `IsBlowupSeq.norm_le_one` · `Proof/HighModes/Blowup.lean`;
+  `IsBlowupSeq.norm_le_one` · `Proof/ModeRemainder/Blowup.lean`;
   `GLSolvability.IsVortexProfile.blowup_tendstoUniformlyOn_of_tendsto_atTop`,
-  `IsVortexProfile.blowup_tendsto_zero_of_tendsto_atTop` · `Proof/HighModes/Contradiction.lean`
+  `IsVortexProfile.blowup_tendsto_zero_of_tendsto_atTop` · `Proof/ModeRemainder/Contradiction.lean`
 - **Statement:** Let `R_n → ∞` and `IsDiscSolution w R_n N_n G_n φ_n`, with `sup|ψ_n| ≤ 1` and
   `‖G_n‖_** → 0`. Then `ψ_n → 0` uniformly on compact subsets of `ℝ² \ {0}`.
 - **Uses:** D2, D11, H3, F1, F3, F5, K2, G4, V12
 - **Design** (autonomous, 15 Dec 2026). The setting of D5–D9 is a structure `IsBlowupSeq w R N G φ`
-  (`Proof/HighModes/Blowup.lean`, written by the orchestrator with its subsequence lemma): `Rₙ > 1`,
+  (`Proof/ModeRemainder/Blowup.lean`, written by the orchestrator with its subsequence lemma): `Rₙ > 1`,
   `Nₙ ≥ 3`, `Gₙ` continuous with `‖Gₙ‖_** < ∞`, `IsDiscSolution w Rₙ Nₙ Gₙ φₙ`, `|ψₙ| ≤ 1` on
   `B_{Rₙ}`, `‖Gₙ‖_** → 0`. Conclusion `TendstoUniformlyOn (fun n ↦ psi w (φ n)) 0 atTop K` for
   compact `K ∌ 0`.
@@ -4309,7 +4309,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ### D6 — Outer vanishing (radii `→ ∞`)
 - **Lean:** `GLSolvability.IsVortexProfile.exists_blowup_outer` ·
-  `Proof/HighModes/Contradiction.lean`
+  `Proof/ModeRemainder/Contradiction.lean`
 - **Statement:** In the setting of D5, `sup_{ρ₀ ≤ r < R_n}|ψ_n| → 0`.
 - **Uses:** R8, D5, G4, F1, F2
 - **Design** (autonomous, 15 Dec 2026). `∃ ρ₀ ≥ 2, ∀ R N G φ, IsBlowupSeq … → Rₙ → ∞ → ∀ ε > 0,
@@ -4327,7 +4327,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ### D7 — Bounded-radius case
 - **Lean:** `GLSolvability.IsVortexProfile.blowup_tendsto_zero_of_tendsto` ·
-  `Proof/HighModes/BoundedRadius.lean`
+  `Proof/ModeRemainder/BoundedRadius.lean`
 - **Statement:** Let `1 < R_n → R_∞ < ∞` and `IsDiscSolution w R_n N_n G_n φ_n`, with
   `sup|ψ_n| ≤ 1` and `‖G_n‖_** → 0`. Then `ψ_n → 0` uniformly on `{ε ≤ r < R_n}` for each `ε > 0`.
 - **Uses:** D2, D5, D11, D3, E7, G4, V7
@@ -4357,8 +4357,8 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ### D8 — No concentration at the origin
 - **Lean:** `GLSolvability.IsVortexProfile.blowup_no_concentration` ·
-  `Proof/HighModes/Origin.lean`; `reducedOp_eq_sum`, `reducedOp_comp_smul` ·
-  `Proof/HighModes/Rescaling.lean`
+  `Proof/ModeRemainder/Origin.lean`; `reducedOp_eq_sum`, `reducedOp_comp_smul` ·
+  `Proof/ModeRemainder/Rescaling.lean`
 - **Statement:** In the settings of D5 and D7, there are no `x_n → 0` with `|ψ_n(x_n)| ≥ 1/2`.
 - **Uses:** D2, D11, E6, D4, F1, V12, G4
 - **Design** (autonomous, 15 Dec 2026). For `IsBlowupSeq` (D5), any radii: `xₙ ≠ 0`, `|xₙ| < Rₙ`,
@@ -4380,7 +4380,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
      by D4 `eq_zero_of_reducedOp_model_eq_zero`; but `xₙ/λₙ → e` (unit circle, subsequence) and
      `|qₙ(xₙ/λₙ)| ≥ 1/2` give `|q(e)| ≥ 1/2`.
 - **Audit** (fresh subagent, 15 Dec 2026): ready; true as written, proved in scratch (about 500
-  lines, standard axioms). The glue is public in a new file `Proof/HighModes/Rescaling.lean`:
+  lines, standard axioms). The glue is public in a new file `Proof/ModeRemainder/Rescaling.lean`:
   `reducedOp` in E6's form (`reducedOp_eq_sum`, no hypotheses) and under rescaling
   (`reducedOp_comp_smul`, `c > 0`), with the coefficient bounds and Hölder facts. Step 4 needs no
   subsequence: the limit is `0` uniformly on the unit circle. V8 enters through V12's
@@ -4390,7 +4390,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ### D9 — Paper Proposition 5.6: estimate uniform in `R` and `N`
 - **Lean:** `GLSolvability.IsVortexProfile.finite_mode_uniform_estimate` ·
-  `Proof/HighModes/Uniform.lean`
+  `Proof/ModeRemainder/Uniform.lean`
 - **Statement:** There is `C` such that every D2-solution satisfies
   `sup_{0<|x|<R}|ψ| ≤ C‖G‖_**` for all `R > 1` and `N ≥ 3`.
 - **Uses:** D2, D5, D6, D7, D8, G4
@@ -4414,7 +4414,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ### D10 — Paper Proposition 5.1 (existence part), Note §6(f)
 - **Lean:** `GLSolvability.IsVortexProfile.high_mode_solvability` ·
-  `Proof/HighModes/PlaneLimit.lean`
+  `Proof/ModeRemainder/PlaneLimit.lean`
 - **Statement:** For locally Hölder `H` with modes `≥ 3` and `‖H‖_** < ∞` there is
   `φ ∈ C²(ℝ²)` with `Lφ = H` and `sup_{x≠0}|ψ| ≤ C‖H‖_**`.
 - **Uses:** D2, D9, D11, F8
@@ -4436,7 +4436,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Lean:** `GLSolvability.IsVortexProfile.linearizedOp_compactness`,
   `IsVortexProfile.tendstoLocallyUniformlyOn_psi`, `hasModesAtLeast_of_tendstoLocallyUniformlyOn`,
   `tendsto_angularMode`, `angularMode_comp_smul`, `LocallyHolder.holder_nhds` ·
-  `Proof/HighModes/Limits.lean`
+  `Proof/ModeRemainder/Limits.lean`
 - **Statement:** E6 for `L` (subsequence, `C²` limit solving `Lφ = g` on `Ω`); `φᵢ/(iW)` converges
   locally uniformly on `Ω \ {0}` when `φᵢ` does on `Ω`; modes `≥ m` pass to locally uniform limits
   of continuous functions on circles inside `Ω`.

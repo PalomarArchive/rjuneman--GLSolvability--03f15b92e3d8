@@ -10,7 +10,7 @@ public import GLSolvability.Proof.ModeOne.TypeOne
 public import GLSolvability.Proof.ModeOne.TypeTwo
 public import GLSolvability.Proof.ModeOne.NoOrthogonality
 public import GLSolvability.Proof.HigherModes.ModeTwo
-public import GLSolvability.Proof.HighModes.PlaneLimit
+public import GLSolvability.Proof.ModeRemainder.PlaneLimit
 public import GLSolvability.Proof.Fourier.LowModesBounds
 public import GLSolvability.Proof.Fourier.Pairing
 public import GLSolvability.Statements.SatisfiesOrthogonality

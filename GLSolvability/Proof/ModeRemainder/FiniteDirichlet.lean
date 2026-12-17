@@ -5,8 +5,8 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Proof.HighModes.BoundaryMap
-public import GLSolvability.Proof.HighModes.LiftSum
+public import GLSolvability.Proof.ModeRemainder.BoundaryMap
+public import GLSolvability.Proof.ModeRemainder.LiftSum
 public import GLSolvability.Proof.HigherModes.ModeTwo
 
 /-!

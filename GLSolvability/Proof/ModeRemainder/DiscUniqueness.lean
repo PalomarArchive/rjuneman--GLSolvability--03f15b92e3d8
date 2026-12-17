@@ -5,7 +5,7 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Proof.HighModes.BoundaryMap
+public import GLSolvability.Proof.ModeRemainder.BoundaryMap
 public import GLSolvability.Proof.Fourier.ModeODE
 public import GLSolvability.Proof.Fourier.Reduction
 public import GLSolvability.Proof.ModeSystem.Conjugacy

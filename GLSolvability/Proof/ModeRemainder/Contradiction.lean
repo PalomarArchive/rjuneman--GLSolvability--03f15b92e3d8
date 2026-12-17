@@ -5,8 +5,8 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Proof.HighModes.Blowup
-public import GLSolvability.Proof.HighModes.Limits
+public import GLSolvability.Proof.ModeRemainder.Blowup
+public import GLSolvability.Proof.ModeRemainder.Limits
 public import GLSolvability.Proof.HigherModes.Nondegeneracy
 public import GLSolvability.Proof.Annulus.Coupled
 public import GLSolvability.Proof.Fourier.ModeODE

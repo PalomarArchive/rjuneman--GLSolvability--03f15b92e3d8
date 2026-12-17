@@ -5,9 +5,9 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Proof.HighModes.Contradiction
-public import GLSolvability.Proof.HighModes.BoundedRadius
-public import GLSolvability.Proof.HighModes.Origin
+public import GLSolvability.Proof.ModeRemainder.Contradiction
+public import GLSolvability.Proof.ModeRemainder.BoundedRadius
+public import GLSolvability.Proof.ModeRemainder.Origin
 
 /-!
 # The estimate uniform in the radius and the number of modes

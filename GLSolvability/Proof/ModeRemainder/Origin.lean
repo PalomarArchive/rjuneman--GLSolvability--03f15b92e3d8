@@ -5,10 +5,10 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Proof.HighModes.Blowup
-public import GLSolvability.Proof.HighModes.Limits
-public import GLSolvability.Proof.HighModes.Rescaling
-public import GLSolvability.Proof.HighModes.Liouville
+public import GLSolvability.Proof.ModeRemainder.Blowup
+public import GLSolvability.Proof.ModeRemainder.Limits
+public import GLSolvability.Proof.ModeRemainder.Rescaling
+public import GLSolvability.Proof.ModeRemainder.Liouville
 public import GLSolvability.Proof.Fourier.Reduction
 public import GLSolvability.Proof.Elliptic.Compactness
 public import GLSolvability.Proof.Setup.Norms

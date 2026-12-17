@@ -5,7 +5,7 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Proof.HighModes.FiniteDirichlet
+public import GLSolvability.Proof.ModeRemainder.FiniteDirichlet
 
 /-!
 # Blow-up sequences for the uniform estimate

@@ -215,9 +215,9 @@ the five results is then derived from it in one short file in
   parameters, an energy identity, positivity propagation and Green operators.
 - `ModeZero/`, `ModeOne/`, `HigherModes/`: solvability in mode 0 (§2 of the paper), mode 1 (§3) and modes k ≥ 2 (§4),
   including nondegeneracy in each mode.
-- `Annulus/`, `HighModes/`: the high modes (§5): estimates on annuli, finite-mode Dirichlet problems on discs, an
-  estimate uniform in the radius and the number of modes by a blow-up argument and a Liouville theorem, and the
-  passage to the plane.
+- `Annulus/`, `ModeRemainder/`: the high-mode remainder (§5): estimates on annuli, finite-mode Dirichlet problems on
+  discs, an estimate uniform in the radius and the number of modes by a blow-up argument and a Liouville theorem, and
+  the passage to the plane.
 - `Elliptic/`: the elliptic theory in the plane the proof needs: interior gradient estimates, regularity of weak
   solutions, compactness, a boundary barrier, and a removable singularity at the origin for L\_W.
 - `Assembly.lean` and `Kernel.lean`: the assembly of the modes into Theorem 1.1 and Remark 1.2, and nondegeneracy.

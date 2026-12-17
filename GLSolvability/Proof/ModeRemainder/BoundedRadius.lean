@@ -5,9 +5,9 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Proof.HighModes.Blowup
-public import GLSolvability.Proof.HighModes.Limits
-public import GLSolvability.Proof.HighModes.DiscUniqueness
+public import GLSolvability.Proof.ModeRemainder.Blowup
+public import GLSolvability.Proof.ModeRemainder.Limits
+public import GLSolvability.Proof.ModeRemainder.DiscUniqueness
 public import GLSolvability.Proof.Elliptic.Barrier
 public import GLSolvability.Proof.Setup.Norms
 

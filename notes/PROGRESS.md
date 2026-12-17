@@ -267,7 +267,7 @@
     (`ω(z₀, z₁) = ω(z₂, z₃) = −1`, cross pairings `0`) and any antiderivatives `aᵢ' = p f·zᵢ`,
     `a₁z₀ − a₀z₁ + a₃z₂ − a₂z₃` solves `Q u = f`, and every solution is this plus a
     combination of the `zᵢ`; rescaling to a symplectic basis. By `%2`.
-  - D4 (`Proof/HighModes/Liouville.lean`, autonomous batch 4): bounded Euler solutions vanish
+  - D4 (`Proof/ModeRemainder/Liouville.lean`, autonomous batch 4): bounded Euler solutions vanish
     for `k ≥ 3`, and a bounded `q ∈ C²(ℝ² \ {0})` with modes `≥ 3` solving the model (5.20)
     (`reducedOp (fun r ↦ r⁻¹) 0 q = 0`) vanishes. By `%1`. Note for D8: the glue from E6's
     operator form to `reducedOp`, and `HasModesAtLeast` under limits, are not yet written.
@@ -554,6 +554,9 @@
   Modules are `GLSolvability.Proof.*` and `GLSolvability.MainTheorems.*`. Declaration names are
   unchanged. With the author's approval, the folder name in the docstrings of five files in
   `Statements/` was updated; their statements are unchanged (`check_statements.sh`).
+- **`Proof/HighModes/` renamed `Proof/ModeRemainder/`** (17 Dec 2026, at the author's request), so
+  that it is not confused with `Proof/HigherModes/`. `HigherModes/` treats each mode `k ≥ 2` (§4 of
+  the paper), and `ModeRemainder/` treats the high-mode remainder all at once (§5).
 
 ## Autonomous Decisions
 
@@ -742,21 +745,21 @@ decision the author would normally approve is listed here for review.
   mode-`k` system (`k ≥ 2`, both types) bounded by `C A` on `(0, ∞)`; additivity of `L` over finite
   sums (`laplacian_finset_sum` is a Mathlib candidate); the lift of a finite sum of mode solutions
   `O(1)` at `0` to `φ ∈ C²(ℝ²)` (F4 and E5); the single-mode solution for any `k ≥ 2`.
-- **New node D11** (`Proof/HighModes/Limits.lean`), split off D5, D7 and D10: E6 for `L` (`B = 0`,
+- **New node D11** (`Proof/ModeRemainder/Limits.lean`), split off D5, D7 and D10: E6 for `L` (`B = 0`,
   `Q x z = (1 − |W|²) z − 2⟪W, z⟫ W`, smooth), locally uniform convergence of `φ/(iW)` off `0`,
   and modes `≥ m` under locally uniform limits, stated per circle because the `ψₙ` of the
   contradiction argument live on discs. This is the glue noted at D4.
 - **D2's predicate** `IsDiscSolution w R N G φ`: continuity on `B̄_R`, `C²` and `Lφ = G` in `B_R`,
   `φ = 0` on `∂B_R`, `ψ` bounded, `ψ` a finite angular sum of modes `3..N` on `(0, R]` (radii up to
   `R`, for R8 in D6), and the data clauses on `G/(iW)`; `R > 0`, no lower bound on `N`. The proof
-  reuses H8's helpers and adds the lift sums (`Proof/HighModes/LiftSum.lean`, namespace
+  reuses H8's helpers and adds the lift sums (`Proof/ModeRemainder/LiftSum.lean`, namespace
   `ModeSum`), and `IsDiscSolution.smul` for D9's normalization. D5–D9 share the structure
-  `IsBlowupSeq` (`Proof/HighModes/Blowup.lean`).
+  `IsBlowupSeq` (`Proof/ModeRemainder/Blowup.lean`).
 - **D5–D10: the contradiction argument for Proposition 5.6.** D5–D9 share `IsBlowupSeq`
   (normalized disc solutions with `|ψₙ| ≤ 1` and `‖Gₙ‖_** → 0`), closed under subsequences. D5
   and D6 are combined into D7's form (`blowup_tendsto_zero_of_tendsto_atTop`), so D9 treats both
   radius cases alike; D8 is stated as `¬ ∀ n, 1/2 ≤ |ψₙ(xₙ)|` for `xₙ → 0` and applied to
-  subsequences. D8's glue is public in `Proof/HighModes/Rescaling.lean` (namespace
+  subsequences. D8's glue is public in `Proof/ModeRemainder/Rescaling.lean` (namespace
   `ReducedOpForm`): `reducedOp` in E6's form and under rescaling. D9 takes `Continuous G` and
   `‖G‖_** < ∞` besides `IsDiscSolution`; D10 takes F8's Fejér truncations on discs `B_{j+2}`.
 - **X1–X3, X6.** X1 proves, for one profile, the bodies of the frozen `TheoremA` and `TheoremB`;

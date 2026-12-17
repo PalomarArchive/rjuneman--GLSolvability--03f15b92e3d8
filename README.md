@@ -245,8 +245,9 @@ theorem.
 
 ## How this was made
 
-The Lean code was written with [Claude Code](https://www.anthropic.com/claude-code) under the direction of Rowan
-Juneman, in November and December 2026. The author wrote and approved the statements in `Challenge.lean` and the
+The Lean code was written by AI coding agents under the direction of the author:
+[Claude Code](https://www.anthropic.com/claude-code) coordinated the work, verified and committed each step, and
+OpenAI's Codex wrote many of the individual proofs. The author wrote and approved the statements in `Challenge.lean` and the
 decisions recorded in [`BLUEPRINT.md`](notes/BLUEPRINT.md) §3. The plan of the proof and the errata were audited by separate
 Claude sessions that had not written what they checked; in this repository, "independent" refers to such separate
 sessions, not to human referees. Lean's kernel checks every proof against the statements.

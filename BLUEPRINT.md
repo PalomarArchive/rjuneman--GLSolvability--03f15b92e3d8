@@ -583,7 +583,8 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `aestronglyMeasurable_splitKernel`, `ae_continuousWithinAt_splitKernel`, `splitKernel_eq_comp`,
   `columnsCLM` (with `_apply`, `hasDerivAt_`, `continuousOn_`, `isInvertible_`),
   `continuousOn_inverse` ·
-  `GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`
+  `GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean` (removed on 17 Dec 2026; last
+  version in commit `87822eb`)
 - **Why** (M2 audit, 13 Dec 2026). T2, T3, H1, H2, V9, Z2 and Z3 each build solutions of a
   perturbed linear system `Y' = A Y + B Y + g` from the weighted integral equation of M2 (b) with a
   kernel split at the diagonal, and each must then show that the solution of the integral equation
@@ -648,7 +649,9 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   the transport identity; all are included above. Possible later additions if V9/Z3 need them:
   the converse (a solution of `Y' = A Y + h` is `Φ c + VoC(h)`, from (a) and M1), and
   `ContinuousOn (VoC g₀) I`.
-- **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std; **removed** on 17 Dec 2026 at the author's
+  request, since none of the five theorems uses it: T2, T3, H1, H2, V9, Z2 and Z3 were proved by
+  other routes (see their notes). · **Risk:** low
 
 ---
 

@@ -78,7 +78,8 @@ exactly five `sorry` warnings, and `scripts/check_statements.sh` still compares 
 | `todo` | 0 |
 | `partial` | 0 |
 | `blocked` on the author | 0 (V6, Z6, T3 and H1 unblocked on 12 Dec 2026) |
-| Proved | 114 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F7, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, R8, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X1, X2, X3, X4, X5, X6, X7, X8, Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, H1, H2, H3, H4, H5, H6, H7, H8) |
+| Proved | 113 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, E1, E2, E3, E4, E5, E6, E7, E8, F1, F2, F3, F4, F5, F6, F7, F8, G1, G2, G3, G4, K1, K2, K3, K4, K5, K6, R1, R2, R3, R4, R5, R6, R7, R8, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, X1, X2, X3, X4, X5, X6, X7, X8, Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, H1, H2, H3, H4, H5, H6, H7, H8) |
+| Removed | 1 (M18, 17 Dec 2026: unused by the five theorems) |
 | Remaining `sorry` in the repository | 5 (`Challenge.lean`, by design) |
 
 ## Per-node ledger
@@ -125,7 +126,7 @@ written). Axioms is the `#print axioms` output.
 | M15 | Weak derivatives of uniform limits (Note §5 (A4) bridge) | proved | no | std | 13 Dec 2026: `locallyLipschitzOn_of_tendstoLocallyUniformlyOn`, `ae_differentiableAt_of_tendstoLocallyUniformlyOn`, `tendsto_integral_fderiv_mul_of_tendstoLocallyUniformlyOn` (`GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimit.lean`) |
 | M16 | Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates | proved | no | std | 13 Dec 2026: `EuclideanSpace.integral_comp_polar`, `EuclideanSpace.integrableOn_comp_polar_iff`, `EuclideanSpace.integral_eq_integral_polar_iterated` (`GLSolvability/Mathlib/MeasureTheory/Integral/EuclideanPolar.lean`) |
 | M17 | Uniqueness for second-order linear ODEs | proved | no | std | 13 Dec 2026: `eqOn_zero_of_secondOrderLinear` (`GLSolvability/Mathlib/Analysis/ODE/SecondOrderLinear.lean`) |
-| M18 | Variation of constants with a projection | proved | no | std | 13 Dec 2026: `hasDerivAt_variationOfConstants`, `hasDerivAt_of_eq_add_integral_splitKernel`, the split kernel and `columnsCLM` lemmas (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`); new node, audited |
+| M18 | Variation of constants with a projection | removed | — | std | 13 Dec 2026: `hasDerivAt_variationOfConstants`, `hasDerivAt_of_eq_add_integral_splitKernel`, the split kernel and `columnsCLM` lemmas (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`); new node, audited. 17 Dec 2026: removed at the author's request, unused by the five theorems (last version in commit `87822eb`) |
 
 ### Chapter E — Elliptic toolkit
 

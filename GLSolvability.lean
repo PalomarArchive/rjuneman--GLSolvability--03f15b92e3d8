@@ -158,7 +158,6 @@ public import GLSolvability.Mathlib.Analysis.ODE.LinearSecondOrder
 public import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
 public import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
 public import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
-public import GLSolvability.Mathlib.Analysis.ODE.VariationOfConstants
 public import GLSolvability.Mathlib.Analysis.ODE.Volterra
 public import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
 public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic

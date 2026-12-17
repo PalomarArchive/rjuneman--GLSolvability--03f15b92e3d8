@@ -422,8 +422,8 @@
   13 Dec 2026.
 - **Mode vectors** are `EuclideanSpace ℝ (Fin 2)` (Decision 8 in `BLUEPRINT.md`, approved
   13 Dec 2026).
-- **Variation of constants:** T2, T3, H1, H2, V9, Z2 and Z3 should build their solutions with
-  M18 (`VariationOfConstants.lean`) and M2, not with new copies.
+- **Variation of constants:** T2, T3, H1, H2, V9, Z2 and Z3 were proved without M18
+  (`VariationOfConstants.lean`), which was removed on 17 Dec 2026.
 - `Solution.lean` (node X6) is written and committed: `Challenge.lean` verbatim plus
   `public import GLSolvability`, `isVortexProfile_iff_library`, and one-line bridges from
   `GLSolvability.theoremV`, `corollaryV`, `theoremA`, `theoremB`.
@@ -532,6 +532,14 @@
   `Solution.lean` was then synced with it (same docstrings and order; it adds only
   `public import GLSolvability`, `isVortexProfile_iff_library` and the five proofs). Its
   statement fingerprint is byte-identical to that of `Challenge.lean`.
+- **Repository cleanup** (17 Dec 2026, at the author's request). Removed the template files
+  (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `scripts/customize_template.py`, `scripts/update.sh`,
+  the workflows `update.yml` and `create-release.yml`, the issue templates, Dependabot and
+  `GLSolvability/Example.lean`), the LaTeX settings for the retired blueprint in
+  `.vscode/settings.json`, and the publisher's PDF `notes/paper.pdf` (the docs cite the DOI and
+  arXiv instead). GitHub Pages is turned off and CI keeps only `contents: read`. M18
+  (`VariationOfConstants.lean`), the one library file the five theorems did not use, is removed;
+  its last version is in commit `87822eb`.
 
 ## Autonomous Decisions
 

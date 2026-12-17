@@ -58,7 +58,7 @@ formalisation effort and the mathematical uncertainty.
 
 ## 2. Module layout
 
-The layout follows `CLAUDE.md`; every file stays under about 1,000 lines.
+Every file stays under about 1,000 lines.
 
 | Layer | Directory | Chapters |
 |---|---|---|
@@ -4664,7 +4664,7 @@ approved on 13 Dec 2026).
 
 **Decision 6: the LaTeX blueprint** (retired).
 - `blueprint/` was removed; its last version is in commit `1927c87`.
-- This file is the single source of truth, and `CLAUDE.md` now points here.
+- This file is the single source of truth.
 
 **Decision 7: CI** (implemented in `.github/workflows/build-project.yml`). It:
 - checks the SHA-256 of `Challenge.lean`;

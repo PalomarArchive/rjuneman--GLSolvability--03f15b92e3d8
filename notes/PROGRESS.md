@@ -540,7 +540,9 @@
   (`VariationOfConstants.lean`), the one library file the five theorems did not use, is removed;
   its last version is in commit `87822eb`. The documents other than `README.md`
   (`AXIOM_STATUS.md`, `BLUEPRINT.md`, `CLAUDE.md`, `ERRATA.md`, `PROGRESS.md`) moved to `notes/`;
-  Lean docstrings still name `BLUEPRINT.md` without the folder.
+  Lean docstrings still name `BLUEPRINT.md` without the folder. `notes/CLAUDE.md`, the
+  instructions for AI assistants, was then deleted at the author's request (last version in
+  commit `32aec15`).
 
 ## Autonomous Decisions
 

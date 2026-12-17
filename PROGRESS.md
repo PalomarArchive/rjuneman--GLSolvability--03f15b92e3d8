@@ -535,9 +535,8 @@
 - **Repository cleanup** (17 Dec 2026, at the author's request). Removed the template files
   (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `scripts/customize_template.py`, `scripts/update.sh`,
   the workflows `update.yml` and `create-release.yml`, the issue templates, Dependabot and
-  `GLSolvability/Example.lean`), the LaTeX settings for the retired blueprint in
-  `.vscode/settings.json`, and the publisher's PDF `notes/paper.pdf` (the docs cite the DOI and
-  arXiv instead). GitHub Pages is turned off and CI keeps only `contents: read`. M18
+  `GLSolvability/Example.lean`), the editor settings folder `.vscode/`, and the publisher's PDF
+  `notes/paper.pdf` (the docs cite the DOI and arXiv instead). GitHub Pages is turned off and CI keeps only `contents: read`. M18
   (`VariationOfConstants.lean`), the one library file the five theorems did not use, is removed;
   its last version is in commit `87822eb`.
 

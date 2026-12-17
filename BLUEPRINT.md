@@ -13,7 +13,9 @@ per-node status ledger is `AXIOM_STATUS.md`, and the errata in the paper are in 
 
 Sources:
 
-- **Paper**: del Pino, Juneman, Musso, J. Funct. Anal. 289 (2025) 111105 (`notes/paper.pdf`).
+- **Paper**: del Pino, Juneman, Musso, J. Funct. Anal. 289 (2025) 111105,
+  [doi:10.1016/j.jfa.2025.111105](https://doi.org/10.1016/j.jfa.2025.111105),
+  [arXiv:2410.12646](https://arxiv.org/abs/2410.12646).
   "Lemma 3.6" etc. refer to it.
 - **Note**: `notes/informal-statements.tex`, 27 November 2026. "Note §5 (S1)", "Note §6(d)" etc.
   refer to it.

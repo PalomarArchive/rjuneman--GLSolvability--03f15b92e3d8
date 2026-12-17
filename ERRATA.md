@@ -1,8 +1,9 @@
 # Errata in the paper
 
 Errata found while blueprinting del Pino, Juneman, Musso, *Solvability for the Ginzburg–Landau
-equation linearized at the degree-one vortex*, J. Funct. Anal. 289 (2025) 111105
-(`notes/paper.pdf`).
+equation linearized at the degree-one vortex*, J. Funct. Anal. 289 (2025) 111105,
+[doi:10.1016/j.jfa.2025.111105](https://doi.org/10.1016/j.jfa.2025.111105),
+[arXiv:2410.12646](https://arxiv.org/abs/2410.12646).
 
 **Status:** E-1, E-2 and E-3 were approved by the author on 12 Dec 2026. Each was derived by hand
 and then re-derived independently in the blueprint audit (`BLUEPRINT.md` §5).

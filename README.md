@@ -10,7 +10,8 @@ degree-one Ginzburg–Landau vortex in the plane, namely W(x) = w(r) e^{iθ} sol
 - **invertibility of the linearised operator** in weighted norms, as proved in
 
 > M. del Pino, R. Juneman, M. Musso, *Solvability for the Ginzburg–Landau equation linearized at the degree-one
-> vortex*, J. Funct. Anal. 289 (2025) 111105, [arXiv:2410.12646](https://arxiv.org/abs/2410.12646).
+> vortex*, J. Funct. Anal. 289 (2025) 111105, [doi:10.1016/j.jfa.2025.111105](https://doi.org/10.1016/j.jfa.2025.111105),
+> [arXiv:2410.12646](https://arxiv.org/abs/2410.12646).
 
 The first two are classical results that the del Pino–Juneman–Musso paper takes from the literature (listed under [Papers](#papers) below);
 here they are proved in full, from the profile equation. Every step is checked by Lean; nothing is assumed beyond
@@ -229,7 +230,7 @@ theorem.
 
 | key | reference |
 |---|---|
-| target | M. del Pino, R. Juneman, M. Musso, *Solvability for the Ginzburg–Landau equation linearized at the degree-one vortex*, J. Funct. Anal. 289 (2025) 111105, arXiv:2410.12646 |
+| target | M. del Pino, R. Juneman, M. Musso, *Solvability for the Ginzburg–Landau equation linearized at the degree-one vortex*, J. Funct. Anal. 289 (2025) 111105, [doi:10.1016/j.jfa.2025.111105](https://doi.org/10.1016/j.jfa.2025.111105), [arXiv:2410.12646](https://arxiv.org/abs/2410.12646) |
 | HH94 | R.-M. Hervé, M. Hervé, *Étude qualitative des solutions réelles d'une équation différentielle liée à l'équation de Ginzburg–Landau*, Ann. Inst. H. Poincaré Anal. Non Linéaire 11 (1994) 427–440 (local solutions near the origin; positivity) |
 | CEQ94 | X. Chen, C. M. Elliott, T. Qi, *Shooting method for vortex solutions of a complex-valued Ginzburg–Landau equation*, Proc. Roy. Soc. Edinburgh Sect. A 124 (1994) 1075–1088 (existence by shooting; positivity) |
 | PR00 | F. Pacard, T. Rivière, *Linear and Nonlinear Aspects of Vortices*, Birkhäuser (2000) (nondegeneracy; cited by the paper, replaced here by a direct proof) |
@@ -258,4 +259,4 @@ This repository is released under the Apache License 2.0; see [`LICENSE`](LICENS
 
 If you use this formalisation, please cite the paper it formalises: M. del Pino, R. Juneman, M. Musso, *Solvability
 for the Ginzburg–Landau equation linearized at the degree-one vortex*, J. Funct. Anal. 289 (2025) 111105,
-[arXiv:2410.12646](https://arxiv.org/abs/2410.12646).
+[doi:10.1016/j.jfa.2025.111105](https://doi.org/10.1016/j.jfa.2025.111105), [arXiv:2410.12646](https://arxiv.org/abs/2410.12646).

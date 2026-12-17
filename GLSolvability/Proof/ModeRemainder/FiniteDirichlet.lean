@@ -12,7 +12,7 @@ public import GLSolvability.Proof.HigherModes.ModeTwo
 /-!
 # The finite-mode Dirichlet problem on discs
 
-Node D2 of `BLUEPRINT.md` (Section 6(e) of the note). For `R > 0`, `N ≥ 3` and locally Hölder `G`
+Node D2 of `BLUEPRINT.md` (Section 7(e) of the note). For `R > 0`, `N ≥ 3` and locally Hölder `G`
 with `‖G‖_** < ∞` whose quotient `G/(iW)` is a finite sum of modes `3..N`, there is `φ`, continuous
 on `B̄_R` and `C²` in `B_R`, with `Lφ = G` in `B_R`, `φ = 0` on `∂B_R`, and `φ/(iW)` a bounded
 finite sum of modes `3..N`. Mode by mode (each `3 ≤ k ≤ N`, both types), the particular solution
@@ -108,7 +108,7 @@ private theorem sum_product_eq_liftSum (U : ℕ → ModeType → ℝ → ℝ²) 
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [Finset.sum_pair (by decide)]
 
-/-- **The finite-mode Dirichlet problem on discs** (blueprint D2, Section 6(e) of the note): for
+/-- **The finite-mode Dirichlet problem on discs** (blueprint D2, Section 7(e) of the note): for
 `R > 0`, `N` (`N ≥ 3` in the paper; for smaller `N` the data vanish off `0`) and locally Hölder `G`
 with `‖G‖_** < ∞` and `G/(iW)` a finite angular sum of modes `3..N`, there is `φ` with
 `IsDiscSolution w R N G φ`. -/

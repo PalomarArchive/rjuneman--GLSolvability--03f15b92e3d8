@@ -11,7 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 /-!
 # The exterior-disc boundary barrier
 
-Node E7 of `BLUEPRINT.md` (Note §6(b)). Let `Ω ⊆ ℝ²` be open and let the disc `B(z, a)`, with
+Node E7 of `BLUEPRINT.md` (Note §7(b)). Let `Ω ⊆ ℝ²` be open and let the disc `B(z, a)`, with
 `a ≥ c₀ s`, lie outside `Ω` and touch the circle `|x - z| = a` at `y`. Let
 `P = Ω ∩ B(z, a + s)` and let `v ∈ C²(P) ∩ C(P̄)` solve `Δv + b·∇v + cv = f` in `P` with `c ≤ 0`,
 `v = 0` on `∂Ω ∩ B(z, a + s)`, `|v| ≤ U`, `|f| ≤ F` and `s|b| + s²|c| ≤ Λ`. Then on the inner
@@ -80,7 +80,7 @@ private theorem gaussian_laplacian (o : Plane) (k D : ℝ) (x : Plane) :
   change _ = 4 * k * gaussian o k D x * (k * (_ + _) - 1)
   ring
 
-/-- **The exterior-disc boundary barrier** (blueprint E7, Note §6(b)). The constant `C` depends
+/-- **The exterior-disc boundary barrier** (blueprint E7, Note §7(b)). The constant `C` depends
 only on `Λ` and `c₀`. -/
 theorem boundary_distance_barrier {Λ c₀ : ℝ} (hΛ : 0 ≤ Λ) (hc₀ : 0 < c₀) :
     ∃ C : ℝ, ∀ (Ω : Set (EuclideanSpace ℝ (Fin 2))) (y z : EuclideanSpace ℝ (Fin 2))

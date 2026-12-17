@@ -10,7 +10,7 @@ public import GLSolvability.Proof.Elliptic.GradientLaplace
 /-!
 # Interior gradient estimate for systems with drift
 
-Node E2 of `BLUEPRINT.md` (Note §5 (A3)). Let `F` be a finite-dimensional real inner product space
+Node E2 of `BLUEPRINT.md` (Note §6 (A3)). Let `F` be a finite-dimensional real inner product space
 (in the paper `F = ℝ` or `F = ℂ ≅ ℝ²`). If `u : ℝ² → F` is `C²` on the unit disc and solves
 `Δu + ∑ⱼ Bⱼ ∂ⱼu + Q u = f` there, with `‖Bⱼ‖, ‖Q‖ ≤ Λ`, `‖u‖ ≤ U` and `‖f‖ ≤ G`, then
 `‖∇u(0)‖ ≤ K(Λ) (U + G)`.
@@ -115,7 +115,7 @@ private theorem norm_laplacian_le {F : Type*} [NormedAddCommGroup F] [InnerProdu
       change _ ≤ ‖f‖ + 2 * Λ * ‖L‖ + Λ * ‖u y‖
       linarith only [hsum, hzeroth]
 
-/-- **Interior gradient estimate with drift** (blueprint E2, Note §5 (A3)). The constant `K`
+/-- **Interior gradient estimate with drift** (blueprint E2, Note §6 (A3)). The constant `K`
 depends only on `F` and `Λ`. Here `∂ⱼu(y) = fderiv ℝ u y (EuclideanSpace.single j 1)`. -/
 theorem interior_gradient_estimate (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] (Λ : ℝ) :

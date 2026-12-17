@@ -7,6 +7,8 @@
 \renewcommand{\theprofiletheorem}{V}
 \newtheorem{profilecorollary}{Corollary}
 \renewcommand{\theprofilecorollary}{V$'$}
+\newtheorem{nondegtheorem}{Theorem}
+\renewcommand{\thenondegtheorem}{N}
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Alph{theorem}}
 \theoremstyle{definition}
@@ -23,23 +25,26 @@
 
 \title[Informal statements for the GLSolvability formalisation]{The degree-one vortex and the solvability of the\\
 linearised Ginzburg--Landau equation}
-\date{27 November 2026}
+\date{17 December 2026}
 
 \begin{document}
 \maketitle
 
-This note specifies four public statements for the Lean formalisation of
+This note specifies five public statements for the Lean formalisation of
 M.~del Pino, R.~Juneman and M.~Musso, \emph{Solvability for the Ginzburg--Landau
 equation linearized at the degree-one vortex}, J.~Funct.\ Anal.\ 289 (2025), 111105.
 Theorem~\ref{thm:profile} identifies the vortex at which the equation is linearised.
 Corollary~\ref{cor:positive} shows that the vortex vanishes only at the origin, so
 the quotients by $W$ in Section~\ref{sec:norms} are genuine.
+Theorem~\ref{thm:nondeg} shows that the vortex is nondegenerate: every bounded
+solution of the linearised equation comes from the symmetries.
 Theorems~\ref{thm:A} and~\ref{thm:B} give the classical-solution formulations of
 Theorem~1.1 and Remark~1.2 of the paper. Equation numbers in parentheses and
 bibliographic numbers in brackets refer to the paper.
 
 \texttt{Challenge.lean} states Theorem~\ref{thm:profile},
-Corollary~\ref{cor:positive} and Theorems~\ref{thm:A} and~\ref{thm:B} using Mathlib and the definitions in
+Corollary~\ref{cor:positive}, Theorem~\ref{thm:nondeg} and Theorems~\ref{thm:A}
+and~\ref{thm:B} using Mathlib and the definitions in
 Sections~\ref{sec:setting}--\ref{sec:theorems}. Mathlib is the only external
 mathematical library for the proofs. Sections~\ref{sec:inputs}
 and~\ref{sec:route} describe the lemmas to be proved in the project.
@@ -112,6 +117,26 @@ For $\varphi \in C^2(\R^2)$, set
       - 2\,\Re\bigl(\overline{W}\varphi\bigr)\,W. \tag{1.5}
 \]
 \end{definition}
+
+\section{Nondegeneracy}\label{sec:nondeg}
+
+\begin{nondegtheorem}[Nondegeneracy of the degree-one vortex]\label{thm:nondeg}
+For every $w$ satisfying $\vprofile(w)$, every bounded $\varphi\in C^2(\R^2)$
+with $L_W[\varphi]=0$ on $\R^2$ is a real linear combination of $iW$,
+$\partial_{x_1}W$ and $\partial_{x_2}W$: there are $a,b,c\in\R$ with
+\[
+  \varphi=a\,iW+b\,\partial_{x_1}W+c\,\partial_{x_2}W\quad\text{on }\R^2.
+\]
+\end{nondegtheorem}
+
+The three functions $iW$, $\partial_{x_1}W$ and $\partial_{x_2}W$ are bounded by
+(P2), (P4) and (P5). Differentiating the equation $\Delta W+(1-|W|^2)W=0$ of (P5) along
+the phase rotations $e^{i\gamma}W$ and the translations $W(\cdot-\xi)$ shows that
+they solve $L_W[\varphi]=0$. This reverse inclusion is not part of
+Theorem~\ref{thm:nondeg}. Theorem~\ref{thm:nondeg} is the inclusion half of (A1)
+in Section~\ref{sec:inputs}, the result the paper cites from
+Pacard--Rivi\`ere~[14, Theorem~3.2]. Theorems~\ref{thm:A} and~\ref{thm:B} need
+only its consequences in the individual Fourier modes.
 
 \section{Norms and orthogonality}\label{sec:norms}
 
@@ -245,11 +270,13 @@ The proof will establish the following inputs from Mathlib and project lemmas.
 For the elliptic inputs, the special cases used in Section~\ref{sec:route} suffice.
 \begin{enumerate}[label=(A\arabic*)]
   \item \textbf{Nondegeneracy.} The bounded classical kernel of $L_W$ is the
-        real span of $iW,\partial_{x_1}W,\partial_{x_2}W$. Prove this
-        classification, or its consequences in the modes of Lemmas~2.2, 3.3
-        and~4.3. Differentiating the vortex equation under phase and translation
-        symmetries supplies the three kernel elements. The classification is
-        the input from Pacard--Rivi\`ere~[14, Theorem~3.2] used in the paper.
+        real span of $iW,\partial_{x_1}W,\partial_{x_2}W$. Its inclusion in the
+        span is Theorem~\ref{thm:nondeg}. For Theorems~\ref{thm:A}
+        and~\ref{thm:B}, prove this classification, or its consequences in the
+        modes of Lemmas~2.2, 3.3 and~4.3. Differentiating the vortex equation
+        under phase and translation symmetries supplies the three kernel
+        elements. The classification is the input from
+        Pacard--Rivi\`ere~[14, Theorem~3.2] used in the paper.
         Proposition~5.6 uses it once. In its contradiction argument with radii
         tending to infinity, the whole-plane limit $\varphi$ is bounded and solves
         $L_W[\varphi]=0$. The Fourier coefficients of $\varphi/(iW)$ of order

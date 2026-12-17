@@ -12,7 +12,7 @@ public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepres
 /-!
 # Finite sums of mode lifts
 
-Node D2 of `BLUEPRINT.md` (Section 6(e) of the note).
+Node D2 of `BLUEPRINT.md` (Section 7(e) of the note).
 
 `liftSum U m N = ∑_{k=m}^N (modeLift k 1 (U k 1) + modeLift k 2 (U k 2))` is a finite angular sum
 with modes `m ≤ |j| ≤ N` (explicit coefficients `liftCoeff`), and a function that is a finite

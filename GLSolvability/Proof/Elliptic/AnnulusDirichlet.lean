@@ -13,7 +13,7 @@ public import GLSolvability.Proof.Fourier.Lift
 /-!
 # Finite-mode Dirichlet problems on annuli
 
-Node E8 of `BLUEPRINT.md` (Note §5 (A2)). Let `0 < ρ < R` and `m ≥ 0`, and let
+Node E8 of `BLUEPRINT.md` (Note §6 (A2)). Let `0 < ρ < R` and `m ≥ 0`, and let
 `D_m v = Δv + b·∇v − m w² v` be the scalar annular operator of R1 (`m = 0, 2` give `D₀`, `D₂`).
 If the forcing `f` on `[ρ, R]` and the data on the circles `|x| = ρ` and `|x| = R` are finite
 angular sums with modes `|j| ≤ N`, the Dirichlet problem `D_m v = f` has a solution in
@@ -276,7 +276,7 @@ theorem hasDerivAt_exp_int (k : ℤ) (φ : ℝ) :
 
 /-! ### Existence -/
 
-/-- **Finite-mode Dirichlet problems on annuli** (blueprint E8, Note §5 (A2)): for `0 < ρ < R`,
+/-- **Finite-mode Dirichlet problems on annuli** (blueprint E8, Note §6 (A2)): for `0 < ρ < R`,
 `m ≥ 0`, a forcing `f` that is a finite angular sum on `[ρ, R]` and data `g₁` on `|x| = ρ`, `g₂` on
 `|x| = R` that are finite angular sums (modes `|j| ≤ N`), there is `v ∈ C²(A) ∩ C(Ā)` with
 `D_m v = f` in `A`, `v = g₁` on `|x| = ρ`, `v = g₂` on `|x| = R`; `v` is a finite angular sum with

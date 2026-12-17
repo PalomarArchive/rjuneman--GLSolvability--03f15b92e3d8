@@ -17,8 +17,8 @@ Sources:
   [doi:10.1016/j.jfa.2025.111105](https://doi.org/10.1016/j.jfa.2025.111105),
   [arXiv:2410.12646](https://arxiv.org/abs/2410.12646).
   "Lemma 3.6" etc. refer to it.
-- **Note**: `notes/informal-statements.tex`, 27 November 2026. "Note §5 (S1)", "Note §6(d)" etc.
-  refer to it.
+- **Note**: `notes/informal-statements.tex`, version of 17 December 2026. "Note §6 (S1)", "Note §7(d)"
+  etc. refer to it.
 - **Targets**: `Challenge.lean` (namespace `GLChallenge`).
 
 ## 1. How to read this file
@@ -44,7 +44,7 @@ formalisation effort and the mathematical uncertainty.
    - This removes the external citation, not a cycle. In the paper, Lemma 3.3 rests only on [14].
    - Because Propositions 3.4 and 4.4 use Lemmas 3.3 and 4.3, T4 and H3 may use only the endpoint
      bases (T2, T3, H1, H2) and must not use T5 or H4.
-   - The whole-plane classification (A1) is never needed for Theorems A and B (Note §5 (A1)
+   - The whole-plane classification (A1) is never needed for Theorems A and B (Note §6 (A1)
      permits this). Since 16 Dec 2026 its kernel inclusion is a separate target (S13, X7, X8),
      derived from the mode-wise nodes (Decision 9).
 3. **Uniform constants.** Constants in X1–X3 depend only on `w`. The ODE constants `C_k` in chapter
@@ -64,16 +64,16 @@ Every file stays under about 1,000 lines.
 |---|---|---|
 | 0 | `GLSolvability/Statements/` | S: definitions and the five statements (author-approved) |
 | 1 | `GLSolvability/Preliminaries/` (organised like Mathlib) | M: general analysis results |
-| 2 | `GLSolvability/Proof/Elliptic/` | E: 2D elliptic toolkit, Note §5 (A2)–(A4), §6(a)–(c) |
-| 2 | `GLSolvability/Proof/Profile/` | V: the radial profile, Note §5 (S1)–(S2), (P2)–(P5) |
+| 2 | `GLSolvability/Proof/Elliptic/` | E: 2D elliptic toolkit, Note §6 (A2)–(A4), §7(a)–(c) |
+| 2 | `GLSolvability/Proof/Profile/` | V: the radial profile, Note §6 (S1)–(S2), (P2)–(P5) |
 | 3 | `GLSolvability/Proof/Setup/` | G: vortex geometry, norms, pairings (paper §1) |
-| 3 | `GLSolvability/Proof/Fourier/` | F: polar reduction, modes, low-mode removal, Fejér (Note §6(d)) |
+| 3 | `GLSolvability/Proof/Fourier/` | F: polar reduction, modes, low-mode removal, Fejér (Note §7(d)) |
 | 4 | `GLSolvability/Proof/ModeSystem/` | K: common theory of the radial systems (1.23) |
 | 5 | `GLSolvability/Proof/ModeZero/` | Z: paper §2 |
 | 5 | `GLSolvability/Proof/ModeOne/` | T: paper §3 |
 | 5 | `GLSolvability/Proof/HigherModes/` | H: paper §4 |
 | 6 | `GLSolvability/Proof/Annulus/` | R: paper Lemmas 5.2–5.4, Proposition 5.5 |
-| 6 | `GLSolvability/Proof/ModeRemainder/` | D: paper Propositions 5.6, 5.1; Note §6(e)–(f) |
+| 6 | `GLSolvability/Proof/ModeRemainder/` | D: paper Propositions 5.6, 5.1; Note §7(e)–(f) |
 | 7 | `GLSolvability/Proof/Assembly.lean`, `Proof/Kernel.lean`, `GLSolvability/MainTheorems/` | X: assembly and the five targets |
 | 8 | `Solution.lean` (top level) | X6: restates `Challenge.lean`, checked by the comparator |
 
@@ -387,7 +387,7 @@ Mathlib).
   unperturbed argument gives only `Lu ≤ 0` at the maximum, which is no contradiction.)
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
-### M8 — Weak maximum principle in ℝ² (Note §6(a))
+### M8 — Weak maximum principle in ℝ² (Note §7(a))
 - **Lean:** `GLSolvability/Preliminaries/Analysis/InnerProductSpace/MaximumPrinciple.lean`
 - **Statement:** Let `Ω ⊂ ℝ²` be bounded and open, with `b` and `c ≤ 0` bounded on `Ω`, and let
   `u ∈ C²(Ω) ∩ C(Ω̄)`. If `Δu + b·∇u + c u ≥ 0` in `Ω`, then `sup_Ω̄ u ≤ max(0, sup_∂Ω u)`.
@@ -537,7 +537,7 @@ Mathlib).
   `K ⊆ Ω` (so the sets `Ω_n` of E6 need not be monotone); the limit is Lipschitz on each compact
   · **Risk:** low
 
-### M15 — Weak derivatives of uniform limits (Note §5 (A4) bridge)
+### M15 — Weak derivatives of uniform limits (Note §6 (A4) bridge)
 - **Lean:** `GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimit.lean`
 - **Statement:** If `C¹` functions `u_n → u` locally uniformly with locally uniformly bounded
   gradients, then `u` is locally Lipschitz, and for continuous compactly supported `g`,
@@ -669,7 +669,7 @@ Mathlib).
 - **Status:** proved (13 Dec 2026), axioms std, stated with `|Δu| ≤ G` on `B(x, ρ)` (for
   `u ∈ C²` the hypothesis "`Δu = g` bounded and continuous" says exactly this) · **Risk:** med
 
-### E2 — Note §5 (A3): interior gradient estimate with drift
+### E2 — Note §6 (A3): interior gradient estimate with drift
 - **Lean:** `GLSolvability.interior_gradient_estimate` · `Proof/Elliptic/InteriorGradient.lean`
 - **Statement:** For `m ∈ {1,2}` and `Λ > 0` there is `K(Λ)` such that if `u ∈ C²(B₁; ℝᵐ)` is
   bounded and `Δu + ∑ⱼ Bⱼ ∂ⱼu + Q u = f` with continuous matrix coefficients `|Bⱼ|, |Q| ≤ Λ` and
@@ -688,7 +688,7 @@ Mathlib).
 - **Uses:** E2
 - **Status:** proved (13 Dec 2026), axioms std, with `K = K(F, Λ)` as in E2 · **Risk:** low
 
-### E4 — Note §5 (A4): regularity of Lipschitz weak solutions
+### E4 — Note §6 (A4): regularity of Lipschitz weak solutions
 - **Lean:** `GLSolvability.contDiffOn_of_weak_solution` · `Proof/Elliptic/Regularity.lean`
 - **Statement:** Let `Ω ⊆ ℝ²` be open and `F` a finite-dimensional real inner product space (`ℝ`
   or `ℂ ≅ ℝ²` in the paper). Let `u : ℝ² → F` be locally Lipschitz on `Ω` (each `x ∈ Ω` has a
@@ -850,7 +850,7 @@ Mathlib).
   `ContDiffAt.exists_lipschitzOnWith`, `LipschitzOnWith.holderOnWith`
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
-### E6 — Note §6(c): elliptic compactness
+### E6 — Note §7(c): elliptic compactness
 - **Lean:** `GLSolvability.elliptic_compactness` · `Proof/Elliptic/Compactness.lean`; ingredients
   `integral_weak_form_of_contDiffAt`, `lipschitzOnWith_of_thickening`,
   `eventually_norm_fderiv_le`, `eventually_lipschitzOnWith` · `Proof/Elliptic/CompactnessAux.lean`;
@@ -954,7 +954,7 @@ Mathlib).
   Adequate for D5, D7, D8, D10.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** med
 
-### E7 — Exterior-disc boundary barrier (Note §6(b))
+### E7 — Exterior-disc boundary barrier (Note §7(b))
 - **Lean:** `GLSolvability.boundary_distance_barrier` · `Proof/Elliptic/Barrier.lean`
 - **Statement:** Let `y ∈ ∂Ω`, and suppose a disc `B(z,a)` with `a ≥ c₀ s` lies outside `Ω` and
   touches `∂Ω` at `y`. Let `P = Ω ∩ B(z, a+s)`, and suppose `v ∈ C²(P) ∩ C(P̄)` solves
@@ -973,7 +973,7 @@ Mathlib).
   the exponential barrier `K(1 − exp(p((c₀s)² − |x − z'|²)/s²))` instead of the power barrier;
   the constant still depends only on `Λ` and `c₀`. · **Risk:** low
 
-### E8 — Note §5 (A2): finite-mode Dirichlet problems on annuli
+### E8 — Note §6 (A2): finite-mode Dirichlet problems on annuli
 - **Lean:** part 1 `eqOn_of_dirichlet_secondOrder`, `exists_dirichlet_secondOrder` ·
   `Preliminaries/Analysis/ODE/Dirichlet.lean`; part 2 `GLSolvability.IsAnnularModeSolution`
   (definition), `angularMode_eq_of_finiteSum`, `angularMode_ofReal_neg`,
@@ -1979,7 +1979,7 @@ at `0` from the right.
 - **Mathlib:** `HasDerivAt.unique`, `ContinuousLinearMap.map_add`, `map_smul`, `Complex.ext_iff`
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
-### G3 — Integrability of the real pairing (Note §3)
+### G3 — Integrability of the real pairing (Note §4)
 - **Lean:** `GLSolvability.IsVortexProfile.inner_fderiv_vortex_single_zero_polar`, `_one_polar`,
   `IsVortexProfile.exists_abs_inner_fderiv_vortex_le`,
   `IsVortexProfile.integrable_inner_fderiv_vortex`,
@@ -2343,7 +2343,7 @@ at `0` from the right.
 - **Status:** proved (13 Dec 2026), axioms std, on each circle `sphere 0 r` (`r > 0`), so it
   applies to annuli circle by circle · **Risk:** low
 
-### F6 — Low-mode projections and the high-mode datum (Note §6(d), first part)
+### F6 — Low-mode projections and the high-mode datum (Note §7(d), first part)
 - **Lean:** `GLSolvability.rotationAverage`, `reflectionConj`, `modeZeroProjection`,
   `lowModeProjection`, `highModeRemainder` (definitions); `eq_add_highModeRemainder`,
   `highModeRemainder_eq_sub`, `IsVortexProfile.continuous_psi_polar`, `psi_rotationAverage_polar`,
@@ -2471,7 +2471,7 @@ at `0` from the right.
 - **Size:** about 250 lines.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
-### F8 — Fejér truncation (Note §6(d), second part)
+### F8 — Fejér truncation (Note §7(d), second part)
 - **Lean:** `GLSolvability.fejerTruncation` · `Proof/Fourier/Fejer.lean`; results
   `fejerTruncation_apply_zero`, `IsVortexProfile.eq_zero_of_hasModesAtLeast`,
   `IsVortexProfile.psi_fejerTruncation_polar`, `IsVortexProfile.angularMode_psi_fejerTruncation`,
@@ -4126,7 +4126,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ## Chapter D — Disc problems and passage to the plane (layer 6, `Proof/ModeRemainder/`)
 
-### D1 — Regular boundary map (Note §6(e))
+### D1 — Regular boundary map (Note §7(e))
 - **Lean:** `GLSolvability.IsVortexProfile.eqOn_zero_of_regular_of_eq_zero`,
   `IsVortexProfile.exists_regular_highMode_solution` · `Proof/ModeRemainder/BoundaryMap.lean`
 - **Statement:** For `k ≥ 3`, `σ = ±1` and `R > 0`, `u ↦ u(R)` is an isomorphism from the
@@ -4150,7 +4150,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Size:** about 170 lines.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
-### D2 — Finite-mode Dirichlet problem on discs (Note §6(e))
+### D2 — Finite-mode Dirichlet problem on discs (Note §7(e))
 - **Lean:** `GLSolvability.IsDiscSolution` (definition),
   `GLSolvability.IsVortexProfile.finite_mode_dirichlet`, `linearizedOp_smul`,
   `IsDiscSolution.smul` · `Proof/ModeRemainder/FiniteDirichlet.lean`; lift sums ·
@@ -4412,7 +4412,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 - **Size:** about 150 lines.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 
-### D10 — Paper Proposition 5.1 (existence part), Note §6(f)
+### D10 — Paper Proposition 5.1 (existence part), Note §7(f)
 - **Lean:** `GLSolvability.IsVortexProfile.high_mode_solvability` ·
   `Proof/ModeRemainder/PlaneLimit.lean`
 - **Statement:** For locally Hölder `H` with modes `≥ 3` and `‖H‖_** < ∞` there is
@@ -4696,6 +4696,10 @@ with `a, b, c ∈ ℝ`.
 - Its copy is `GLSolvability.Nondegeneracy` (`Statements/Nondegeneracy.lean`), compared by
   `scripts/check_statements.sh` (one more statement pair in `scripts/StatementFingerprint.lean`).
 - Nodes S13, Z8, X7 and X8; `Solution.lean` closes it as in X6.
+- On 17 Dec 2026, with the author's approval, the note gained Section 3, "Nondegeneracy", stating
+  it as Theorem N, so the note follows the order of `Challenge.lean`. Its later sections are now
+  numbered 4–7 (formerly 3–6), and the references to them here, in the other notes and in Lean
+  docstrings were renumbered.
 
 **Decision 10: Lean's module system** (author request, 16 Dec 2026). Every `.lean` file, including
 `Challenge.lean`, `Solution.lean` and `GLSolvability/Statements/`, is a module: after the copyright

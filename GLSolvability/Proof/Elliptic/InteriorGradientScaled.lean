@@ -11,7 +11,7 @@ public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.Laplacian
 /-!
 # Interior gradient estimate with drift at scale `s`
 
-Node E3 of `BLUEPRINT.md`: the scaled form of E2 (Note §5 (A3)). On the disc `B(x, s)`, if
+Node E3 of `BLUEPRINT.md`: the scaled form of E2 (Note §6 (A3)). On the disc `B(x, s)`, if
 `s ‖Bⱼ‖ ≤ Λ` and `s² ‖Q‖ ≤ Λ`, then `‖∇u(x)‖ ≤ K(Λ) (s⁻¹ sup ‖u‖ + s sup ‖f‖)`.
 The proof applies E2 to `z ↦ u (x + s z)` on the unit disc.
 

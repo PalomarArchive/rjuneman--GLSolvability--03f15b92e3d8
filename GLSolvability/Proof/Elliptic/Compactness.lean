@@ -14,7 +14,7 @@ public import GLSolvability.Preliminaries.Topology.UniformSpace.LocallyUniformCo
 /-!
 # Elliptic compactness
 
-Node E6 of `BLUEPRINT.md` (Note §6(c)). Let `u n` be classical `C²` solutions of
+Node E6 of `BLUEPRINT.md` (Note §7(c)). Let `u n` be classical `C²` solutions of
 `Δu + ∑ⱼ Bⱼ ∂ⱼu + Q u = f` with coefficients `B n`, `Q n`, `f n` continuous on open sets `Ωₙ n`
 that eventually contain each compact subset of an open `Ω` (no monotonicity), the `u n` eventually
 bounded on compacts, and the coefficients converging locally uniformly on `Ω` to locally Hölder
@@ -115,7 +115,7 @@ private theorem continuous_test_smul_operator {X : Type*} [NormedAddCommGroup X]
   ContinuousOn.continuous_of_tsupport_subset (hη.continuousOn.smul hT) hΩ
     ((tsupport_smul_subset_left _ _).trans hηΩ)
 
-/-- **Elliptic compactness** (blueprint E6, Note §6(c)). Classical solutions `u n` of
+/-- **Elliptic compactness** (blueprint E6, Note §7(c)). Classical solutions `u n` of
 `Δu + ∑ⱼ Bₙⱼ ∂ⱼu + Qₙ u = fₙ` on open sets `Ωₙ n` exhausting `Ω` (each compact subset of `Ω` lies
 in `Ωₙ n` for all large `n`), eventually bounded on each compact subset of `Ω`, with continuous
 coefficients converging locally uniformly on `Ω` to locally Hölder limits `B, Q, f`, have a

@@ -13,7 +13,7 @@ public import GLSolvability.Preliminaries.Topology.MetricSpace.Holder
 /-!
 # Regularity of Lipschitz weak solutions
 
-Node E4 of `BLUEPRINT.md` (Note §5 (A4)). Let `u` be locally Lipschitz on an open set `Ω ⊆ ℝ²`,
+Node E4 of `BLUEPRINT.md` (Note §6 (A4)). Let `u` be locally Lipschitz on an open set `Ω ⊆ ℝ²`,
 valued in a finite-dimensional real inner product space `F` (in the paper `ℝ` or `ℂ ≅ ℝ²`), and
 let it solve `Δu + ∑ⱼ Bⱼ ∂ⱼu + Q u = f` weakly, with the almost-everywhere derivatives of `u` in the
 drift term and locally Hölder coefficients. Then `u` is `C²` on `Ω` and solves the equation
@@ -335,7 +335,7 @@ private theorem regularity_at_of_ball {Ω : Set Plane} {x₀ : Plane} {r : ℝ�
   simp only [OrthonormalBasis.repr_apply_apply]
   exact (hu₂.laplacian_CLM_comp_left (l := innerSL ℝ (b i))).symm.trans (hC₂ i).2
 
-/-- **Regularity of Lipschitz weak solutions** (blueprint E4, Note §5 (A4)). Let `Ω ⊆ ℝ²` be open,
+/-- **Regularity of Lipschitz weak solutions** (blueprint E4, Note §6 (A4)). Let `Ω ⊆ ℝ²` be open,
 `u` locally Lipschitz on `Ω`, and `Bⱼ, Q, f` Hölder near each point of `Ω` (exponents may differ).
 If for every smooth compactly supported test function `η` with `tsupport η ⊆ Ω`
 `∫ (Δη • u + η • (∑ⱼ Bⱼ ∂ⱼu + Q u)) = ∫ η • f`, where `∂ⱼu = fderiv ℝ u x eⱼ` (an a.e.

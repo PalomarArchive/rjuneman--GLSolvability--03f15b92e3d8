@@ -14,7 +14,7 @@ public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 /-!
 # Integrability of the real pairing
 
-Node G3 of `BLUEPRINT.md` (Note §3). For `h` with `H = ‖h‖_** < ∞` the real pairing integrand
+Node G3 of `BLUEPRINT.md` (Note §4). For `h` with `H = ‖h‖_** < ∞` the real pairing integrand
 `⟪h, ∂ⱼW⟫_ℝ = Re(h ∂ⱼW̄)` of the orthogonality conditions (1.12) is bounded by
 `C H (1 + |x|)⁻³`: near the origin `|h| ≤ H` and `∂ⱼW` is bounded; for `|x| ≥ 2`, writing
 `h = iW ψ` and `∂ⱼW = iW φ` (G2), the integrand is `w² (ψ₁φ₁ + ψ₂φ₂)` with `|ψ₁| ≤ H r⁻²`,
@@ -225,7 +225,7 @@ theorem IsVortexProfile.exists_abs_inner_fderiv_vortex_le (hw : IsVortexProfile 
           have h0 : 0 ≤ H * (1 / (1 + r) ^ 3) := by positivity
           nlinarith [abs_nonneg C₀, abs_nonneg C₁]
 
-/-- **Integrability of the pairing integrand** (blueprint G3, Note §3): for measurable `h` with
+/-- **Integrability of the pairing integrand** (blueprint G3, Note §4): for measurable `h` with
 `‖h‖_** < ∞`, `x ↦ ⟪h x, ∂ⱼW x⟫_ℝ` is integrable on `ℝ²`. -/
 theorem IsVortexProfile.integrable_inner_fderiv_vortex (hw : IsVortexProfile w) {h : ℝ² → ℂ}
     (hm : AEStronglyMeasurable h volume) (hh : normStarStar w h ≠ ⊤) (j : Fin 2) :

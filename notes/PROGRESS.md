@@ -70,7 +70,7 @@
     integrable `u` with `∫ u Δη = 0` for all smooth compactly supported `η` in `Ω` agrees a.e.
     on `Ω` with a smooth harmonic function, by radial mollification and the mean value
     property. Proved by `%2`; axioms std.
-  - E7 (`GLSolvability/Proof/Elliptic/Barrier.lean`, Note §6(b)): the exterior-disc boundary
+  - E7 (`GLSolvability/Proof/Elliptic/Barrier.lean`, Note §7(b)): the exterior-disc boundary
     barrier `boundary_distance_barrier`, `|v(y + tν)| ≤ C(Λ, c₀)(U/s + sF) t`, by comparison
     (M8) on the shrunken disc with the exponential barrier
     `K(1 - exp(p((c₀s)² - |x - z'|²)/s²))` in place of the blueprint's power barrier. Proved by
@@ -83,7 +83,7 @@
     the circle mean of a harmonic function on an annulus is `c₁ + c₂ log r`
     (`exists_circleMean_eq_add_mul_log`), and constant if the function is bounded on a punctured
     disc (`exists_circleMean_eq_const_of_bounded`). Proved by `%1`; axioms std.
-  - E2 (`GLSolvability/Proof/Elliptic/InteriorGradient.lean`, Note §5 (A3)): the interior gradient
+  - E2 (`GLSolvability/Proof/Elliptic/InteriorGradient.lean`, Note §6 (A3)): the interior gradient
     estimate with drift `interior_gradient_estimate`, `‖∇u(0)‖ ≤ K(F, Λ)(U + G)` for
     `Δu + ∑ⱼ Bⱼ ∂ⱼu + Qu = f` on the unit disc, for `u` valued in any finite-dimensional inner
     product space `F` (E1 componentwise and absorption in a weighted seminorm). Proved by `%2`;
@@ -320,7 +320,7 @@
   - M3, several variables (`GLSolvability/Preliminaries/Analysis/Calculus/LocalExtr/Laplacian.lean`):
     `D²u(x)(v, v) ≤ 0` and `Δu(x) ≤ 0` at a local maximum of a `C²` function (and the minimum
     versions). M3 is now complete. Proved by `%2`; axioms std.
-  - M8 (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/MaximumPrinciple.lean`, Note §6(a)):
+  - M8 (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/MaximumPrinciple.lean`, Note §7(a)):
     the weak maximum principle `le_of_laplacian_add_nonneg` for `Δu + Du(b) + cu ≥ 0` with
     `c ≤ 0` on a bounded open set, and the comparison principle `le_of_laplacian_comparison`.
     Proved by `%2`; axioms std.
@@ -557,6 +557,12 @@
 - **`Proof/HighModes/` renamed `Proof/ModeRemainder/`** (17 Dec 2026, at the author's request), so
   that it is not confused with `Proof/HigherModes/`. `HigherModes/` treats each mode `k ≥ 2` (§4 of
   the paper), and `ModeRemainder/` treats the high-mode remainder all at once (§5).
+- **`notes/informal-statements.tex` brought up to date** (17 Dec 2026, with the author's approval).
+  It now specifies all five public statements: a new Section 3, "Nondegeneracy", states the
+  nondegeneracy theorem as Theorem N, worded as in `Challenge.lean` (an inclusion; the reverse
+  inclusion is not stated), and (A1) points to it. The later sections moved from 3–6 to 4–7, and the
+  references "Note §3", "Note §5" and "Note §6" in the notes and in the docstrings of 14 Lean files
+  were renumbered (docstrings only). The note's hash in `AXIOM_STATUS.md` is updated.
 
 ## Autonomous Decisions
 

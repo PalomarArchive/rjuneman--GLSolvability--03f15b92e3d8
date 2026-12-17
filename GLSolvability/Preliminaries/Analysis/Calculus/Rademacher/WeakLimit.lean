@@ -14,7 +14,7 @@ public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 /-!
 # Derivatives of locally uniform limits, tested against continuous functions
 
-Node M15 of `BLUEPRINT.md` (the bridge for Note §5 (A4)). Let `Ω` be an open subset of a
+Node M15 of `BLUEPRINT.md` (the bridge for Note §6 (A4)). Let `Ω` be an open subset of a
 finite-dimensional real normed space, and let `u n → v` locally uniformly on `Ω`, where on each
 compact `K ⊆ Ω` the `u n` are, for all large `n`, differentiable with derivatives bounded by a
 common constant. Then `v` is locally Lipschitz on `Ω`, hence differentiable almost everywhere in `Ω`

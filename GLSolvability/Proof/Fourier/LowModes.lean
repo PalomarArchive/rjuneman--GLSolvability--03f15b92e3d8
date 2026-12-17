@@ -14,7 +14,7 @@ public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepres
 /-!
 # Low-mode projections and the high-mode datum
 
-Node F6 of `BLUEPRINT.md` (Note §6(d), first part). A right-hand side `h` is split as
+Node F6 of `BLUEPRINT.md` (Note §7(d), first part). A right-hand side `h` is split as
 `h = h⁰ + h¹₁ + h²₁ + h¹₂ + h²₂ + H`, where `h⁰/(iW)` is the mode `0` of `ψ = h/(iW)`,
 `hˡₖ/(iW)` its mode `k` of type `l` ((1.20) of the paper), and `H/(iW)` has modes `≥ 3`.
 

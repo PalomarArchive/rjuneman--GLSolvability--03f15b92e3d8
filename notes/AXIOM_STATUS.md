@@ -21,7 +21,7 @@ node's Lean code. Last full check: **12 Dec 2026**, Lean `v4.33.1`, Mathlib `v4.
 | File | SHA-256 | State |
 |---|---|---|
 | `Challenge.lean` | `6c89320fe3700932014874560405736d201bf8b8383201f12dd8f199009ed0f5` | **frozen** by the author, 12 Dec 2026 (BLUEPRINT.md, Decision 1); fifth theorem added at the author's request on 16 Dec 2026 (Decision 9); converted to a Lean module at the author's request on 16 Dec 2026 (Decision 10, header only), hash regenerated; new version uploaded by the author on 17 Dec 2026 (shorter docstrings, nondegeneracy moved to Section 3, no definition or statement changed), hash regenerated; hash in `Challenge.lean.sha256`, checked by CI |
-| `notes/informal-statements.tex` | `476b607a30fb20feef43f467b1d5d747c769cd47b2aec149a70416e63371bc59` | 27 Nov 2026, author-approved specification |
+| `notes/informal-statements.tex` | `5ce2f35223b4298dfcccb2587516905f8e6b4ce378312446520eed2526b26bc3` | 27 Nov 2026, author-approved specification; Corollary V′ added by the author on 12 Dec 2026; updated with the author's approval on 17 Dec 2026 (new Section 3 stating the nondegeneracy theorem, Theorem N, as in `Challenge.lean`; later sections renumbered) |
 | `notes/paper.pdf` | `19479ecfa19e2b6998888f779face5da1ed56ecdceb4d2b2bbbf10bad078425e` | JFA 289 (2025) 111105, the version the blueprint follows; the publisher's PDF was removed from the repository on 17 Dec 2026 (see doi:10.1016/j.jfa.2025.111105 and arXiv:2410.12646) |
 
 No agent may change the definitions or the theorem statements in `Challenge.lean`, or their
@@ -116,14 +116,14 @@ written). Axioms is the `#print axioms` output.
 | M5 | Fejér kernel | proved | no | std | 13 Dec 2026: `fejerKernel`, `fejerMean`, `fejerKernel_nonneg`, `integral_fejerKernel`, `fourierCoeffOn_fejerMean`, `tendstoUniformly_fejerMean` (`GLSolvability/Preliminaries/Analysis/Fourier/Fejer.lean`) |
 | M6 | Laplacian in polar coordinates | proved | no | std | 13 Dec 2026: `EuclideanSpace.polar`, `EuclideanSpace.norm_polar`, `hasDerivAt_comp_polar_radial`, `hasDerivAt_comp_polar_angular`, `laplacian_eq_polar` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/LaplacianPolar.lean`); the product formula for radial × angular functions is left to its users |
 | M7 | One-dimensional maximum principle | proved | no | std | 13 Dec 2026: `le_max_of_secondOrder_nonneg`, `le_of_secondOrder_comparison` (`GLSolvability/Preliminaries/Analysis/ODE/MaximumPrinciple.lean`) |
-| M8 | Weak maximum principle in ℝ² (Note §6(a)) | proved | no | std | 13 Dec 2026: `le_of_laplacian_add_nonneg`, `le_of_laplacian_comparison` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/MaximumPrinciple.lean`), for any nontrivial finite-dimensional inner product space |
+| M8 | Weak maximum principle in ℝ² (Note §7(a)) | proved | no | std | 13 Dec 2026: `le_of_laplacian_add_nonneg`, `le_of_laplacian_comparison` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/MaximumPrinciple.lean`), for any nontrivial finite-dimensional inner product space |
 | M9 | Logarithmic potential of a bounded density | proved | no | std | 13 Dec 2026: `logPotential`, `logPotentialGrad`, `hasGradientAt_logPotential`, `continuous_logPotentialGrad`, `contDiff_logPotential`, `exists_bound_logPotential` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/LogPotential.lean`); `integral_log_norm_mul_laplacian`, `integral_logPotential_mul_laplacian` (`.../InnerProductSpace/LogPotentialLaplacian.lean`); `exists_holderWith_logPotentialGrad` (`.../InnerProductSpace/LogPotentialGradHolder.lean`) |
 | M10 | Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D) | proved | no | std | 13 Dec 2026: `contDiffAt_logPotential_of_holderOnWith` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/LogPotentialHolder.lean`); audited |
 | M11 | Weyl's lemma in ℝ² | proved | no | std | 13 Dec 2026: `exists_harmonicOnNhd_ae_eq_of_integral_mul_laplacian_eq_zero` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/Harmonic/Weyl.lean`) |
 | M12 | Removable point for bounded harmonic functions | proved | no | std | 13 Dec 2026: `exists_circleMean_eq_add_mul_log`, `exists_circleMean_eq_const_of_bounded` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/Harmonic/CircleMean.lean`); `exists_harmonicOnNhd_eqOn_of_bounded` (`.../Harmonic/RemovablePoint.lean`), with Green's identity `integral_mul_laplacian_eq_integral_laplacian_mul` (`.../InnerProductSpace/GreenIdentity.lean`) |
 | M13 | Interior gradient bound for harmonic functions | proved | no | std | 13 Dec 2026: `norm_gradient_le_of_harmonicOnNhd` (constant `2`), with `laplacian_comp_linearIsometryEquiv`, `InnerProductSpace.HarmonicAt.comp_linearIsometryEquiv` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/Harmonic/Gradient.lean`) |
 | M14 | Diagonal Arzelà–Ascoli on an exhaustion | proved | no | std | 13 Dec 2026: `exists_tendstoLocallyUniformlyOn_subseq` (`GLSolvability/Preliminaries/Topology/UniformSpace/AscoliExhaustion.lean`) |
-| M15 | Weak derivatives of uniform limits (Note §5 (A4) bridge) | proved | no | std | 13 Dec 2026: `locallyLipschitzOn_of_tendstoLocallyUniformlyOn`, `ae_differentiableAt_of_tendstoLocallyUniformlyOn`, `tendsto_integral_fderiv_mul_of_tendstoLocallyUniformlyOn` (`GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimit.lean`) |
+| M15 | Weak derivatives of uniform limits (Note §6 (A4) bridge) | proved | no | std | 13 Dec 2026: `locallyLipschitzOn_of_tendstoLocallyUniformlyOn`, `ae_differentiableAt_of_tendstoLocallyUniformlyOn`, `tendsto_integral_fderiv_mul_of_tendstoLocallyUniformlyOn` (`GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimit.lean`) |
 | M16 | Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates | proved | no | std | 13 Dec 2026: `EuclideanSpace.integral_comp_polar`, `EuclideanSpace.integrableOn_comp_polar_iff`, `EuclideanSpace.integral_eq_integral_polar_iterated` (`GLSolvability/Preliminaries/MeasureTheory/Integral/EuclideanPolar.lean`) |
 | M17 | Uniqueness for second-order linear ODEs | proved | no | std | 13 Dec 2026: `eqOn_zero_of_secondOrderLinear` (`GLSolvability/Preliminaries/Analysis/ODE/SecondOrderLinear.lean`) |
 | M18 | Variation of constants with a projection | removed | — | std | 13 Dec 2026: `hasDerivAt_variationOfConstants`, `hasDerivAt_of_eq_add_integral_splitKernel`, the split kernel and `columnsCLM` lemmas (`GLSolvability/Mathlib/Analysis/ODE/VariationOfConstants.lean`); new node, audited. 17 Dec 2026: removed at the author's request, unused by the five theorems (last version in commit `87822eb`) |
@@ -133,13 +133,13 @@ written). Axioms is the `#print axioms` output.
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
 | E1 | Gradient bound for the Poisson equation | proved | no | std | 13 Dec 2026: `GLSolvability.gradient_le_of_laplacian` (`GLSolvability/Proof/Elliptic/GradientLaplace.lean`), stated with `|Δu| ≤ G` |
-| E2 | Note §5 (A3): interior gradient estimate with drift | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate` (`GLSolvability/Proof/Elliptic/InteriorGradient.lean`), for `u` valued in any finite-dimensional real inner product space |
+| E2 | Note §6 (A3): interior gradient estimate with drift | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate` (`GLSolvability/Proof/Elliptic/InteriorGradient.lean`), for `u` valued in any finite-dimensional real inner product space |
 | E3 | Scaled form of (A3) | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate_scaled` (`GLSolvability/Proof/Elliptic/InteriorGradientScaled.lean`) |
-| E4 | Note §5 (A4): regularity of Lipschitz weak solutions | proved | no | std | 13 Dec 2026: `contDiffOn_of_weak_solution` (`Proof/Elliptic/Regularity.lean`), with `exists_harmonicOnNhd_eqOn_add_logPotential` (`.../InnerProductSpace/WeakPoisson.lean`) and Hölder helpers (`GLSolvability/Preliminaries/Topology/MetricSpace/Holder.lean`); audited |
+| E4 | Note §6 (A4): regularity of Lipschitz weak solutions | proved | no | std | 13 Dec 2026: `contDiffOn_of_weak_solution` (`Proof/Elliptic/Regularity.lean`), with `exists_harmonicOnNhd_eqOn_add_logPotential` (`.../InnerProductSpace/WeakPoisson.lean`) and Hölder helpers (`GLSolvability/Preliminaries/Topology/MetricSpace/Holder.lean`); audited |
 | E5 | Removable origin for `L` | proved | no | std | 14 Dec 2026: `linearizedOp_removable_origin`, `linearizedOp_removable_origin_of_locallyHolder` (`Proof/Elliptic/RemovableOrigin.lean`), with `exists_contDiffOn_eqOn_of_laplacian_bounded` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/RemovablePoisson.lean`); redesigned via E4, audited |
-| E6 | Note §6(c): elliptic compactness | proved | no | std | 13 Dec 2026: `elliptic_compactness` (`Proof/Elliptic/Compactness.lean`), with `Proof/Elliptic/CompactnessAux.lean`, `GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimitOperator.lean` and `GLSolvability/Preliminaries/Topology/UniformSpace/LocallyUniformConvergence.lean`; audited |
-| E7 | Exterior-disc boundary barrier (Note §6(b)) | proved | no | std | 13 Dec 2026: `GLSolvability.boundary_distance_barrier` (`GLSolvability/Proof/Elliptic/Barrier.lean`), with an exponential barrier on the shrunken disc |
-| E8 | Note §5 (A2): finite-mode Dirichlet problems on annuli | proved | no | std | 14 Dec 2026: part 1 `Preliminaries/Analysis/ODE/Dirichlet.lean`; part 2 `Proof/Elliptic/AnnulusDirichlet.lean` (`IsAnnularModeSolution`, uniqueness, existence as a finite angular sum, mode equations); audited |
+| E6 | Note §7(c): elliptic compactness | proved | no | std | 13 Dec 2026: `elliptic_compactness` (`Proof/Elliptic/Compactness.lean`), with `Proof/Elliptic/CompactnessAux.lean`, `GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimitOperator.lean` and `GLSolvability/Preliminaries/Topology/UniformSpace/LocallyUniformConvergence.lean`; audited |
+| E7 | Exterior-disc boundary barrier (Note §7(b)) | proved | no | std | 13 Dec 2026: `GLSolvability.boundary_distance_barrier` (`GLSolvability/Proof/Elliptic/Barrier.lean`), with an exponential barrier on the shrunken disc |
+| E8 | Note §6 (A2): finite-mode Dirichlet problems on annuli | proved | no | std | 14 Dec 2026: part 1 `Preliminaries/Analysis/ODE/Dirichlet.lean`; part 2 `Proof/Elliptic/AnnulusDirichlet.lean` (`IsAnnularModeSolution`, uniqueness, existence as a finite angular sum, mode equations); audited |
 
 ### Chapter V — The radial profile
 
@@ -168,7 +168,7 @@ written). Axioms is the `#print axioms` output.
 |---|---|---|---|---|---|
 | G1 | Polar form and rotation covariance of `W` | proved | no | std | 13 Dec 2026: `vortex_polar`, `vortex_planeRotation`, `vortex_planeReflection` (`GLSolvability/Proof/Setup/Vortex.lean`), with `EuclideanSpace.planeRotation`, `EuclideanSpace.planeReflection` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/PlaneRotation.lean`); `W ≠ 0` off the origin is `IsVortexProfile.vortex_ne_zero` (V14) |
 | G2 | Translation derivatives | proved | no | std | 14 Dec 2026: `fderiv_vortex_single_zero/one`, `psi_fderiv_vortex_single_zero/one` (`Proof/Setup/PartialVortex.lean`); audited |
-| G3 | Integrability of the real pairing (Note §3) | proved | no | std | 14 Dec 2026: 6 theorems in `Proof/Setup/Pairing.lean` (polar pairing identities, majorant `C‖h‖_**(1+|x|)⁻³`, integrability, bound, reduction of (1.12)); audited |
+| G3 | Integrability of the real pairing (Note §4) | proved | no | std | 14 Dec 2026: 6 theorems in `Proof/Setup/Pairing.lean` (polar pairing identities, majorant `C‖h‖_**(1+|x|)⁻³`, integrability, bound, reduction of (1.12)); audited |
 | G4 | Norm calculus | proved | no | std | 14 Dec 2026: 19 lemmas in `Proof/Setup/Norms.lean` (linearity of `psi`, subadditivity and real homogeneity of both norms, bounds into and from the norms); audited |
 
 ### Chapter F — Polar reduction and Fourier modes
@@ -180,9 +180,9 @@ written). Axioms is the `#print axioms` output.
 | F3 | Mode equations, paper (1.23)–(1.26) | proved | no | std | 14 Dec 2026: `hasDerivAt_modeCoeff_of_reducedOp`, `hasDerivAt_modeZeroCoeff_of_reducedOp` (`Proof/Fourier/ModeODE.lean`); real-integral route, no M4; audited |
 | F4 | Lifting radial solutions | proved | no | std | 14 Dec 2026: `modeCoupling`, `angularPower`, `modeLift`, `modeZeroLift` (definitions), `reducedOp_modeLift`, `linearizedOp_iW_modeLift` and mode-0 forms, API (`Proof/Fourier/Lift.lean`); `contDiffOn_two_of_hasDerivAt` (`GLSolvability/Preliminaries/Analysis/Calculus/ContDiff/Deriv.lean`); audited |
 | F5 | Fourier uniqueness on the punctured plane | proved | no | std | 13 Dec 2026: `GLSolvability.eq_zero_of_angularMode_eq_zero`, `GLSolvability.eq_zero_of_modeCoeff_eq_zero` (`GLSolvability/Proof/Fourier/Modes.lean`), on each circle |
-| F6 | Low-mode projections and the high-mode datum (Note §6(d), first part) | proved | no | std | 15 Dec 2026: 5 definitions, 15 theorems in `Proof/Fourier/LowModes.lean` and `LowModesBounds.lean`; audited |
+| F6 | Low-mode projections and the high-mode datum (Note §7(d), first part) | proved | no | std | 15 Dec 2026: 5 definitions, 15 theorems in `Proof/Fourier/LowModes.lean` and `LowModesBounds.lean`; audited |
 | F7 | Translation pairings by mode | proved | no | std | 15 Dec 2026: 8 theorems in `Proof/Fourier/Pairing.lean` (two pairing identities, one per F6 piece); audited |
-| F8 | Fejér truncation (Note §6(d), second part) | proved | no | std | 14 Dec 2026: `fejerTruncation` and 10 theorems in `Proof/Fourier/Fejer.lean` (polar form, modes, finite sum, origin, Hölder, norm, local uniform convergence); M5 API made public; audited |
+| F8 | Fejér truncation (Note §7(d), second part) | proved | no | std | 14 Dec 2026: `fejerTruncation` and 10 theorems in `Proof/Fourier/Fejer.lean` (polar form, modes, finite sum, origin, Hölder, norm, local uniform convergence); M5 API made public; audited |
 
 ### Chapter K — The radial systems
 
@@ -254,8 +254,8 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| D1 | Regular boundary map (Note §6(e)) | proved | no | std | 15 Dec 2026: `eqOn_zero_of_regular_of_eq_zero` and `exists_regular_highMode_solution` in `Proof/ModeRemainder/BoundaryMap.lean` (`k ≥ 2`, both types); audited |
-| D2 | Finite-mode Dirichlet problem on discs (Note §6(e)) | proved | no | std | 15 Dec 2026: `IsDiscSolution`, `finite_mode_dirichlet` and `IsDiscSolution.smul` in `Proof/ModeRemainder/FiniteDirichlet.lean`, with `LiftSum.lean`; audited |
+| D1 | Regular boundary map (Note §7(e)) | proved | no | std | 15 Dec 2026: `eqOn_zero_of_regular_of_eq_zero` and `exists_regular_highMode_solution` in `Proof/ModeRemainder/BoundaryMap.lean` (`k ≥ 2`, both types); audited |
+| D2 | Finite-mode Dirichlet problem on discs (Note §7(e)) | proved | no | std | 15 Dec 2026: `IsDiscSolution`, `finite_mode_dirichlet` and `IsDiscSolution.smul` in `Proof/ModeRemainder/FiniteDirichlet.lean`, with `LiftSum.lean`; audited |
 | D3 | Uniqueness on discs for high modes | proved | no | std | 15 Dec 2026: `eqOn_zero_of_disc` and the barrier form `eqOn_zero_of_disc_of_le` in `Proof/ModeRemainder/DiscUniqueness.lean`; audited |
 | D4 | Liouville theorem for the model (5.20) | proved | no | std | 14 Dec 2026: `eq_zero_of_bounded_euler`, `eq_zero_of_reducedOp_model_eq_zero` (`Proof/ModeRemainder/Liouville.lean`); audited |
 | D5 | Vanishing of whole-plane limits (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `IsBlowupSeq` (`Proof/ModeRemainder/Blowup.lean`) and `blowup_tendstoUniformlyOn_of_tendsto_atTop`, `blowup_tendsto_zero_of_tendsto_atTop` in `Proof/ModeRemainder/Contradiction.lean`; audited |
@@ -263,7 +263,7 @@ written). Axioms is the `#print axioms` output.
 | D7 | Bounded-radius case | proved | no | std | 15 Dec 2026: `blowup_tendsto_zero_of_tendsto` in `Proof/ModeRemainder/BoundedRadius.lean` (E7 barrier, D3); audited |
 | D8 | No concentration at the origin | proved | no | std | 15 Dec 2026: `blowup_no_concentration` in `Proof/ModeRemainder/Origin.lean`, with `Rescaling.lean` (`reducedOp` in E6's form and under rescaling); audited |
 | D9 | Paper Proposition 5.6: estimate uniform in `R` and `N` | proved | no | std | 15 Dec 2026: `finite_mode_uniform_estimate` in `Proof/ModeRemainder/Uniform.lean`; audited |
-| D10 | Paper Proposition 5.1 (existence part), Note §6(f) | proved | no | std | 15 Dec 2026: `high_mode_solvability` in `Proof/ModeRemainder/PlaneLimit.lean`; audited |
+| D10 | Paper Proposition 5.1 (existence part), Note §7(f) | proved | no | std | 15 Dec 2026: `high_mode_solvability` in `Proof/ModeRemainder/PlaneLimit.lean`; audited |
 | D11 | Compactness for `L` and limits of modes (glue for D5–D10) | proved | no | std | 15 Dec 2026: `linearizedOp_compactness`, `tendstoLocallyUniformlyOn_psi`, `hasModesAtLeast_of_tendstoLocallyUniformlyOn` in `Proof/ModeRemainder/Limits.lean` (new node); audited |
 
 ### Chapter X — Assembly and targets

@@ -12,7 +12,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 /-!
 # The weak maximum principle
 
-Node M8 of `BLUEPRINT.md` (Note §6(a)). Let `Ω` be a bounded open subset of a nontrivial
+Node M8 of `BLUEPRINT.md` (Note §7(a)). Let `Ω` be a bounded open subset of a nontrivial
 finite-dimensional real inner product space (in the application, the plane), `b` a bounded vector
 field and `c ≤ 0` a bounded function on `Ω`, and `u` continuous on `closure Ω` and `C²` in `Ω`. If
 `Δu + Du(b) + c u ≥ 0` in `Ω` and `u ≤ M` on `frontier Ω` with `M ≥ 0`, then `u ≤ M` on
@@ -67,7 +67,7 @@ private theorem laplacian_mul_exp_inner (e : E) (he : ‖e‖ = 1) (α ε : ℝ)
 
 variable [Nontrivial E]
 
-/-- **Weak maximum principle** (blueprint M8, Note §6(a)). Let `Ω` be bounded and open, let
+/-- **Weak maximum principle** (blueprint M8, Note §7(a)). Let `Ω` be bounded and open, let
 `‖b‖ ≤ B` and `-C ≤ c ≤ 0` on `Ω`, and let `u` be continuous on `closure Ω` and `C²` in `Ω`. If
 `Δu + Du(b) + c u ≥ 0` in `Ω` and `u ≤ M` on `frontier Ω`, where `M ≥ 0`, then `u ≤ M` on
 `closure Ω`. -/

@@ -15,7 +15,7 @@ public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepres
 /-!
 # Fejér truncation of the high-mode datum
 
-Node F8 of `BLUEPRINT.md` (Note §6(d), second part). For a field `H` on `ℝ²` set
+Node F8 of `BLUEPRINT.md` (Note §7(d), second part). For a field `H` on `ℝ²` set
 `H_N(x) = (2π)⁻¹ ∫_{−π}^{π} F_N(t) e^{it} H(R_{−t} x) dt`, with `F_N` the Fejér kernel (M5) and
 `R_t` the rotation by `t`. Since `W(R_{−t} x) = e^{−it} W(x)` (G1), on each circle
 `H_N/(iW)` is the Fejér mean of `H/(iW)`: its modes are those of `H/(iW)` with `|j| ≤ N`, weighted
@@ -50,7 +50,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 variable {w : ℝ → ℝ}
 
-/-- The **Fejér truncation** `H_N(x) = (2π)⁻¹ ∫_{−π}^{π} F_N(t) e^{it} H(R_{−t} x) dt` (Note §6(d),
+/-- The **Fejér truncation** `H_N(x) = (2π)⁻¹ ∫_{−π}^{π} F_N(t) e^{it} H(R_{−t} x) dt` (Note §7(d),
 blueprint F8). -/
 def fejerTruncation (N : ℕ) (H : ℝ² → ℂ) (x : ℝ²) : ℂ :=
   (2 * π)⁻¹ • ∫ t in -π..π,

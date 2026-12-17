@@ -10,7 +10,7 @@ public import GLSolvability.Proof.HigherModes.Nondegeneracy
 /-!
 # The regular boundary map
 
-Node D1 of `BLUEPRINT.md` (Section 6(e) of the note): for `k ≥ 2`, `σ = ±1` and `R > 0`, the map
+Node D1 of `BLUEPRINT.md` (Section 7(e) of the note): for `k ≥ 2`, `σ = ±1` and `R > 0`, the map
 `v ↦ v(R)` from the regular homogeneous solutions of the mode-`k` system to `ℝ²` is injective
 (energy identity K6, with the vanishing flux at `0` from H3) and onto (the regular solutions form
 a 2-dimensional space by H1). Type 2 reduces to type 1 by the isometry `J(v₁, v₂) = (v₁, −v₂)`

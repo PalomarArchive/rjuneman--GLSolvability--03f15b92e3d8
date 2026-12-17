@@ -32,7 +32,7 @@ Lean's standard axioms.
 - **Remark 1.2 of del Pino–Juneman–Musso.** Without orthogonality conditions, L\_W[φ] = h has a solution with the weaker bounds
   of Remark 1.2, together with a bound near the origin that the remark does not state.
 - **Errata.** Formalising the paper found three errata in intermediate expansions and a sign. None of them affects
-  Theorem 1.1, Remark 1.2 or the statements proved here. See [ERRATA.md](ERRATA.md).
+  Theorem 1.1, Remark 1.2 or the statements proved here. See [ERRATA.md](notes/ERRATA.md).
 
 All five results depend only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -136,15 +136,15 @@ The paper leaves some conventions implicit. The Lean statements make the followi
    the author, and frozen on 12 Dec 2026, before the proofs were written. The nondegeneracy theorem was added as a
    fifth statement on 16 Dec 2026. The file's SHA-256 hash is recorded in [`Challenge.lean.sha256`](Challenge.lean.sha256),
    and CI fails if the file changes without the hash being updated. Every later change to the file is recorded,
-   with its reason, in [`AXIOM_STATUS.md`](AXIOM_STATUS.md); none changed an existing definition or statement.
+   with its reason, in [`AXIOM_STATUS.md`](notes/AXIOM_STATUS.md); none changed an existing definition or statement.
 2. **No gaps.** The proofs contain no `sorry`, and nothing is assumed: no added axioms, no hypotheses beyond those in
    the statements. Automated checks enforce this on every change.
 3. **The same statements.** The library keeps its own copies of the definitions and statements
    (`GLSolvability/Statements/`). A check compares them with `Challenge.lean` term by term, and confirms that
    importing the library leaves `Challenge.lean` unchanged.
-4. **Reviewed plan.** Before any proof was written, the plan of the proof in [`BLUEPRINT.md`](BLUEPRINT.md) was
+4. **Reviewed plan.** Before any proof was written, the plan of the proof in [`BLUEPRINT.md`](notes/BLUEPRINT.md) was
    audited against the paper by separate Claude sessions that had not written it, and the new arguments it needed
-   were re-derived ([audit record](BLUEPRINT.md#5-audit-record)).
+   were re-derived ([audit record](notes/BLUEPRINT.md#5-audit-record)).
 
 ## How to verify
 
@@ -201,7 +201,7 @@ comparator itself has not yet been run on this repository.
 ## Mathematics in the library
 
 The proof is in [`GLSolvability/Infra/`](GLSolvability/Infra), organised by the sections of the paper. Each file
-opens with a docstring naming the result it formalises and its node in [`BLUEPRINT.md`](BLUEPRINT.md).
+opens with a docstring naming the result it formalises and its node in [`BLUEPRINT.md`](notes/BLUEPRINT.md).
 
 - `Profile/`: existence of the profile by shooting, positivity by reflection, uniqueness, monotonicity, asymptotics
   at 0 and at ∞ (for example w = 1 − 1/(2r²) − 9/(8r⁴) + O(r⁻⁶)), and smoothness of W.
@@ -237,17 +237,17 @@ theorem.
 
 ## Documents
 
-- [ERRATA.md](ERRATA.md): errata in the paper, with derivations.
-- [BLUEPRINT.md](BLUEPRINT.md): the dependency map of the proof, from Mathlib to the five statements, with the
+- [ERRATA.md](notes/ERRATA.md): errata in the paper, with derivations.
+- [BLUEPRINT.md](notes/BLUEPRINT.md): the dependency map of the proof, from Mathlib to the five statements, with the
   author's decisions (§3) and the audit record (§5).
-- [AXIOM\_STATUS.md](AXIOM_STATUS.md): the status ledger of the blueprint nodes and the record of the frozen
+- [AXIOM\_STATUS.md](notes/AXIOM_STATUS.md): the status ledger of the blueprint nodes and the record of the frozen
   statements.
 
 ## How this was made
 
 The Lean code was written with [Claude Code](https://www.anthropic.com/claude-code) under the direction of Rowan
 Juneman, in November and December 2026. The author wrote and approved the statements in `Challenge.lean` and the
-decisions recorded in [`BLUEPRINT.md`](BLUEPRINT.md) §3. The plan of the proof and the errata were audited by separate
+decisions recorded in [`BLUEPRINT.md`](notes/BLUEPRINT.md) §3. The plan of the proof and the errata were audited by separate
 Claude sessions that had not written what they checked; in this repository, "independent" refers to such separate
 sessions, not to human referees. Lean's kernel checks every proof against the statements.
 

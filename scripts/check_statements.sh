@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Check GLSolvability/Statements/ against the frozen Challenge.lean, and check that importing the
 # library leaves Challenge.lean's definitions and statements unchanged (as Solution.lean needs).
-# See scripts/StatementFingerprint.lean and BLUEPRINT.md, chapter S. Run `lake build` first.
+# See scripts/StatementFingerprint.lean and notes/BLUEPRINT.md, chapter S. Run `lake build` first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)

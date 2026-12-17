@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the layout of the Lean files (BLUEPRINT.md, Decision 10).
+"""Check the layout of the Lean files (notes/BLUEPRINT.md, Decision 10).
 
 Every `.lean` file in the repository (tracked, or untracked and not ignored; `lakefile.lean`
 excepted) must open with `module`: only blank lines, plain block comments `/- ... -/` (the

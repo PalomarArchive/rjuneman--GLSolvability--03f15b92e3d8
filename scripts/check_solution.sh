@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Compile Solution.lean and check that its five theorems (the statements of Challenge.lean) depend
 # only on the axioms propext, Classical.choice and Quot.sound: in particular not on sorryAx.
-# See BLUEPRINT.md, node X6. Run `lake build` first.
+# See notes/BLUEPRINT.md, node X6. Run `lake build` first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)

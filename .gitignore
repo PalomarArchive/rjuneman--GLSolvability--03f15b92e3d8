@@ -30,5 +30,5 @@
 *.pdfsync
 ## Reference papers (copyrighted; kept locally only)
 refs/
-## Task notes for the Codex workers (see CLAUDE.md)
+## Task notes for the Codex workers (see notes/CLAUDE.md)
 dispatch/

@@ -538,7 +538,9 @@
   `GLSolvability/Example.lean`), the editor settings folder `.vscode/`, and the publisher's PDF
   `notes/paper.pdf` (the docs cite the DOI and arXiv instead). GitHub Pages is turned off and CI keeps only `contents: read`. M18
   (`VariationOfConstants.lean`), the one library file the five theorems did not use, is removed;
-  its last version is in commit `87822eb`.
+  its last version is in commit `87822eb`. The documents other than `README.md`
+  (`AXIOM_STATUS.md`, `BLUEPRINT.md`, `CLAUDE.md`, `ERRATA.md`, `PROGRESS.md`) moved to `notes/`;
+  Lean docstrings still name `BLUEPRINT.md` without the folder.
 
 ## Autonomous Decisions
 

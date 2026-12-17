@@ -22,9 +22,12 @@ The target is Theorem 1.1 of that paper. The human author supervises; you write 
   a candidate for `Mathlib/A/B/C.lean` lives at `GLSolvability/Mathlib/A/B/C.lean`.
 - `Challenge.lean`, `Solution.lean` (top level, added later): the main theorem restated using
   only Mathlib, checked by the comparator.
-- `BLUEPRINT.md`: the dependency map from Mathlib to the targets, the single source of truth for
-  planning (the LaTeX blueprint was retired on 12 Dec 2026). `AXIOM_STATUS.md` is the per-node
-  status ledger; `ERRATA.md` records the approved errata in the paper.
+- `notes/`: the project documents, next to this file (`notes/CLAUDE.md`).
+  `notes/BLUEPRINT.md` is the dependency map from Mathlib to the targets, the single source of
+  truth for planning (the LaTeX blueprint was retired on 12 Dec 2026). `notes/AXIOM_STATUS.md` is
+  the per-node status ledger, `notes/ERRATA.md` records the approved errata in the paper,
+  `notes/PROGRESS.md` is the progress log, and `notes/informal-statements.tex` is the informal
+  specification of `Challenge.lean`. `README.md` stays at the top level.
 
 ## Rules
 
@@ -46,7 +49,8 @@ The target is Theorem 1.1 of that paper. The human author supervises; you write 
    imports everything (CI checks this).
 6. **Small commits.** One task per commit, with a plain message such as
    "Add mode k = 0 ODE lemmas". Do not push; the author reviews and pushes.
-7. **Keep `PROGRESS.md` up to date**: what was done, what is next, and every remaining `sorry`.
+7. **Keep `notes/PROGRESS.md` up to date**: what was done, what is next, and every remaining
+   `sorry`.
 
 ## Conventions
 
@@ -95,7 +99,7 @@ and verifies and commits their work. Workers never commit.
 - **Task contents.** Every task names:
   - the only files the worker may create or edit;
   - the exact theorem signatures, already in a stub file that compiles with `sorry`;
-  - the rules: CLAUDE.md, no `sorry`/`axiom`/`native_decide`, keep signatures unchanged;
+  - the rules: `notes/CLAUDE.md`, no `sorry`/`axiom`/`native_decide`, keep signatures unchanged;
   - the verification command;
   - the line to print when finished (`DONE <node>` or `BLOCKED <node>: <reason>`).
 - **New files only.** Give workers new (uncommitted) files. The orchestrator's checks build the
@@ -103,8 +107,8 @@ and verifies and commits their work. Workers never commit.
   other commit: put extensions of a committed module in a new file that imports it.
 - **Disjoint files.** Never let two workers touch the same `.lean` file at the same time. Workers
   must not edit `Challenge.lean`, `GLSolvability/Statements/`, `GLSolvability.lean`, the lake
-  files, `BLUEPRINT.md`, `AXIOM_STATUS.md`, `PROGRESS.md` or `CLAUDE.md`, and must not run
-  `lake exe mk_all`.
+  files, or the documents in `notes/` (`BLUEPRINT.md`, `AXIOM_STATUS.md`, `PROGRESS.md`,
+  `CLAUDE.md`), and must not run `lake exe mk_all`.
 - **Memory (8 GB).** Run every heavy Lean command through one lock, so two never run at once:
   `flock .lake/gl-build.lock lake env lean <file>`, or
   `flock .lake/gl-build.lock lake build <Module>`. A file importing all of Mathlib peaks at about
@@ -116,7 +120,7 @@ and verifies and commits their work. Workers never commit.
   - regenerate `GLSolvability.lean` from the git index only, so that unfinished stubs in the
     working tree are not imported (`lake exe mk_all` would add them), then run `lake build` and
     `./scripts/check_statements.sh`;
-  - update `PROGRESS.md` and `AXIOM_STATUS.md`;
+  - update `notes/PROGRESS.md` and `notes/AXIOM_STATUS.md`;
   - make one commit for the node;
   - only then assign that worker its next node.
 

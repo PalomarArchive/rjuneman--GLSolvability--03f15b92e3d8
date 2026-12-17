@@ -529,7 +529,9 @@
   nondegeneracy theorem moved from Section 5 to Section 3 (before the norms). With comments
   removed the code is unchanged apart from that move; `check_statements.sh` and
   `check_solution.sh` pass, and `Challenge.lean.sha256` and `AXIOM_STATUS.md` record the new hash.
-  `Solution.lean` keeps the earlier docstrings and order (its statements are unchanged).
+  `Solution.lean` was then synced with it (same docstrings and order; it adds only
+  `public import GLSolvability`, `isVortexProfile_iff_library` and the five proofs). Its
+  statement fingerprint is byte-identical to that of `Challenge.lean`.
 
 ## Autonomous Decisions
 

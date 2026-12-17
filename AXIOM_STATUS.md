@@ -20,7 +20,7 @@ node's Lean code. Last full check: **12 Dec 2026**, Lean `v4.33.1`, Mathlib `v4.
 
 | File | SHA-256 | State |
 |---|---|---|
-| `Challenge.lean` | `1d586de0230cd45088b3979f5d0efc324580ef58f981ef41f4866c3bef3b3439` | **frozen** by the author, 12 Dec 2026 (BLUEPRINT.md, Decision 1); fifth theorem added at the author's request on 16 Dec 2026 (Decision 9); converted to a Lean module at the author's request on 16 Dec 2026 (Decision 10, header only), hash regenerated; hash in `Challenge.lean.sha256`, checked by CI |
+| `Challenge.lean` | `6c89320fe3700932014874560405736d201bf8b8383201f12dd8f199009ed0f5` | **frozen** by the author, 12 Dec 2026 (BLUEPRINT.md, Decision 1); fifth theorem added at the author's request on 16 Dec 2026 (Decision 9); converted to a Lean module at the author's request on 16 Dec 2026 (Decision 10, header only), hash regenerated; new version uploaded by the author on 17 Dec 2026 (shorter docstrings, nondegeneracy moved to Section 3, no definition or statement changed), hash regenerated; hash in `Challenge.lean.sha256`, checked by CI |
 | `notes/informal-statements.tex` | `476b607a30fb20feef43f467b1d5d747c769cd47b2aec149a70416e63371bc59` | 27 Nov 2026, author-approved specification |
 | `notes/paper.pdf` | `19479ecfa19e2b6998888f779face5da1ed56ecdceb4d2b2bbbf10bad078425e` | JFA 289 (2025) 111105 |
 

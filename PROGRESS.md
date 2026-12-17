@@ -524,6 +524,12 @@
   `lake exe mk_all` now also looks for folders `Challenge/` and `Solution/` and fails, so CI and
   `CLAUDE.md` use `mk_all --lib GLSolvability`. The default target is still `GLSolvability`.
   CI builds both targets (`lake build Challenge Solution`, after the library).
+- **New `Challenge.lean`** (17 Dec 2026, uploaded by the author). Shorter docstrings without the
+  note's numbering, the module docstring's conventions list and section comments removed, and the
+  nondegeneracy theorem moved from Section 5 to Section 3 (before the norms). With comments
+  removed the code is unchanged apart from that move; `check_statements.sh` and
+  `check_solution.sh` pass, and `Challenge.lean.sha256` and `AXIOM_STATUS.md` record the new hash.
+  `Solution.lean` keeps the earlier docstrings and order (its statements are unchanged).
 
 ## Autonomous Decisions
 

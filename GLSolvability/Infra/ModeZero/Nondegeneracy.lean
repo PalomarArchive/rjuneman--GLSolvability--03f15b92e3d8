@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.ModeZero.Decay
 public import GLSolvability.Infra.ModeZero.OriginSingular
-public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+public import GLSolvability.Preliminaries.Analysis.Calculus.LocalExtr.SecondDeriv
 
 /-!
 # Nondegeneracy in mode zero

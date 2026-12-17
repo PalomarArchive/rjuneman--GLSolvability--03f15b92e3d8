@@ -7,8 +7,8 @@ module
 
 public import GLSolvability.Infra.HigherModes.Basis
 public import GLSolvability.Infra.ModeSystem.Lagrange
-public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # The representation formula in the higher modes

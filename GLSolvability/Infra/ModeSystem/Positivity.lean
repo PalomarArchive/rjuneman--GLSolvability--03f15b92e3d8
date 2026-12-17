@@ -6,7 +6,7 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.ModeSystem.Basic
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Positivity propagation for the type-1 mode systems

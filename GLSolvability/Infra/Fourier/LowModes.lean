@@ -9,7 +9,7 @@ public import GLSolvability.Infra.Fourier.Modes
 public import GLSolvability.Infra.Setup.Holder
 public import GLSolvability.Infra.Setup.Norms
 public import GLSolvability.Infra.Setup.Vortex
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Low-mode projections and the high-mode datum

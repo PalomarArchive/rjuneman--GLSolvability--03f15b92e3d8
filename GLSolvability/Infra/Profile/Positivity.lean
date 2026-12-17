@@ -8,7 +8,7 @@ module
 public import GLSolvability.Infra.Profile.Bounds
 public import GLSolvability.Infra.Profile.LogVariable
 public import GLSolvability.Infra.Profile.Reflection
-public import GLSolvability.Mathlib.Analysis.ODE.SecondOrderLinear
+public import GLSolvability.Preliminaries.Analysis.ODE.SecondOrderLinear
 
 /-!
 # Every profile is positive

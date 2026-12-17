@@ -5,7 +5,7 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
+public import GLSolvability.Preliminaries.Analysis.ODE.LinearSolutionSpace
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv

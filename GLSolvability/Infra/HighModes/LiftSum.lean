@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.Fourier.Lift
 public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Finite sums of mode lifts

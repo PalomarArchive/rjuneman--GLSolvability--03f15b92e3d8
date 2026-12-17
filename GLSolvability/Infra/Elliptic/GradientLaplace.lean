@@ -5,10 +5,10 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Harmonic.Weyl
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialLaplacian
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.Harmonic.Weyl
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.LogPotentialLaplacian
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.GreenIdentity
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # Interior gradient bound for the Poisson equation

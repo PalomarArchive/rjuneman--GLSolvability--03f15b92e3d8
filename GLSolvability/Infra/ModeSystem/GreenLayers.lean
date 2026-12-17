@@ -5,8 +5,8 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Mathlib.Analysis.ODE.Volterra
-public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import GLSolvability.Preliminaries.Analysis.ODE.Volterra
+public import GLSolvability.Preliminaries.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!

@@ -5,9 +5,9 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Mathlib.Analysis.Fourier.Circle
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.Fourier.Circle
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.LaplacianPolar
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Angular Fourier modes

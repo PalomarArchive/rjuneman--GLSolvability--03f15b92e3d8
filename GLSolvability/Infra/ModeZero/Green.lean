@@ -6,8 +6,8 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.ModeZero.Pair
-public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import GLSolvability.Preliminaries.MeasureTheory.Integral.IntervalIntegral.Basic
+public import GLSolvability.Preliminaries.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import GLSolvability.Infra.Elementary
 
 /-!

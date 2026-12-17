@@ -4,7 +4,7 @@
 
 - **13 Dec 2026: formalisation started** (orchestrator Claude, Codex workers in tmux panes `%1`
   and `%2`; protocol in `CLAUDE.md`).
-  - M3, one-dimensional part (`GLSolvability/Mathlib/Analysis/Calculus/LocalExtr/SecondDeriv.lean`):
+  - M3, one-dimensional part (`GLSolvability/Preliminaries/Analysis/Calculus/LocalExtr/SecondDeriv.lean`):
     `IsLocalMax.deriv_deriv_nonpos` and `IsLocalMin.deriv_deriv_nonneg`, the necessary
     second-derivative conditions missing from Mathlib. Proved by `%1`; axioms std.
   - V15 (`Infra/Profile/Reflection.lean`): `GLSolvability.reflection_comparison`, the
@@ -16,7 +16,7 @@
   - V5 (`Infra/Profile/Bounds.lean`): `IsVortexProfile.abs_lt_one` (`|w| < 1` on `(0, ∞)`),
     with `lt_one` and `neg_one_lt`, by M3 at an interior maximum or minimum. Proved by `%1`;
     axioms std.
-  - M17 (`GLSolvability/Mathlib/Analysis/ODE/SecondOrderLinear.lean`):
+  - M17 (`GLSolvability/Preliminaries/Analysis/ODE/SecondOrderLinear.lean`):
     `eqOn_zero_of_secondOrderLinear`, uniqueness for `y'' + p y' + q y = 0` with zero data,
     from `ODE_solution_unique_of_mem_Icc_right`. Proved by `%2`; axioms std.
   - Step 3 of V6 (`Infra/Profile/LogVariable.lean`): `logProfile w t = w (exp t)` and
@@ -34,38 +34,38 @@
     `import GLSolvability` closes `GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero` by
     `GLSolvability.corollaryV ⟨hw.1, hw.2, hw.3, hw.4, hw.5⟩`; `#print axioms` then shows only
     `propext`, `Classical.choice` and `Quot.sound` (13 Dec 2026).
-  - M1, first part (`GLSolvability/Mathlib/Analysis/ODE/Linear.lean`): for `A : ℝ → E →L[ℝ] E`
+  - M1, first part (`GLSolvability/Preliminaries/Analysis/ODE/Linear.lean`): for `A : ℝ → E →L[ℝ] E`
     and `f` continuous on an open interval `I` (any Banach space `E`), uniqueness
     (`eqOn_of_hasDerivAt_linearODE`) and global existence on all of `I`
     (`exists_hasDerivAt_linearODE`) for `u' = A u + f`. Proved by `%2`; axioms std.
-  - M1, second part (`GLSolvability/Mathlib/Analysis/ODE/LinearSecondOrder.lean`): global
+  - M1, second part (`GLSolvability/Preliminaries/Analysis/ODE/LinearSecondOrder.lean`): global
     existence and uniqueness for `u'' + B u' + C u = f` on an open interval, by reduction to the
     first-order system on `E × E` (`exists_secondOrder_linearODE`,
     `eqOn_of_secondOrder_linearODE`). Proved by `%1`; axioms std.
-  - M1, third part (`GLSolvability/Mathlib/Analysis/ODE/LinearSolutionSpace.lean`): the
+  - M1, third part (`GLSolvability/Preliminaries/Analysis/ODE/LinearSolutionSpace.lean`): the
     solution space of a homogeneous linear ODE, as a linear solution map
     (`exists_linearMap_linearODE`) and in a basis of initial data (`eqOn_sum_of_linearODE`,
     `eqOn_sum_of_secondOrder_linearODE`). M1 is now complete. Proved by `%1`; axioms std.
-  - G1 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/PlaneRotation.lean`,
+  - G1 (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/PlaneRotation.lean`,
     `GLSolvability/Infra/Setup/Vortex.lean`): the rotations `EuclideanSpace.planeRotation t` and
     the reflection `EuclideanSpace.planeReflection` of the plane (linear isometry equivalences),
     and `W(r e^{iθ}) = w(r) e^{iθ}`, `W(R_t x) = e^{it} W(x)`, `W(S x) = conj W(x)`
     (`vortex_polar`, `vortex_planeRotation`, `vortex_planeReflection`). Proved by `%1`; axioms
     std.
-  - M9, first part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`): the
+  - M9, first part (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/LogPotential.lean`): the
     logarithmic potential `logPotential f` of a bounded measurable `f` supported in a disc is `C¹`
     with gradient `logPotentialGrad f` (`hasGradientAt_logPotential`,
     `continuous_logPotentialGrad`, `contDiff_logPotential`), and both are bounded by `C_a sup |f|`
     on `B_{2a}` (`exists_bound_logPotential`), via the regularised kernels
     `log (|z|² + ε) / 2`. Proved by `%2`; axioms std.
-  - M9, second part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialLaplacian.lean`):
+  - M9, second part (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/LogPotentialLaplacian.lean`):
     `∫ log |z| Δφ = 2π φ(0)` for compactly supported `C²` functions
     (`integral_log_norm_mul_laplacian`), hence `∫ N f Δη = ∫ f η`
     (`integral_logPotential_mul_laplacian`). Proved by `%2`; axioms std.
-  - M9, third part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialGradHolder.lean`):
+  - M9, third part (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/LogPotentialGradHolder.lean`):
     `∇N f` is `α`-Hölder on `ℝ²` for every `α < 1`, with constant `C_{a,α} sup |f|`
     (`exists_holderWith_logPotentialGrad`). M9 is now complete. Proved by `%1`; axioms std.
-  - M11 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`): Weyl's lemma in
+  - M11 (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/Harmonic/Weyl.lean`): Weyl's lemma in
     the plane (`exists_harmonicOnNhd_ae_eq_of_integral_mul_laplacian_eq_zero`): a locally
     integrable `u` with `∫ u Δη = 0` for all smooth compactly supported `η` in `Ω` agrees a.e.
     on `Ω` with a smooth harmonic function, by radial mollification and the mean value
@@ -79,7 +79,7 @@
     Poisson equation `gradient_le_of_laplacian`, `|∇u(x)| ≤ C (U/ρ + ρ G)` for `u` `C²` on
     `B(x, ρ)` with `|u| ≤ U`, `|Δu| ≤ G` (M9, M11, M13, then rescaling). Proved by `%2`; axioms
     std.
-  - M12, first part (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/CircleMean.lean`):
+  - M12, first part (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/Harmonic/CircleMean.lean`):
     the circle mean of a harmonic function on an annulus is `c₁ + c₂ log r`
     (`exists_circleMean_eq_add_mul_log`), and constant if the function is bounded on a punctured
     disc (`exists_circleMean_eq_const_of_bounded`). Proved by `%1`; axioms std.
@@ -92,12 +92,12 @@
     `interior_gradient_estimate_scaled`, `‖∇u(x)‖ ≤ K(F, Λ)(U/s + sG)` on `B(x, s)` when
     `s‖Bⱼ‖, s²‖Q‖ ≤ Λ`. Proved by `%2`; axioms std.
   - M12, second part
-    (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/RemovablePoint.lean`): a bounded
+    (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/Harmonic/RemovablePoint.lean`): a bounded
     harmonic function on a punctured disc agrees there with a harmonic function on the disc
     (`exists_harmonicOnNhd_eqOn_of_bounded`), via radial cutoffs, the constant circle means and
     Weyl's lemma. With it, Green's identity against compactly supported test functions
     (`integral_mul_laplacian_eq_integral_laplacian_mul`,
-    `GLSolvability/Mathlib/Analysis/InnerProductSpace/GreenIdentity.lean`). M12 is now complete.
+    `GLSolvability/Preliminaries/Analysis/InnerProductSpace/GreenIdentity.lean`). M12 is now complete.
     Proved by `%1`; axioms std.
   - K3 (`GLSolvability/Infra/ModeSystem/Euler.lean`): the Euler model systems (3.13), (4.12)
     `u'' + (3/r)u' − r⁻² M_k u = 0`; the four basis solutions of the paper (with `r⁻¹ log r` for
@@ -110,9 +110,9 @@
     single mode, continuity in `r`, and Fourier uniqueness on each circle (F5). Proved by `%2`;
     axioms std.
   - Cleanup: public Laplacian lemmas
-    (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Laplacian.lean`) replace private copies in
+    (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/Laplacian.lean`) replace private copies in
     five files, which now also use the public Green identity (275 lines fewer). By `%1`.
-  - M2 (`GLSolvability/Mathlib/Analysis/ODE/Volterra.lean`): the weighted contraction principle
+  - M2 (`GLSolvability/Preliminaries/Analysis/ODE/Volterra.lean`): the weighted contraction principle
     with an a-posteriori bound (`exists_fixedPoint_of_weighted_contraction`), linear weighted
     integral equations (`exists_eq_add_integral`) and continuity of their solutions
     (`continuousOn_of_eq_add_integral`). Design audited by a fresh subagent; proved by `%1`
@@ -121,13 +121,13 @@
     solution on `(0, ε)` tending to `0` has `w/r → α` and `w' → α`, and two solutions with the
     same `α` agree near `0` (`Infra/Profile/LocalUniqueness.lean`). Design audited; proved by
     `%1`; axioms std.
-  - M10 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`): the
+  - M10 (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/LogPotentialHolder.lean`): the
     logarithmic potential of a bounded, compactly supported density that is Hölder on a ball
     is `C²` there with `Δ N f = f` (Gilbarg–Trudinger Lemma 4.2 in 2D), by a cutoff of the
     gradient kernel and a uniform Cauchy estimate; no Schauder theory. Design audited; proved
     by `%2`; axioms std. The helper `integrableOn_closedBall_smul_comp_sub` in
     `LogPotential.lean` is now public.
-  - V1 Lemma B (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`): averages
+  - V1 Lemma B (`GLSolvability/Preliminaries/Analysis/Calculus/ParametricIntegral.lean`): averages
     along rays `σ ↦ ∫₀¹ φ(u) F(σu) du` preserve `C^n` on open star-shaped sets
     (`contDiffOn_integral_mul_comp_mul`; Mathlib has no parametric `ContDiff` lemma). By `%1`.
   - V1 existence (`Infra/Profile/LocalRegular.lean`): for `|α| ≤ A` the profile equation has a
@@ -142,7 +142,7 @@
   - V3 part 1 (`Infra/Profile/Truncated.lean`): the profile equation with the nonlinearity
     truncated outside `|w| ≤ 2` (11-Lipschitz), its first-order field (Lipschitz for `r ≥ a > 0`)
     and uniqueness on open intervals of `(0, ∞)`. By `%1`.
-  - V3 global existence (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`): a field on
+  - V3 global existence (`GLSolvability/Preliminaries/Analysis/ODE/GlobalExistence.lean`): a field on
     `[t₀, ∞) × E`, continuous, `K`-Lipschitz in the state with `‖F t 0‖ ≤ M`, has a solution on
     all of `[t₀, ∞)` (weighted contraction of M2). By `%2`.
   - V3 shooting family (`Infra/Profile/Continuation.lean`, `exists_shootingFamily`): for every `α`
@@ -167,7 +167,7 @@
     neither, and its solution increases to `1`. By `%2`, from the auditor's scratch proofs.
     **V4 is proved**; with V11 (uniqueness) it gives Theorem V (V13).
   - E6 part 1: `tendsto_integral_smul_fderiv_of_tendstoLocallyUniformlyOn`
-    (`GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`, M15 for
+    (`GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`, M15 for
     `F`-valued maps against an operator weight) and `Infra/Elliptic/CompactnessAux.lean` (the
     weak form of a classical solution, Lipschitz bounds from gradient bounds on a thickening,
     eventual gradient and Lipschitz bounds on compacts from E3). By `%1`.
@@ -176,7 +176,7 @@
     a subsequence converging locally uniformly to a `C²` solution of the limit equation (M14, the
     weak form and the vector M15, then E4). By `%2`, from the auditor's scratch proofs. The
     subsequence lemma `TendstoLocallyUniformlyOn.comp_strictMono` went to
-    `GLSolvability/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean`. **E6 is proved.**
+    `GLSolvability/Preliminaries/Topology/UniformSpace/LocallyUniformConvergence.lean`. **E6 is proved.**
   - V7 (`Infra/Profile/Monotone.lean`, autonomous batch 1): every profile has `w' > 0` on
     `(0, ∞)` and is strictly increasing on `[0, ∞)`. At the first zero `T` of `w'`, `w''(T) < 0`
     (V4's first-critical-point lemma), so `w(T)² < 1 − 1/T²`; an interior minimum `r₂ > T`
@@ -192,7 +192,7 @@
     disc, `h` Hölder and `Lφ = h` off `0`, then `φ` with a suitable value at `0` is `C²` with
     `Lφ = h` on the disc (`Infra/Elliptic/RemovableOrigin.lean`, local and global forms). Weak
     Poisson + M12 give a `C¹` extension solving the equation weakly across `0`
-    (`GLSolvability/Mathlib/Analysis/InnerProductSpace/RemovablePoisson.lean`, a Mathlib
+    (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/RemovablePoisson.lean`, a Mathlib
     candidate); E4 makes it classical. By `%2`, from the auditor's scratch proofs.
   - V9 (`Infra/Profile/Infinity.lean`, autonomous batch 1): for every profile, on `[R, ∞)`,
     `w = 1 − 1/(2r²) + O(r⁻⁴)`, `w = 1 − 1/(2r²) − 9/(8r⁴) + O(r⁻⁶)`, `w' = r⁻³ + O(r⁻⁵)` and
@@ -274,7 +274,7 @@
   - K5 (`Infra/ModeSystem/Positivity.lean`, autonomous batch 4): for `k ≥ 1`, `σ = +1`, a
     homogeneous solution with both components tending to `0` and positive near one end is
     positive on `(0, ∞)`; none decays at both ends while positive near one. By `%1`.
-  - E8, part 1 (`Mathlib/Analysis/ODE/Dirichlet.lean`, autonomous batch 4): the two-point
+  - E8, part 1 (`Preliminaries/Analysis/ODE/Dirichlet.lean`, autonomous batch 4): the two-point
     problem `c'' + p c' + q c = f`, `c(a) = α`, `c(b) = β` (`p`, `q`, `f` continuous on
     `[a, b]`, `q ≤ 0`, complex values) has exactly one solution continuous on `[a, b]` (M7
     for uniqueness, shooting with M1 for existence). By `%2`. Part 2 (the annulus) next.
@@ -286,49 +286,49 @@
   - E4 (`Infra/Elliptic/Regularity.lean`): a locally Lipschitz weak solution of
     `Δu + ∑ Bⱼ ∂ⱼu + Q u = f` with locally Hölder `B, Q, f` is `C²` and a classical solution.
     Shared pieces: `exists_harmonicOnNhd_eqOn_add_logPotential`
-    (`GLSolvability/Mathlib/Analysis/InnerProductSpace/WeakPoisson.lean`: weak Poisson with a
+    (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/WeakPoisson.lean`: weak Poisson with a
     bounded right-hand side is harmonic plus a logarithmic potential, for E5 too) and Hölder
-    algebra (`GLSolvability/Mathlib/Topology/MetricSpace/Holder.lean`). By `%2`.
-  - M13 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
+    algebra (`GLSolvability/Preliminaries/Topology/MetricSpace/Holder.lean`). By `%2`.
+  - M13 (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/Harmonic/Gradient.lean`): the interior
     gradient bound `|∇v(x)| ≤ 2M/ρ` for `v` harmonic on `B(x, ρ)` in `ℝ²` with `|v| ≤ M`
     (`norm_gradient_le_of_harmonicOnNhd`, from Mathlib's Herglotz–Riesz representation on `ℂ`),
     and invariance of the Laplacian and of harmonicity under linear isometry equivalences.
     Proved by `%1`; axioms std.
-  - M14 (`GLSolvability/Mathlib/Topology/UniformSpace/AscoliExhaustion.lean`): a diagonal
+  - M14 (`GLSolvability/Preliminaries/Topology/UniformSpace/AscoliExhaustion.lean`): a diagonal
     Arzelà–Ascoli theorem on an open set (`exists_tendstoLocallyUniformlyOn_subseq`): eventual
     uniform bounds and Lipschitz constants on each compact give a locally uniformly convergent
     subsequence with a locally Lipschitz limit (no monotone exhaustion needed). Proved by `%1`;
     axioms std.
-  - M15 (`GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimit.lean`): locally uniform
+  - M15 (`GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimit.lean`): locally uniform
     limits of functions with locally bounded derivatives are locally Lipschitz and a.e.
     differentiable, and `∫ ∂_w u n · g → ∫ ∂_w v · g` for continuous compactly supported `g`
     (`locallyLipschitzOn_of_tendstoLocallyUniformlyOn`,
     `ae_differentiableAt_of_tendstoLocallyUniformlyOn`,
     `tendsto_integral_fderiv_mul_of_tendstoLocallyUniformlyOn`). Proved by `%1`; axioms std.
-  - M7 (`GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`): the one-dimensional weak
+  - M7 (`GLSolvability/Preliminaries/Analysis/ODE/MaximumPrinciple.lean`): the one-dimensional weak
     maximum principle `le_max_of_secondOrder_nonneg` and the comparison principle
     `le_of_secondOrder_comparison`, for `u'' + β u' + γ u` with `γ ≤ 0`. Proved by `%1`;
     axioms std.
-  - M6 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/LaplacianPolar.lean`):
+  - M6 (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/LaplacianPolar.lean`):
     `EuclideanSpace.polar r θ = (r cos θ, r sin θ)`, its norm, the radial and angular
     derivatives, and `laplacian_eq_polar` (`Δu = U_rr + U_r/r + U_θθ/r²`, any real normed
     codomain), via the rotating orthonormal frame. Proved by `%2`; axioms std.
-  - M16 (`GLSolvability/Mathlib/MeasureTheory/Integral/EuclideanPolar.lean`): integrals and
+  - M16 (`GLSolvability/Preliminaries/MeasureTheory/Integral/EuclideanPolar.lean`): integrals and
     integrability over `EuclideanSpace ℝ (Fin 2)` in polar coordinates, and the iterated form
     (`EuclideanSpace.integral_comp_polar`, `integrableOn_comp_polar_iff`,
     `integral_eq_integral_polar_iterated`). Proved by `%1`; axioms std.
-  - M3, several variables (`GLSolvability/Mathlib/Analysis/Calculus/LocalExtr/Laplacian.lean`):
+  - M3, several variables (`GLSolvability/Preliminaries/Analysis/Calculus/LocalExtr/Laplacian.lean`):
     `D²u(x)(v, v) ≤ 0` and `Δu(x) ≤ 0` at a local maximum of a `C²` function (and the minimum
     versions). M3 is now complete. Proved by `%2`; axioms std.
-  - M8 (`GLSolvability/Mathlib/Analysis/InnerProductSpace/MaximumPrinciple.lean`, Note §6(a)):
+  - M8 (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/MaximumPrinciple.lean`, Note §6(a)):
     the weak maximum principle `le_of_laplacian_add_nonneg` for `Δu + Du(b) + cu ≥ 0` with
     `c ≤ 0` on a bounded open set, and the comparison principle `le_of_laplacian_comparison`.
     Proved by `%2`; axioms std.
-  - M4 (`GLSolvability/Mathlib/Analysis/Fourier/Circle.lean`): for `2π`-periodic functions and
+  - M4 (`GLSolvability/Preliminaries/Analysis/Fourier/Circle.lean`): for `2π`-periodic functions and
     `fourierCoeffOn` on `[-π, π]`, uniqueness of coefficients (continuous case), coefficients
     of a derivative (`i n f̂ₙ`), and differentiation of coefficients in a parameter. Proved by
     `%1`; axioms std.
-  - M5 (`GLSolvability/Mathlib/Analysis/Fourier/Fejer.lean`): the Fejér kernel `fejerKernel` and
+  - M5 (`GLSolvability/Preliminaries/Analysis/Fourier/Fejer.lean`): the Fejér kernel `fejerKernel` and
     means `fejerMean`; nonnegativity, mean one, the coefficients `(1 - |n|/(N+1)) ĝₙ` of a
     Fejér mean, and uniform convergence for continuous periodic functions. Proved by `%2`;
     axioms std.
@@ -415,7 +415,7 @@
 - **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
   `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
-- **Shared Laplacian lemmas:** use `GLSolvability/Mathlib/Analysis/InnerProductSpace/Laplacian.lean`
+- **Shared Laplacian lemmas:** use `GLSolvability/Preliminaries/Analysis/InnerProductSpace/Laplacian.lean`
   (support, continuity, translations, reflections, dilations, and
   `fderiv_fderiv_apply_eq_iteratedFDeriv`), `GreenIdentity.lean` and `integrableOn_log_norm_ball`
   (`LogPotential.lean`) instead of new private copies; the old copies were removed on
@@ -439,8 +439,8 @@
   `Challenge.lean` changed). CI compiles `Solution.lean` and checks its axioms; the `LAKE_JOBS`
   note is gone (the build lock is the only guard). Shared code:
   - tail and head integrals (`hasDerivAt_integral_Ioi`, `hasDerivAt_integral_Ioc`,
-    `ContinuousOn.intervalIntegrable_zero_of_bounded`) in two Mathlib-mirror files under
-    `Mathlib/MeasureTheory/Integral/IntervalIntegral/`, replacing nine private copies;
+    `ContinuousOn.intervalIntegrable_zero_of_bounded`) in two files under
+    `Preliminaries/MeasureTheory/Integral/IntervalIntegral/`, replacing nine private copies;
   - `Infra/ModeSystem/GreenLayers.lean`: the layers and nested layers of T3 and H2, and one
     weighted fixed point for a pair on any set (`exists_fixed_pair`, with the predicate
     `IsWeightedGreen`) for T2, T3, H1 and H2, replacing about 1,000 lines of copies.
@@ -452,7 +452,7 @@
     `continuousOn_delta` made public in `ModeOne/InfinityColumn.lean`.
   - elementary bounds: the new `Infra/Elementary.lean` (real inequalities such as
     `abs_le_of_abs_sub_le`, `eq_zero_of_abs_mul_le`, `half_le_abs_log`, `rpow_neg_one_half`) and
-    the Mathlib mirror `Mathlib/Analysis/InnerProductSpace/PiL2.lean`
+    the file `Preliminaries/Analysis/InnerProductSpace/PiL2.lean`
     (`EuclideanSpace.norm_le_abs_add_abs`, `abs_apply_le_norm`, `inner_fin_two`,
     `abs_inner_fin_two_le`), replacing about forty private copies in twenty files; the bounds on
     the Lagrange pairing of S1 and H5 (`abs_lagrangePairing_le_comp`, `_norm`) in
@@ -543,6 +543,11 @@
   Lean docstrings still name `BLUEPRINT.md` without the folder. `notes/CLAUDE.md`, the
   instructions for AI assistants, was then deleted at the author's request (last version in
   commit `32aec15`).
+- **`GLSolvability/Mathlib/` renamed `GLSolvability/Preliminaries/`** (17 Dec 2026, at the
+  author's request: these general results are not meant for submission to Mathlib). Modules are now
+  `GLSolvability.Preliminaries.*`, and the subfolders still follow Mathlib's layout. Declaration
+  names are unchanged (Mathlib-style, e.g. `IsLocalMax.deriv_deriv_nonpos`). The folder's template
+  `README.md` now describes its contents.
 
 ## Autonomous Decisions
 
@@ -627,7 +632,7 @@ decision the author would normally approve is listed here for review.
   a compact family of circles, which the single-function `tendstoUniformly_fejerMean` does not
   give. No statement changed.
 - **Shared helpers from the G3 audit.** `EuclideanSpace.exists_polar` (every point is
-  `polar ‖x‖ θ`; new file `Mathlib/Analysis/InnerProductSpace/PolarRepresentation.lean`, replacing
+  `polar ‖x‖ θ`; new file `Preliminaries/Analysis/InnerProductSpace/PolarRepresentation.lean`, replacing
   the private copies in future files) and `LocallyHolder.continuous` (`Infra/Setup/Holder.lean`;
   F6, F7 and F8 need measurability of locally Hölder data).
 - **F8 designed as one lemma per property**, each with its weakest hypothesis; the audit found

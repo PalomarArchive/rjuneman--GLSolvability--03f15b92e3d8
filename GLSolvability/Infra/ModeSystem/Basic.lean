@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.Fourier.Lift
 public import GLSolvability.Infra.Profile.Estimates
-public import GLSolvability.Mathlib.Analysis.ODE.LinearSolutionSpace
+public import GLSolvability.Preliminaries.Analysis.ODE.LinearSolutionSpace
 
 /-!
 # Global theory of the mode systems

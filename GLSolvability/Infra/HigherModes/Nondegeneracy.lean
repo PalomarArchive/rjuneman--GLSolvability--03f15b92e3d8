@@ -10,7 +10,7 @@ public import GLSolvability.Infra.HigherModes.Infinity
 public import GLSolvability.Infra.ModeSystem.Energy
 public import GLSolvability.Infra.ModeSystem.Conjugacy
 public import GLSolvability.Infra.Elementary
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Nondegeneracy in the higher modes

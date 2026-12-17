@@ -6,8 +6,8 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-public import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Preliminaries.Analysis.ODE.MaximumPrinciple
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepresentation
 public import Mathlib.NumberTheory.ZetaValues
 
 /-!

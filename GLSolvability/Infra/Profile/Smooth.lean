@@ -8,9 +8,9 @@ module
 public import GLSolvability.Infra.Profile.Bootstrap
 public import GLSolvability.Infra.Profile.Origin
 public import GLSolvability.Infra.Setup.Vortex
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.Laplacian
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.LaplacianPolar
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Smoothness of the vortex and the vortex equation

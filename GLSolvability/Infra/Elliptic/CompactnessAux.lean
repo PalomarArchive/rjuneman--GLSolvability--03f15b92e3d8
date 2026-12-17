@@ -6,7 +6,7 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.Elliptic.InteriorGradientScaled
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.GreenIdentity
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.GreenIdentity
 
 /-!
 # Ingredients of elliptic compactness

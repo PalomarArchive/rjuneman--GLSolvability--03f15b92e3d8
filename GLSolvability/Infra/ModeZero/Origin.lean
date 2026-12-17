@@ -8,7 +8,7 @@ module
 public import GLSolvability.Infra.ModeZero.Real
 public import GLSolvability.Infra.ModeSystem.Basic
 public import GLSolvability.Infra.Profile.Origin
-public import GLSolvability.Mathlib.Analysis.ODE.Volterra
+public import GLSolvability.Preliminaries.Analysis.ODE.Volterra
 
 /-!
 # The imaginary part of mode zero: the equation and the regular solution

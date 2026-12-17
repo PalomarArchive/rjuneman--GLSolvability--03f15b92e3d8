@@ -8,7 +8,7 @@ module
 public import GLSolvability.Infra.ModeSystem.OriginGreen
 public import GLSolvability.Infra.ModeSystem.Basic
 public import GLSolvability.Infra.Profile.Origin
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Gauge reduction of the mode systems near the origin

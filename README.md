@@ -183,9 +183,9 @@ Continuous integration runs all of these on every change, together with the hash
 check that every Lean file is a Lean module within the size limits
 ([workflow](.github/workflows/build-project.yml)).
 
-**Size.** The repository has 189 Lean files with about 47,800 lines: the library `GLSolvability` (186 files, about
-47,400 lines), of which the proof itself (`GLSolvability/Infra/`) has 126 files and about 38,800 lines and the general
-results for Mathlib (`GLSolvability/Mathlib/`) 40 files and about 7,700 lines.
+**Size.** The repository has 187 Lean files with about 47,300 lines: the library `GLSolvability` (184 files, about
+46,800 lines), of which the proof itself (`GLSolvability/Infra/`) has 126 files and about 38,600 lines and the general
+preliminaries (`GLSolvability/Preliminaries/`) 39 files and about 7,300 lines.
 
 ### Comparator
 
@@ -220,11 +220,11 @@ opens with a docstring naming the result it formalises and its node in [`BLUEPRI
   solutions, compactness, a boundary barrier, and a removable singularity at the origin for L\_W.
 - `Assembly.lean` and `Kernel.lean`: the assembly of the modes into Theorem 1.1 and Remark 1.2, and nondegeneracy.
 
-[`GLSolvability/Mathlib/`](GLSolvability/Mathlib) contains general results not yet in Mathlib, with paths that mirror
-Mathlib's: linear ODE theory and the one-dimensional maximum principle, the Laplacian in polar coordinates, the weak
-maximum principle, the logarithmic potential and its Hölder estimates, Weyl's lemma and removable singularities for
-harmonic functions, the Fejér kernel, polar coordinates on `EuclideanSpace ℝ (Fin 2)`, and a diagonal Arzelà–Ascoli
-theorem.
+[`GLSolvability/Preliminaries/`](GLSolvability/Preliminaries) contains the general results the proof needs that are not
+specific to the Ginzburg–Landau equation and are not in Mathlib, organised by subject as in Mathlib: linear ODE theory
+and the one-dimensional maximum principle, the Laplacian in polar coordinates, the weak maximum principle, the
+logarithmic potential and its Hölder estimates, Weyl's lemma and removable singularities for harmonic functions, the
+Fejér kernel, polar coordinates on `EuclideanSpace ℝ (Fin 2)`, and a diagonal Arzelà–Ascoli theorem.
 
 ## Papers
 

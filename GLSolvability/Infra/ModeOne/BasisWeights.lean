@@ -6,7 +6,7 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.ModeOne.Nondegeneracy
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Asymptotic weights for the matched mode-one basis

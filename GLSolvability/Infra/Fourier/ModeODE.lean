@@ -6,7 +6,7 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.Fourier.Lift
-public import GLSolvability.Mathlib.Analysis.Fourier.Circle
+public import GLSolvability.Preliminaries.Analysis.Fourier.Circle
 
 /-!
 # The mode equations

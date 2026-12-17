@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.ModeOne.Basis
 public import GLSolvability.Infra.ModeSystem.Lagrange
-public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import GLSolvability.Preliminaries.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The representation formula in mode one

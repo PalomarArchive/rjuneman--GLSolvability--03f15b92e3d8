@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.Elliptic.Regularity
 public import GLSolvability.Infra.Profile.Smooth
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.RemovablePoisson
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.RemovablePoisson
 public import GLSolvability.Statements.LinearizedOp
 public import GLSolvability.Statements.LocallyHolder
 

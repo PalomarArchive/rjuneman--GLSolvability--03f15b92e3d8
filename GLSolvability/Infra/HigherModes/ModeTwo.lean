@@ -12,9 +12,9 @@ public import GLSolvability.Infra.Elliptic.RemovableOrigin
 public import GLSolvability.Infra.Setup.Norms
 public import GLSolvability.Infra.Setup.Holder
 public import GLSolvability.Infra.ModeSystem.Conjugacy
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepresentation
 public import GLSolvability.Infra.Elementary
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Solvability in mode two

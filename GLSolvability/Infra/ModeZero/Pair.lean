@@ -6,7 +6,7 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.ModeZero.Nondegeneracy
-public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import GLSolvability.Preliminaries.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # The fundamental pair of mode zero

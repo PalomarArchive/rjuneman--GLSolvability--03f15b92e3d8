@@ -63,7 +63,7 @@ Every file stays under about 1,000 lines.
 | Layer | Directory | Chapters |
 |---|---|---|
 | 0 | `GLSolvability/Statements/` | S: definitions and the five statements (author-approved) |
-| 1 | `GLSolvability/Mathlib/` (mirrors Mathlib paths) | M: general analysis results |
+| 1 | `GLSolvability/Preliminaries/` (organised like Mathlib) | M: general analysis results |
 | 2 | `GLSolvability/Infra/Elliptic/` | E: 2D elliptic toolkit, Note §5 (A2)–(A4), §6(a)–(c) |
 | 2 | `GLSolvability/Infra/Profile/` | V: the radial profile, Note §5 (S1)–(S2), (P2)–(P5) |
 | 3 | `GLSolvability/Infra/Setup/` | G: vortex geometry, norms, pairings (paper §1) |
@@ -215,12 +215,13 @@ A negative test (changing `β < 1` to `β ≤ 1`, and a radius `2` to `3`) was c
 
 ---
 
-## Chapter M — General results for `GLSolvability/Mathlib/` (layer 1)
+## Chapter M — General results for `GLSolvability/Preliminaries/` (layer 1)
 
-Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
+Results with no Ginzburg–Landau content (the preliminaries; not intended for submission to
+Mathlib).
 
 ### M1 — Linear ODE systems on an open interval
-- **Lean:** `GLSolvability/Mathlib/Analysis/ODE/Linear.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/ODE/Linear.lean`
 - **Statement:** For continuous `A : I → Matrix (Fin n) (Fin n) ℝ` and `f : I → ℝⁿ` on an open
   interval `I`, each initial value at `t₀ ∈ I` has a unique `C¹` solution of `u' = A u + f` on all
   of `I`. The homogeneous solutions form an `n`-dimensional space, and `u ↦ u(t₀)` is a linear
@@ -237,7 +238,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 
 ### M2 — Weighted contraction and linear integral equations
 - **Lean:** `exists_fixedPoint_of_weighted_contraction`, `exists_eq_add_integral`,
-  `continuousOn_of_eq_add_integral` · `GLSolvability/Mathlib/Analysis/ODE/Volterra.lean`
+  `continuousOn_of_eq_add_integral` · `GLSolvability/Preliminaries/Analysis/ODE/Volterra.lean`
 - **Setting.** `E` is a real Banach space, `I ⊆ ℝ`, and `ω : ℝ → ℝ` is a weight with `ω > 0` on
   `I`. A function `u : ℝ → E` lies in the *weighted ball of radius `R`* if `‖u(r)‖ ≤ R ω(r)` for
   all `r ∈ I`. A sequence `uₙ` converges *weighted-uniformly* to `v` on `I` if for every `ε > 0`,
@@ -333,7 +334,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   · **Risk:** med
 
 ### M3 — Second-derivative test
-- **Lean:** `GLSolvability/Mathlib/Analysis/Calculus/LocalExtr/SecondDeriv.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/Calculus/LocalExtr/SecondDeriv.lean`
 - **Statement:** At an interior local maximum of a `C²` function `f : ℝ → ℝ`: `f' = 0`, `f'' ≤ 0`.
   At an interior local maximum of a `C²` function `u` on an open subset of `ℝ²`: `∇u = 0` and
   `∂ᵢ²u ≤ 0`, so `Δu ≤ 0`.
@@ -343,7 +344,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `LocalExtr/Laplacian.lean` (`D²u(x)(v, v)` and `Δu`) · **Risk:** low
 
 ### M4 — Fourier coefficients on circles
-- **Lean:** `GLSolvability/Mathlib/Analysis/Fourier/Circle.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/Fourier/Circle.lean`
 - **Statement:** (i) A continuous `2π`-periodic function with all coefficients zero is zero.
   (ii) The coefficients of `f'` are `ij f̂_j` for `C¹` periodic `f`. (iii) For `q(r,θ)` jointly
   `C²` on `(a,b) × ℝ`, `r ↦ q̂_j(r)` is `C²` with derivatives the coefficients of `∂_r q`,
@@ -355,7 +356,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   (iii) is stated for `C¹` and is applied twice for `C²` · **Risk:** low
 
 ### M5 — Fejér kernel
-- **Lean:** `GLSolvability/Mathlib/Analysis/Fourier/Fejer.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/Fourier/Fejer.lean`
 - **Statement:** `F_N(t) = (N+1)⁻¹ |∑_{ℓ=0}^N e^{iℓt}|² = ∑_{|j|≤N} (1 − |j|/(N+1)) e^{ijt}`
   satisfies `F_N ≥ 0` and `⨍ F_N = 1`. For continuous periodic `g`, `F_N * g → g` uniformly, and
   `(F_N * g)^_j = (1 − |j|/(N+1)) ĝ_j` for `|j| ≤ N` (zero otherwise).
@@ -364,7 +365,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### M6 — Laplacian in polar coordinates
-- **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/LaplacianPolar.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/InnerProductSpace/LaplacianPolar.lean`
 - **Statement:** For `u ∈ C²(ℝ² \ {0})` and `U(r,θ) = u(r cos θ, r sin θ)`:
   `Δu = U_rr + U_r/r + U_θθ/r²`. Also `∂_r`, `∂_θ` of a radial times angular product.
 - **Uses:** none
@@ -375,7 +376,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 
 ### M7 — One-dimensional maximum principle
 - **Lean:** `le_max_of_secondOrder_nonneg`, `le_of_secondOrder_comparison` ·
-  `GLSolvability/Mathlib/Analysis/ODE/MaximumPrinciple.lean`
+  `GLSolvability/Preliminaries/Analysis/ODE/MaximumPrinciple.lean`
 - **Statement:** On `[a,b]`, if `u'' + β u' + γ u ≥ 0` on `(a,b)`, with `β` and `γ ≤ 0`
   continuous on the closed interval `[a,b]`, then `u ≤ max(0, u(a), u(b))`. A comparison form
   gives two-sided barrier bounds.
@@ -387,7 +388,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** low
 
 ### M8 — Weak maximum principle in ℝ² (Note §6(a))
-- **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/MaximumPrinciple.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/InnerProductSpace/MaximumPrinciple.lean`
 - **Statement:** Let `Ω ⊂ ℝ²` be bounded and open, with `b` and `c ≤ 0` bounded on `Ω`, and let
   `u ∈ C²(Ω) ∩ C(Ω̄)`. If `Δu + b·∇u + c u ≥ 0` in `Ω`, then `sup_Ω̄ u ≤ max(0, sup_∂Ω u)`.
   Corollaries: comparison and uniqueness for the Dirichlet problem.
@@ -399,7 +400,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   any nontrivial finite-dimensional inner product space · **Risk:** low
 
 ### M9 — Logarithmic potential of a bounded density
-- **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotential.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/InnerProductSpace/LogPotential.lean`
 - **Statement:** For bounded measurable `f` supported in `B̄_a`,
   `N f(x) = (2π)⁻¹ ∫ log|x−y| f(y) dy` is `C¹` on `ℝ²`, with
   `∇N f(x) = (2π)⁻¹ ∫ (x−y)/|x−y|² f(y) dy`. Moreover `|N f|, |∇N f| ≤ C_a ‖f‖_∞` on `B_{2a}`,
@@ -418,7 +419,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 
 ### M10 — Logarithmic potential of a Hölder density (Gilbarg–Trudinger Lemma 4.2 in 2D)
 - **Lean:** `contDiffAt_logPotential_of_holderOnWith` ·
-  `GLSolvability/Mathlib/Analysis/InnerProductSpace/LogPotentialHolder.lean`
+  `GLSolvability/Preliminaries/Analysis/InnerProductSpace/LogPotentialHolder.lean`
 - **Statement:** Let `f : ℝ² → ℝ` be a.e.-strongly measurable with `|f| ≤ F` and
   `support f ⊆ closedBall 0 a` (the hypotheses of M9). If `f` is `β`-Hölder on `B(x₀, ρ)` with
   constant `C` and `β > 0`, then `N f = logPotential f` is `C²` at every `x ∈ B(x₀, ρ)` and
@@ -487,7 +488,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 - **Status:** proved (13 Dec 2026), axioms std · **Risk:** med (was high)
 
 ### M11 — Weyl's lemma in ℝ²
-- **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Weyl.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/InnerProductSpace/Harmonic/Weyl.lean`
 - **Statement:** If `u ∈ L¹_loc(Ω)` and `∫ u Δη = 0` for all `η ∈ C_c^∞(Ω)`, then `u` agrees almost
   everywhere with a smooth harmonic function on `Ω`.
 - **Uses:** none
@@ -502,7 +503,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `HarmonicOnNhd` on `Ω`) · **Risk:** med
 
 ### M12 — Removable point for bounded harmonic functions
-- **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/RemovablePoint.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/InnerProductSpace/Harmonic/RemovablePoint.lean`
 - **Statement:** A bounded `C²` function with `Δu = 0` on `B_a \ {0}` extends to a harmonic
   function on `B_a`.
 - **Uses:** M11, M4, M6, M16
@@ -515,7 +516,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `u`, so E5 applies it to real and imaginary parts) · **Risk:** med
 
 ### M13 — Interior gradient bound for harmonic functions
-- **Lean:** `GLSolvability/Mathlib/Analysis/InnerProductSpace/Harmonic/Gradient.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/InnerProductSpace/Harmonic/Gradient.lean`
 - **Statement:** If `v` is harmonic on `B(x,ρ)` and bounded, then `|∇v(x)| ≤ C ρ⁻¹ sup |v|`.
 - **Uses:** none
 - **Mathlib:** `InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq`,
@@ -525,7 +526,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `|v| ≤ M` ⟹ `‖gradient v x‖ ≤ 2M/ρ`) · **Risk:** low
 
 ### M14 — Diagonal Arzelà–Ascoli on an exhaustion
-- **Lean:** `GLSolvability/Mathlib/Topology/UniformSpace/AscoliExhaustion.lean`
+- **Lean:** `GLSolvability/Preliminaries/Topology/UniformSpace/AscoliExhaustion.lean`
 - **Statement:** If `Ω_n ↑ Ω` are open and `u_n : Ω_n → ℝᵐ` are locally uniformly bounded and
   locally equi-Lipschitz (on each compact `K ⊂ Ω`, eventually), then a subsequence converges
   locally uniformly on `Ω`.
@@ -537,7 +538,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   · **Risk:** low
 
 ### M15 — Weak derivatives of uniform limits (Note §5 (A4) bridge)
-- **Lean:** `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimit.lean`
+- **Lean:** `GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimit.lean`
 - **Statement:** If `C¹` functions `u_n → u` locally uniformly with locally uniformly bounded
   gradients, then `u` is locally Lipschitz, and for continuous compactly supported `g`,
   `∫ ∂ⱼu_n · g → ∫ ∂ⱼu · g`, where `∂ⱼu` is the a.e. derivative.
@@ -552,7 +553,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `WeakLimitOperator.lean`; every real-valued use is unchanged.
 
 ### M16 — Lebesgue measure on `EuclideanSpace ℝ (Fin 2)` in polar coordinates
-- **Lean:** `GLSolvability/Mathlib/MeasureTheory/Integral/EuclideanPolar.lean`
+- **Lean:** `GLSolvability/Preliminaries/MeasureTheory/Integral/EuclideanPolar.lean`
 - **Statement:** For `f : EuclideanSpace ℝ (Fin 2) → E`,
   `∫ f = ∫_{(0,∞) × (−π,π)} f(r cos θ, r sin θ) r d(r,θ)`, with the matching integrability
   statement and Fubini in `(r, θ)`.
@@ -563,7 +564,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 
 ### M17 — Uniqueness for second-order linear ODEs
 - **Lean:** `eqOn_zero_of_secondOrderLinear` ·
-  `GLSolvability/Mathlib/Analysis/ODE/SecondOrderLinear.lean`
+  `GLSolvability/Preliminaries/Analysis/ODE/SecondOrderLinear.lean`
 - **Statement:** Let `p`, `q`, `y`, `y'` be continuous on `[a, b]`, with right derivatives
   `y' = (y)'` and `(y')' = −(p y' + q y)` on `[a, b)`. If `y(a) = y'(a) = 0`, then `y = 0` on
   `[a, b]`.
@@ -731,7 +732,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
      `β`-Hölder maps on a set, and `x ↦ T(x) v(x)` for bounded `β`-Hölder `T` and `v` (constant
      `C_T M_v + M_T C_v`), are `β`-Hölder. Mathlib has `HolderWith.add` but no `HolderOnWith.add`
      and no product lemma: add them (via `HolderWith.restrict_iff` or a `holderOnWith_of_dist_le`
-     helper) in `GLSolvability/Mathlib/Topology/MetricSpace/Holder.lean`. So each `⟪eᵢ, G⟫` is
+     helper) in `GLSolvability/Preliminaries/Topology/MetricSpace/Holder.lean`. So each `⟪eᵢ, G⟫` is
      `β`-Hölder on `ball x₀ (r/2)`.
   5. *`u ∈ C²` near `x₀`.* `gᵢ` is bounded, measurable, supported in `closedBall 0 (‖x₀‖ + r)`, and
      on `ball x₀ (r/2)` equal to `⟪eᵢ, G⟫`, so `β`-Hölder there (transfer the Hölder bound to the
@@ -740,8 +741,8 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   6. *Conclusion.* `u = ∑ᵢ uᵢ eᵢ` is `C²` at `x₀` (`b.repr`, `contDiffAt_euclidean`), and
      `Δu = ∑ᵢ (Δuᵢ) eᵢ = G` there (`ContDiffAt.laplacian_CLM_comp_left` with `innerSL ℝ eᵢ`). With
      the classical `∂ⱼu` this is `Δu + ∑ⱼ Bⱼ ∂ⱼu + Q u = f` at `x₀`.
-- **Files.** `GLSolvability/Mathlib/Topology/MetricSpace/Holder.lean` (Hölder helpers, ~100 lines),
-  `GLSolvability/Mathlib/Analysis/InnerProductSpace/WeakPoisson.lean` (step 2, ~60 lines, stated
+- **Files.** `GLSolvability/Preliminaries/Topology/MetricSpace/Holder.lean` (Hölder helpers, ~100 lines),
+  `GLSolvability/Preliminaries/Analysis/InnerProductSpace/WeakPoisson.lean` (step 2, ~60 lines, stated
   on an open `U ⊆ S` so that E5 can use it on a punctured disc), `Infra/Elliptic/Regularity.lean`
   (~350 lines).
 - **Mathlib:** `norm_fderiv_le_of_lipschitzOn`, `measurable_fderiv`, `Measure.eqOn_open_of_ae_eq`,
@@ -759,7 +760,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 
 ### E5 — Removable origin for `L`
 - **Lean:** `exists_contDiffOn_eqOn_of_laplacian_bounded` ·
-  `GLSolvability/Mathlib/Analysis/InnerProductSpace/RemovablePoisson.lean` (Mathlib candidate);
+  `GLSolvability/Preliminaries/Analysis/InnerProductSpace/RemovablePoisson.lean` (Mathlib candidate);
   `GLSolvability.linearizedOp_removable_origin`,
   `GLSolvability.linearizedOp_removable_origin_of_locallyHolder` ·
   `Infra/Elliptic/RemovableOrigin.lean`
@@ -854,10 +855,10 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   `integral_weak_form_of_contDiffAt`, `lipschitzOnWith_of_thickening`,
   `eventually_norm_fderiv_le`, `eventually_lipschitzOnWith` · `Infra/Elliptic/CompactnessAux.lean`;
   `TendstoLocallyUniformlyOn.comp_strictMono` (subsequences; for D5, D7, D8) ·
-  `GLSolvability/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean`;
+  `GLSolvability/Preliminaries/Topology/UniformSpace/LocallyUniformConvergence.lean`;
   `tendsto_integral_smul_fderiv_of_tendstoLocallyUniformlyOn` (vector-valued M15 with an operator
   weight, a Mathlib candidate) ·
-  `GLSolvability/Mathlib/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`
+  `GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`
 - **Statement:** `F` a finite-dimensional real inner product space (`ℂ` for the users). Let `Ω` and
   `Ωₙ n` be open subsets of `ℝ²` such that every compact `K ⊆ Ω` lies in `Ωₙ n` for all large `n`
   (no monotonicity; `Ωₙ n ⊆ Ω` is not required). Let `u n` be `C²` on `Ωₙ n` with
@@ -974,7 +975,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
 
 ### E8 — Note §5 (A2): finite-mode Dirichlet problems on annuli
 - **Lean:** part 1 `eqOn_of_dirichlet_secondOrder`, `exists_dirichlet_secondOrder` ·
-  `Mathlib/Analysis/ODE/Dirichlet.lean`; part 2 `GLSolvability.IsAnnularModeSolution`
+  `Preliminaries/Analysis/ODE/Dirichlet.lean`; part 2 `GLSolvability.IsAnnularModeSolution`
   (definition), `angularMode_eq_of_finiteSum`, `angularMode_ofReal_neg`,
   `annularScalarOp_sub`, `IsVortexProfile.eqOn_annulus_of_annularScalarOp`,
   `IsVortexProfile.exists_annulus_dirichlet`, `IsVortexProfile.eqOn_of_isAnnularModeSolution` ·
@@ -995,7 +996,7 @@ Results with no Ginzburg–Landau content. Each is a Mathlib candidate.
   (`IsAnnularModeSolution`), which R2 needs for its mode bounds. Split into two files: part 1 is
   the general one-dimensional Dirichlet problem (a Mathlib candidate), part 2 the annulus. M6 enters
   through R1's polar form `annularScalarOp_polar`, so the Uses list R1 instead of M6.
-- **Part 1 (E8a): the one-dimensional Dirichlet problem** · `Mathlib/Analysis/ODE/Dirichlet.lean`
+- **Part 1 (E8a): the one-dimensional Dirichlet problem** · `Preliminaries/Analysis/ODE/Dirichlet.lean`
   (`eqOn_of_dirichlet_secondOrder`, `exists_dirichlet_secondOrder`). For `p`, `q`, `f` continuous
   on `[a, b]` and `q ≤ 0`, `c'' + p c' + q c = f` on `(a, b)` with `c(a) = α`, `c(b) = β`
   (complex values, real coefficients) has exactly one solution continuous on `[a, b]`.
@@ -1091,7 +1092,7 @@ at `0` from the right.
 - **Lean:** `GLSolvability.SolvesProfileODE`, `IsVortexProfile.solvesProfileODE`,
   `SolvesProfileODE.mono` (`Infra/Profile/ProfileODE.lean`);
   `GLSolvability.exists_regular_local_solution` (`Infra/Profile/LocalRegular.lean`), with Lemma B
-  `contDiffOn_integral_mul_comp_mul` (`GLSolvability/Mathlib/Analysis/Calculus/ParametricIntegral.lean`);
+  `contDiffOn_integral_mul_comp_mul` (`GLSolvability/Preliminaries/Analysis/Calculus/ParametricIntegral.lean`);
   `GLSolvability.exists_tendsto_div_of_solvesProfileODE`,
   `GLSolvability.eventuallyEq_of_solvesProfileODE` (`Infra/Profile/LocalUniqueness.lean`)
 - **Statement.** `SolvesProfileODE w s` means: `w` is `C²` on `s` and
@@ -1217,7 +1218,7 @@ at `0` from the right.
   `GLSolvability.truncatedProfileField` and their lemmas,
   `GLSolvability.eqOn_of_solvesTruncatedProfileODE` (`Infra/Profile/Truncated.lean`);
   `exists_hasDerivWithinAt_Ici_of_lipschitzWith`
-  (`GLSolvability/Mathlib/Analysis/ODE/GlobalExistence.lean`, step 3 as a general lemma);
+  (`GLSolvability/Preliminaries/Analysis/ODE/GlobalExistence.lean`, step 3 as a general lemma);
   `GLSolvability.exists_shootingFamily` (`Infra/Profile/Continuation.lean`)
 - **Design change** (13 Dec 2026, reported to the author with this batch). The old statement used
   maximal intervals `(0, R_α)` with a blow-up alternative. V3 is used only by V4, and the shooting
@@ -1941,7 +1942,7 @@ at `0` from the right.
 - **Uses:** S3, V6
 - **Status:** proved (13 Dec 2026), axioms std. `R_t = EuclideanSpace.planeRotation t` and
   `S = EuclideanSpace.planeReflection` are linear isometry equivalences
-  (`Mathlib/Analysis/InnerProductSpace/PlaneRotation.lean`); `W ≠ 0` off the origin is
+  (`Preliminaries/Analysis/InnerProductSpace/PlaneRotation.lean`); `W ≠ 0` off the origin is
   `IsVortexProfile.vortex_ne_zero` (V14) · **Risk:** low
 
 ### G2 — Translation derivatives
@@ -2242,7 +2243,7 @@ at `0` from the right.
   `norm_modeZeroLift_le`, `modeLift_eq_of_polar`, `continuousOn_modeLift`, `psi_iW_mul`,
   `hasDerivAt_euclidean_pair` ·
   `Infra/Fourier/Lift.lean`; `contDiffOn_two_of_hasDerivAt` ·
-  `GLSolvability/Mathlib/Analysis/Calculus/ContDiff/Deriv.lean` (Mathlib candidate)
+  `GLSolvability/Preliminaries/Analysis/Calculus/ContDiff/Deriv.lean` (Mathlib candidate)
 - **Statement:** If `(u₁,u₂) ∈ C²(0,∞)` solves (1.23) with right-hand side the mode-`k` type-`l`
   coefficients of `h/(iW)`, then `φ = iW(u₁ cos kθ + iu₂ sin kθ)` (respectively type 2), or the
   mode-0 analogue, lies in `C²(ℝ² \ {0})` and solves `Lφ = h^l_k` there.
@@ -4705,7 +4706,7 @@ files are as before. No definition or statement changed; `Challenge.lean.sha256`
 - A private declaration may not appear in a public signature or an exposed body. Four helpers
   became public for this (`originLayer`, `originGreen`, `originGreenDeriv` in
   `ModeSystem/OriginGreen.lean`, `layerSign₂` in `HigherModes/InfinityGreen.lean`), and the private
-  abbreviation `Plane` of `Mathlib/Analysis/InnerProductSpace/LogPotential.lean` became a local
+  abbreviation `Plane` of `Preliminaries/Analysis/InnerProductSpace/LogPotential.lean` became a local
   notation.
 - A private type in a `variable` binder inside the public section silently makes the theorems
   that use it `sorry` (a warning, not an error). The two hypothesis bundles of T8 and H7 used this
@@ -4738,7 +4739,7 @@ files are as before. No definition or statement changed; `Challenge.lean.sha256`
 - The truncated disc norm, Dini–Lipschitz partial sums and diagonal cutoffs are replaced by the
   Fejér truncation (F6, F8, D10), as the 27 November note specifies.
 - The angular-commutation node is dropped: all annular problems are finite angular sums (R8).
-- New: chapter M (general results for `GLSolvability/Mathlib/`), V (profile), the Weyl and potential
+- New: chapter M (general results for `GLSolvability/Preliminaries/`), V (profile), the Weyl and potential
   route to (A3) and (A4) (M9–M13, E1–E5), and X6 (comparator).
 
 ## 5. Audit record

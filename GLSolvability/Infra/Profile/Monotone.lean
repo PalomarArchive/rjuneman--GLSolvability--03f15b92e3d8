@@ -8,7 +8,7 @@ module
 public import GLSolvability.Infra.Profile.Positivity
 public import GLSolvability.Infra.Profile.Origin
 public import GLSolvability.Infra.Profile.ShootingBounds
-public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+public import GLSolvability.Preliminaries.Analysis.Calculus.LocalExtr.SecondDeriv
 
 /-!
 # Every profile is increasing

@@ -9,7 +9,7 @@ public import GLSolvability.Infra.Annulus.Massless
 public import GLSolvability.Infra.Annulus.Massive
 public import GLSolvability.Infra.Annulus.Gradient
 public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PlaneRotation
 public import GLSolvability.Infra.Annulus.AngularDeriv
 
 /-!

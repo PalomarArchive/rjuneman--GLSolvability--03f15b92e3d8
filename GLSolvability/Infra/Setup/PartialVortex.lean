@@ -8,7 +8,7 @@ module
 public import GLSolvability.Infra.Setup.Vortex
 public import GLSolvability.Infra.Profile.Smooth
 public import GLSolvability.Infra.Profile.TheoremV
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LaplacianPolar
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.LaplacianPolar
 public import GLSolvability.Statements.Psi
 
 /-!

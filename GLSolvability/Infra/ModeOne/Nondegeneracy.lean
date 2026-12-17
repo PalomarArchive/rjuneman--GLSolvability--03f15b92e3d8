@@ -10,7 +10,7 @@ public import GLSolvability.Infra.ModeOne.Infinity
 public import GLSolvability.Infra.ModeOne.Translation
 public import GLSolvability.Infra.ModeSystem.Positivity
 public import GLSolvability.Infra.Elementary
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Nondegeneracy in mode one

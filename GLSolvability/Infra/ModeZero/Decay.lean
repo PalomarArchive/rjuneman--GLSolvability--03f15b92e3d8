@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.ModeZero.Origin
 public import GLSolvability.Infra.Profile.Infinity
-public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import GLSolvability.Preliminaries.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import GLSolvability.Infra.Elementary
 
 /-!

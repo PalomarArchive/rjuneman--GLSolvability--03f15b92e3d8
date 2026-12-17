@@ -7,8 +7,8 @@ module
 
 public import GLSolvability.Infra.Annulus.Operators
 public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.MaximumPrinciple
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Estimates for the massive annular operator

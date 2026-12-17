@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.ModeOne.Representation
 public import GLSolvability.Infra.Elementary
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Bounds for the particular solution in mode one

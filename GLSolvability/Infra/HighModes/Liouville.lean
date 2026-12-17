@@ -8,7 +8,7 @@ module
 public import GLSolvability.Infra.Fourier.ModeODE
 public import GLSolvability.Infra.ModeSystem.Conjugacy
 public import GLSolvability.Infra.ModeSystem.Euler
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # A Liouville theorem for the model operator

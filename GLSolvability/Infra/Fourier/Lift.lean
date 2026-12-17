@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.Fourier.Modes
 public import GLSolvability.Infra.Fourier.Reduction
-public import GLSolvability.Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import GLSolvability.Preliminaries.Analysis.Calculus.ContDiff.Deriv
 
 /-!
 # Lifting radial solutions to the plane

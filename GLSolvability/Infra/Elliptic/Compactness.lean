@@ -7,9 +7,9 @@ module
 
 public import GLSolvability.Infra.Elliptic.CompactnessAux
 public import GLSolvability.Infra.Elliptic.Regularity
-public import GLSolvability.Mathlib.Analysis.Calculus.Rademacher.WeakLimitOperator
-public import GLSolvability.Mathlib.Topology.UniformSpace.AscoliExhaustion
-public import GLSolvability.Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import GLSolvability.Preliminaries.Analysis.Calculus.Rademacher.WeakLimitOperator
+public import GLSolvability.Preliminaries.Topology.UniformSpace.AscoliExhaustion
+public import GLSolvability.Preliminaries.Topology.UniformSpace.LocallyUniformConvergence
 
 /-!
 # Elliptic compactness

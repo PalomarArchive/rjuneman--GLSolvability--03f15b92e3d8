@@ -5,8 +5,8 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Mathlib.Analysis.ODE.Dirichlet
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
+public import GLSolvability.Preliminaries.Analysis.ODE.Dirichlet
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.MaximumPrinciple
 public import GLSolvability.Infra.Annulus.Operators
 public import GLSolvability.Infra.Fourier.Lift
 
@@ -20,9 +20,9 @@ angular sums with modes `|j| ≤ N`, the Dirichlet problem `D_m v = f` has a sol
 `C²(A) ∩ C(Ā)` that is again a finite angular sum, whose angular modes solve the radial equations
 `c'' + (1/r + 2w'/w) c' − (j²/r² + m w²) c = f̂_j`; and the solution is unique in `C²(A) ∩ C(Ā)`.
 
-Each mode is a one-dimensional Dirichlet problem (`Mathlib/Analysis/ODE/Dirichlet.lean`, zero-order
-coefficient `≤ 0`). The modes are reassembled with the polar form of `D_m` (R1), and uniqueness is
-the weak maximum principle (M8) with R1's drift bound.
+Each mode is a one-dimensional Dirichlet problem (`Preliminaries/Analysis/ODE/Dirichlet.lean`,
+zero-order coefficient `≤ 0`). The modes are reassembled with the polar form of `D_m` (R1), and
+uniqueness is the weak maximum principle (M8) with R1's drift bound.
 
 ## Main definitions
 

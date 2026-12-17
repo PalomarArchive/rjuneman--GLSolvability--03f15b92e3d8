@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.Fourier.Reduction
 public import GLSolvability.Infra.Fourier.Modes
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # The reduced operator in coefficient form under rescaling

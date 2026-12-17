@@ -8,7 +8,7 @@ module
 public import GLSolvability.Infra.ModeOne.Basis
 public import GLSolvability.Infra.ModeSystem.Lagrange
 public import GLSolvability.Infra.Elementary
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Symplectic normalization of the mode-one basis

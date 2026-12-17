@@ -8,7 +8,7 @@ module
 public import GLSolvability.Infra.Setup.Norms
 public import GLSolvability.Infra.Setup.PartialVortex
 public import GLSolvability.Statements.SatisfiesOrthogonality
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepresentation
 public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 
 /-!

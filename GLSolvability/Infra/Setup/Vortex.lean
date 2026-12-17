@@ -5,7 +5,7 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PlaneRotation
 public import GLSolvability.Statements.Vortex
 
 /-!

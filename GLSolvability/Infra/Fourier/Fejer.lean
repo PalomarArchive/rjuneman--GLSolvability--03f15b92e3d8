@@ -8,9 +8,9 @@ module
 public import GLSolvability.Infra.Fourier.Modes
 public import GLSolvability.Infra.Setup.Norms
 public import GLSolvability.Infra.Setup.Vortex
-public import GLSolvability.Mathlib.Analysis.Fourier.Fejer
+public import GLSolvability.Preliminaries.Analysis.Fourier.Fejer
 public import GLSolvability.Infra.Setup.Holder
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Fejér truncation of the high-mode datum

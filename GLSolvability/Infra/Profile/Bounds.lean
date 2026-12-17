@@ -6,7 +6,7 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.Profile.Basic
-public import GLSolvability.Mathlib.Analysis.Calculus.LocalExtr.SecondDeriv
+public import GLSolvability.Preliminaries.Analysis.Calculus.LocalExtr.SecondDeriv
 
 /-!
 # Bounds for vortex profiles

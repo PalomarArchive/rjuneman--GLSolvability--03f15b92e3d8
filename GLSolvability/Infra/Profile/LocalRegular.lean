@@ -6,8 +6,8 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.Profile.ProfileODE
-public import GLSolvability.Mathlib.Analysis.Calculus.ParametricIntegral
-public import GLSolvability.Mathlib.Analysis.ODE.Volterra
+public import GLSolvability.Preliminaries.Analysis.Calculus.ParametricIntegral
+public import GLSolvability.Preliminaries.Analysis.ODE.Volterra
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 

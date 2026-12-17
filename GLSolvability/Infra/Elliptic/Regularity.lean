@@ -5,10 +5,10 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.WeakPoisson
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialGradHolder
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.LogPotentialHolder
-public import GLSolvability.Mathlib.Topology.MetricSpace.Holder
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.WeakPoisson
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.LogPotentialGradHolder
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.LogPotentialHolder
+public import GLSolvability.Preliminaries.Topology.MetricSpace.Holder
 
 /-!
 # Regularity of Lipschitz weak solutions

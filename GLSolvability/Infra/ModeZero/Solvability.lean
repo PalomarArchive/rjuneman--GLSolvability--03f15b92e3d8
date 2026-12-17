@@ -11,7 +11,7 @@ public import GLSolvability.Infra.Fourier.Lift
 public import GLSolvability.Infra.Elliptic.RemovableOrigin
 public import GLSolvability.Infra.Setup.Norms
 public import GLSolvability.Infra.Setup.Holder
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Solvability in mode zero

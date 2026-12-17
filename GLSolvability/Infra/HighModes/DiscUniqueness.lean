@@ -9,7 +9,7 @@ public import GLSolvability.Infra.HighModes.BoundaryMap
 public import GLSolvability.Infra.Fourier.ModeODE
 public import GLSolvability.Infra.Fourier.Reduction
 public import GLSolvability.Infra.ModeSystem.Conjugacy
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Uniqueness on discs for the high modes

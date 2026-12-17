@@ -12,7 +12,7 @@ public import GLSolvability.Infra.Annulus.Coupled
 public import GLSolvability.Infra.Fourier.ModeODE
 public import GLSolvability.Infra.Fourier.Reduction
 public import GLSolvability.Infra.Setup.Norms
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PiL2
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Blow-up sequences with radii tending to infinity

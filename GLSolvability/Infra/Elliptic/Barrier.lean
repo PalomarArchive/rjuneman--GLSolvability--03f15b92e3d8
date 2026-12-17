@@ -5,7 +5,7 @@ Authors: Rowan Juneman
 -/
 module
 
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.MaximumPrinciple
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.MaximumPrinciple
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!

@@ -6,7 +6,7 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.Profile.Positivity
-public import GLSolvability.Mathlib.Analysis.ODE.MaximumPrinciple
+public import GLSolvability.Preliminaries.Analysis.ODE.MaximumPrinciple
 
 /-!
 # Asymptotics of the profile at infinity

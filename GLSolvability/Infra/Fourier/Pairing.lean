@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.Fourier.LowModesBounds
 public import GLSolvability.Infra.Setup.Pairing
-public import GLSolvability.Mathlib.MeasureTheory.Integral.EuclideanPolar
+public import GLSolvability.Preliminaries.MeasureTheory.Integral.EuclideanPolar
 
 /-!
 # The translation pairings by mode

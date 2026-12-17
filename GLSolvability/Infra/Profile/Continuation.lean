@@ -8,7 +8,7 @@ module
 public import GLSolvability.Infra.Profile.LocalRegular
 public import GLSolvability.Infra.Profile.LocalUniqueness
 public import GLSolvability.Infra.Profile.Truncated
-public import GLSolvability.Mathlib.Analysis.ODE.GlobalExistence
+public import GLSolvability.Preliminaries.Analysis.ODE.GlobalExistence
 
 /-!
 # The shooting family

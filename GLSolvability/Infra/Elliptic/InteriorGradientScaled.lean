@@ -6,7 +6,7 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.Elliptic.InteriorGradient
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.Laplacian
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.Laplacian
 
 /-!
 # Interior gradient estimate with drift at scale `s`

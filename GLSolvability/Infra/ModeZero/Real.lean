@@ -6,7 +6,7 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.Profile.Estimates
-public import GLSolvability.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import GLSolvability.Preliminaries.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Mode 0, real part

@@ -6,8 +6,8 @@ Authors: Rowan Juneman
 module
 
 public import GLSolvability.Infra.Elliptic.AnnulusDirichlet
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PlaneRotation
-public import GLSolvability.Mathlib.Analysis.InnerProductSpace.PolarRepresentation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PlaneRotation
+public import GLSolvability.Preliminaries.Analysis.InnerProductSpace.PolarRepresentation
 
 /-!
 # Rotation derivatives of finite angular sums

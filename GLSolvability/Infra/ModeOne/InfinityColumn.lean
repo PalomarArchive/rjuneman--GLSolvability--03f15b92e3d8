@@ -7,7 +7,7 @@ module
 
 public import GLSolvability.Infra.ModeOne.InfinityWeights
 public import GLSolvability.Infra.ModeSystem.Basic
-public import GLSolvability.Mathlib.Analysis.ODE.Volterra
+public import GLSolvability.Preliminaries.Analysis.ODE.Volterra
 
 /-!
 # One column of the basis at infinity

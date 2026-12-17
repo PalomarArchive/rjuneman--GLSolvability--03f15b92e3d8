@@ -189,7 +189,7 @@ preliminaries (`GLSolvability/Preliminaries/`) 39 files and about 7,300 lines.
 
 ### Comparator
 
-[`Challenge.lean`](Challenge.lean) states the five results in one file of 153 lines that imports only Mathlib, with
+[`Challenge.lean`](Challenge.lean) states the five results in one file of 152 lines that imports only Mathlib, with
 each proof left as `sorry`. [`Solution.lean`](Solution.lean) repeats its definitions and statements verbatim, imports
 the library, and proves each theorem from it. Lean's [comparator](https://github.com/leanprover/comparator), configured
 by [`comparator.json`](comparator.json), checks that the two files state the same theorems about the same definitions
@@ -221,6 +221,7 @@ the five results is then derived from it in one short file in
 - `Elliptic/`: the elliptic theory in the plane the proof needs: interior gradient estimates, regularity of weak
   solutions, compactness, a boundary barrier, and a removable singularity at the origin for L\_W.
 - `Assembly.lean` and `Kernel.lean`: the assembly of the modes into Theorem 1.1 and Remark 1.2, and nondegeneracy.
+- `Elementary.lean`: small inequalities on real numbers shared by `ModeZero/`, `ModeOne/` and `HigherModes/`.
 
 [`GLSolvability/Preliminaries/`](GLSolvability/Preliminaries) contains the general results the proof needs that are not
 specific to the Ginzburg–Landau equation and are not in Mathlib, organised by subject as in Mathlib: linear ODE theory
@@ -239,11 +240,14 @@ Fejér kernel, polar coordinates on `EuclideanSpace ℝ (Fin 2)`, and a diagonal
 
 ## Documents
 
+- [informal-statements.tex](notes/informal-statements.tex): the informal specification of the five statements,
+  approved by the author, which `Challenge.lean` formalises.
 - [ERRATA.md](notes/ERRATA.md): errata in the paper, with derivations.
 - [BLUEPRINT.md](notes/BLUEPRINT.md): the dependency map of the proof, from Mathlib to the five statements, with the
   author's decisions (§3) and the audit record (§5).
 - [AXIOM\_STATUS.md](notes/AXIOM_STATUS.md): the status ledger of the blueprint nodes and the record of the frozen
   statements.
+- [PROGRESS.md](notes/PROGRESS.md): the log of the work, batch by batch.
 
 ## How this was made
 

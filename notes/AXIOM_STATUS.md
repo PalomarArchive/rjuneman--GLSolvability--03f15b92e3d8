@@ -1,7 +1,7 @@
 # Axiom and proof-status ledger
 
 The status ledger for the nodes of `BLUEPRINT.md`. Update it in the same commit as any change to a
-node's Lean code. Last full check: **12 Dec 2026**, Lean `v4.33.1`, Mathlib `v4.33.1`.
+node's Lean code. Last full check: **17 Dec 2026**, Lean `v4.33.1`, Mathlib `v4.33.1`.
 
 ## Policy
 
@@ -30,7 +30,9 @@ CI checks:
 - the hash, with `sha256sum --check Challenge.lean.sha256`;
 - the copies, with `scripts/check_statements.sh`.
 
-## Verified state (12 Dec 2026)
+## Verified state
+
+**12 Dec 2026** (Decision 1, `Challenge.lean` frozen):
 
 - `lake env lean Challenge.lean`: compiles, exit 0, exactly four warnings `declaration uses
   'sorry'`, at lines 75, 90, 143 and 155. These are the proofs of Theorem V, Corollary V′,
@@ -47,10 +49,10 @@ CI checks:
   - `x 0` elaborates to `x.ofLp 0`;
   - the zero datum satisfies `LocallyHolder` and `normStarStar = 0`, so the hypotheses of Theorem
     A on `h` are satisfiable.
-- `lake build`: builds `GLSolvability`, which contains the empty `GLSolvability/Example.lean` and
-  the twelve files of `GLSolvability/Statements/`. `#print axioms` on each of the twelve
-  `GLSolvability` copies (`LocallyHolder` … `SatisfiesOrthogonality`, `TheoremV`, `CorollaryV`,
-  `TheoremA`, `TheoremB`) gives std only.
+- `lake build`: builds `GLSolvability`, which contains the empty `GLSolvability/Example.lean`
+  (removed on 17 Dec 2026) and the twelve files of `GLSolvability/Statements/`. `#print axioms` on
+  each of the twelve `GLSolvability` copies (`LocallyHolder` … `SatisfiesOrthogonality`,
+  `TheoremV`, `CorollaryV`, `TheoremA`, `TheoremB`) gives std only.
 - `scripts/check_statements.sh` passes:
   - the copies match `Challenge.lean` up to namespace and proofs (32 entries);
   - `Challenge.lean` with `import GLSolvability` is exactly unchanged.
@@ -68,6 +70,14 @@ CI checks:
 **16 Dec 2026** (Decision 10): every `.lean` file is a Lean module. `Challenge.lean` changed only in
 its header (`module`, `public import Mathlib`, `@[expose] public section`); it still compiles with
 exactly five `sorry` warnings, and `scripts/check_statements.sh` still compares 33 entries.
+
+**17 Dec 2026** (new `Challenge.lean` uploaded by the author: shorter docstrings, nondegeneracy
+moved to Section 3, no definition or statement changed): it compiles with exactly five `sorry`
+warnings (lines 55, 70, 85, 129, 141); `scripts/check_statements.sh` compares 33 entries;
+`scripts/check_solution.sh` reports only `propext`, `Classical.choice` and `Quot.sound` for the five
+theorems of `Solution.lean`; the full build, `lake build Challenge Solution` and
+`scripts/check_layout.py` pass. CI runs all of these on every change to the Lean code
+(`BLUEPRINT.md`, Decision 7).
 
 ## Counts
 

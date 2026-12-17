@@ -1,10 +1,11 @@
 # GLSolvability blueprint (dependency map)
 
-**Status (13 Dec 2026):**
-- The author decided Decisions 1–7 (§3), and `Challenge.lean` is frozen. On 13 Dec 2026 the
-  author approved the namespace change in Decision 5.
-- The proof of V6 (positivity) has been added and audited twice (§5).
-- No proof modules may be dispatched until the author gives the go-ahead.
+**Status (17 Dec 2026):**
+- Every node is proved. `Solution.lean` proves the five statements of `Challenge.lean` using only
+  the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and the library has no `sorry`.
+- The author decided Decisions 1–10 (§3). `Challenge.lean` is frozen (Decision 1); every change
+  since then was approved by the author and is recorded in `AXIOM_STATUS.md`.
+- The external comparator has not been run yet (`comparator.json` is ready).
 
 This file is the **single source of truth** for planning: the dependency map from Mathlib to the
 five frozen statements in `Challenge.lean` (the fifth added on 16 Dec 2026, Decision 9). The
@@ -64,6 +65,7 @@ Every file stays under about 1,000 lines.
 |---|---|---|
 | 0 | `GLSolvability/Statements/` | S: definitions and the five statements (author-approved) |
 | 1 | `GLSolvability/Preliminaries/` (organised like Mathlib) | M: general analysis results |
+| 1 | `GLSolvability/Proof/Elementary.lean` | small real inequalities shared by chapters Z, T and H (no node) |
 | 2 | `GLSolvability/Proof/Elliptic/` | E: 2D elliptic toolkit, Note §6 (A2)–(A4), §7(a)–(c) |
 | 2 | `GLSolvability/Proof/Profile/` | V: the radial profile, Note §6 (S1)–(S2), (P2)–(P5) |
 | 3 | `GLSolvability/Proof/Setup/` | G: vortex geometry, norms, pairings (paper §1) |
@@ -4622,7 +4624,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ---
 
-## 3. Author decisions (12 Dec 2026)
+## 3. Author decisions (12–16 Dec 2026)
 
 **Decision 1: `Challenge.lean` is frozen** (approved). No agent may modify its definitions or
 theorem statements.
@@ -4669,15 +4671,21 @@ approved on 13 Dec 2026).
 
 **Decision 7: CI** (implemented in `.github/workflows/build-project.yml`). It:
 - checks the SHA-256 of `Challenge.lean`;
+- checks that every `.lean` file is a module within the size limits (`scripts/check_layout.py`,
+  Decision 10);
 - fails if `GLSolvability.lean` is out of date (`mk_all --check --lib GLSolvability`, without
   the `|| echo`);
 - builds the library;
 - builds `Challenge` and `Solution` as Lake targets, as the comparator does
   (`lake build Challenge Solution`);
-- compiles `Challenge.lean`;
+- compiles `Challenge.lean` and `Solution.lean`;
+- checks that the five theorems of `Solution.lean` use only the standard axioms
+  (`scripts/check_solution.sh`, node X6);
 - runs `scripts/check_statements.sh`.
 
-The workflow also runs when the hash file, the scripts or the workflow itself change.
+It runs on pushes and pull requests to `main` that change a `.lean` file, the hash file, the
+scripts, the workflow itself, `lean-toolchain`, `lakefile.toml` or `lake-manifest.json`, and can be
+started by hand. Changes to Markdown or TeX files alone do not start it.
 
 **Decision 8: the type of mode vectors** (approved 13 Dec 2026). Mode vectors `(u₁, u₂)` in
 chapters F, K, Z, T and H, the real mode coefficients of F2 and the solutions of the radial

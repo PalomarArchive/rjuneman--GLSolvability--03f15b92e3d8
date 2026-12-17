@@ -3,7 +3,7 @@
 ## Done
 
 - **13 Dec 2026: formalisation started** (orchestrator Claude, Codex workers in tmux panes `%1`
-  and `%2`; protocol in `CLAUDE.md`).
+  and `%2`; protocol in `CLAUDE.md`, deleted on 17 Dec 2026, last version in commit `32aec15`).
   - M3, one-dimensional part (`GLSolvability/Preliminaries/Analysis/Calculus/LocalExtr/SecondDeriv.lean`):
     `IsLocalMax.deriv_deriv_nonpos` and `IsLocalMin.deriv_deriv_nonneg`, the necessary
     second-derivative conditions missing from Mathlib. Proved by `%1`; axioms std.
@@ -393,7 +393,9 @@
   27 Nov. Real-part orthogonality was approved on 24 Nov. The 97-node LaTeX blueprint of 25–26 Nov
   is retired (see above).
 
-## Next
+## Batches and later changes (13–17 Dec 2026)
+
+In order.
 
 - **Autonomous batch 1** (13 Dec 2026, under the author's standing authorization; see
   "Autonomous Decisions" below): V7, V9, F1, E5. Designs and stubs written, each audited by a
@@ -412,8 +414,8 @@
   proved and pushed. **Every blueprint node is proved**: `Solution.lean` closes the four theorems
   of `Challenge.lean` (Theorems V, A, B and Corollary V′) with only `propext`, `Classical.choice`
   and `Quot.sound`.
-- **Formalisation is under way** (13 Dec 2026) with two Codex workers driven from tmux (see
-  `CLAUDE.md`). Each node is stubbed with exact signatures, proved by a worker in a new file,
+- **Method** (13–15 Dec 2026): two Codex workers driven from tmux (protocol in `CLAUDE.md`, see
+  above). Each node was stubbed with exact signatures, proved by a worker in a new file,
   verified (no `sorry`, standard axioms only) and committed on its own.
 - **Shared Laplacian lemmas:** use `GLSolvability/Preliminaries/Analysis/InnerProductSpace/Laplacian.lean`
   (support, continuity, translations, reflections, dilations, and
@@ -430,11 +432,6 @@
 - **CI** compiles `Solution.lean` and checks with `scripts/check_solution.sh` that its theorems
   (four on 15 Dec 2026, five since 16 Dec) depend only on `propext`, `Classical.choice`,
   `Quot.sound`.
-- **Left for the author:** run the external comparator (no comparator tool is installed here).
-  `comparator.json` is written (16 Dec 2026, X6), and `lakefile.toml` declares `Challenge` and
-  `Solution` as libraries (16 Dec 2026, approved), so `lake build Challenge` and
-  `lake build Solution` both build. `lake exe mk_all` now needs `--lib GLSolvability` (CI passes
-  it).
 - **Cleanup pass** (15 Dec 2026, at the author's request; no statement in `Statements/` or
   `Challenge.lean` changed). CI compiles `Solution.lean` and checks its axioms; the `LAKE_JOBS`
   note is gone (the build lock is the only guard). Shared code:
@@ -563,6 +560,18 @@
   inclusion is not stated), and (A1) points to it. The later sections moved from 3–6 to 4–7, and the
   references "Note §3", "Note §5" and "Note §6" in the notes and in the docstrings of 14 Lean files
   were renumbered (docstrings only). The note's hash in `AXIOM_STATUS.md` is updated.
+- **Documentation brought up to date** (17 Dec 2026, at the author's request): the status header
+  and Decision 7 (the CI steps) in `BLUEPRINT.md`, the verified state in `AXIOM_STATUS.md` for
+  the new `Challenge.lean`, the sections of this log, the README's line count of `Challenge.lean`,
+  its list of documents, `Proof/Elementary.lean` in the README and in the layout table, and the
+  name of the CI step that checks the hash.
+
+## Next
+
+- **Left for the author:** run the external comparator (no comparator tool is installed here).
+  `comparator.json` is written (16 Dec 2026, X6), and `lakefile.toml` declares `Challenge` and
+  `Solution` as libraries (16 Dec 2026, approved), so `lake build Challenge Solution` builds both;
+  CI does so on every change. `lake exe mk_all` needs `--lib GLSolvability` (CI passes it).
 
 ## Autonomous Decisions
 

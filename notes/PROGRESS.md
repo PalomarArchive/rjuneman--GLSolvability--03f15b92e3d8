@@ -7,29 +7,29 @@
   - M3, one-dimensional part (`GLSolvability/Preliminaries/Analysis/Calculus/LocalExtr/SecondDeriv.lean`):
     `IsLocalMax.deriv_deriv_nonpos` and `IsLocalMin.deriv_deriv_nonneg`, the necessary
     second-derivative conditions missing from Mathlib. Proved by `%1`; axioms std.
-  - V15 (`Infra/Profile/Reflection.lean`): `GLSolvability.reflection_comparison`, the
+  - V15 (`Proof/Profile/Reflection.lean`): `GLSolvability.reflection_comparison`, the
     Hervé–Hervé reflection comparison, following the blueprint (Wronskian, sign of `β'(T₀)`,
     ratio limit, first crossing). Proved by `%2`; axioms std.
-  - Profile API (`Infra/Profile/Basic.lean`): `C²` and differentiability at each `r > 0`,
+  - Profile API (`Proof/Profile/Basic.lean`): `C²` and differentiability at each `r > 0`,
     continuity of `w'` and `w''` on `(0, ∞)`, (1.3) solved for `w''`, continuity at `0`.
     Proved by `%1`; axioms std.
-  - V5 (`Infra/Profile/Bounds.lean`): `IsVortexProfile.abs_lt_one` (`|w| < 1` on `(0, ∞)`),
+  - V5 (`Proof/Profile/Bounds.lean`): `IsVortexProfile.abs_lt_one` (`|w| < 1` on `(0, ∞)`),
     with `lt_one` and `neg_one_lt`, by M3 at an interior maximum or minimum. Proved by `%1`;
     axioms std.
   - M17 (`GLSolvability/Preliminaries/Analysis/ODE/SecondOrderLinear.lean`):
     `eqOn_zero_of_secondOrderLinear`, uniqueness for `y'' + p y' + q y = 0` with zero data,
     from `ODE_solution_unique_of_mem_Icc_right`. Proved by `%2`; axioms std.
-  - Step 3 of V6 (`Infra/Profile/LogVariable.lean`): `logProfile w t = w (exp t)` and
+  - Step 3 of V6 (`Proof/Profile/LogVariable.lean`): `logProfile w t = w (exp t)` and
     `reflect φ T₀ t = -φ (2 T₀ - t)` are `C²` and satisfy the two equations of V15. Proved by
     `%1`; axioms std.
-  - **V6 (`Infra/Profile/Positivity.lean`): `IsVortexProfile.pos`, every profile is positive
+  - **V6 (`Proof/Profile/Positivity.lean`): `IsVortexProfile.pos`, every profile is positive
     on `(0, ∞)`**, the core of Corollary V′. The proof follows the audited blueprint: last zero
     `R₀`, transversality by M17, the reflection comparison V15 in the log variable, and the
     limit `r → ∞`. Proved by `%2`; axioms std, no `sorry` in its dependencies.
-  - V14 (`Infra/Profile/TheoremV.lean`): `norm_vortex` (`‖vortex w x‖ = |w ‖x‖|` for `x ≠ 0`),
+  - V14 (`Proof/Profile/TheoremV.lean`): `norm_vortex` (`‖vortex w x‖ = |w ‖x‖|` for `x ≠ 0`),
     `IsVortexProfile.norm_vortex_eq` and `IsVortexProfile.vortex_ne_zero`. Proved by `%1`;
     axioms std.
-  - **X5 (`Proofs/CorollaryV.lean`): `GLSolvability.corollaryV : CorollaryV`, the first of the
+  - **X5 (`MainTheorems/CorollaryV.lean`): `GLSolvability.corollaryV : CorollaryV`, the first of the
     four frozen statements, proved.** Axioms std. A scratch copy of `Challenge.lean` with
     `import GLSolvability` closes `GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero` by
     `GLSolvability.corollaryV ⟨hw.1, hw.2, hw.3, hw.4, hw.5⟩`; `#print axioms` then shows only
@@ -47,7 +47,7 @@
     (`exists_linearMap_linearODE`) and in a basis of initial data (`eqOn_sum_of_linearODE`,
     `eqOn_sum_of_secondOrder_linearODE`). M1 is now complete. Proved by `%1`; axioms std.
   - G1 (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/PlaneRotation.lean`,
-    `GLSolvability/Infra/Setup/Vortex.lean`): the rotations `EuclideanSpace.planeRotation t` and
+    `GLSolvability/Proof/Setup/Vortex.lean`): the rotations `EuclideanSpace.planeRotation t` and
     the reflection `EuclideanSpace.planeReflection` of the plane (linear isometry equivalences),
     and `W(r e^{iθ}) = w(r) e^{iθ}`, `W(R_t x) = e^{it} W(x)`, `W(S x) = conj W(x)`
     (`vortex_polar`, `vortex_planeRotation`, `vortex_planeReflection`). Proved by `%1`; axioms
@@ -70,12 +70,12 @@
     integrable `u` with `∫ u Δη = 0` for all smooth compactly supported `η` in `Ω` agrees a.e.
     on `Ω` with a smooth harmonic function, by radial mollification and the mean value
     property. Proved by `%2`; axioms std.
-  - E7 (`GLSolvability/Infra/Elliptic/Barrier.lean`, Note §6(b)): the exterior-disc boundary
+  - E7 (`GLSolvability/Proof/Elliptic/Barrier.lean`, Note §6(b)): the exterior-disc boundary
     barrier `boundary_distance_barrier`, `|v(y + tν)| ≤ C(Λ, c₀)(U/s + sF) t`, by comparison
     (M8) on the shrunken disc with the exponential barrier
     `K(1 - exp(p((c₀s)² - |x - z'|²)/s²))` in place of the blueprint's power barrier. Proved by
     `%1`; axioms std.
-  - E1 (`GLSolvability/Infra/Elliptic/GradientLaplace.lean`): the interior gradient bound for the
+  - E1 (`GLSolvability/Proof/Elliptic/GradientLaplace.lean`): the interior gradient bound for the
     Poisson equation `gradient_le_of_laplacian`, `|∇u(x)| ≤ C (U/ρ + ρ G)` for `u` `C²` on
     `B(x, ρ)` with `|u| ≤ U`, `|Δu| ≤ G` (M9, M11, M13, then rescaling). Proved by `%2`; axioms
     std.
@@ -83,12 +83,12 @@
     the circle mean of a harmonic function on an annulus is `c₁ + c₂ log r`
     (`exists_circleMean_eq_add_mul_log`), and constant if the function is bounded on a punctured
     disc (`exists_circleMean_eq_const_of_bounded`). Proved by `%1`; axioms std.
-  - E2 (`GLSolvability/Infra/Elliptic/InteriorGradient.lean`, Note §5 (A3)): the interior gradient
+  - E2 (`GLSolvability/Proof/Elliptic/InteriorGradient.lean`, Note §5 (A3)): the interior gradient
     estimate with drift `interior_gradient_estimate`, `‖∇u(0)‖ ≤ K(F, Λ)(U + G)` for
     `Δu + ∑ⱼ Bⱼ ∂ⱼu + Qu = f` on the unit disc, for `u` valued in any finite-dimensional inner
     product space `F` (E1 componentwise and absorption in a weighted seminorm). Proved by `%2`;
     axioms std.
-  - E3 (`GLSolvability/Infra/Elliptic/InteriorGradientScaled.lean`): the scaled form
+  - E3 (`GLSolvability/Proof/Elliptic/InteriorGradientScaled.lean`): the scaled form
     `interior_gradient_estimate_scaled`, `‖∇u(x)‖ ≤ K(F, Λ)(U/s + sG)` on `B(x, s)` when
     `s‖Bⱼ‖, s²‖Q‖ ≤ Λ`. Proved by `%2`; axioms std.
   - M12, second part
@@ -99,11 +99,11 @@
     (`integral_mul_laplacian_eq_integral_laplacian_mul`,
     `GLSolvability/Preliminaries/Analysis/InnerProductSpace/GreenIdentity.lean`). M12 is now complete.
     Proved by `%1`; axioms std.
-  - K3 (`GLSolvability/Infra/ModeSystem/Euler.lean`): the Euler model systems (3.13), (4.12)
+  - K3 (`GLSolvability/Proof/ModeSystem/Euler.lean`): the Euler model systems (3.13), (4.12)
     `u'' + (3/r)u' − r⁻² M_k u = 0`; the four basis solutions of the paper (with `r⁻¹ log r` for
     `k = 1`), their independence, and that they span every solution on an open interval in
     `(0, ∞)` (`exists_eqOn_sum_eulerBasis`). Proved by `%1`; axioms std.
-  - F2 and F5 (`GLSolvability/Infra/Fourier/Modes.lean`): the angular modes `angularMode q j r`,
+  - F2 and F5 (`GLSolvability/Proof/Fourier/Modes.lean`): the angular modes `angularMode q j r`,
     the mode types `ModeType` with `ModeType.sign`, the profiles (1.20), the real coefficients
     `modeCoeff`, `modeZeroCoeff` (1.20), (1.22), and the classes `IsSingleMode`,
     `HasModesAtLeast`, `IsFiniteAngularSum`; real against complex coefficients, the modes of a
@@ -117,9 +117,9 @@
     integral equations (`exists_eq_add_integral`) and continuity of their solutions
     (`continuousOn_of_eq_add_integral`). Design audited by a fresh subagent; proved by `%1`
     from the auditor's scratch proofs; axioms std.
-  - V1 setup and converse half: `SolvesProfileODE` (`Infra/Profile/ProfileODE.lean`); every
+  - V1 setup and converse half: `SolvesProfileODE` (`Proof/Profile/ProfileODE.lean`); every
     solution on `(0, ε)` tending to `0` has `w/r → α` and `w' → α`, and two solutions with the
-    same `α` agree near `0` (`Infra/Profile/LocalUniqueness.lean`). Design audited; proved by
+    same `α` agree near `0` (`Proof/Profile/LocalUniqueness.lean`). Design audited; proved by
     `%1`; axioms std.
   - M10 (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/LogPotentialHolder.lean`): the
     logarithmic potential of a bounded, compactly supported density that is Hölder on a ball
@@ -130,59 +130,59 @@
   - V1 Lemma B (`GLSolvability/Preliminaries/Analysis/Calculus/ParametricIntegral.lean`): averages
     along rays `σ ↦ ∫₀¹ φ(u) F(σu) du` preserve `C^n` on open star-shaped sets
     (`contDiffOn_integral_mul_comp_mul`; Mathlib has no parametric `ContDiff` lemma). By `%1`.
-  - V1 existence (`Infra/Profile/LocalRegular.lean`): for `|α| ≤ A` the profile equation has a
+  - V1 existence (`Proof/Profile/LocalRegular.lean`): for `|α| ≤ A` the profile equation has a
     solution `w = r a(r²)` near `0` with `a` smooth, `a(0) = α`, `a'(0) = −α/8`, bounds uniform
     in `α` and Lipschitz dependence on `α` (`exists_regular_local_solution`), by the weighted
     contraction of M2 and Lemma B. By `%2`; axioms std. **V1 is proved.**
-  - V2 (`Infra/Profile/Symmetry.lean`): the profile equation is odd; near `0` the solution with
+  - V2 (`Proof/Profile/Symmetry.lean`): the profile equation is odd; near `0` the solution with
     `w/r → 0` is `0` and the one with `w/r → −α` is minus the one with `α`. By `%1`.
-  - V8 (`Infra/Profile/Origin.lean`): every profile is `w = r a(r²)` near `0` with `a` smooth,
+  - V8 (`Proof/Profile/Origin.lean`): every profile is `w = r a(r²)` near `0` with `a` smooth,
     `a(0) = α > 0` (sign from V6), `a'(0) = −α/8`; expansions of `w, w', w''` and
     `w'/w = 1/r − r/4 + O(r³)`. By `%1`, from the auditor's scratch proofs.
-  - V3 part 1 (`Infra/Profile/Truncated.lean`): the profile equation with the nonlinearity
+  - V3 part 1 (`Proof/Profile/Truncated.lean`): the profile equation with the nonlinearity
     truncated outside `|w| ≤ 2` (11-Lipschitz), its first-order field (Lipschitz for `r ≥ a > 0`)
     and uniqueness on open intervals of `(0, ∞)`. By `%1`.
   - V3 global existence (`GLSolvability/Preliminaries/Analysis/ODE/GlobalExistence.lean`): a field on
     `[t₀, ∞) × E`, continuous, `K`-Lipschitz in the state with `‖F t 0‖ ≤ M`, has a solution on
     all of `[t₀, ∞)` (weighted contraction of M2). By `%2`.
-  - V3 shooting family (`Infra/Profile/Continuation.lean`, `exists_shootingFamily`): for every `α`
+  - V3 shooting family (`Proof/Profile/Continuation.lean`, `exists_shootingFamily`): for every `α`
     the solution `W α` of the truncated equation on `(0, ∞)` with `W α (r)/r → α`; uniqueness,
     `W 0 = 0`, `W (−α) = −W α`, uniform bounds near `0`, continuous dependence on `α`. By `%2`.
     **V3 is proved.** Design change for the author's review: V3 truncates the nonlinearity
     outside `|w| ≤ 2` instead of using maximal intervals (V4 only needs `0 < w ≤ 1`).
-  - V16 (`Infra/Profile/Bootstrap.lean`, new node): a `C²` solution of (1.3) on an open set
+  - V16 (`Proof/Profile/Bootstrap.lean`, new node): a `C²` solution of (1.3) on an open set
     of positive radii is `C^∞` there, and `w'''` is given by differentiating the equation;
     vortex profiles are `C^∞` on `(0, ∞)`. Used by V7, V10, V12. By `%1`.
-  - V10 (`Infra/Profile/Smooth.lean`): the vortex `W` is `C^∞` on `ℝ²` (near `0` it is
+  - V10 (`Proof/Profile/Smooth.lean`): the vortex `W` is `C^∞` on `ℝ²` (near `0` it is
     `a(|x|²)(x₁ + ix₂)` by V8) and solves `ΔW + (1 − |W|²)W = 0` on all of `ℝ²` (polar Laplacian
     off `0`, continuity at `0`). By `%1`, from the auditor's scratch proofs.
-  - V4 part 1 (`Infra/Profile/ShootingBounds.lean`): comparison lemmas for (1.3) while
+  - V4 part 1 (`Proof/Profile/ShootingBounds.lean`): comparison lemmas for (1.3) while
     `0 < w < 1` (`αr − αr³/8 ≤ w ≤ αr`, `rw' ≤ w`), slopes `≥ 2` reach `1` before `r = 1`,
     slopes `≤ 1/6` turn before `r = 3`, the first critical point has `w'' < 0` and `T > 1`, the
     first time `w = 1` has `w' > 0`, increasing solutions below `1` tend to `1`. By `%1`, from
     the auditor's scratch proofs.
-  - V4 part 2 (`Infra/Profile/Shooting.lean`, `exists_isVortexProfile`): there is a vortex profile
+  - V4 part 2 (`Proof/Profile/Shooting.lean`, `exists_isVortexProfile`): there is a vortex profile
     with `0 < w < 1` and `w' > 0`. The slopes that turn below `1` and those that overshoot `1`
     form disjoint open sets (continuous dependence, V3), both nonempty, so some slope does
     neither, and its solution increases to `1`. By `%2`, from the auditor's scratch proofs.
     **V4 is proved**; with V11 (uniqueness) it gives Theorem V (V13).
   - E6 part 1: `tendsto_integral_smul_fderiv_of_tendstoLocallyUniformlyOn`
     (`GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimitOperator.lean`, M15 for
-    `F`-valued maps against an operator weight) and `Infra/Elliptic/CompactnessAux.lean` (the
+    `F`-valued maps against an operator weight) and `Proof/Elliptic/CompactnessAux.lean` (the
     weak form of a classical solution, Lipschitz bounds from gradient bounds on a thickening,
     eventual gradient and Lipschitz bounds on compacts from E3). By `%1`.
-  - E6 part 2 (`Infra/Elliptic/Compactness.lean`, `elliptic_compactness`): solutions on an
+  - E6 part 2 (`Proof/Elliptic/Compactness.lean`, `elliptic_compactness`): solutions on an
     exhaustion with locally bounded data and locally uniformly convergent Hölder coefficients have
     a subsequence converging locally uniformly to a `C²` solution of the limit equation (M14, the
     weak form and the vector M15, then E4). By `%2`, from the auditor's scratch proofs. The
     subsequence lemma `TendstoLocallyUniformlyOn.comp_strictMono` went to
     `GLSolvability/Preliminaries/Topology/UniformSpace/LocallyUniformConvergence.lean`. **E6 is proved.**
-  - V7 (`Infra/Profile/Monotone.lean`, autonomous batch 1): every profile has `w' > 0` on
+  - V7 (`Proof/Profile/Monotone.lean`, autonomous batch 1): every profile has `w' > 0` on
     `(0, ∞)` and is strictly increasing on `[0, ∞)`. At the first zero `T` of `w'`, `w''(T) < 0`
     (V4's first-critical-point lemma), so `w(T)² < 1 − 1/T²`; an interior minimum `r₂ > T`
     before `w` returns towards `1` has `w(r₂)² ≥ 1 − 1/r₂²`, a contradiction. By `%1`, from the
     auditor's scratch proof.
-  - F1 (`Infra/Fourier/Reduction.lean`, autonomous batch 1): off the origin,
+  - F1 (`Proof/Fourier/Reduction.lean`, autonomous batch 1): off the origin,
     `L[iWψ] = iW (Δψ + 2(w'/w)∂_rψ + 2ir⁻²∂_θψ − 2iw²ψ₂)` for `ψ ∈ C²`, the same for
     `ψ = φ/(iW)`, `Lφ = h ⟺ reducedOp … ψ = h/(iW)`, the real form (5.4)–(5.5) and the polar form
     of the reduced operator. New definitions `radialDeriv`, `angularDeriv`, `reducedOp β γ`.
@@ -190,88 +190,88 @@
     proofs.
   - E5 (autonomous batch 1): removable origin for `L`. If `φ` is `C²` and bounded on a punctured
     disc, `h` Hölder and `Lφ = h` off `0`, then `φ` with a suitable value at `0` is `C²` with
-    `Lφ = h` on the disc (`Infra/Elliptic/RemovableOrigin.lean`, local and global forms). Weak
+    `Lφ = h` on the disc (`Proof/Elliptic/RemovableOrigin.lean`, local and global forms). Weak
     Poisson + M12 give a `C¹` extension solving the equation weakly across `0`
     (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/RemovablePoisson.lean`, a Mathlib
     candidate); E4 makes it classical. By `%2`, from the auditor's scratch proofs.
-  - V9 (`Infra/Profile/Infinity.lean`, autonomous batch 1): for every profile, on `[R, ∞)`,
+  - V9 (`Proof/Profile/Infinity.lean`, autonomous batch 1): for every profile, on `[R, ∞)`,
     `w = 1 − 1/(2r²) + O(r⁻⁴)`, `w = 1 − 1/(2r²) − 9/(8r⁴) + O(r⁻⁶)`, `w' = r⁻³ + O(r⁻⁵)` and
     `w'' = −3r⁻⁴ + O(r⁻⁶)`. A barrier lemma for `u'' + u'/r − c u` with `c ≥ 1`
     (`abs_le_div_pow_of_massive`, from M7) applied to `1 − w` and its corrections, then a
     monotonicity argument for `r w'`. By `%2`, from the auditor's scratch proofs.
-  - V11 (`Infra/Profile/Uniqueness.lean`, autonomous batch 2): two profiles agree on `[0, ∞)`.
+  - V11 (`Proof/Profile/Uniqueness.lean`, autonomous batch 2): two profiles agree on `[0, ∞)`.
     With `aᵢ = wᵢ'/wᵢ`, `F = r(a₁ − a₂)(w₁² − w₂²)` has
     `F' = r(w₁² − w₂²)² + r(a₁ − a₂)²(w₁² + w₂²) ≥ 0` and tends to `0` at both ends (V8, V9),
     so `F ≡ 0` and `w₁² = w₂²`. By `%1`, from the auditor's scratch proof.
-  - V13 (`Infra/Profile/ExistsUnique.lean`, autonomous batch 2): Theorem V,
+  - V13 (`Proof/Profile/ExistsUnique.lean`, autonomous batch 2): Theorem V,
     `isVortexProfile_exists_unique`, from V4 (existence) and V11 (uniqueness). Glue, written
     by the orchestrator.
-  - **X4 (`Proofs/TheoremV.lean`): `GLSolvability.theoremV : TheoremV`, the second of the
+  - **X4 (`MainTheorems/TheoremV.lean`): `GLSolvability.theoremV : TheoremV`, the second of the
     four frozen statements, proved.** Axioms std. A scratch copy of `Challenge.lean` with
-    `import GLSolvability.Proofs.TheoremV` closes `GLChallenge.isVortexProfile_exists_unique`
+    `import GLSolvability.MainTheorems.TheoremV` closes `GLChallenge.isVortexProfile_exists_unique`
     from `GLSolvability.theoremV` (converting `IsVortexProfile` field by field); `#print axioms`
     shows only `propext`, `Classical.choice` and `Quot.sound` (14 Dec 2026).
-  - V12 (`Infra/Profile/Estimates.lean`, autonomous batch 2): profile bounds used downstream:
+  - V12 (`Proof/Profile/Estimates.lean`, autonomous batch 2): profile bounds used downstream:
     `r w' < w`, `0 < w'/w < 1/r`, `w ≍ min(r, 1)`, `1 − w² ≍ min(1, r⁻²)`, `w'/w` smooth with the
     Riccati equation `(w'/w)' = 1/r² − (w'/w)/r − (1 − w²) − (w'/w)²`, bounds for `w'/w` and
     `(w'/w)'` near `0` and at infinity, and the sharp forms `1 − w² = r⁻² + O(r⁻⁴)`,
     `w'/w = r⁻³ + O(r⁻⁵)`, `(w'/w)' = −3r⁻⁴ + O(r⁻⁶)`. By `%2`, from the auditor's scratch
     proofs.
-  - G2 (`Infra/Setup/PartialVortex.lean`, autonomous batch 3): at `x = r e^{iθ}`, `r > 0`,
+  - G2 (`Proof/Setup/PartialVortex.lean`, autonomous batch 3): at `x = r e^{iθ}`, `r > 0`,
     `∂₁W = iW(−r⁻¹ sin θ − i(w'/w) cos θ)` and `∂₂W = iW(r⁻¹ cos θ − i(w'/w) sin θ)`, and the
     same for `∂ⱼW/(iW)`. By `%1`, from the auditor's scratch proof.
-  - F4 (`Infra/Fourier/Lift.lean`, autonomous batch 3): a solution `u` on an open
+  - F4 (`Proof/Fourier/Lift.lean`, autonomous batch 3): a solution `u` on an open
     `I ⊆ (0, ∞)` of `u'' + (1/r + 2β)u' − r⁻² M u = f`, `M = [[k², 2σk], [2σk, k² + 2γr²]]`
     (`modeCoupling`), lifts to `modeLift k l u` (`u₁ cos kθ + i u₂ sin kθ`, type 2 swapped;
     `modeZeroLift` for mode 0), which is `C²` with `reducedOp β γ (lift u) = lift f`; for `L`,
     `L(iW · lift u) = iW · lift f`. Plus bounds, continuity and identification of the lift
     with single-mode data, and the Mathlib candidate `contDiffOn_two_of_hasDerivAt`. By
     `%2`, from the auditor's scratch proofs.
-  - G4 (`Infra/Setup/Norms.lean`, autonomous batch 3): norm calculus. `psi` is linear; `‖·‖_*`
+  - G4 (`Proof/Setup/Norms.lean`, autonomous batch 3): norm calculus. `psi` is linear; `‖·‖_*`
     and `‖·‖_**` are subadditive and homogeneous under real scalars; pointwise bounds bound
     the norms (`normStar_le_of_bounds`, relative forms `…_le_mul_of_bounds`); and from
     `H = ‖h‖_** < ∞`: `|h| ≤ H` everywhere, `|h₁| ≤ H r⁻²`, `|h₂| ≤ H` on `r ≥ 2`,
     `|h/(iW)| ≤ CH/r` on `0 < r ≤ 2`. By `%1`, from the auditor's scratch proofs.
-  - Z1 (`Infra/ModeZero/Real.lean`, autonomous batch 3): mode 0, real part ((2.4)).
+  - Z1 (`Proof/ModeZero/Real.lean`, autonomous batch 3): mode 0, real part ((2.4)).
     `ψ(r) = ∫₀^r p⁻¹∫₀^s p f` (`p = w²r`) solves `ψ'' + (1/r + 2w'/w)ψ' = f` on `(0, ∞)`, and
     if `|f| ≤ A/r` on `(0, 2]`, `|f| ≤ A/r²` on `[2, ∞)`, then `|ψ| ≤ CAr` on `(0, 1]` and
     `|ψ| ≤ CA(1 + log² r)` on `[1, ∞)`. By `%2`, from the auditor's scratch proof.
-  - K1 (`Infra/ModeSystem/Basic.lean`, autonomous batch 4): `IsModeSolution w k σ I f u u'`
+  - K1 (`Proof/ModeSystem/Basic.lean`, autonomous batch 4): `IsModeSolution w k σ I f u u'`
     (the mode system (1.23) in M1's first-order form, unfolding to F4's hypothesis); on an
     open interval `I ⊆ (0, ∞)`: global existence, uniqueness, `C²`, a basis of four
     homogeneous solutions, spanning by any four independent ones, the divergence form
     `(p u')' = p f + (w²/r) M u`, extension from subintervals, linearity. By `%1`, from the
     auditor's scratch proof.
-  - R1 (`Infra/Annulus/Operators.lean`, autonomous batch 4): the scalar annular operators
+  - R1 (`Proof/Annulus/Operators.lean`, autonomous batch 4): the scalar annular operators
     `D_m v = Δv + b·∇v − m w² v` ((5.6), (5.10); `m = 0, 2`) with drift `b = 2(w'/w)x/r`:
     `r|b| < 2`, `|b| ≤ 2/ρ` on `r ≥ ρ`, `|b| ≤ C/r³` on `r ≥ 1`, `−2w² ∈ [−2, 0]`, the
     bridges `Re/Im reducedOp = D₀ψ₁ ∓ …` ((5.4), (5.5)) and the polar form. By `%2`.
-  - K2 (`Infra/ModeSystem/Conjugacy.lean`, autonomous batch 4): `J = diag(1, −1)`,
+  - K2 (`Proof/ModeSystem/Conjugacy.lean`, autonomous batch 4): `J = diag(1, −1)`,
     `J M_{k,−σ} = M_{k,σ} J`, so `Q_{k,−σ}u = f ⇔ Q_{k,σ}(Ju) = Jf` (type 2 ↔ type 1);
     `J` preserves norms and componentwise absolute values. By `%1`.
-  - F3 (`Infra/Fourier/ModeODE.lean`, autonomous batch 4): mode equations (1.23)–(1.26). If
+  - F3 (`Proof/Fourier/ModeODE.lean`, autonomous batch 4): mode equations (1.23)–(1.26). If
     `reducedOp β γ ψ = g` with `ψ` `C²` on the annulus over an open `I ⊆ (0, ∞)`, every mode
     coefficient of `ψ` solves the radial system with sign `l.sign`, drift `1/r + 2β` and
     right-hand side the coefficient of `g` (K1's `IsModeSolution` form for `L`). By `%2`.
-  - K6 (`Infra/ModeSystem/Energy.lean`, autonomous batch 4): for `k ≥ 2`, `σ² = 1`, `M_{k,σ}`
+  - K6 (`Proof/ModeSystem/Energy.lean`, autonomous batch 4): for `k ≥ 2`, `σ² = 1`, `M_{k,σ}`
     is positive definite, and a homogeneous solution with `w²r u·u' → 0` at `0` and either
     `u(R) = 0` (or `u → 0` at `R⁻` on `(0, R)`) or `w²r u·u' → 0` at `∞` vanishes (energy
     identity in pointwise form: `F = p u·u'` is monotone). By `%1`.
-  - T1 (`Infra/ModeOne/Translation.lean`, autonomous batch 4): `z₁₁ = (1/r, −w'/w)` solves
+  - T1 (`Proof/ModeOne/Translation.lean`, autonomous batch 4): `z₁₁ = (1/r, −w'/w)` solves
     the type-1 mode-1 system (3.9) on `(0, ∞)` (`IsModeSolution w 1 1`); `z₁₁ = (r⁻¹,
     −r⁻¹ + O(r))` at `0`, `(r⁻¹, −r⁻³ + O(r⁻⁵))` at `∞`, with derivatives; `|z₁₁| ≤ C/r`,
     `|z₁₁'| ≤ C/r²`; `z₂ < 0 < −z₂ < z₁`. By `%1`.
-  - K4 (`Infra/ModeSystem/Lagrange.lean`, autonomous batch 4): the Lagrange pairing
+  - K4 (`Proof/ModeSystem/Lagrange.lean`, autonomous batch 4): the Lagrange pairing
     `ω(u, v) = w²r(u·v' − u'·v)` (derivative `p(u·g − f·v)`, constant on homogeneous
     solutions, nondegenerate, bilinear algebra, limits at the ends); for a symplectic basis
     (`ω(z₀, z₁) = ω(z₂, z₃) = −1`, cross pairings `0`) and any antiderivatives `aᵢ' = p f·zᵢ`,
     `a₁z₀ − a₀z₁ + a₃z₂ − a₂z₃` solves `Q u = f`, and every solution is this plus a
     combination of the `zᵢ`; rescaling to a symplectic basis. By `%2`.
-  - D4 (`Infra/HighModes/Liouville.lean`, autonomous batch 4): bounded Euler solutions vanish
+  - D4 (`Proof/HighModes/Liouville.lean`, autonomous batch 4): bounded Euler solutions vanish
     for `k ≥ 3`, and a bounded `q ∈ C²(ℝ² \ {0})` with modes `≥ 3` solving the model (5.20)
     (`reducedOp (fun r ↦ r⁻¹) 0 q = 0`) vanishes. By `%1`. Note for D8: the glue from E6's
     operator form to `reducedOp`, and `HasModesAtLeast` under limits, are not yet written.
-  - K5 (`Infra/ModeSystem/Positivity.lean`, autonomous batch 4): for `k ≥ 1`, `σ = +1`, a
+  - K5 (`Proof/ModeSystem/Positivity.lean`, autonomous batch 4): for `k ≥ 1`, `σ = +1`, a
     homogeneous solution with both components tending to `0` and positive near one end is
     positive on `(0, ∞)`; none decays at both ends while positive near one. By `%1`.
   - E8, part 1 (`Preliminaries/Analysis/ODE/Dirichlet.lean`, autonomous batch 4): the two-point
@@ -283,7 +283,7 @@
     right), the split kernel in M2's integral-equation form, the step from the integral
     equation back to the ODE, and fundamental matrices from a basis of solutions. Shared by
     T2, T3, H1, H2, V9, Z2, Z3. By `%1`, from the auditor's scratch proofs.
-  - E4 (`Infra/Elliptic/Regularity.lean`): a locally Lipschitz weak solution of
+  - E4 (`Proof/Elliptic/Regularity.lean`): a locally Lipschitz weak solution of
     `Δu + ∑ Bⱼ ∂ⱼu + Q u = f` with locally Hölder `B, Q, f` is `C²` and a classical solution.
     Shared pieces: `exists_harmonicOnNhd_eqOn_add_logPotential`
     (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/WeakPoisson.lean`: weak Poisson with a
@@ -441,7 +441,7 @@
   - tail and head integrals (`hasDerivAt_integral_Ioi`, `hasDerivAt_integral_Ioc`,
     `ContinuousOn.intervalIntegrable_zero_of_bounded`) in two files under
     `Preliminaries/MeasureTheory/Integral/IntervalIntegral/`, replacing nine private copies;
-  - `Infra/ModeSystem/GreenLayers.lean`: the layers and nested layers of T3 and H2, and one
+  - `Proof/ModeSystem/GreenLayers.lean`: the layers and nested layers of T3 and H2, and one
     weighted fixed point for a pair on any set (`exists_fixed_pair`, with the predicate
     `IsWeightedGreen`) for T2, T3, H1 and H2, replacing about 1,000 lines of copies.
   - the column helpers of T3 and H2: `IsVortexProfile.hasDerivAt_mul_sqrt` and
@@ -450,7 +450,7 @@
     `Fourier/Lift.lean`; the exponential building blocks (`fpow`, `expQ`, …) in
     `ModeOne/InfinityAlgebraic.lean`; `rpow_neg_five_halves`, `rpow_neg_three_halves`,
     `continuousOn_delta` made public in `ModeOne/InfinityColumn.lean`.
-  - elementary bounds: the new `Infra/Elementary.lean` (real inequalities such as
+  - elementary bounds: the new `Proof/Elementary.lean` (real inequalities such as
     `abs_le_of_abs_sub_le`, `eq_zero_of_abs_mul_le`, `half_le_abs_log`, `rpow_neg_one_half`) and
     the file `Preliminaries/Analysis/InnerProductSpace/PiL2.lean`
     (`EuclideanSpace.norm_le_abs_add_abs`, `abs_apply_le_norm`, `inner_fin_two`,
@@ -462,7 +462,7 @@
     `ModeSystem/OriginGauge.lean`; the combinations of basis columns (`apply_of_eqOn_sum`,
     `eqOn_sub_smul`, `isBigO_apply_of_eqOn_sum`, `isBigO_origin_of_sub`, …) in
     `ModeOne/BasisWeights.lean`; `IsModeSolution.sum` in `ModeSystem/Basic.lean`; the decay
-    weight `√s e^{−√2 s}` in `Infra/Elementary.lean`.
+    weight `√s e^{−√2 s}` in `Proof/Elementary.lean`.
   - polar coordinates (`EuclideanSpace.norm_polar_of_pos`, `continuous_polar`,
     `continuous_polar_angle`, `contDiff_polar_radial`, `contDiff_polar_angular`) in the mirror
     `LaplacianPolar.lean`, `planeRotation_neg_polar` in `PlaneRotation.lean`; the frequencies
@@ -493,18 +493,18 @@
   real `a, b, c`, the inclusion half of (A1) of the note. `Challenge.lean.sha256` is regenerated;
   the frozen copy is `GLSolvability.Nondegeneracy` (`Statements/Nondegeneracy.lean`), checked by
   `scripts/check_statements.sh`. Proof (audited by a fresh subagent before any code):
-  - Z8 (`Infra/ModeZero/Kernel.lean`): the bounded kernel in mode `0` is `(a, 0)`. The phase has
+  - Z8 (`Proof/ModeZero/Kernel.lean`): the bounded kernel in mode `0` is `(a, 0)`. The phase has
     constant flux `w² r z'`, which must vanish since `z = O(r⁻¹)`; the amplitude is a multiple of
     Z5's positive solution, which grows linearly at `∞`. Z2's bridge
     `isModeZeroSolution_of_isModeSolution` and Z4's flux derivative
     (`IsVortexProfile.hasDerivAt_flux_of_isModeZeroSolution`) are now public.
-  - X7 (`Infra/Kernel.lean`): `ψ = φ/(iW)` has `O(r⁻¹)`, `O(1)` mode coefficients; H3 kills the
+  - X7 (`Proof/Kernel.lean`): `ψ = φ/(iW)` has `O(r⁻¹)`, `O(1)` mode coefficients; H3 kills the
     modes `k ≥ 2`, T4 (and K2 for type 2) gives the mode-`1` kernel, Z8 the mode-`0` kernel;
     G2 identifies them with `Φ = a iW − b ∂_{x₁}W + c ∂_{x₂}W`, and Fourier uniqueness (F5) plus
     density at the origin give `φ = Φ`. New public helpers: `norm_modeZeroCoeff_le_of_circle`,
     `modeCoeff_eq_add_of_slice`, `modeZeroCoeff_eq_add_of_slice`, `modeCoeff_const`,
     `modeZeroCoeff_const`, `IsVortexProfile.mode_one_kernel_two`.
-  - X8 (`Proofs/Nondegeneracy.lean`): `GLSolvability.nondegeneracy : Nondegeneracy`. Solution.lean
+  - X8 (`MainTheorems/Nondegeneracy.lean`): `GLSolvability.nondegeneracy : Nondegeneracy`. Solution.lean
     closes the fifth theorem by a one-line bridge; `check_solution.sh` checks all five (standard
     axioms only). The reverse inclusion (the span lies in the bounded kernel) is not stated.
 - **Module system** (16 Dec 2026, at the author's request; Decision 10 in `BLUEPRINT.md`). Every
@@ -548,6 +548,12 @@
   `GLSolvability.Preliminaries.*`, and the subfolders still follow Mathlib's layout. Declaration
   names are unchanged (Mathlib-style, e.g. `IsLocalMax.deriv_deriv_nonpos`). The folder's template
   `README.md` now describes its contents.
+- **`Infra/` renamed `Proof/`, `Proofs/` renamed `MainTheorems/`** (17 Dec 2026, at the author's
+  request). `GLSolvability/Proof/` holds the proof, organised by the sections of the paper, and
+  `GLSolvability/MainTheorems/` has the five short files that derive the public statements from it.
+  Modules are `GLSolvability.Proof.*` and `GLSolvability.MainTheorems.*`. Declaration names are
+  unchanged. With the author's approval, the folder name in the docstrings of five files in
+  `Statements/` was updated; their statements are unchanged (`check_statements.sh`).
 
 ## Autonomous Decisions
 
@@ -610,7 +616,7 @@ decision the author would normally approve is listed here for review.
 - **K5 without `IsVortexProfile`:** the proof uses no property of `w` (`m = w²r² ≥ 0`), so the
   statements live in the `IsModeSolution` namespace; Uses K1, M3, F4.
 - **E8 split into two files:** the one-dimensional Dirichlet problem (a Mathlib candidate) and
-  the annulus (`Infra/Elliptic/AnnulusDirichlet.lean`, for R1's `annularScalarOp w m`, any
+  the annulus (`Proof/Elliptic/AnnulusDirichlet.lean`, for R1's `annularScalarOp w m`, any
   `m ≥ 0`). The annulus conclusion also gives the radial equation for every angular mode of the
   solution (`IsAnnularModeSolution`), which R2 needs. Uses M1, M7, M8, R1, F2, F4, V12 (M6
   enters through R1's polar form).
@@ -625,7 +631,7 @@ decision the author would normally approve is listed here for review.
 - **V13 and X4 written by the orchestrator**, not dispatched: each is a few lines of glue over V4
   and V11 with no design choice, checked by the kernel and by the bridge to `Challenge.lean`;
   no subagent audit (the audit gate applies to dispatched designs). V13 lives in a new file
-  `Infra/Profile/ExistsUnique.lean` instead of the committed `TheoremV.lean`.
+  `Proof/Profile/ExistsUnique.lean` instead of the committed `TheoremV.lean`.
 - **M5 API exposed for F8.** `continuous_fejerKernel`, `periodic_fejerKernel`,
   `fejerKernel_le_of_abs_ge` and `fejerMean_sub` are now public, and `fejerMean_eq_sum` (a Fejér
   mean is the weighted trigonometric polynomial) is new: F8 needs Fejér convergence uniformly over
@@ -633,7 +639,7 @@ decision the author would normally approve is listed here for review.
   give. No statement changed.
 - **Shared helpers from the G3 audit.** `EuclideanSpace.exists_polar` (every point is
   `polar ‖x‖ θ`; new file `Preliminaries/Analysis/InnerProductSpace/PolarRepresentation.lean`, replacing
-  the private copies in future files) and `LocallyHolder.continuous` (`Infra/Setup/Holder.lean`;
+  the private copies in future files) and `LocallyHolder.continuous` (`Proof/Setup/Holder.lean`;
   F6, F7 and F8 need measurability of locally Hölder data).
 - **F8 designed as one lemma per property**, each with its weakest hypothesis; the audit found
   `eq_zero_of_hasModesAtLeast` false with continuity at `0` only (non-measurable data have all
@@ -681,13 +687,13 @@ decision the author would normally approve is listed here for review.
   F6 piece. **R8** is stated for complex `ψ` with `reducedOp (w'/w) w² ψ = h`, as D6 will use it;
   the angular derivatives `∂_θ vᵢ` are built from E8 with the rotation derivative `rotDeriv` of the
   source and identified mode by mode through E8's uniqueness (the `vᵢ` are only `C²`), with a new
-  helper file `Infra/Annulus/AngularDeriv.lean` (24 public lemmas on `rotDeriv` and finite angular
+  helper file `Proof/Annulus/AngularDeriv.lean` (24 public lemmas on `rotDeriv` and finite angular
   sums). **For D2:** `IsDiscSolution` should state the finite sum of `psi w φ` on radii that
   include `R` (e.g. `Ioc 0 R`) and of `G/(iW)` on `Ioi 0`, with the same `N` (R8 audit).
 - **T2 proved by a different route** (audit): instead of M18's first-order system, the gauge
   `g = α r / w` removes the first-order perturbation exactly, and each column is a fixed point of
   two explicit Green operators near `0`. The Green and gauge files
-  (`Infra/ModeSystem/OriginGreen.lean`, `OriginGauge.lean`, namespace `GLSolvability.OriginEuler`)
+  (`Proof/ModeSystem/OriginGreen.lean`, `OriginGauge.lean`, namespace `GLSolvability.OriginEuler`)
   are general in `k` for H1; T2 no longer uses M18 (Uses updated). `exists_fixed_pair_on` there
   duplicates T3's private `exists_fixed_pair` on a general set; merging them is left as cleanup.
 - **T4 stated generally.** Growth conditions as `Asymptotics.IsBigO` at `𝓝[>] 0` and `atTop`;
@@ -703,19 +709,19 @@ decision the author would normally approve is listed here for review.
 - **T5–T8 interfaces.** T5's conclusion is a predicate `IsModeOneBasis w z z'` (solutions, `z 0 =
   translationSol`, independence, upper envelopes with derivatives: norms on `(0, 1/2]`, components
   on `[1/2, ∞)`), so T6–T8 take it as a hypothesis and were audited in parallel with T5. T6
-  rescales to a symplectic basis at `r₀ = 1` (`Infra/ModeOne/Symplectic.lean`); T7 fixes the
+  rescales to a symplectic basis at `r₀ = 1` (`Proof/ModeOne/Symplectic.lean`); T7 fixes the
   antiderivatives of (3.17) (`modeOneCoeff`; K4 already gives Proposition 3.8); T8 estimates the
   particular solution for an abstract forcing with G4's bounds, with and without orthogonality.
   T5's audit closed a gap in the independence step (`z₀`'s own `r⁻³` coefficient).
 - **H2 proved from its audit**, with a two-term algebraic ansatz (`p = r^m + a r^{m−2}`,
   `q = −k r^{m−2} + b r^{m−4}`; the one-term ansatz is too weak for the derivative of the second
-  component). Its seven files (`Infra/HigherModes/Infinity*.lean`, namespace
+  component). Its seven files (`Proof/HigherModes/Infinity*.lean`, namespace
   `GLSolvability.HigherModeInfinity`) repeat about 700 lines of T3's private Green machinery
   (`layer`, `green`, `exists_fixed_pair`, `isModeSolution_of_transformed`). **Cleanup to do:** one
-  public copy of that machinery in `Infra/ModeSystem/`, used by T2, T3 and H2. Uses corrected to
+  public copy of that machinery in `Proof/ModeSystem/`, used by T2, T3 and H2. Uses corrected to
   M2, K1, V12, T3.
 - **T9–T11 through one core.** Both types and both bounds come from one public theorem,
-  `IsVortexProfile.exists_modeOne_solution` (`Infra/ModeOne/TypeOne.lean`): a solution with
+  `IsVortexProfile.exists_modeOne_solution` (`Proof/ModeOne/TypeOne.lean`): a solution with
   `|ψ| ≤ C‖h‖_**` near `0`, Theorem B's bounds at `∞`, and `|ψ| ≤ C‖h‖_**` everywhere under F7's
   pairing condition; type 2 goes through K2 there, so T10 and T11 are about 50 lines each. Also
   public: `normStar_le_of_norm_psi_le` (pointwise bound on `ψ` to `‖φ‖_*`) and `ofReal_mul_toReal`.
@@ -731,30 +737,30 @@ decision the author would normally approve is listed here for review.
   no orthogonality. D1 is stated for `k ≥ 2` and `σ² = 1` (injectivity for solutions `O(r⁻¹)` at
   `0`, surjectivity with a solution bounded at `0`). D3 adds a barrier form
   (`‖φ‖ ≤ C(R − |x|)` on the open disc) for D7, whose limits live on the open disc.
-- **H8 with `k`-general helpers.** `Infra/HigherModes/ModeTwo.lean` also publishes, for D2 and
+- **H8 with `k`-general helpers.** `Proof/HigherModes/ModeTwo.lean` also publishes, for D2 and
   X1: G4 bounds for `modeCoeff (psi w h) k l` of any continuous `h`; a particular solution of the
   mode-`k` system (`k ≥ 2`, both types) bounded by `C A` on `(0, ∞)`; additivity of `L` over finite
   sums (`laplacian_finset_sum` is a Mathlib candidate); the lift of a finite sum of mode solutions
   `O(1)` at `0` to `φ ∈ C²(ℝ²)` (F4 and E5); the single-mode solution for any `k ≥ 2`.
-- **New node D11** (`Infra/HighModes/Limits.lean`), split off D5, D7 and D10: E6 for `L` (`B = 0`,
+- **New node D11** (`Proof/HighModes/Limits.lean`), split off D5, D7 and D10: E6 for `L` (`B = 0`,
   `Q x z = (1 − |W|²) z − 2⟪W, z⟫ W`, smooth), locally uniform convergence of `φ/(iW)` off `0`,
   and modes `≥ m` under locally uniform limits, stated per circle because the `ψₙ` of the
   contradiction argument live on discs. This is the glue noted at D4.
 - **D2's predicate** `IsDiscSolution w R N G φ`: continuity on `B̄_R`, `C²` and `Lφ = G` in `B_R`,
   `φ = 0` on `∂B_R`, `ψ` bounded, `ψ` a finite angular sum of modes `3..N` on `(0, R]` (radii up to
   `R`, for R8 in D6), and the data clauses on `G/(iW)`; `R > 0`, no lower bound on `N`. The proof
-  reuses H8's helpers and adds the lift sums (`Infra/HighModes/LiftSum.lean`, namespace
+  reuses H8's helpers and adds the lift sums (`Proof/HighModes/LiftSum.lean`, namespace
   `ModeSum`), and `IsDiscSolution.smul` for D9's normalization. D5–D9 share the structure
-  `IsBlowupSeq` (`Infra/HighModes/Blowup.lean`).
+  `IsBlowupSeq` (`Proof/HighModes/Blowup.lean`).
 - **D5–D10: the contradiction argument for Proposition 5.6.** D5–D9 share `IsBlowupSeq`
   (normalized disc solutions with `|ψₙ| ≤ 1` and `‖Gₙ‖_** → 0`), closed under subsequences. D5
   and D6 are combined into D7's form (`blowup_tendsto_zero_of_tendsto_atTop`), so D9 treats both
   radius cases alike; D8 is stated as `¬ ∀ n, 1/2 ≤ |ψₙ(xₙ)|` for `xₙ → 0` and applied to
-  subsequences. D8's glue is public in `Infra/HighModes/Rescaling.lean` (namespace
+  subsequences. D8's glue is public in `Proof/HighModes/Rescaling.lean` (namespace
   `ReducedOpForm`): `reducedOp` in E6's form and under rescaling. D9 takes `Continuous G` and
   `‖G‖_** < ∞` besides `IsDiscSolution`; D10 takes F8's Fejér truncations on discs `B_{j+2}`.
 - **X1–X3, X6.** X1 proves, for one profile, the bodies of the frozen `TheoremA` and `TheoremB`;
-  `Proofs/TheoremA.lean` and `TheoremB.lean` are one line each. `Solution.lean` is
+  `MainTheorems/TheoremA.lean` and `TheoremB.lean` are one line each. `Solution.lean` is
   `Challenge.lean` with `import GLSolvability`, the lemma `isVortexProfile_iff_library` and four
   one-line bridges; its four theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
   CI compiles `Solution.lean` and checks these axioms (`scripts/check_solution.sh`); the external

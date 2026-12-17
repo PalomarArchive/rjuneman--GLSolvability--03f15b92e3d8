@@ -16,8 +16,8 @@ public import GLSolvability.Statements.NormStarStar
 
 **Frozen.** The body is the statement of `GLChallenge.exists_solution` in `Challenge.lean` (frozen
 by the author on 12 Dec 2026), with the same binders, written with the library's copies of the
-definitions. `Proofs/` proves `GLSolvability.TheoremB`, and `Solution.lean` closes the theorem of
-`Challenge.lean` with that proof. Do not edit; CI compares the two statements
+definitions. `MainTheorems/` proves `GLSolvability.TheoremB`, and `Solution.lean` closes the theorem
+of `Challenge.lean` with that proof. Do not edit; CI compares the two statements
 (`scripts/check_statements.sh`).
 -/
 

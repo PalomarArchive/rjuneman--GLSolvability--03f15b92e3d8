@@ -184,7 +184,7 @@ check that every Lean file is a Lean module within the size limits
 ([workflow](.github/workflows/build-project.yml)).
 
 **Size.** The repository has 187 Lean files with about 47,300 lines: the library `GLSolvability` (184 files, about
-46,800 lines), of which the proof itself (`GLSolvability/Infra/`) has 126 files and about 38,600 lines and the general
+46,800 lines), of which the proof itself (`GLSolvability/Proof/`) has 126 files and about 38,600 lines and the general
 preliminaries (`GLSolvability/Preliminaries/`) 39 files and about 7,300 lines.
 
 ### Comparator
@@ -200,8 +200,10 @@ comparator itself has not yet been run on this repository.
 
 ## Mathematics in the library
 
-The proof is in [`GLSolvability/Infra/`](GLSolvability/Infra), organised by the sections of the paper. Each file
-opens with a docstring naming the result it formalises and its node in [`BLUEPRINT.md`](notes/BLUEPRINT.md).
+The proof is in [`GLSolvability/Proof/`](GLSolvability/Proof), organised by the sections of the paper. Each file
+opens with a docstring naming the result it formalises and its node in [`BLUEPRINT.md`](notes/BLUEPRINT.md). Each of
+the five results is then derived from it in one short file in
+[`GLSolvability/MainTheorems/`](GLSolvability/MainTheorems).
 
 - `Profile/`: existence of the profile by shooting, positivity by reflection, uniqueness, monotonicity, asymptotics
   at 0 and at ∞ (for example w = 1 − 1/(2r²) − 9/(8r⁴) + O(r⁻⁶)), and smoothness of W.

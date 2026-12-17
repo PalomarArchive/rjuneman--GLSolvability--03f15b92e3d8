@@ -11,7 +11,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 # Interval integrability up to the origin
 
 A function continuous on `(0, ∞)` and bounded near `0` is interval integrable on every `[0, s]`.
-Used by the Green operators of mode `0` (`Infra/ModeZero/`).
+Used by the Green operators of mode `0` (`Proof/ModeZero/`).
 
 ## Main results
 

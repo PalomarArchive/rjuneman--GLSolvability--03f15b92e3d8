@@ -13,7 +13,7 @@ public import GLSolvability.Statements.Vortex
 
 **Frozen.** The body is the statement of `GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero` in
 `Challenge.lean` (frozen by the author on 12 Dec 2026), with the same binders, written with the
-library's copies of the definitions. `Proofs/` proves `GLSolvability.CorollaryV`, and
+library's copies of the definitions. `MainTheorems/` proves `GLSolvability.CorollaryV`, and
 `Solution.lean` closes the theorem of `Challenge.lean` with that proof. Do not edit; CI compares the
 two statements (`scripts/check_statements.sh`).
 -/

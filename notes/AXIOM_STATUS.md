@@ -132,149 +132,149 @@ written). Axioms is the `#print axioms` output.
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| E1 | Gradient bound for the Poisson equation | proved | no | std | 13 Dec 2026: `GLSolvability.gradient_le_of_laplacian` (`GLSolvability/Infra/Elliptic/GradientLaplace.lean`), stated with `|Δu| ≤ G` |
-| E2 | Note §5 (A3): interior gradient estimate with drift | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate` (`GLSolvability/Infra/Elliptic/InteriorGradient.lean`), for `u` valued in any finite-dimensional real inner product space |
-| E3 | Scaled form of (A3) | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate_scaled` (`GLSolvability/Infra/Elliptic/InteriorGradientScaled.lean`) |
-| E4 | Note §5 (A4): regularity of Lipschitz weak solutions | proved | no | std | 13 Dec 2026: `contDiffOn_of_weak_solution` (`Infra/Elliptic/Regularity.lean`), with `exists_harmonicOnNhd_eqOn_add_logPotential` (`.../InnerProductSpace/WeakPoisson.lean`) and Hölder helpers (`GLSolvability/Preliminaries/Topology/MetricSpace/Holder.lean`); audited |
-| E5 | Removable origin for `L` | proved | no | std | 14 Dec 2026: `linearizedOp_removable_origin`, `linearizedOp_removable_origin_of_locallyHolder` (`Infra/Elliptic/RemovableOrigin.lean`), with `exists_contDiffOn_eqOn_of_laplacian_bounded` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/RemovablePoisson.lean`); redesigned via E4, audited |
-| E6 | Note §6(c): elliptic compactness | proved | no | std | 13 Dec 2026: `elliptic_compactness` (`Infra/Elliptic/Compactness.lean`), with `Infra/Elliptic/CompactnessAux.lean`, `GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimitOperator.lean` and `GLSolvability/Preliminaries/Topology/UniformSpace/LocallyUniformConvergence.lean`; audited |
-| E7 | Exterior-disc boundary barrier (Note §6(b)) | proved | no | std | 13 Dec 2026: `GLSolvability.boundary_distance_barrier` (`GLSolvability/Infra/Elliptic/Barrier.lean`), with an exponential barrier on the shrunken disc |
-| E8 | Note §5 (A2): finite-mode Dirichlet problems on annuli | proved | no | std | 14 Dec 2026: part 1 `Preliminaries/Analysis/ODE/Dirichlet.lean`; part 2 `Infra/Elliptic/AnnulusDirichlet.lean` (`IsAnnularModeSolution`, uniqueness, existence as a finite angular sum, mode equations); audited |
+| E1 | Gradient bound for the Poisson equation | proved | no | std | 13 Dec 2026: `GLSolvability.gradient_le_of_laplacian` (`GLSolvability/Proof/Elliptic/GradientLaplace.lean`), stated with `|Δu| ≤ G` |
+| E2 | Note §5 (A3): interior gradient estimate with drift | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate` (`GLSolvability/Proof/Elliptic/InteriorGradient.lean`), for `u` valued in any finite-dimensional real inner product space |
+| E3 | Scaled form of (A3) | proved | no | std | 13 Dec 2026: `GLSolvability.interior_gradient_estimate_scaled` (`GLSolvability/Proof/Elliptic/InteriorGradientScaled.lean`) |
+| E4 | Note §5 (A4): regularity of Lipschitz weak solutions | proved | no | std | 13 Dec 2026: `contDiffOn_of_weak_solution` (`Proof/Elliptic/Regularity.lean`), with `exists_harmonicOnNhd_eqOn_add_logPotential` (`.../InnerProductSpace/WeakPoisson.lean`) and Hölder helpers (`GLSolvability/Preliminaries/Topology/MetricSpace/Holder.lean`); audited |
+| E5 | Removable origin for `L` | proved | no | std | 14 Dec 2026: `linearizedOp_removable_origin`, `linearizedOp_removable_origin_of_locallyHolder` (`Proof/Elliptic/RemovableOrigin.lean`), with `exists_contDiffOn_eqOn_of_laplacian_bounded` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/RemovablePoisson.lean`); redesigned via E4, audited |
+| E6 | Note §6(c): elliptic compactness | proved | no | std | 13 Dec 2026: `elliptic_compactness` (`Proof/Elliptic/Compactness.lean`), with `Proof/Elliptic/CompactnessAux.lean`, `GLSolvability/Preliminaries/Analysis/Calculus/Rademacher/WeakLimitOperator.lean` and `GLSolvability/Preliminaries/Topology/UniformSpace/LocallyUniformConvergence.lean`; audited |
+| E7 | Exterior-disc boundary barrier (Note §6(b)) | proved | no | std | 13 Dec 2026: `GLSolvability.boundary_distance_barrier` (`GLSolvability/Proof/Elliptic/Barrier.lean`), with an exponential barrier on the shrunken disc |
+| E8 | Note §5 (A2): finite-mode Dirichlet problems on annuli | proved | no | std | 14 Dec 2026: part 1 `Preliminaries/Analysis/ODE/Dirichlet.lean`; part 2 `Proof/Elliptic/AnnulusDirichlet.lean` (`IsAnnularModeSolution`, uniqueness, existence as a finite angular sum, mode equations); audited |
 
 ### Chapter V — The radial profile
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| V1 | Note (S1): local regular solutions near 0 | proved | no | std | 13 Dec 2026: design audited; `exists_regular_local_solution` (`Infra/Profile/LocalRegular.lean`), Lemma B `contDiffOn_integral_mul_comp_mul` (`GLSolvability/Preliminaries/Analysis/Calculus/ParametricIntegral.lean`), `SolvesProfileODE` (`Infra/Profile/ProfileODE.lean`), `exists_tendsto_div_of_solvesProfileODE`, `eventuallyEq_of_solvesProfileODE` (`Infra/Profile/LocalUniqueness.lean`) |
-| V2 | Symmetries of the profile ODE | proved | no | std | 13 Dec 2026: `SolvesProfileODE.neg`, `solvesProfileODE_zero`, `eqOn_zero_of_solvesProfileODE`, `eqOn_neg_of_solvesProfileODE` (`Infra/Profile/Symmetry.lean`); audited |
-| V3 | The shooting family: continuation and continuous dependence | proved | no | std | 13 Dec 2026: `exists_shootingFamily` (`Infra/Profile/Continuation.lean`), with the truncated equation (`Infra/Profile/Truncated.lean`) and global existence (`GLSolvability/Preliminaries/Analysis/ODE/GlobalExistence.lean`); design change (truncation instead of maximal intervals) audited |
-| V4 | Note (S2): existence by shooting (Chen–Elliott–Qi [1]) | proved | no | std | 13 Dec 2026: `exists_isVortexProfile` (`Infra/Profile/Shooting.lean`), with the comparison lemmas of `Infra/Profile/ShootingBounds.lean`; no Bessel functions, no implicit function theorem; audited |
-| V5 | Any profile satisfies `|w| < 1` | proved | no | std | 13 Dec 2026: `IsVortexProfile.abs_lt_one`, `lt_one`, `neg_one_lt` (`Infra/Profile/Bounds.lean`) |
-| V15 | Reflection comparison (Hervé–Hervé [9, Prop. 3]; Chen–Elliott–Qi [1, Lemma 5.4]) | proved | no | std | 13 Dec 2026: `GLSolvability.reflection_comparison` (`Infra/Profile/Reflection.lean`) |
-| V16 | Bootstrap regularity for the profile equation | proved | no | std | 13 Dec 2026: `SolvesProfileODE.contDiffOn_infty`, `SolvesProfileODE.deriv_deriv_deriv`, `IsVortexProfile.contDiffOn_infty` (`Infra/Profile/Bootstrap.lean`); new node, audited |
-| V6 | Any profile is positive (core of Corollary V′) | proved | no | std | 13 Dec 2026: `IsVortexProfile.pos` (`Infra/Profile/Positivity.lean`; step 3 in `Infra/Profile/LogVariable.lean`) |
-| V7 | (P2): `0 < w < 1` and `w' > 0` | proved | no | std | 13 Dec 2026: `IsVortexProfile.deriv_pos`, `IsVortexProfile.strictMonoOn` (`Infra/Profile/Monotone.lean`); redesigned (first critical point via V4), audited |
-| V8 | (P3): asymptotics at the origin, with the sign | proved | no | std | 13 Dec 2026: `IsVortexProfile.exists_origin_expansion`, `IsVortexProfile.exists_origin_bounds` (`Infra/Profile/Origin.lean`); audited |
-| V9 | (P4), paper (1.4): asymptotics at infinity | proved | no | std | 14 Dec 2026: `abs_le_div_pow_of_massive` (barrier lemma), `IsVortexProfile.exists_infinity_bounds` (`Infra/Profile/Infinity.lean`); redesigned, strengthened (`9/(8r⁴)` term, `w''`), audited |
-| V10 | (P5): smoothness of `W` and the vortex equation | proved | no | std | 13 Dec 2026: `IsVortexProfile.contDiff_vortex`, `IsVortexProfile.laplacian_vortex` (`Infra/Profile/Smooth.lean`); audited |
-| V11 | Uniqueness of the profile | proved | no | std | 14 Dec 2026: `IsVortexProfile.eqOn_Ici` (`Infra/Profile/Uniqueness.lean`); pointwise Picone identity, audited |
-| V12 | Profile bounds used downstream | proved | no | std | 14 Dec 2026: nine theorems in `Infra/Profile/Estimates.lean` (`mul_deriv_lt`, `exists_bound_min`, `exists_one_sub_sq_bound`, `contDiffOn_logDeriv`, `exists_logDeriv_bounds`, `exists_sharp_infinity`, ...); audited, strengthened |
-| V13 | Theorem V | proved | no | std | 14 Dec 2026: `isVortexProfile_exists_unique` (`Infra/Profile/ExistsUnique.lean`) |
-| V14 | Corollary V′ | proved | no | std | 13 Dec 2026: `norm_vortex`, `IsVortexProfile.norm_vortex_eq`, `IsVortexProfile.vortex_ne_zero` (`Infra/Profile/TheoremV.lean`) |
+| V1 | Note (S1): local regular solutions near 0 | proved | no | std | 13 Dec 2026: design audited; `exists_regular_local_solution` (`Proof/Profile/LocalRegular.lean`), Lemma B `contDiffOn_integral_mul_comp_mul` (`GLSolvability/Preliminaries/Analysis/Calculus/ParametricIntegral.lean`), `SolvesProfileODE` (`Proof/Profile/ProfileODE.lean`), `exists_tendsto_div_of_solvesProfileODE`, `eventuallyEq_of_solvesProfileODE` (`Proof/Profile/LocalUniqueness.lean`) |
+| V2 | Symmetries of the profile ODE | proved | no | std | 13 Dec 2026: `SolvesProfileODE.neg`, `solvesProfileODE_zero`, `eqOn_zero_of_solvesProfileODE`, `eqOn_neg_of_solvesProfileODE` (`Proof/Profile/Symmetry.lean`); audited |
+| V3 | The shooting family: continuation and continuous dependence | proved | no | std | 13 Dec 2026: `exists_shootingFamily` (`Proof/Profile/Continuation.lean`), with the truncated equation (`Proof/Profile/Truncated.lean`) and global existence (`GLSolvability/Preliminaries/Analysis/ODE/GlobalExistence.lean`); design change (truncation instead of maximal intervals) audited |
+| V4 | Note (S2): existence by shooting (Chen–Elliott–Qi [1]) | proved | no | std | 13 Dec 2026: `exists_isVortexProfile` (`Proof/Profile/Shooting.lean`), with the comparison lemmas of `Proof/Profile/ShootingBounds.lean`; no Bessel functions, no implicit function theorem; audited |
+| V5 | Any profile satisfies `|w| < 1` | proved | no | std | 13 Dec 2026: `IsVortexProfile.abs_lt_one`, `lt_one`, `neg_one_lt` (`Proof/Profile/Bounds.lean`) |
+| V15 | Reflection comparison (Hervé–Hervé [9, Prop. 3]; Chen–Elliott–Qi [1, Lemma 5.4]) | proved | no | std | 13 Dec 2026: `GLSolvability.reflection_comparison` (`Proof/Profile/Reflection.lean`) |
+| V16 | Bootstrap regularity for the profile equation | proved | no | std | 13 Dec 2026: `SolvesProfileODE.contDiffOn_infty`, `SolvesProfileODE.deriv_deriv_deriv`, `IsVortexProfile.contDiffOn_infty` (`Proof/Profile/Bootstrap.lean`); new node, audited |
+| V6 | Any profile is positive (core of Corollary V′) | proved | no | std | 13 Dec 2026: `IsVortexProfile.pos` (`Proof/Profile/Positivity.lean`; step 3 in `Proof/Profile/LogVariable.lean`) |
+| V7 | (P2): `0 < w < 1` and `w' > 0` | proved | no | std | 13 Dec 2026: `IsVortexProfile.deriv_pos`, `IsVortexProfile.strictMonoOn` (`Proof/Profile/Monotone.lean`); redesigned (first critical point via V4), audited |
+| V8 | (P3): asymptotics at the origin, with the sign | proved | no | std | 13 Dec 2026: `IsVortexProfile.exists_origin_expansion`, `IsVortexProfile.exists_origin_bounds` (`Proof/Profile/Origin.lean`); audited |
+| V9 | (P4), paper (1.4): asymptotics at infinity | proved | no | std | 14 Dec 2026: `abs_le_div_pow_of_massive` (barrier lemma), `IsVortexProfile.exists_infinity_bounds` (`Proof/Profile/Infinity.lean`); redesigned, strengthened (`9/(8r⁴)` term, `w''`), audited |
+| V10 | (P5): smoothness of `W` and the vortex equation | proved | no | std | 13 Dec 2026: `IsVortexProfile.contDiff_vortex`, `IsVortexProfile.laplacian_vortex` (`Proof/Profile/Smooth.lean`); audited |
+| V11 | Uniqueness of the profile | proved | no | std | 14 Dec 2026: `IsVortexProfile.eqOn_Ici` (`Proof/Profile/Uniqueness.lean`); pointwise Picone identity, audited |
+| V12 | Profile bounds used downstream | proved | no | std | 14 Dec 2026: nine theorems in `Proof/Profile/Estimates.lean` (`mul_deriv_lt`, `exists_bound_min`, `exists_one_sub_sq_bound`, `contDiffOn_logDeriv`, `exists_logDeriv_bounds`, `exists_sharp_infinity`, ...); audited, strengthened |
+| V13 | Theorem V | proved | no | std | 14 Dec 2026: `isVortexProfile_exists_unique` (`Proof/Profile/ExistsUnique.lean`) |
+| V14 | Corollary V′ | proved | no | std | 13 Dec 2026: `norm_vortex`, `IsVortexProfile.norm_vortex_eq`, `IsVortexProfile.vortex_ne_zero` (`Proof/Profile/TheoremV.lean`) |
 
 ### Chapter G — Vortex geometry, norms and pairings
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| G1 | Polar form and rotation covariance of `W` | proved | no | std | 13 Dec 2026: `vortex_polar`, `vortex_planeRotation`, `vortex_planeReflection` (`GLSolvability/Infra/Setup/Vortex.lean`), with `EuclideanSpace.planeRotation`, `EuclideanSpace.planeReflection` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/PlaneRotation.lean`); `W ≠ 0` off the origin is `IsVortexProfile.vortex_ne_zero` (V14) |
-| G2 | Translation derivatives | proved | no | std | 14 Dec 2026: `fderiv_vortex_single_zero/one`, `psi_fderiv_vortex_single_zero/one` (`Infra/Setup/PartialVortex.lean`); audited |
-| G3 | Integrability of the real pairing (Note §3) | proved | no | std | 14 Dec 2026: 6 theorems in `Infra/Setup/Pairing.lean` (polar pairing identities, majorant `C‖h‖_**(1+|x|)⁻³`, integrability, bound, reduction of (1.12)); audited |
-| G4 | Norm calculus | proved | no | std | 14 Dec 2026: 19 lemmas in `Infra/Setup/Norms.lean` (linearity of `psi`, subadditivity and real homogeneity of both norms, bounds into and from the norms); audited |
+| G1 | Polar form and rotation covariance of `W` | proved | no | std | 13 Dec 2026: `vortex_polar`, `vortex_planeRotation`, `vortex_planeReflection` (`GLSolvability/Proof/Setup/Vortex.lean`), with `EuclideanSpace.planeRotation`, `EuclideanSpace.planeReflection` (`GLSolvability/Preliminaries/Analysis/InnerProductSpace/PlaneRotation.lean`); `W ≠ 0` off the origin is `IsVortexProfile.vortex_ne_zero` (V14) |
+| G2 | Translation derivatives | proved | no | std | 14 Dec 2026: `fderiv_vortex_single_zero/one`, `psi_fderiv_vortex_single_zero/one` (`Proof/Setup/PartialVortex.lean`); audited |
+| G3 | Integrability of the real pairing (Note §3) | proved | no | std | 14 Dec 2026: 6 theorems in `Proof/Setup/Pairing.lean` (polar pairing identities, majorant `C‖h‖_**(1+|x|)⁻³`, integrability, bound, reduction of (1.12)); audited |
+| G4 | Norm calculus | proved | no | std | 14 Dec 2026: 19 lemmas in `Proof/Setup/Norms.lean` (linearity of `psi`, subadditivity and real homogeneity of both norms, bounds into and from the norms); audited |
 
 ### Chapter F — Polar reduction and Fourier modes
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| F1 | Polar reduction, paper (1.14), (5.4)–(5.5) | proved | no | std | 14 Dec 2026: `radialDeriv`, `angularDeriv`, `reducedOp` (new definitions), `linearizedOp_iW_mul`, `linearizedOp_eq_iW_mul_reducedOp_psi`, `linearizedOp_eq_iff`, `reducedOp_polar`, `reducedOp_re`, `reducedOp_im` (`Infra/Fourier/Reduction.lean`); audited |
-| F2 | Mode coefficients and mode classes | proved | no | std | 13 Dec 2026: definitions `angularMode`, `ModeType`, `modeCoeff`, `modeZeroCoeff`, `IsSingleMode`, `HasModesAtLeast`, `IsFiniteAngularSum` and their basic lemmas (`GLSolvability/Infra/Fourier/Modes.lean`) |
-| F3 | Mode equations, paper (1.23)–(1.26) | proved | no | std | 14 Dec 2026: `hasDerivAt_modeCoeff_of_reducedOp`, `hasDerivAt_modeZeroCoeff_of_reducedOp` (`Infra/Fourier/ModeODE.lean`); real-integral route, no M4; audited |
-| F4 | Lifting radial solutions | proved | no | std | 14 Dec 2026: `modeCoupling`, `angularPower`, `modeLift`, `modeZeroLift` (definitions), `reducedOp_modeLift`, `linearizedOp_iW_modeLift` and mode-0 forms, API (`Infra/Fourier/Lift.lean`); `contDiffOn_two_of_hasDerivAt` (`GLSolvability/Preliminaries/Analysis/Calculus/ContDiff/Deriv.lean`); audited |
-| F5 | Fourier uniqueness on the punctured plane | proved | no | std | 13 Dec 2026: `GLSolvability.eq_zero_of_angularMode_eq_zero`, `GLSolvability.eq_zero_of_modeCoeff_eq_zero` (`GLSolvability/Infra/Fourier/Modes.lean`), on each circle |
-| F6 | Low-mode projections and the high-mode datum (Note §6(d), first part) | proved | no | std | 15 Dec 2026: 5 definitions, 15 theorems in `Infra/Fourier/LowModes.lean` and `LowModesBounds.lean`; audited |
-| F7 | Translation pairings by mode | proved | no | std | 15 Dec 2026: 8 theorems in `Infra/Fourier/Pairing.lean` (two pairing identities, one per F6 piece); audited |
-| F8 | Fejér truncation (Note §6(d), second part) | proved | no | std | 14 Dec 2026: `fejerTruncation` and 10 theorems in `Infra/Fourier/Fejer.lean` (polar form, modes, finite sum, origin, Hölder, norm, local uniform convergence); M5 API made public; audited |
+| F1 | Polar reduction, paper (1.14), (5.4)–(5.5) | proved | no | std | 14 Dec 2026: `radialDeriv`, `angularDeriv`, `reducedOp` (new definitions), `linearizedOp_iW_mul`, `linearizedOp_eq_iW_mul_reducedOp_psi`, `linearizedOp_eq_iff`, `reducedOp_polar`, `reducedOp_re`, `reducedOp_im` (`Proof/Fourier/Reduction.lean`); audited |
+| F2 | Mode coefficients and mode classes | proved | no | std | 13 Dec 2026: definitions `angularMode`, `ModeType`, `modeCoeff`, `modeZeroCoeff`, `IsSingleMode`, `HasModesAtLeast`, `IsFiniteAngularSum` and their basic lemmas (`GLSolvability/Proof/Fourier/Modes.lean`) |
+| F3 | Mode equations, paper (1.23)–(1.26) | proved | no | std | 14 Dec 2026: `hasDerivAt_modeCoeff_of_reducedOp`, `hasDerivAt_modeZeroCoeff_of_reducedOp` (`Proof/Fourier/ModeODE.lean`); real-integral route, no M4; audited |
+| F4 | Lifting radial solutions | proved | no | std | 14 Dec 2026: `modeCoupling`, `angularPower`, `modeLift`, `modeZeroLift` (definitions), `reducedOp_modeLift`, `linearizedOp_iW_modeLift` and mode-0 forms, API (`Proof/Fourier/Lift.lean`); `contDiffOn_two_of_hasDerivAt` (`GLSolvability/Preliminaries/Analysis/Calculus/ContDiff/Deriv.lean`); audited |
+| F5 | Fourier uniqueness on the punctured plane | proved | no | std | 13 Dec 2026: `GLSolvability.eq_zero_of_angularMode_eq_zero`, `GLSolvability.eq_zero_of_modeCoeff_eq_zero` (`GLSolvability/Proof/Fourier/Modes.lean`), on each circle |
+| F6 | Low-mode projections and the high-mode datum (Note §6(d), first part) | proved | no | std | 15 Dec 2026: 5 definitions, 15 theorems in `Proof/Fourier/LowModes.lean` and `LowModesBounds.lean`; audited |
+| F7 | Translation pairings by mode | proved | no | std | 15 Dec 2026: 8 theorems in `Proof/Fourier/Pairing.lean` (two pairing identities, one per F6 piece); audited |
+| F8 | Fejér truncation (Note §6(d), second part) | proved | no | std | 14 Dec 2026: `fejerTruncation` and 10 theorems in `Proof/Fourier/Fejer.lean` (polar form, modes, finite sum, origin, Hölder, norm, local uniform convergence); M5 API made public; audited |
 
 ### Chapter K — The radial systems
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| K1 | Global theory of `Q_{k,σ} u = f` | proved | no | std | 14 Dec 2026: `IsModeSolution` (definition), existence, uniqueness, `C²`, bases, spanning, divergence form, extension (`Infra/ModeSystem/Basic.lean`); audited |
-| K2 | Sign conjugacy (paper Corollaries 3.2 and 4.2) | proved | no | std | 14 Dec 2026: `signFlip` (definition), `signFlip_modeCoupling`, `isModeSolution_neg_iff`, `isModeSolution_two_iff`, `norm_signFlip` (`Infra/ModeSystem/Conjugacy.lean`); audited |
-| K3 | Euler model systems, paper (3.13) and (4.12) | proved | no | std | 13 Dec 2026: `GLSolvability.exists_eqOn_sum_eulerBasis` and companions (`GLSolvability/Infra/ModeSystem/Euler.lean`) |
-| K4 | Lagrange pairing and variation of parameters | proved | no | std | 14 Dec 2026: `lagrangePairing`, `IsSymplecticBasis`, `variationOfParameters` (definitions); derivative and constancy of the pairing, nondegeneracy, variation of parameters, completeness, rescaling (`Infra/ModeSystem/Lagrange.lean`); audited |
-| K5 | Positivity propagation (paper Lemmas 3.7, 4.7) | proved | no | std | 14 Dec 2026: `IsModeSolution.pos_of_tendsto_nhdsGT_zero`, `pos_of_tendsto_atTop`, `false_of_tendsto_zero_of_pos` (`Infra/ModeSystem/Positivity.lean`); audited |
-| K6 | Energy identity for `k ≥ 2` | proved | no | std | 14 Dec 2026: `inner_modeCoupling_pos`, `eqOn_zero_of_isModeSolution_dirichlet` (and `_Ioo`), `eqOn_zero_of_isModeSolution_decay` (`Infra/ModeSystem/Energy.lean`); pointwise form; audited |
+| K1 | Global theory of `Q_{k,σ} u = f` | proved | no | std | 14 Dec 2026: `IsModeSolution` (definition), existence, uniqueness, `C²`, bases, spanning, divergence form, extension (`Proof/ModeSystem/Basic.lean`); audited |
+| K2 | Sign conjugacy (paper Corollaries 3.2 and 4.2) | proved | no | std | 14 Dec 2026: `signFlip` (definition), `signFlip_modeCoupling`, `isModeSolution_neg_iff`, `isModeSolution_two_iff`, `norm_signFlip` (`Proof/ModeSystem/Conjugacy.lean`); audited |
+| K3 | Euler model systems, paper (3.13) and (4.12) | proved | no | std | 13 Dec 2026: `GLSolvability.exists_eqOn_sum_eulerBasis` and companions (`GLSolvability/Proof/ModeSystem/Euler.lean`) |
+| K4 | Lagrange pairing and variation of parameters | proved | no | std | 14 Dec 2026: `lagrangePairing`, `IsSymplecticBasis`, `variationOfParameters` (definitions); derivative and constancy of the pairing, nondegeneracy, variation of parameters, completeness, rescaling (`Proof/ModeSystem/Lagrange.lean`); audited |
+| K5 | Positivity propagation (paper Lemmas 3.7, 4.7) | proved | no | std | 14 Dec 2026: `IsModeSolution.pos_of_tendsto_nhdsGT_zero`, `pos_of_tendsto_atTop`, `false_of_tendsto_zero_of_pos` (`Proof/ModeSystem/Positivity.lean`); audited |
+| K6 | Energy identity for `k ≥ 2` | proved | no | std | 14 Dec 2026: `inner_modeCoupling_pos`, `eqOn_zero_of_isModeSolution_dirichlet` (and `_Ioo`), `eqOn_zero_of_isModeSolution_decay` (`Proof/ModeSystem/Energy.lean`); pointwise form; audited |
 
 ### Chapter Z — Mode `k = 0`
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| Z1 | Real part, paper (2.4) | proved | no | std | 14 Dec 2026: `modeZeroFlux`, `modeZeroRealSol` (definitions), `hasDerivAt_modeZeroRealSol`, `exists_modeZeroRealSol_bound` (`Infra/ModeZero/Real.lean`); abstract right-hand side, audited |
-| Z2 | Origin classification for (2.6) | proved | no | std | 14 Dec 2026: `IsModeZeroSolution` and 10 theorems in `Infra/ModeZero/Origin.lean` and `OriginSingular.lean` (bridge to K1, scalar calculus, regular and singular solutions, span, bounded solutions); audited |
-| Z3 | Decaying solution at infinity | proved | no | std | 14 Dec 2026: `exists_modeZero_decaying` in `Infra/ModeZero/Decay.lean` (substitution `z = y/(w√r)`, Volterra equation at infinity); audited |
-| Z4 | Nondegeneracy in mode 0 (replaces [4], [14] in Lemma 2.2) | proved | no | std | 15 Dec 2026: 4 theorems in `Infra/ModeZero/Nondegeneracy.lean` (nondegeneracy, positivity, `r²z → b > 0`, packaged `z₂,₀`); audited |
-| Z5 | Paper Lemma 2.2: fundamental pair | proved | no | std | 15 Dec 2026: `exists_modeZero_fundamental_pair` in `Infra/ModeZero/Pair.lean` (positive pair, Wronskian 1, envelopes for Z6); audited |
-| Z6 | Green formula for (2.5), sign corrected | proved | no | std | 15 Dec 2026: `exists_modeZero_imag_solution` in `Infra/ModeZero/Green.lean` (E-3 sign; abstract source, `|ψ|, |ψ'| ≤ CA`); audited |
-| Z7 | Paper Proposition 2.1 | proved | no | std | 15 Dec 2026: `mode_zero_solvability` in `Infra/ModeZero/Solvability.lean` (Theorem A's form for mode-0 data); audited |
-| Z8 | Bounded kernel in mode 0 (for X7) | proved | no | std | 16 Dec 2026: `mode_zero_kernel`, `exists_const_of_modeZero_phase`, `eqOn_zero_of_isModeZeroSolution_of_isBigO` in `Infra/ModeZero/Kernel.lean`; audited |
+| Z1 | Real part, paper (2.4) | proved | no | std | 14 Dec 2026: `modeZeroFlux`, `modeZeroRealSol` (definitions), `hasDerivAt_modeZeroRealSol`, `exists_modeZeroRealSol_bound` (`Proof/ModeZero/Real.lean`); abstract right-hand side, audited |
+| Z2 | Origin classification for (2.6) | proved | no | std | 14 Dec 2026: `IsModeZeroSolution` and 10 theorems in `Proof/ModeZero/Origin.lean` and `OriginSingular.lean` (bridge to K1, scalar calculus, regular and singular solutions, span, bounded solutions); audited |
+| Z3 | Decaying solution at infinity | proved | no | std | 14 Dec 2026: `exists_modeZero_decaying` in `Proof/ModeZero/Decay.lean` (substitution `z = y/(w√r)`, Volterra equation at infinity); audited |
+| Z4 | Nondegeneracy in mode 0 (replaces [4], [14] in Lemma 2.2) | proved | no | std | 15 Dec 2026: 4 theorems in `Proof/ModeZero/Nondegeneracy.lean` (nondegeneracy, positivity, `r²z → b > 0`, packaged `z₂,₀`); audited |
+| Z5 | Paper Lemma 2.2: fundamental pair | proved | no | std | 15 Dec 2026: `exists_modeZero_fundamental_pair` in `Proof/ModeZero/Pair.lean` (positive pair, Wronskian 1, envelopes for Z6); audited |
+| Z6 | Green formula for (2.5), sign corrected | proved | no | std | 15 Dec 2026: `exists_modeZero_imag_solution` in `Proof/ModeZero/Green.lean` (E-3 sign; abstract source, `|ψ|, |ψ'| ≤ CA`); audited |
+| Z7 | Paper Proposition 2.1 | proved | no | std | 15 Dec 2026: `mode_zero_solvability` in `Proof/ModeZero/Solvability.lean` (Theorem A's form for mode-0 data); audited |
+| Z8 | Bounded kernel in mode 0 (for X7) | proved | no | std | 16 Dec 2026: `mode_zero_kernel`, `exists_const_of_modeZero_phase`, `eqOn_zero_of_isModeZeroSolution_of_isBigO` in `Proof/ModeZero/Kernel.lean`; audited |
 
 ### Chapter T — Mode `k = 1`
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| T1 | Translation solution | proved | no | std | 14 Dec 2026: `translationSol`, `translationSolDeriv` (definitions), `isModeSolution_translationSol`, asymptotics at `0` and `∞`, envelopes, signs (`Infra/ModeOne/Translation.lean`); audited |
-| T2 | Paper Lemma 3.5: origin basis | proved | no | std | 15 Dec 2026: `exists_modeOne_origin_basis` in `Infra/ModeOne/Origin.lean` and four support files (gauge route; general-`k` Green and gauge files for H1); audited |
-| T3 | Paper Lemma 3.6: infinity basis (corrected) | proved | no | std | 15 Dec 2026: `exists_modeOne_infinity_basis` in `Infra/ModeOne/Infinity.lean` and five support files (E-1 column; 2,900 lines); audited |
-| T4 | Paper Lemma 3.3, proved without (A1) | proved | no | std | 15 Dec 2026: `mode_one_kernel` and two corollaries in `Infra/ModeOne/Nondegeneracy.lean`, without Pacard–Rivière; audited |
-| T5 | Paper Proposition 3.4: matched global basis | proved | no | std | 15 Dec 2026: `IsModeOneBasis` and `mode_one_fundamental_system` in `Infra/ModeOne/Basis.lean`, with `BasisWeights.lean`, `BasisColumns.lean`; audited |
-| T6 | Symplectic normalization | proved | no | std | 15 Dec 2026: `IsModeOneBasis.exists_isSymplecticBasis` and `exists_modeOne_symplecticBasis` in `Infra/ModeOne/Symplectic.lean`; audited |
-| T7 | Paper Proposition 3.8: representation formula | proved | no | std | 15 Dec 2026: `modeOneCoeff` and `mode_one_representation` in `Infra/ModeOne/Representation.lean`; audited |
-| T8 | Estimates (3.17)–(3.19) and Remark 3.9 | proved | no | std | 15 Dec 2026: `IsModeOneBasis.exists_modeOne_estimates` in `Infra/ModeOne/Estimates.lean`, with `EstimateBounds.lean`; audited |
-| T9 | Paper Proposition 3.1 (type 1) | proved | no | std | 15 Dec 2026: `mode_one_type_one_solvability` and the shared core `IsVortexProfile.exists_modeOne_solution` (both types) in `Infra/ModeOne/TypeOne.lean`; audited |
-| T10 | Paper Corollary 3.2 (type 2) | proved | no | std | 15 Dec 2026: `mode_one_type_two_solvability` in `Infra/ModeOne/TypeTwo.lean`, from T9's core; audited |
-| T11 | Paper Remark 3.9 (no orthogonality, both types) | proved | no | std | 15 Dec 2026: `mode_one_without_orthogonality` in `Infra/ModeOne/NoOrthogonality.lean`, from T9's core; audited |
+| T1 | Translation solution | proved | no | std | 14 Dec 2026: `translationSol`, `translationSolDeriv` (definitions), `isModeSolution_translationSol`, asymptotics at `0` and `∞`, envelopes, signs (`Proof/ModeOne/Translation.lean`); audited |
+| T2 | Paper Lemma 3.5: origin basis | proved | no | std | 15 Dec 2026: `exists_modeOne_origin_basis` in `Proof/ModeOne/Origin.lean` and four support files (gauge route; general-`k` Green and gauge files for H1); audited |
+| T3 | Paper Lemma 3.6: infinity basis (corrected) | proved | no | std | 15 Dec 2026: `exists_modeOne_infinity_basis` in `Proof/ModeOne/Infinity.lean` and five support files (E-1 column; 2,900 lines); audited |
+| T4 | Paper Lemma 3.3, proved without (A1) | proved | no | std | 15 Dec 2026: `mode_one_kernel` and two corollaries in `Proof/ModeOne/Nondegeneracy.lean`, without Pacard–Rivière; audited |
+| T5 | Paper Proposition 3.4: matched global basis | proved | no | std | 15 Dec 2026: `IsModeOneBasis` and `mode_one_fundamental_system` in `Proof/ModeOne/Basis.lean`, with `BasisWeights.lean`, `BasisColumns.lean`; audited |
+| T6 | Symplectic normalization | proved | no | std | 15 Dec 2026: `IsModeOneBasis.exists_isSymplecticBasis` and `exists_modeOne_symplecticBasis` in `Proof/ModeOne/Symplectic.lean`; audited |
+| T7 | Paper Proposition 3.8: representation formula | proved | no | std | 15 Dec 2026: `modeOneCoeff` and `mode_one_representation` in `Proof/ModeOne/Representation.lean`; audited |
+| T8 | Estimates (3.17)–(3.19) and Remark 3.9 | proved | no | std | 15 Dec 2026: `IsModeOneBasis.exists_modeOne_estimates` in `Proof/ModeOne/Estimates.lean`, with `EstimateBounds.lean`; audited |
+| T9 | Paper Proposition 3.1 (type 1) | proved | no | std | 15 Dec 2026: `mode_one_type_one_solvability` and the shared core `IsVortexProfile.exists_modeOne_solution` (both types) in `Proof/ModeOne/TypeOne.lean`; audited |
+| T10 | Paper Corollary 3.2 (type 2) | proved | no | std | 15 Dec 2026: `mode_one_type_two_solvability` in `Proof/ModeOne/TypeTwo.lean`, from T9's core; audited |
+| T11 | Paper Remark 3.9 (no orthogonality, both types) | proved | no | std | 15 Dec 2026: `mode_one_without_orthogonality` in `Proof/ModeOne/NoOrthogonality.lean`, from T9's core; audited |
 
 ### Chapter H — Modes `k ≥ 2`
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| H1 | Paper Lemma 4.5: origin basis (corrected at `k = 2`) | proved | no | std | 15 Dec 2026: `exists_highMode_origin_basis` in `Infra/HigherModes/Origin.lean` and four support files (namespace `GLSolvability.HigherModeOrigin`, with `singular_coeffs_eq_zero` for H3, D1, D3); audited |
-| H2 | Paper Lemma 4.6: infinity basis | proved | no | std | 15 Dec 2026: `exists_highMode_infinity_basis` in `Infra/HigherModes/Infinity.lean` and six support files (namespace `GLSolvability.HigherModeInfinity`); audited |
-| H3 | Paper Lemma 4.3, proved without (A1) | proved | no | std | 15 Dec 2026: `higher_mode_kernel_trivial` (and both types, origin bound, flux at `0`) in `Infra/HigherModes/Nondegeneracy.lean`, without Pacard–Rivière; audited |
-| H4 | Paper Proposition 4.4: matched global basis | proved | no | std | 15 Dec 2026: `IsHighModeBasis` and `IsVortexProfile.higher_mode_fundamental_system` in `Infra/HigherModes/Basis.lean`, with `BasisWeights.lean`, `BasisColumns.lean`; audited (paper gap: `z₁ = u₁ − μ u₂`) |
-| H5 | Symplectic normalization | proved | no | std | 15 Dec 2026: `IsHighModeBasis.exists_isSymplecticBasis` and `exists_highMode_symplecticBasis` in `Infra/HigherModes/Symplectic.lean`; audited |
-| H6 | Paper Proposition 4.8: representation formula | proved | no | std | 15 Dec 2026: `highModeCoeff` and `higher_mode_representation` in `Infra/HigherModes/Representation.lean`; audited |
-| H7 | Estimates (4.16)–(4.18), both types | proved | no | std | 15 Dec 2026: `IsHighModeBasis.exists_highMode_estimates` in `Infra/HigherModes/Estimates.lean`; audited |
-| H8 | Paper Proposition 4.1, Corollary 4.2, Remark 4.9 at `k = 2` | proved | no | std | 15 Dec 2026: `mode_two_solvability` and `k`-general helpers for D2 in `Infra/HigherModes/ModeTwo.lean`; audited |
+| H1 | Paper Lemma 4.5: origin basis (corrected at `k = 2`) | proved | no | std | 15 Dec 2026: `exists_highMode_origin_basis` in `Proof/HigherModes/Origin.lean` and four support files (namespace `GLSolvability.HigherModeOrigin`, with `singular_coeffs_eq_zero` for H3, D1, D3); audited |
+| H2 | Paper Lemma 4.6: infinity basis | proved | no | std | 15 Dec 2026: `exists_highMode_infinity_basis` in `Proof/HigherModes/Infinity.lean` and six support files (namespace `GLSolvability.HigherModeInfinity`); audited |
+| H3 | Paper Lemma 4.3, proved without (A1) | proved | no | std | 15 Dec 2026: `higher_mode_kernel_trivial` (and both types, origin bound, flux at `0`) in `Proof/HigherModes/Nondegeneracy.lean`, without Pacard–Rivière; audited |
+| H4 | Paper Proposition 4.4: matched global basis | proved | no | std | 15 Dec 2026: `IsHighModeBasis` and `IsVortexProfile.higher_mode_fundamental_system` in `Proof/HigherModes/Basis.lean`, with `BasisWeights.lean`, `BasisColumns.lean`; audited (paper gap: `z₁ = u₁ − μ u₂`) |
+| H5 | Symplectic normalization | proved | no | std | 15 Dec 2026: `IsHighModeBasis.exists_isSymplecticBasis` and `exists_highMode_symplecticBasis` in `Proof/HigherModes/Symplectic.lean`; audited |
+| H6 | Paper Proposition 4.8: representation formula | proved | no | std | 15 Dec 2026: `highModeCoeff` and `higher_mode_representation` in `Proof/HigherModes/Representation.lean`; audited |
+| H7 | Estimates (4.16)–(4.18), both types | proved | no | std | 15 Dec 2026: `IsHighModeBasis.exists_highMode_estimates` in `Proof/HigherModes/Estimates.lean`; audited |
+| H8 | Paper Proposition 4.1, Corollary 4.2, Remark 4.9 at `k = 2` | proved | no | std | 15 Dec 2026: `mode_two_solvability` and `k`-general helpers for D2 in `Proof/HigherModes/ModeTwo.lean`; audited |
 
 ### Chapter R — Annular estimates
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| R1 | Scalar annular operators, paper (5.6) and (5.10) | proved | no | std | 14 Dec 2026: `annularDrift`, `annularScalarOp` (definitions), drift bounds, potential in `[−2, 0]`, bridges to `reducedOp`, polar form (`Infra/Annulus/Operators.lean`); audited |
-| R2 | Lemma 5.2, Fourier part | proved | no | std | 15 Dec 2026: mode bound and `|v| ≤ (π²/3) S` in `Infra/Annulus/FourierBound.lean`; audited |
-| R3 | Paper Lemma 5.2 (finite-mode data) | proved | no | std | 15 Dec 2026: `annulus_massless_estimate` in `Infra/Annulus/Massless.lean` (all `C²(A) ∩ C(Ā)` solutions); audited |
-| R4 | Paper Lemma 5.3 (finite-mode data) | proved | no | std | 15 Dec 2026: `exists_annulus_massive_estimate` in `Infra/Annulus/Massive.lean` (all `C²(A) ∩ C(Ā)` solutions, `C = 1`); audited |
-| R5 | Paper Lemma 5.4 (finite-mode data) | proved | no | std | 15 Dec 2026: `exists_annulus_massive_weighted_estimate` in `Infra/Annulus/Massive.lean` (barrier `|x|⁻²`, `C = 1`); audited |
-| R6 | Massless gradient bound | proved | no | std | 14 Dec 2026: `exists_norm_fderiv_le_massless` in `Infra/Annulus/Gradient.lean` (shared core with R7); audited |
-| R7 | Massive gradient bound | proved | no | std | 14 Dec 2026: `exists_norm_fderiv_le_massive` in `Infra/Annulus/Gradient.lean`; audited |
-| R8 | Paper Proposition 5.5 (finite-mode solutions) | proved | no | std | 15 Dec 2026: `annulus_coupled_estimate` in `Infra/Annulus/Coupled.lean`, finite-sum calculus in `AngularDeriv.lean` (24 helpers); audited |
+| R1 | Scalar annular operators, paper (5.6) and (5.10) | proved | no | std | 14 Dec 2026: `annularDrift`, `annularScalarOp` (definitions), drift bounds, potential in `[−2, 0]`, bridges to `reducedOp`, polar form (`Proof/Annulus/Operators.lean`); audited |
+| R2 | Lemma 5.2, Fourier part | proved | no | std | 15 Dec 2026: mode bound and `|v| ≤ (π²/3) S` in `Proof/Annulus/FourierBound.lean`; audited |
+| R3 | Paper Lemma 5.2 (finite-mode data) | proved | no | std | 15 Dec 2026: `annulus_massless_estimate` in `Proof/Annulus/Massless.lean` (all `C²(A) ∩ C(Ā)` solutions); audited |
+| R4 | Paper Lemma 5.3 (finite-mode data) | proved | no | std | 15 Dec 2026: `exists_annulus_massive_estimate` in `Proof/Annulus/Massive.lean` (all `C²(A) ∩ C(Ā)` solutions, `C = 1`); audited |
+| R5 | Paper Lemma 5.4 (finite-mode data) | proved | no | std | 15 Dec 2026: `exists_annulus_massive_weighted_estimate` in `Proof/Annulus/Massive.lean` (barrier `|x|⁻²`, `C = 1`); audited |
+| R6 | Massless gradient bound | proved | no | std | 14 Dec 2026: `exists_norm_fderiv_le_massless` in `Proof/Annulus/Gradient.lean` (shared core with R7); audited |
+| R7 | Massive gradient bound | proved | no | std | 14 Dec 2026: `exists_norm_fderiv_le_massive` in `Proof/Annulus/Gradient.lean`; audited |
+| R8 | Paper Proposition 5.5 (finite-mode solutions) | proved | no | std | 15 Dec 2026: `annulus_coupled_estimate` in `Proof/Annulus/Coupled.lean`, finite-sum calculus in `AngularDeriv.lean` (24 helpers); audited |
 
 ### Chapter D — Disc problems and passage to the plane
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| D1 | Regular boundary map (Note §6(e)) | proved | no | std | 15 Dec 2026: `eqOn_zero_of_regular_of_eq_zero` and `exists_regular_highMode_solution` in `Infra/HighModes/BoundaryMap.lean` (`k ≥ 2`, both types); audited |
-| D2 | Finite-mode Dirichlet problem on discs (Note §6(e)) | proved | no | std | 15 Dec 2026: `IsDiscSolution`, `finite_mode_dirichlet` and `IsDiscSolution.smul` in `Infra/HighModes/FiniteDirichlet.lean`, with `LiftSum.lean`; audited |
-| D3 | Uniqueness on discs for high modes | proved | no | std | 15 Dec 2026: `eqOn_zero_of_disc` and the barrier form `eqOn_zero_of_disc_of_le` in `Infra/HighModes/DiscUniqueness.lean`; audited |
-| D4 | Liouville theorem for the model (5.20) | proved | no | std | 14 Dec 2026: `eq_zero_of_bounded_euler`, `eq_zero_of_reducedOp_model_eq_zero` (`Infra/HighModes/Liouville.lean`); audited |
-| D5 | Vanishing of whole-plane limits (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `IsBlowupSeq` (`Infra/HighModes/Blowup.lean`) and `blowup_tendstoUniformlyOn_of_tendsto_atTop`, `blowup_tendsto_zero_of_tendsto_atTop` in `Infra/HighModes/Contradiction.lean`; audited |
-| D6 | Outer vanishing (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `exists_blowup_outer` in `Infra/HighModes/Contradiction.lean` (R8 with D5's inner trace); audited |
-| D7 | Bounded-radius case | proved | no | std | 15 Dec 2026: `blowup_tendsto_zero_of_tendsto` in `Infra/HighModes/BoundedRadius.lean` (E7 barrier, D3); audited |
-| D8 | No concentration at the origin | proved | no | std | 15 Dec 2026: `blowup_no_concentration` in `Infra/HighModes/Origin.lean`, with `Rescaling.lean` (`reducedOp` in E6's form and under rescaling); audited |
-| D9 | Paper Proposition 5.6: estimate uniform in `R` and `N` | proved | no | std | 15 Dec 2026: `finite_mode_uniform_estimate` in `Infra/HighModes/Uniform.lean`; audited |
-| D10 | Paper Proposition 5.1 (existence part), Note §6(f) | proved | no | std | 15 Dec 2026: `high_mode_solvability` in `Infra/HighModes/PlaneLimit.lean`; audited |
-| D11 | Compactness for `L` and limits of modes (glue for D5–D10) | proved | no | std | 15 Dec 2026: `linearizedOp_compactness`, `tendstoLocallyUniformlyOn_psi`, `hasModesAtLeast_of_tendstoLocallyUniformlyOn` in `Infra/HighModes/Limits.lean` (new node); audited |
+| D1 | Regular boundary map (Note §6(e)) | proved | no | std | 15 Dec 2026: `eqOn_zero_of_regular_of_eq_zero` and `exists_regular_highMode_solution` in `Proof/HighModes/BoundaryMap.lean` (`k ≥ 2`, both types); audited |
+| D2 | Finite-mode Dirichlet problem on discs (Note §6(e)) | proved | no | std | 15 Dec 2026: `IsDiscSolution`, `finite_mode_dirichlet` and `IsDiscSolution.smul` in `Proof/HighModes/FiniteDirichlet.lean`, with `LiftSum.lean`; audited |
+| D3 | Uniqueness on discs for high modes | proved | no | std | 15 Dec 2026: `eqOn_zero_of_disc` and the barrier form `eqOn_zero_of_disc_of_le` in `Proof/HighModes/DiscUniqueness.lean`; audited |
+| D4 | Liouville theorem for the model (5.20) | proved | no | std | 14 Dec 2026: `eq_zero_of_bounded_euler`, `eq_zero_of_reducedOp_model_eq_zero` (`Proof/HighModes/Liouville.lean`); audited |
+| D5 | Vanishing of whole-plane limits (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `IsBlowupSeq` (`Proof/HighModes/Blowup.lean`) and `blowup_tendstoUniformlyOn_of_tendsto_atTop`, `blowup_tendsto_zero_of_tendsto_atTop` in `Proof/HighModes/Contradiction.lean`; audited |
+| D6 | Outer vanishing (radii `→ ∞`) | proved | no | std | 15 Dec 2026: `exists_blowup_outer` in `Proof/HighModes/Contradiction.lean` (R8 with D5's inner trace); audited |
+| D7 | Bounded-radius case | proved | no | std | 15 Dec 2026: `blowup_tendsto_zero_of_tendsto` in `Proof/HighModes/BoundedRadius.lean` (E7 barrier, D3); audited |
+| D8 | No concentration at the origin | proved | no | std | 15 Dec 2026: `blowup_no_concentration` in `Proof/HighModes/Origin.lean`, with `Rescaling.lean` (`reducedOp` in E6's form and under rescaling); audited |
+| D9 | Paper Proposition 5.6: estimate uniform in `R` and `N` | proved | no | std | 15 Dec 2026: `finite_mode_uniform_estimate` in `Proof/HighModes/Uniform.lean`; audited |
+| D10 | Paper Proposition 5.1 (existence part), Note §6(f) | proved | no | std | 15 Dec 2026: `high_mode_solvability` in `Proof/HighModes/PlaneLimit.lean`; audited |
+| D11 | Compactness for `L` and limits of modes (glue for D5–D10) | proved | no | std | 15 Dec 2026: `linearizedOp_compactness`, `tendstoLocallyUniformlyOn_psi`, `hasModesAtLeast_of_tendstoLocallyUniformlyOn` in `Proof/HighModes/Limits.lean` (new node); audited |
 
 ### Chapter X — Assembly and targets
 
 | Node | Title | Status | `sorry` | Axioms | Notes |
 |---|---|---|---|---|---|
-| X1 | Assembly of the modes | proved | no | std | 15 Dec 2026: `exists_solution_of_orthogonal` and `exists_solution` in `Infra/Assembly.lean`; audited |
-| X2 | Theorem A | proved | no | std | 15 Dec 2026: `theoremA` in `Proofs/TheoremA.lean` |
-| X3 | Theorem B | proved | no | std | 15 Dec 2026: `theoremB` in `Proofs/TheoremB.lean` |
-| X4 | Theorem V | proved | no | std | 14 Dec 2026: `theoremV : TheoremV` (`Proofs/TheoremV.lean`); bridge to `GLChallenge.isVortexProfile_exists_unique` checked in scratch |
-| X5 | Corollary V′ | proved | no | std | 13 Dec 2026: `GLSolvability.corollaryV : CorollaryV` (`Proofs/CorollaryV.lean`); bridge to `Challenge.lean` checked in a scratch copy |
+| X1 | Assembly of the modes | proved | no | std | 15 Dec 2026: `exists_solution_of_orthogonal` and `exists_solution` in `Proof/Assembly.lean`; audited |
+| X2 | Theorem A | proved | no | std | 15 Dec 2026: `theoremA` in `MainTheorems/TheoremA.lean` |
+| X3 | Theorem B | proved | no | std | 15 Dec 2026: `theoremB` in `MainTheorems/TheoremB.lean` |
+| X4 | Theorem V | proved | no | std | 14 Dec 2026: `theoremV : TheoremV` (`MainTheorems/TheoremV.lean`); bridge to `GLChallenge.isVortexProfile_exists_unique` checked in scratch |
+| X5 | Corollary V′ | proved | no | std | 13 Dec 2026: `GLSolvability.corollaryV : CorollaryV` (`MainTheorems/CorollaryV.lean`); bridge to `Challenge.lean` checked in a scratch copy |
 | X6 | `Solution.lean` and comparator check | proved | no | std | 15 Dec 2026: `Solution.lean` closes the four theorems of `Challenge.lean`; axioms std. 16 Dec 2026: five theorems |
-| X7 | Whole-plane nondegeneracy (Note (A1)) | proved | no | std | 16 Dec 2026: `IsVortexProfile.exists_eq_of_linearizedOp_eq_zero`, `mode_one_kernel_two` in `Infra/Kernel.lean`; audited |
-| X8 | Nondegeneracy | proved | no | std | 16 Dec 2026: `GLSolvability.nondegeneracy : Nondegeneracy` (`Proofs/Nondegeneracy.lean`) |
+| X7 | Whole-plane nondegeneracy (Note (A1)) | proved | no | std | 16 Dec 2026: `IsVortexProfile.exists_eq_of_linearizedOp_eq_zero`, `mode_one_kernel_two` in `Proof/Kernel.lean`; audited |
+| X8 | Nondegeneracy | proved | no | std | 16 Dec 2026: `GLSolvability.nondegeneracy : Nondegeneracy` (`MainTheorems/Nondegeneracy.lean`) |

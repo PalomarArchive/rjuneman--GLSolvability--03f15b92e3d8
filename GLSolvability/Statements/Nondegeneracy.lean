@@ -12,10 +12,10 @@ public import GLSolvability.Statements.LinearizedOp
 # Statement of the nondegeneracy of the vortex ((A1) of the note)
 
 **Frozen.** The body is the statement of `GLChallenge.exists_eq_of_linearizedOp_eq_zero` in
-`Challenge.lean` (added by the author's request on 16 Dec 2026), with the same binders, written
-with the library's copies of the definitions. `Proofs/` proves `GLSolvability.Nondegeneracy`, and
-`Solution.lean` closes the theorem of `Challenge.lean` with that proof. Do not edit; CI compares
-the two statements (`scripts/check_statements.sh`).
+`Challenge.lean` (added by the author's request on 16 Dec 2026), with the same binders, written with
+the library's copies of the definitions. `MainTheorems/` proves `GLSolvability.Nondegeneracy`, and
+`Solution.lean` closes the theorem of `Challenge.lean` with that proof. Do not edit; CI compares the
+two statements (`scripts/check_statements.sh`).
 -/
 
 @[expose] public section

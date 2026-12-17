@@ -1,118 +1,261 @@
-# The degree-one Ginzburg-Landau vortex in Lean 4: existence, nondegeneracy and linearized invertibility
+# The degree-one Ginzburg–Landau vortex in Lean 4: existence, nondegeneracy and linearized invertibility
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-lightblue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Build GLSolvability](https://github.com/rjuneman/GLSolvability/actions/workflows/build-project.yml/badge.svg?branch=main)](https://github.com/rjuneman/GLSolvability/actions/workflows/build-project.yml)
 
-A Lean 4 and Mathlib formalisation of
+This repository is a [Lean 4](https://lean-lang.org) formalisation of the basic theory of the
+degree-one Ginzburg–Landau vortex in the plane, namely W(x) = w(r) e^{iθ} solving ΔW + (1 − |W|²) W = 0:
 
-> M. del Pino, R. Juneman, M. Musso, *Solvability for the Ginzburg-Landau equation
-> linearized at the degree-one vortex*, J. Funct. Anal. 289 (2025) 111105.
+- **existence and uniqueness** of the radial profile w, and its positivity, so that W vanishes only at the origin;
+- **nondegeneracy** of W: the bounded kernel of the linearised operator is spanned by iW, ∂\_{x₁}W and ∂\_{x₂}W;
+- **invertibility of the linearised operator** in weighted norms, as proved in
 
-## Overview
+> M. del Pino, R. Juneman, M. Musso, *Solvability for the Ginzburg–Landau equation linearized at the degree-one
+> vortex*, J. Funct. Anal. 289 (2025) 111105, [arXiv:2410.12646](https://arxiv.org/abs/2410.12646).
 
-The Ginzburg-Landau equation `Δu + (1 - |u|²) u = 0` in `ℝ²` has the degree-one vortex
-`W(x) = w(r) e^{iθ}`, where the radial profile `w` solves
+The first two are classical results that the del Pino–Juneman–Musso paper takes from the literature (listed under [Papers](#papers) below);
+here they are proved in full, from the profile equation. Every step is checked by Lean; nothing is assumed beyond
+Lean's standard axioms.
 
-```text
-w'' + w'/r - w/r² + (1 - w²) w = 0  on (0, ∞),    w(0) = 0,    w(r) → 1 as r → ∞.
-```
+**Author:** Rowan Juneman.
 
-The linearized operator at `W` is `L_W[φ] = Δφ + (1 - |W|²) φ - 2 Re(W̄ φ) W`. The project proves,
-for this vortex:
+## At a glance
 
-- **existence**: the profile `w` exists, is unique on `[0, ∞)` and is positive, so `W` vanishes
-  only at the origin;
-- **nondegeneracy**: every bounded solution of `L_W[φ] = 0` is a real combination of `iW`,
-  `∂_{x₁}W` and `∂_{x₂}W`;
-- **linearized invertibility**: `L_W[φ] = h` is solvable with weighted estimates, Theorem 1.1 and
-  Remark 1.2 of the paper.
+- **Existence and uniqueness of the profile.** There is a solution w of the profile equation with w(0) = 0 and
+  w(r) → 1, and any two agree on [0, ∞). Existence is proved by shooting, uniqueness by comparing two positive
+  profiles.
+- **Positivity.** w(r) > 0 for every r > 0, so W(x) ≠ 0 for x ≠ 0. This is proved by a reflection argument.
+- **Nondegeneracy.** Every bounded φ ∈ C²(ℝ²) with L\_W[φ] = 0 is a real linear combination of iW, ∂\_{x₁}W and
+  ∂\_{x₂}W. The paper cites Pacard–Rivière for nondegeneracy; here it is proved directly, one Fourier mode at a time.
+- **Theorem 1.1 of del Pino–Juneman–Musso.** Under orthogonality conditions with respect to ∂\_{x₁}W and ∂\_{x₂}W, the equation L\_W[φ] = h has a solution with
+  ‖φ‖\_\* ≤ C ‖h‖\_\*\*.
+- **Remark 1.2 of del Pino–Juneman–Musso.** Without orthogonality conditions, L\_W[φ] = h has a solution with the weaker bounds
+  of Remark 1.2, together with a bound near the origin that the remark does not state.
+- **Errata.** Formalising the paper found three errata in intermediate expansions and a sign. None of them affects
+  Theorem 1.1, Remark 1.2 or the statements proved here. See [ERRATA.md](ERRATA.md).
 
-## Main theorems
+All five results depend only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-[`Challenge.lean`](Challenge.lean) states five theorems using only Mathlib, in namespace
-`GLChallenge`. [`Solution.lean`](Solution.lean) is the same file with `public import GLSolvability`
-and the proofs filled in. Every Lean file in the repository uses Lean's module system (`module`,
-`public import`, `@[expose] public section`).
+## What the theorems say, in brief
 
-| | Lean name | Statement |
-|---|---|---|
-| 1 | `isVortexProfile_exists_unique` | **Theorem V.** A radial profile `w` exists (`IsVortexProfile w`), and any two agree on `[0, ∞)`. |
-| 2 | `IsVortexProfile.pos_and_vortex_ne_zero` | **Corollary V′.** `w(r) > 0` for `r > 0`, and `W(x) ≠ 0` for `x ≠ 0`. |
-| 3 | `exists_solution_of_orthogonal` | **Theorem A** (Theorem 1.1 of the paper). There is `C > 0` such that every locally Hölder `h` with `‖h‖_** < ∞` satisfying the orthogonality conditions `∫ Re(h ∂_{x_j}W̄) = 0` has a solution `φ ∈ C²(ℝ²)` of `L_W[φ] = h` with `‖φ‖_* ≤ C ‖h‖_**`. |
-| 4 | `exists_solution` | **Theorem B** (Remark 1.2 of the paper, with a bound near the origin). Without orthogonality, there is a solution `φ ∈ C²(ℝ²)` of `L_W[φ] = h` with `ψ = φ/(iW)` satisfying `\|ψ\| ≤ C ‖h‖_**` on `0 < \|x\| ≤ 2`, and `\|Re ψ\| ≤ C \|x\| ‖h‖_**`, `\|Im ψ\| ≤ C ‖h‖_**` on `\|x\| ≥ 2`. |
-| 5 | `exists_eq_of_linearizedOp_eq_zero` | **Nondegeneracy** ((A1) of the note). Every bounded `φ ∈ C²(ℝ²)` with `L_W[φ] = 0` on `ℝ²` is `a iW + b ∂_{x₁}W + c ∂_{x₂}W` for some real `a, b, c`. |
+**The vortex.** The Ginzburg–Landau equation Δu + (1 − |u|²) u = 0 in the plane has a solution of degree one of the
+form W(x) = w(r) e^{iθ}, where the profile w solves the ODE
 
-The norms `‖·‖_*` and `‖·‖_**` are (1.15) and (1.16) of the paper (`normStar`, `normStarStar`).
-The fifth theorem reads:
+    w'' + w'/r − w/r² + (1 − w²) w = 0  (r > 0),   w(0) = 0,   w(r) → 1  (r → ∞).
+
+Near the origin the solutions with w(0) = 0 behave like αr, and existence is proved by shooting in the slope α: exactly
+one choice gives a solution that tends to 1. The formalisation proves that the profile is unique, positive and
+increasing, with 0 < w < 1 on (0, ∞), and that W is smooth and vanishes only at the origin.
+
+**Nondegeneracy.** The degree-one vortex is a basic building block for singular perturbation constructions in Ginzburg–Landau type equations. Each such construction needs to invert
+the linearised operator
+
+    L_W[φ] = Δφ + (1 − |W|²) φ − 2 Re(W̄ φ) W .
+
+The Ginzburg–Landau equation is invariant under rotations of the phase, u ↦ e^{iγ}u, and under translations, so differentiating the
+families e^{iγ}W and W(· − ξ) gives three bounded solutions of L\_W[φ] = 0: iW, ∂\_{x₁}W and ∂\_{x₂}W. Nondegeneracy
+says that there are no others: every bounded solution is a real linear combination of these Jacobi fields.
+
+**Solvability.** The inverse of L\_W loses decay at infinity. The paper measures φ and h through the quotients
+ψ = φ/(iW) = ψ₁ + iψ₂ and h/(iW) = h₁ + ih₂, in the norms
+
+    ‖φ‖_*  = sup_{0<|x|≤2} |ψ| + sup_{|x|≥2} |ψ₁| / (log |x|)² + sup_{|x|≥2} |ψ₂|,
+    ‖h‖_** = sup_{|x|≤2} |h| + sup_{|x|≥2} |x|² |h₁| + sup_{|x|≥2} |h₂|,
+
+which separate the phase direction ψ₁ from the modulus direction ψ₂. Theorem 1.1 says that for every locally Hölder
+continuous h with ‖h‖\_\*\* < ∞ and ∫ Re(h ∂\_{x\_j}W̄) dx = 0 (j = 1, 2) there is φ ∈ C²(ℝ²) with L\_W[φ] = h and
+‖φ‖\_\* ≤ C ‖h‖\_\*\*, with C depending only on the vortex. Remark 1.2 drops the orthogonality conditions: a solution still
+exists, but its phase part may grow linearly, |ψ₁(x)| ≤ C |x| ‖h‖\_\*\* for |x| ≥ 2.
+
+### The statements in Lean
+
+These are the five theorems of [`Challenge.lean`](Challenge.lean) (namespace `GLChallenge`), verbatim except for
+their docstrings. The file imports only Mathlib and contains every definition the statements use (`IsVortexProfile`,
+`vortex`, `linearizedOp`, `psi`, `normStar`, `normStarStar`, `SatisfiesOrthogonality`, `LocallyHolder`), so to
+check what is proved it is enough to read this one file against the paper. Each proof is `sorry` there;
+[`Solution.lean`](Solution.lean) supplies the proofs (see [Comparator](#comparator)).
 
 ```lean
+/-- **Existence and uniqueness of the degree-one radial profile**. -/
+theorem isVortexProfile_exists_unique :
+    (∃ w : ℝ → ℝ, IsVortexProfile w) ∧
+      ∀ w₁ w₂ : ℝ → ℝ, IsVortexProfile w₁ → IsVortexProfile w₂ →
+        ∀ r : ℝ, 0 ≤ r → w₁ r = w₂ r
+
+/-- **The vortex vanishes only at the origin**. -/
+theorem IsVortexProfile.pos_and_vortex_ne_zero {w : ℝ → ℝ} (hw : IsVortexProfile w) :
+    (∀ r : ℝ, 0 < r → 0 < w r) ∧ ∀ x : ℝ², x ≠ 0 → vortex w x ≠ 0
+
+/-- **Nondegeneracy** of the degree-one vortex. -/
 theorem exists_eq_of_linearizedOp_eq_zero (w : ℝ → ℝ) (hw : IsVortexProfile w) (φ : ℝ² → ℂ)
     (hφ : ContDiff ℝ 2 φ) (hbdd : ∃ M : ℝ, ∀ x, ‖φ x‖ ≤ M)
     (hL : ∀ x, linearizedOp w φ x = 0) :
     ∃ a b c : ℝ, ∀ x, φ x = (a : ℂ) * (Complex.I * vortex w x)
       + (b : ℂ) * fderiv ℝ (vortex w) x (EuclideanSpace.single 0 1)
       + (c : ℂ) * fderiv ℝ (vortex w) x (EuclideanSpace.single 1 1)
+
+/-- **Theorem 1.1** of the paper. -/
+theorem exists_solution_of_orthogonal (w : ℝ → ℝ) (hw : IsVortexProfile w) :
+    ∃ C : ℝ≥0, 0 < C ∧ ∀ h : ℝ² → ℂ, LocallyHolder h → normStarStar w h < ⊤ →
+      SatisfiesOrthogonality w h →
+      ∃ φ : ℝ² → ℂ, ContDiff ℝ 2 φ ∧ (∀ x, linearizedOp w φ x = h x) ∧
+        normStar w φ ≤ C * normStarStar w h
+
+/-- **Remark 1.2** of the paper, with an additional bound near the origin. -/
+theorem exists_solution (w : ℝ → ℝ) (hw : IsVortexProfile w) :
+    ∃ C : ℝ≥0, 0 < C ∧ ∀ h : ℝ² → ℂ, LocallyHolder h → normStarStar w h < ⊤ →
+      ∃ φ : ℝ² → ℂ, ContDiff ℝ 2 φ ∧ (∀ x, linearizedOp w φ x = h x) ∧
+        (⨆ (x : ℝ²) (_ : 0 < ‖x‖ ∧ ‖x‖ ≤ 2), ‖psi w φ x‖ₑ) ≤ C * normStarStar w h ∧
+        ∀ x : ℝ², 2 ≤ ‖x‖ →
+          ‖(psi w φ x).re‖ₑ ≤ C * ‖x‖ₑ * normStarStar w h ∧
+          ‖(psi w φ x).im‖ₑ ≤ C * normStarStar w h
 ```
 
-It states the inclusion of the bounded kernel in the span. The converse, that `iW`, `∂_{x₁}W` and
-`∂_{x₂}W` are themselves bounded kernel elements, is not stated.
+Here `ℝ²` is `EuclideanSpace ℝ (Fin 2)`, `IsVortexProfile w` says that w is continuous on [0, ∞), C² on (0, ∞), solves
+w'' + w'/r − w/r² + (1 − w²) w = 0 there, w(0) = 0 and w(r) → 1, and the norms take values in [0, ∞].
 
-## Status
+### How the statements relate to the paper
 
-- All five theorems are proved in `Solution.lean`. `#print axioms` shows only `propext`,
-  `Classical.choice` and `Quot.sound` for each of them.
-- The library `GLSolvability/` has no `sorry`. The only `sorry`s in the repository are the five
-  proofs in `Challenge.lean`, which stay unproved by design.
-- `Challenge.lean` is frozen: the author approved its statements on 12 Dec 2026, and the fifth
-  theorem was added at the author's request on 16 Dec 2026. Its SHA-256 is recorded in
-  [`Challenge.lean.sha256`](Challenge.lean.sha256).
-- [`comparator.json`](comparator.json) configures the
-  [comparator](https://github.com/leanprover/comparator) for the five theorems. `lakefile.toml`
-  declares `Challenge` and `Solution` as libraries, so `lake build Challenge Solution` builds the
-  two modules it compares. The comparator has not been run yet.
+The paper leaves some conventions implicit. The Lean statements make the following choices:
 
-## Repository layout
+1. **Regularity.** h is locally Hölder continuous, and φ ∈ C²(ℝ²) solves L\_W[φ] = h pointwise. The paper does not
+   state the regularity of h or the notion of solution.
+2. **Orthogonality.** The conditions are ∫ Re(h ∂\_{x\_j}W̄) dx = 0, requiring only this real integrand to be
+   integrable. The paper's Re ∫ h ∂\_{x\_j}W̄ dx need not exist when ‖h‖\_\*\* < ∞, so this is a strict generalisation.
+3. **The profile.** The theorems hold for every w with `IsVortexProfile w`. Together with existence and uniqueness,
+   this means the statements assume nothing about the vortex beyond its defining equation.
+4. **Remark 1.2.** The Lean statement adds sup\_{0<|x|≤2} |ψ| ≤ C ‖h‖\_\*\*, which Remark 1.2 does not state but its
+   proof gives.
+5. **The origin.** Suprema involving ψ exclude the origin, where ψ = φ/(iW) is undefined.
+6. **Nondegeneracy** is stated as an inclusion: every bounded solution lies in the span. The reverse inclusion (that
+   iW, ∂\_{x₁}W and ∂\_{x₂}W are bounded solutions) is not part of the statement.
 
-- [`Challenge.lean`](Challenge.lean): the definitions and the five theorem statements, Mathlib
-  only, with `sorry` proofs.
-- [`Solution.lean`](Solution.lean): `Challenge.lean` with the proofs, each a short bridge to the
-  library.
-- [`GLSolvability/`](GLSolvability): the library.
-  - `Statements/`: copies of the definitions and statements of `Challenge.lean`, one per file.
-  - `Proofs/`: one short file per main theorem.
-  - `Infra/`: the supporting library, organised by section of the paper (profile, Fourier modes,
-    mode-by-mode analysis, annular and disc problems).
-  - `Mathlib/`: general results that belong in Mathlib, at the paths Mathlib would use.
-- [`BLUEPRINT.md`](BLUEPRINT.md): the dependency map from Mathlib to the five targets, with the
-  proof of each node.
-- [`AXIOM_STATUS.md`](AXIOM_STATUS.md): status and axioms of each blueprint node.
-- [`PROGRESS.md`](PROGRESS.md): what has been done.
-- [`ERRATA.md`](ERRATA.md): the approved errata in the paper.
-- [`notes/informal-statements.tex`](notes/informal-statements.tex): the informal specification that
-  `Challenge.lean` translates.
-- [`comparator.json`](comparator.json): the comparator configuration (challenge and solution
-  modules, the five theorems, the permitted axioms).
-- [`scripts/`](scripts): the checks below.
-- [`CLAUDE.md`](CLAUDE.md): instructions for the AI assistants that write the Lean code.
+## How a result counts as "proved" here
 
-## Building and checking
+1. **The statement is fixed first.** The statements and definitions in `Challenge.lean` were written and approved by
+   the author, and frozen on 12 Dec 2026, before the proofs were written. The nondegeneracy theorem was added as a
+   fifth statement on 16 Dec 2026. The file's SHA-256 hash is recorded in [`Challenge.lean.sha256`](Challenge.lean.sha256),
+   and CI fails if the file changes without the hash being updated. Every later change to the file is recorded,
+   with its reason, in [`AXIOM_STATUS.md`](AXIOM_STATUS.md); none changed an existing definition or statement.
+2. **No gaps.** The proofs contain no `sorry`, and nothing is assumed: no added axioms, no hypotheses beyond those in
+   the statements. Automated checks enforce this on every change.
+3. **The same statements.** The library keeps its own copies of the definitions and statements
+   (`GLSolvability/Statements/`). A check compares them with `Challenge.lean` term by term, and confirms that
+   importing the library leaves `Challenge.lean` unchanged.
+4. **Reviewed plan.** Before any proof was written, the plan of the proof in [`BLUEPRINT.md`](BLUEPRINT.md) was
+   audited against the paper by separate Claude sessions that had not written it, and the new arguments it needed
+   were re-derived ([audit record](BLUEPRINT.md#5-audit-record)).
 
-The project uses Lean `v4.33.1` and Mathlib `v4.33.1`. With a working
-[Lean installation](https://leanprover-community.github.io/get_started.html):
+## How to verify
+
+You need git and [elan](https://github.com/leanprover/elan), which installs the Lean version pinned in
+[`lean-toolchain`](lean-toolchain) (v4.33.1). In a clone of this repository:
 
 ```bash
-lake exe cache get                     # download precompiled Mathlib
-lake build                             # build the library
-lake build Challenge Solution          # the two modules the comparator builds
-lake env lean Solution.lean            # compile the solution
-./scripts/check_statements.sh          # Statements/ matches Challenge.lean
-./scripts/check_solution.sh            # the five theorems use only the standard axioms
-python3 scripts/check_layout.py        # every file starts with `module`; size limits
-sha256sum --check Challenge.lean.sha256
+lake exe cache get              # download Mathlib's prebuilt files (Mathlib v4.33.1)
+lake build                      # build the library GLSolvability: Lean checks every proof
+lake build Challenge Solution   # build the statements and their proofs
 ```
 
-CI runs these checks on pushes and pull requests to `main` that change Lean files, the scripts or
-the toolchain. A file that imports all of Mathlib uses about 5.6 GB of memory.
+`lake build Challenge` prints five `declaration uses 'sorry'` warnings, one for each theorem of `Challenge.lean`; this
+is by design. To check the proofs, run
+
+```bash
+./scripts/check_solution.sh
+```
+
+It compiles `Solution.lean`, fails if it uses `sorry`, and runs `#print axioms` on its five theorems. The expected
+report for each is
+
+```text
+'GLChallenge.exists_solution_of_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+and similarly for the other four. Then
+
+```bash
+./scripts/check_statements.sh
+```
+
+checks that the library's copies of the statements agree with `Challenge.lean`.
+
+Continuous integration runs all of these on every change, together with the hash check of `Challenge.lean` and a
+check that every Lean file is a Lean module within the size limits
+([workflow](.github/workflows/build-project.yml)).
+
+**Size.** The repository has 189 Lean files with about 47,800 lines: the library `GLSolvability` (186 files, about
+47,400 lines), of which the proof itself (`GLSolvability/Infra/`) has 126 files and about 38,800 lines and the general
+results for Mathlib (`GLSolvability/Mathlib/`) 40 files and about 7,700 lines.
+
+### Comparator
+
+[`Challenge.lean`](Challenge.lean) states the five results in one file of 153 lines that imports only Mathlib, with
+each proof left as `sorry`. [`Solution.lean`](Solution.lean) repeats its definitions and statements verbatim, imports
+the library, and proves each theorem from it. Lean's [comparator](https://github.com/leanprover/comparator), configured
+by [`comparator.json`](comparator.json), checks that the two files state the same theorems about the same definitions
+and that the Solution uses only the standard axioms.
+
+**What has been run.** CI builds both files and runs `check_solution.sh`, which performs the axiom check. The
+comparator itself has not yet been run on this repository.
+
+## Mathematics in the library
+
+The proof is in [`GLSolvability/Infra/`](GLSolvability/Infra), organised by the sections of the paper. Each file
+opens with a docstring naming the result it formalises and its node in [`BLUEPRINT.md`](BLUEPRINT.md).
+
+- `Profile/`: existence of the profile by shooting, positivity by reflection, uniqueness, monotonicity, asymptotics
+  at 0 and at ∞ (for example w = 1 − 1/(2r²) − 9/(8r⁴) + O(r⁻⁶)), and smoothness of W.
+- `Setup/`: the polar form and symmetries of W, the translation derivatives ∂\_{x\_j}W, the calculus of the two norms,
+  and integrability of the orthogonality integrand.
+- `Fourier/`: the polar form of L\_W[iWψ], the ODE systems for the angular Fourier modes, the splitting of h into
+  modes 0, 1, 2 and a high-mode remainder, and Fejér truncation of the remainder.
+- `ModeSystem/`: the common theory of the mode-k ODE systems: Euler model systems, the Lagrange pairing, variation of
+  parameters, an energy identity, positivity propagation and Green operators.
+- `ModeZero/`, `ModeOne/`, `HigherModes/`: solvability in mode 0 (§2 of the paper), mode 1 (§3) and modes k ≥ 2 (§4),
+  including nondegeneracy in each mode.
+- `Annulus/`, `HighModes/`: the high modes (§5): estimates on annuli, finite-mode Dirichlet problems on discs, an
+  estimate uniform in the radius and the number of modes by a blow-up argument and a Liouville theorem, and the
+  passage to the plane.
+- `Elliptic/`: the elliptic theory in the plane the proof needs: interior gradient estimates, regularity of weak
+  solutions, compactness, a boundary barrier, and a removable singularity at the origin for L\_W.
+- `Assembly.lean` and `Kernel.lean`: the assembly of the modes into Theorem 1.1 and Remark 1.2, and nondegeneracy.
+
+[`GLSolvability/Mathlib/`](GLSolvability/Mathlib) contains general results not yet in Mathlib, with paths that mirror
+Mathlib's: linear ODE theory and the one-dimensional maximum principle, the Laplacian in polar coordinates, the weak
+maximum principle, the logarithmic potential and its Hölder estimates, Weyl's lemma and removable singularities for
+harmonic functions, the Fejér kernel, polar coordinates on `EuclideanSpace ℝ (Fin 2)`, and a diagonal Arzelà–Ascoli
+theorem.
+
+## Papers
+
+| key | reference |
+|---|---|
+| target | M. del Pino, R. Juneman, M. Musso, *Solvability for the Ginzburg–Landau equation linearized at the degree-one vortex*, J. Funct. Anal. 289 (2025) 111105, arXiv:2410.12646 |
+| HH94 | R.-M. Hervé, M. Hervé, *Étude qualitative des solutions réelles d'une équation différentielle liée à l'équation de Ginzburg–Landau*, Ann. Inst. H. Poincaré Anal. Non Linéaire 11 (1994) 427–440 (local solutions near the origin; positivity) |
+| CEQ94 | X. Chen, C. M. Elliott, T. Qi, *Shooting method for vortex solutions of a complex-valued Ginzburg–Landau equation*, Proc. Roy. Soc. Edinburgh Sect. A 124 (1994) 1075–1088 (existence by shooting; positivity) |
+| PR00 | F. Pacard, T. Rivière, *Linear and Nonlinear Aspects of Vortices*, Birkhäuser (2000) (nondegeneracy; cited by the paper, replaced here by a direct proof) |
+
+## Documents
+
+- [ERRATA.md](ERRATA.md): errata in the paper, with derivations.
+- [BLUEPRINT.md](BLUEPRINT.md): the dependency map of the proof, from Mathlib to the five statements, with the
+  author's decisions (§3) and the audit record (§5).
+- [AXIOM\_STATUS.md](AXIOM_STATUS.md): the status ledger of the blueprint nodes and the record of the frozen
+  statements.
+
+## How this was made
+
+The Lean code was written with [Claude Code](https://www.anthropic.com/claude-code) under the direction of Rowan
+Juneman, in November and December 2026. The author wrote and approved the statements in `Challenge.lean` and the
+decisions recorded in [`BLUEPRINT.md`](BLUEPRINT.md) §3. The plan of the proof and the errata were audited by separate
+Claude sessions that had not written what they checked; in this repository, "independent" refers to such separate
+sessions, not to human referees. Lean's kernel checks every proof against the statements.
 
 ## License
 
-Apache 2.0; see [`LICENSE`](LICENSE).
+This repository is released under the Apache License 2.0; see [`LICENSE`](LICENSE).
+
+## Citation
+
+If you use this formalisation, please cite the paper it formalises: M. del Pino, R. Juneman, M. Musso, *Solvability
+for the Ginzburg–Landau equation linearized at the degree-one vortex*, J. Funct. Anal. 289 (2025) 111105,
+[arXiv:2410.12646](https://arxiv.org/abs/2410.12646).

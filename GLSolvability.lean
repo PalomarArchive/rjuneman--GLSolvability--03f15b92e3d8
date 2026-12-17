@@ -1,6 +1,5 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
-public import GLSolvability.Example
 public import GLSolvability.Infra.Annulus.AngularDeriv
 public import GLSolvability.Infra.Annulus.Coupled
 public import GLSolvability.Infra.Annulus.FourierBound

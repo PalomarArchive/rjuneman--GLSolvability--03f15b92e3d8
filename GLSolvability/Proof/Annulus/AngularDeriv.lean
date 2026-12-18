@@ -266,7 +266,7 @@ theorem angularMode_radial_mul (g : ℝ → ℝ) (q : ℝ² → ℂ) {r : ℝ} (
     angularMode (fun x ↦ (g ‖x‖ : ℂ) * q x) j r = g r * angularMode q j r := by
   unfold angularMode
   simp only [EuclideanSpace.norm_polar, abs_of_nonneg hr]
-  exact fourierCoeffOn.const_mul _ _ _ _
+  exact AddCircle.fourierCoeffOn_const_mul _ _ _ _
 
 /-- The modes on a circle of a function vanishing there are zero. -/
 theorem angularMode_eq_zero_of_eq_zero {q : ℝ² → ℂ} {r : ℝ} (hr : 0 < r)

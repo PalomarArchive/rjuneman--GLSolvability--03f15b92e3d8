@@ -131,14 +131,14 @@ private theorem integral_ef (m : ℤ) :
 private def coef (f : ℝ → ℂ) (j : ℤ) : ℂ := (2 * π)⁻¹ • ∫ φ in -π..π, ef (-j) φ * f φ
 
 private theorem fourier_eq_ef (j : ℤ) (θ : ℝ) :
-    @fourier (2 * π) j (θ : AddCircle (2 * π)) = ef j θ := by
-  rw [fourier_coe_apply, ef, Complex.ofReal_mul, Complex.ofReal_ofNat]
+    @AddCircle.fourier (2 * π) j (θ : AddCircle (2 * π)) = ef j θ := by
+  rw [AddCircle.fourier_coe_apply, ef, Complex.ofReal_mul, Complex.ofReal_ofNat]
   congr 1
   field_simp [Real.pi_ne_zero]
 
 private theorem angularMode_eq_coef (q : ℝ² → ℂ) (j : ℤ) (r : ℝ) :
     angularMode q j r = coef (fun φ ↦ q (polar r φ)) j := by
-  rw [angularMode, fourierCoeffOn_eq_integral _ _ (neg_lt_self pi_pos),
+  rw [angularMode, AddCircle.fourierCoeffOn_eq_integral _ _ (neg_lt_self pi_pos),
     show π - -π = 2 * π by ring, one_div]
   simp only [fourier_eq_ef, smul_eq_mul, coef]
 

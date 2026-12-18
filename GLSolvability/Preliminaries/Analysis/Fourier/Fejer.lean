@@ -19,7 +19,7 @@ kernel.
 
 Here `F_N` is written as the real cosine sum `∑_{|j| ≤ N} (1 - |j| / (N + 1)) cos(jt)`, and the
 convolution is normalized as `(σ_N g)(θ) = (2π)⁻¹ ∫_{-π}^{π} F_N(t) g(θ - t) dt`. Coefficients are
-`fourierCoeffOn (neg_lt_self pi_pos)`, as in
+`AddCircle.fourierCoeffOn (neg_lt_self pi_pos)`, as in
 `GLSolvability/Preliminaries/Analysis/Fourier/Circle.lean`.
 
 ## Main definitions
@@ -175,8 +175,8 @@ theorem continuous_fejerKernel (N : ℕ) : Continuous (fejerKernel N) := by
   exact continuous_finsetSum _ fun j _ ↦ continuous_const.mul (by fun_prop)
 
 private theorem mode_eq_fourier (j : ℤ) (t : ℝ) :
-    mode j t = @fourier (2 * π) j (t : AddCircle (2 * π)) := by
-  rw [fourier_coe_apply, mode, Complex.ofReal_mul, Complex.ofReal_ofNat]
+    mode j t = @AddCircle.fourier (2 * π) j (t : AddCircle (2 * π)) := by
+  rw [AddCircle.fourier_coe_apply, mode, Complex.ofReal_mul, Complex.ofReal_ofNat]
   congr 1
   field_simp [Real.pi_ne_zero]
 
@@ -185,16 +185,16 @@ private theorem integral_modes (j n : ℤ) :
     (2 * π)⁻¹ • (∫ t in -π..π, mode (-n) t * mode j t) =
       if j = n then (1 : ℂ) else 0 := by
   let : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
-  have h := congrFun (fourierCoeff_fourier (T := 2 * π) j) n
-  rw [fourierCoeff_eq_intervalIntegral _ _ (-π),
+  have h := congrFun (AddCircle.fourierCoeff_fourier (T := 2 * π) j) n
+  rw [AddCircle.fourierCoeff_eq_intervalIntegral _ _ (-π),
     show -π + 2 * π = π by ring] at h
   simpa only [one_div, ← mode_eq_fourier, smul_eq_mul, Pi.single_apply, eq_comm] using h
 
 /-- On one period, the Fourier coefficient is the normalized integral against a mode. -/
 private theorem fourierCoeffOn_eq_mode_integral (g : ℝ → ℂ) (n : ℤ) :
-    fourierCoeffOn (neg_lt_self pi_pos) g n =
+    AddCircle.fourierCoeffOn (neg_lt_self pi_pos) g n =
       (2 * π)⁻¹ • ∫ t in -π..π, mode (-n) t * g t := by
-  rw [fourierCoeffOn_eq_integral, show π - -π = 2 * π by ring, one_div]
+  rw [AddCircle.fourierCoeffOn_eq_integral, show π - -π = 2 * π by ring, one_div]
   simp only [← mode_eq_fourier, smul_eq_mul]
 
 /-- The coefficient of a finite sum of modes is obtained by selecting its matching frequency. -/
@@ -241,7 +241,7 @@ private theorem fejerMean_eq_modes {g : ℝ → ℂ} (hg : Continuous g)
     (hper : Function.Periodic g (2 * π)) (N : ℕ) (θ : ℝ) :
     fejerMean N g θ =
       ∑ j ∈ Finset.Icc (-(N : ℤ)) N,
-        ((weight N j : ℂ) * fourierCoeffOn (neg_lt_self pi_pos) g j) * mode j θ := by
+        ((weight N j : ℂ) * AddCircle.fourierCoeffOn (neg_lt_self pi_pos) g j) * mode j θ := by
   let f (t : ℝ) := (fejerKernel N (θ - t) : ℂ) * g t
   have hf : Function.Periodic f (2 * π) := by
     intro t
@@ -274,7 +274,7 @@ theorem fejerMean_eq_sum {g : ℝ → ℂ} (hg : Continuous g)
     (hper : Function.Periodic g (2 * π)) (N : ℕ) (θ : ℝ) :
     fejerMean N g θ =
       ∑ j ∈ Finset.Icc (-(N : ℤ)) N,
-        ((1 - |(j : ℝ)| / (N + 1) : ℝ) : ℂ) * fourierCoeffOn (neg_lt_self pi_pos) g j *
+        ((1 - |(j : ℝ)| / (N + 1) : ℝ) : ℂ) * AddCircle.fourierCoeffOn (neg_lt_self pi_pos) g j *
           Complex.exp (j * θ * Complex.I) := by
   rw [fejerMean_eq_modes hg hper]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
@@ -286,8 +286,9 @@ theorem fejerMean_eq_sum {g : ℝ → ℂ} (hg : Continuous g)
 `(σ_N g)^ₙ = (1 - |n| / (N + 1)) ĝₙ` if `|n| ≤ N`, and `0` otherwise. -/
 theorem fourierCoeffOn_fejerMean {g : ℝ → ℂ} (hg : Continuous g)
     (hper : Function.Periodic g (2 * π)) (N : ℕ) (n : ℤ) :
-    fourierCoeffOn (neg_lt_self pi_pos) (fejerMean N g) n =
-      if |n| ≤ N then ((1 - |(n : ℝ)| / (N + 1) : ℝ) : ℂ) * fourierCoeffOn (neg_lt_self pi_pos) g n
+    AddCircle.fourierCoeffOn (neg_lt_self pi_pos) (fejerMean N g) n =
+      if |n| ≤ N then
+        ((1 - |(n : ℝ)| / (N + 1) : ℝ) : ℂ) * AddCircle.fourierCoeffOn (neg_lt_self pi_pos) g n
       else 0 := by
   rw [fourierCoeffOn_eq_mode_integral]
   simp_rw [fejerMean_eq_modes hg hper, coeff_sum_modes]

@@ -123,11 +123,11 @@ theorem IsVortexProfile.norm_le_of_isAnnularModeSolution_massless (hw : IsVortex
 private theorem norm_angularMode_le {q : ℝ² → ℂ} {r B : ℝ} (j : ℤ)
     (hB : ∀ θ : ℝ, ‖q (polar r θ)‖ ≤ B) : ‖angularMode q j r‖ ≤ B := by
   have hT : 0 < π - -π := by linarith [pi_pos]
-  rw [angularMode, fourierCoeffOn_eq_integral, norm_smul]
+  rw [angularMode, AddCircle.fourierCoeffOn_eq_integral, norm_smul]
   have hI := intervalIntegral.norm_integral_le_of_norm_le_const (a := -π) (b := π) (C := B)
-    (f := fun θ : ℝ ↦ (fourier (-j)) (θ : AddCircle (π - -π)) • q (polar r θ))
-    (fun θ _ ↦ by rw [norm_smul, fourier_apply, Circle.norm_coe, one_mul]; exact hB θ)
-  calc ‖1 / (π - -π)‖ * ‖∫ θ in -π..π, (fourier (-j)) (θ : AddCircle (π - -π)) •
+    (f := fun θ : ℝ ↦ (AddCircle.fourier (-j)) (θ : AddCircle (π - -π)) • q (polar r θ))
+    (fun θ _ ↦ by rw [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]; exact hB θ)
+  calc ‖1 / (π - -π)‖ * ‖∫ θ in -π..π, (AddCircle.fourier (-j)) (θ : AddCircle (π - -π)) •
         q (polar r θ)‖
       ≤ ‖1 / (π - -π)‖ * (B * |π - -π|) := mul_le_mul_of_nonneg_left hI (norm_nonneg _)
     _ = B := by

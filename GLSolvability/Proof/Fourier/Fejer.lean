@@ -176,14 +176,14 @@ private theorem angularMode_psi_neg_one (H : ℝ² → ℂ) {r : ℝ} (hr : 0 < 
     angularMode (psi w H) (-1) r =
       (Complex.I * w r)⁻¹ * ((2 * π)⁻¹ • ∫ θ in -π..π, H (polar r θ)) := by
   by_cases hw0 : (w r : ℂ) = 0
-  · rw [angularMode, fourierCoeffOn_eq_integral]
+  · rw [angularMode, AddCircle.fourierCoeffOn_eq_integral]
     simp [psi_polar_eq H hr, hw0]
-  rw [angularMode, fourierCoeffOn_eq_integral, show π - -π = 2 * π by ring, one_div,
+  rw [angularMode, AddCircle.fourierCoeffOn_eq_integral, show π - -π = 2 * π by ring, one_div,
     mul_smul_comm, ← intervalIntegral.integral_const_mul]
   congr 1
   apply intervalIntegral.integral_congr
   intro θ _
-  simp only [neg_neg, fourier_coe_apply, psi_polar_eq H hr, smul_eq_mul]
+  simp only [neg_neg, AddCircle.fourier_coe_apply, psi_polar_eq H hr, smul_eq_mul]
   have he : Complex.exp (2 * π * Complex.I * ((1 : ℤ) : ℂ) * (θ : ℂ) / ((2 * π : ℝ) : ℂ)) =
       Complex.exp (θ * Complex.I) := by
     congr 1

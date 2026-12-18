@@ -55,7 +55,7 @@ namespace GLSolvability
 /-- The complex angular mode `q̂_j(r) = (2π)⁻¹ ∫_{−π}^{π} q(r e^{iθ}) e^{−ijθ} dθ` (global
 invariant 4 of the blueprint). -/
 def angularMode (q : EuclideanSpace ℝ (Fin 2) → ℂ) (j : ℤ) (r : ℝ) : ℂ :=
-  fourierCoeffOn (neg_lt_self pi_pos) (fun θ ↦ q (polar r θ)) j
+  AddCircle.fourierCoeffOn (neg_lt_self pi_pos) (fun θ ↦ q (polar r θ)) j
 
 /-- The two types of angular modes `k ≥ 1` in (1.20) and (1.22) of the paper. -/
 inductive ModeType
@@ -140,16 +140,16 @@ theorem continuous_frequency (j : ℤ) : Continuous (frequency j) := by
 
 /-- The frequency `e^{ijθ}` is the Fourier character of the circle of length `2π`. -/
 theorem frequency_eq_fourier (j : ℤ) (θ : ℝ) :
-    frequency j θ = @fourier (2 * π) j (θ : AddCircle (2 * π)) := by
-  rw [fourier_coe_apply, frequency, Complex.ofReal_mul, Complex.ofReal_ofNat]
+    frequency j θ = @AddCircle.fourier (2 * π) j (θ : AddCircle (2 * π)) := by
+  rw [AddCircle.fourier_coe_apply, frequency, Complex.ofReal_mul, Complex.ofReal_ofNat]
   congr 1
   field_simp [Real.pi_ne_zero]
 
 /-- Integrating against the negative frequency computes the coefficient on one period. -/
 theorem fourierCoeffOn_eq_integral_frequency (g : ℝ → ℂ) (j : ℤ) :
-    fourierCoeffOn (neg_lt_self pi_pos) g j =
+    AddCircle.fourierCoeffOn (neg_lt_self pi_pos) g j =
       (2 * π)⁻¹ • ∫ θ in -π..π, frequency (-j) θ * g θ := by
-  rw [fourierCoeffOn_eq_integral, show π - -π = 2 * π by ring, one_div]
+  rw [AddCircle.fourierCoeffOn_eq_integral, show π - -π = 2 * π by ring, one_div]
   simp only [← frequency_eq_fourier, smul_eq_mul]
 
 private theorem frequency_nat (k : ℕ) (θ : ℝ) :
@@ -165,8 +165,8 @@ private theorem frequency_neg_nat (k : ℕ) (θ : ℝ) :
 
 /-- The sum and difference of the two opposite coefficients isolate cosine and sine. -/
 private theorem coeff_sum_sub {g : ℝ → ℂ} (hg : Continuous g) (k : ℕ) :
-    let p := fourierCoeffOn (neg_lt_self pi_pos) g k
-    let m := fourierCoeffOn (neg_lt_self pi_pos) g (-k)
+    let p := AddCircle.fourierCoeffOn (neg_lt_self pi_pos) g k
+    let m := AddCircle.fourierCoeffOn (neg_lt_self pi_pos) g (-k)
     p + m = π⁻¹ • (∫ θ in -π..π, (cos (k * θ) : ℂ) * g θ) ∧
       m - p = π⁻¹ • (∫ θ in -π..π, (sin (k * θ) : ℂ) * Complex.I * g θ) := by
   dsimp only
@@ -299,13 +299,14 @@ private theorem integral_frequencies (j n : ℤ) :
     (2 * π)⁻¹ • (∫ θ in -π..π, frequency (-n) θ * frequency j θ) =
       if n = j then (1 : ℂ) else 0 := by
   let : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
-  have h := congrFun (fourierCoeff_fourier (T := 2 * π) j) n
-  rw [fourierCoeff_eq_intervalIntegral _ _ (-π), show -π + 2 * π = π by ring] at h
+  have h := congrFun (AddCircle.fourierCoeff_fourier (T := 2 * π) j) n
+  rw [AddCircle.fourierCoeff_eq_intervalIntegral _ _ (-π), show -π + 2 * π = π by ring] at h
   simpa only [one_div, ← frequency_eq_fourier, smul_eq_mul, Pi.single_apply, eq_comm] using h
 
 /-- The Fourier coefficient of a linear combination of two frequencies. -/
 private theorem coeff_two_frequencies (a b : ℂ) (j k n : ℤ) :
-    fourierCoeffOn (neg_lt_self pi_pos) (fun θ ↦ a * frequency j θ + b * frequency k θ) n =
+    AddCircle.fourierCoeffOn (neg_lt_self pi_pos)
+        (fun θ ↦ a * frequency j θ + b * frequency k θ) n =
       (if n = j then a else 0) + (if n = k then b else 0) := by
   have hi (c : ℂ) (m : ℤ) : IntervalIntegrable
       (fun θ ↦ c * (frequency (-n) θ * frequency m θ)) volume (-π) π :=

@@ -219,7 +219,7 @@ private theorem hasModesAtLeast_const_mul {q : ℝ² → ℂ} {m : ℕ} {s : Set
     (h : HasModesAtLeast q m s) (c : ℂ) : HasModesAtLeast (fun x ↦ c * q x) m s := by
   intro r hr j hj
   have he : angularMode (fun x ↦ c * q x) j r = c * angularMode q j r :=
-    fourierCoeffOn.const_mul _ _ _ _
+    AddCircle.fourierCoeffOn_const_mul _ _ _ _
   rw [he, h r hr j hj, mul_zero]
 
 /-- Real multiples of disc solutions are disc solutions (for D9's normalization). -/

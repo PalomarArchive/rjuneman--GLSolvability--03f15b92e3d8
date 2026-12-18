@@ -14,8 +14,8 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 # Fourier coefficients of periodic functions on the circle
 
 Node M4 of `BLUEPRINT.md`. The angular Fourier modes of the paper are the coefficients
-`fourierCoeffOn (neg_lt_self pi_pos) f n = (2π)⁻¹ ∫_{-π}^{π} e^{-inθ} f(θ) dθ` of a `2π`-periodic
-function `f : ℝ → ℂ` (blueprint, global invariant 4). This file proves:
+`AddCircle.fourierCoeffOn (neg_lt_self pi_pos) f n = (2π)⁻¹ ∫_{-π}^{π} e^{-inθ} f(θ) dθ` of a
+`2π`-periodic function `f : ℝ → ℂ` (blueprint, global invariant 4). This file proves:
 
 1. a continuous `2π`-periodic function whose coefficients all vanish is zero;
 2. the coefficients of the derivative of a `C¹` periodic function are `i n f̂ₙ`;
@@ -38,7 +38,7 @@ open Real Set MeasureTheory Filter Topology
 whose Fourier coefficients on `[-π, π]` all vanish is zero. -/
 theorem eq_zero_of_fourierCoeffOn_eq_zero {f : ℝ → ℂ} (hf : Continuous f)
     (hper : Function.Periodic f (2 * π))
-    (h : ∀ n : ℤ, fourierCoeffOn (neg_lt_self pi_pos) f n = 0) : f = 0 := by
+    (h : ∀ n : ℤ, AddCircle.fourierCoeffOn (neg_lt_self pi_pos) f n = 0) : f = 0 := by
   let T := π - (-π)
   let : Fact (0 < T) := ⟨sub_pos.mpr (neg_lt_self pi_pos)⟩
   have hp : Function.Periodic f T := by
@@ -47,12 +47,12 @@ theorem eq_zero_of_fourierCoeffOn_eq_zero {f : ℝ → ℂ} (hf : Continuous f)
     ring
   let F : C(AddCircle T, ℂ) :=
     ⟨AddCircle.liftIoc T (-π) f, AddCircle.liftIoc_continuous (hp (-π)).symm hf.continuousOn⟩
-  have hF (n : ℤ) : fourierCoeff F n = 0 := h n
+  have hF (n : ℤ) : AddCircle.fourierCoeff F n = 0 := h n
   have hsum : HasSum (fun _ : ℤ => (0 : C(AddCircle T, ℂ))) F := by
-    have hs : Summable (fourierCoeff F) := by
-      rw [show fourierCoeff F = fun _ => 0 from funext hF]
+    have hs : Summable (AddCircle.fourierCoeff F) := by
+      rw [show AddCircle.fourierCoeff F = fun _ => 0 from funext hF]
       exact summable_zero
-    simpa only [hF, zero_smul] using hasSum_fourier_series_of_summable hs
+    simpa only [hF, zero_smul] using AddCircle.hasSum_fourier_series_of_summable hs
   have hzero : F = 0 := hsum.unique hasSum_zero
   have hlift : (F : AddCircle T → ℂ) = hp.lift := by
     rw [← eqOn_univ, ← AddCircle.coe_image_Ioc_eq T (-π)]
@@ -66,19 +66,19 @@ theorem eq_zero_of_fourierCoeffOn_eq_zero {f : ℝ → ℂ} (hf : Continuous f)
 derivative `f'`, the coefficients of `f'` are `i n f̂ₙ`. -/
 theorem fourierCoeffOn_deriv {f f' : ℝ → ℂ} (hf : ∀ x, HasDerivAt f (f' x) x)
     (hf' : Continuous f') (hper : Function.Periodic f (2 * π)) (n : ℤ) :
-    fourierCoeffOn (neg_lt_self pi_pos) f' n =
-      (n * Complex.I) * fourierCoeffOn (neg_lt_self pi_pos) f n := by
+    AddCircle.fourierCoeffOn (neg_lt_self pi_pos) f' n =
+      (n * Complex.I) * AddCircle.fourierCoeffOn (neg_lt_self pi_pos) f n := by
   have hend : f π = f (-π) := by
     convert hper (-π) using 1
     congr 1
     ring
   by_cases hn : n = 0
   · subst n
-    rw [fourierCoeffOn_eq_integral]
-    simp only [neg_zero, fourier_zero, one_smul, Int.cast_zero, zero_mul]
+    rw [AddCircle.fourierCoeffOn_eq_integral]
+    simp only [neg_zero, AddCircle.fourier_zero, one_smul, Int.cast_zero, zero_mul]
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hf x)
       (hf'.intervalIntegrable _ _), hend, sub_self, smul_zero]
-  · have he := fourierCoeffOn_of_hasDerivAt (neg_lt_self pi_pos) hn
+  · have he := AddCircle.fourierCoeffOn_of_hasDerivAt (neg_lt_self pi_pos) hn
       (fun x _ => hf x) (hf'.intervalIntegrable (-π) π)
     rw [hend, sub_self, mul_zero, zero_sub, one_div, ← div_eq_inv_mul] at he
     have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr pi_pos.ne'
@@ -95,8 +95,8 @@ theorem fourierCoeffOn_deriv {f f' : ℝ → ℂ} (hf : ∀ x, HasDerivAt f (f' 
 `∂_r q`. -/
 theorem hasDerivAt_fourierCoeffOn_of_contDiffOn {q : ℝ → ℝ → ℂ} {a b r : ℝ} (hr : r ∈ Ioo a b)
     (hq : ContDiffOn ℝ 1 (Function.uncurry q) (Ioo a b ×ˢ univ)) (n : ℤ) :
-    HasDerivAt (fun s ↦ fourierCoeffOn (neg_lt_self pi_pos) (q s) n)
-      (fourierCoeffOn (neg_lt_self pi_pos) (fun θ ↦ deriv (fun s ↦ q s θ) r) n) r := by
+    HasDerivAt (fun s ↦ AddCircle.fourierCoeffOn (neg_lt_self pi_pos) (q s) n)
+      (AddCircle.fourierCoeffOn (neg_lt_self pi_pos) (fun θ ↦ deriv (fun s ↦ q s θ) r) n) r := by
   let S : Set (ℝ × ℝ) := Ioo a b ×ˢ univ
   have hS : IsOpen S := isOpen_Ioo.prod isOpen_univ
   let D (p : ℝ × ℝ) := fderiv ℝ (Function.uncurry q) p (1, 0)
@@ -116,9 +116,9 @@ theorem hasDerivAt_fourierCoeffOn_of_contDiffOn {q : ℝ → ℝ → ℂ} {a b r
   have hrJ : r ∈ J := mem_of_mem_nhds hJ
   obtain ⟨B, hB⟩ := (isCompact_Icc.prod isCompact_Icc).exists_bound_of_continuousOn
     (hD.mono (show J ×ˢ Icc (-π) π ⊆ S from fun _ hp => ⟨hsub hp.1, mem_univ _⟩))
-  let K (θ : ℝ) := fourier (-n) (θ : AddCircle (π - (-π)))
+  let K (θ : ℝ) := AddCircle.fourier (-n) (θ : AddCircle (π - (-π)))
   have hK : Continuous K :=
-    (fourier (-n)).continuous.comp (AddCircle.continuous_mk' _)
+    (AddCircle.fourier (-n)).continuous.comp (AddCircle.continuous_mk' _)
   have hslice (s : ℝ) (hs : s ∈ Ioo a b) :
       Continuous (fun θ => K θ • q s θ) := by
     apply hK.smul
@@ -139,7 +139,7 @@ theorem hasDerivAt_fourierCoeffOn_of_contDiffOn {q : ℝ → ℝ → ℂ} {a b r
       exact hB (s, θ) ⟨hs, Ioc_subset_Icc_self hθ'⟩)
     (intervalIntegrable_const)
     (ae_of_all _ fun θ _ s hs => (hd s (hsub hs) θ).const_smul (K θ))
-  simp_rw [fourierCoeffOn_eq_integral]
+  simp_rw [AddCircle.fourierCoeffOn_eq_integral]
   have hpartial (θ : ℝ) : deriv (fun s => q s θ) r = D (r, θ) := (hd r hr θ).deriv
   simp_rw [hpartial]
   exact hi.2.const_smul (1 / (π - (-π)))

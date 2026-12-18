@@ -59,15 +59,15 @@ def IsAnnularModeSolution (w : ℝ → ℝ) (m : ℝ) (j : ℤ) (ρ R : ℝ) (f 
 /-! ### Fourier coefficients of finite sums -/
 
 private theorem exp_int_eq_fourier (j : ℤ) (θ : ℝ) :
-    Complex.exp (j * θ * Complex.I) = @fourier (2 * π) j (θ : AddCircle (2 * π)) := by
-  rw [fourier_coe_apply, Complex.ofReal_mul, Complex.ofReal_ofNat]
+    Complex.exp (j * θ * Complex.I) = @AddCircle.fourier (2 * π) j (θ : AddCircle (2 * π)) := by
+  rw [AddCircle.fourier_coe_apply, Complex.ofReal_mul, Complex.ofReal_ofNat]
   congr 1
   field_simp [Real.pi_ne_zero]
 
 private theorem angularMode_eq_integral (q : ℝ² → ℂ) (j : ℤ) (r : ℝ) :
     angularMode q j r = (2 * π)⁻¹ •
       ∫ θ in -π..π, Complex.exp (↑(-j) * θ * Complex.I) * q (polar r θ) := by
-  rw [angularMode, fourierCoeffOn_eq_integral, show π - -π = 2 * π by ring, one_div]
+  rw [angularMode, AddCircle.fourierCoeffOn_eq_integral, show π - -π = 2 * π by ring, one_div]
   simp only [← exp_int_eq_fourier, smul_eq_mul]
 
 private theorem integral_exp_int (j n : ℤ) :
@@ -75,8 +75,8 @@ private theorem integral_exp_int (j n : ℤ) :
       Complex.exp (↑(-n) * θ * Complex.I) * Complex.exp (↑j * θ * Complex.I)) =
       if n = j then (1 : ℂ) else 0 := by
   let : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
-  have h := congrFun (fourierCoeff_fourier (T := 2 * π) j) n
-  rw [fourierCoeff_eq_intervalIntegral _ _ (-π), show -π + 2 * π = π by ring] at h
+  have h := congrFun (AddCircle.fourierCoeff_fourier (T := 2 * π) j) n
+  rw [AddCircle.fourierCoeff_eq_intervalIntegral _ _ (-π), show -π + 2 * π = π by ring] at h
   simpa only [one_div, ← exp_int_eq_fourier, smul_eq_mul, Pi.single_apply, eq_comm] using h
 
 /-- **The modes of a finite angular sum are its coefficients** (blueprint E8): if

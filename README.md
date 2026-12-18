@@ -274,9 +274,3 @@ status ledger of the blueprint nodes were removed on 18 Dec 2026; their last ver
 ## License
 
 This repository is released under the Apache License 2.0; see [`LICENSE`](LICENSE).
-
-## Citation
-
-If you use this formalisation, please cite the paper it formalises: M. del Pino, R. Juneman, M. Musso, *Solvability
-for the Ginzburg–Landau equation linearized at the degree-one vortex*, J. Funct. Anal. 289 (2025) 111105,
-[doi:10.1016/j.jfa.2025.111105](https://doi.org/10.1016/j.jfa.2025.111105), [arXiv:2410.12646](https://arxiv.org/abs/2410.12646).

@@ -145,7 +145,8 @@ The paper leaves some conventions implicit. The Lean statements make the followi
    the statements. Automated checks enforce this on every change.
 3. **The same statements.** The library keeps its own copies of the definitions and statements
    (`GLSolvability/Statements/`). A check compares them with `Challenge.lean` term by term, and confirms that
-   importing the library leaves `Challenge.lean` unchanged.
+   importing the library leaves `Challenge.lean` unchanged. Lean's comparator independently confirms that
+   `Solution.lean` proves exactly the statements of `Challenge.lean` (see [Comparator](#comparator)).
 4. **Reviewed plan.** Before any proof was written, the plan of the proof in [`BLUEPRINT.md`](notes/BLUEPRINT.md) was
    audited against the paper by separate Claude sessions that had not written it, and the new arguments it needed
    were re-derived ([audit record](notes/BLUEPRINT.md#5-audit-record)).
@@ -199,8 +200,14 @@ the library, and proves each theorem from it. Lean's [comparator](https://github
 by [`comparator.json`](comparator.json), checks that the two files state the same theorems about the same definitions
 and that the Solution uses only the standard axioms.
 
-**What has been run.** CI builds both files and runs `check_solution.sh`, which performs the axiom check. The
-comparator itself has not yet been run on this repository.
+**What has been run.** On every change, CI builds both files and runs `check_solution.sh`, which performs the axiom
+check. The comparator itself runs in a separate workflow, [`comparator.yml`](.github/workflows/comparator.yml),
+started by hand. It passed on 18 Dec 2026
+([run 50250269009](https://github.com/rjuneman/GLSolvability/actions/runs/50250269009), commit `842ec36`). On a fresh
+GitHub runner, comparator v4.33.0 built both files in its sandbox, compiling the library from scratch, and confirmed
+that the five theorems prove the statements of `Challenge.lean`, use only `propext`, `Quot.sound` and
+`Classical.choice`, and are accepted by the Lean kernel. Only the Lean kernel was used, not the optional second
+kernel (nanoda), and the downloaded Mathlib cache is trusted, as the comparator's README permits.
 
 ## Mathematics in the library
 

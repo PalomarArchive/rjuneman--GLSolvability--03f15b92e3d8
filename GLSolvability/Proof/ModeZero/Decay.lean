@@ -402,7 +402,7 @@ theorem IsVortexProfile.exists_modeZero_decaying (hw : IsVortexProfile w) :
     with hB_def
   set Cc : ℝ → ℝ →L[ℝ] ℝ := fun t ↦ (-(2 * w t ^ 2)) • ContinuousLinearMap.id ℝ ℝ with hCc_def
   have hBc : ContinuousOn B (Ioi 0) :=
-    ((continuousOn_inv₀.mono fun t (ht : 0 < t) ↦ ht.ne').add
+    ((continuousOn_inv₀.mono fun t (ht : t ∈ Ioi 0) ↦ (mem_Ioi.mp ht).ne').add
       (continuousOn_const.mul hw.contDiffOn_logDeriv.continuousOn)).smul continuousOn_const
   have hCc : ContinuousOn Cc (Ioi 0) :=
     (continuousOn_const.mul (hwc.pow 2)).neg.smul continuousOn_const

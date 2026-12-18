@@ -72,7 +72,8 @@ theorem IsVortexProfile.deriv_pos (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r
   -- Step 2: the first zero `T` of `w'`.
   set E := Icc ρ r ∩ deriv w ⁻¹' Iic 0 with hE
   have hEc : IsClosed E :=
-    (hw.continuousOn_deriv.mono fun x hx ↦ hρ.trans_le hx.1).preimage_isClosed_of_isClosed
+    (hw.continuousOn_deriv.mono fun x (hx : x ∈ Icc ρ r) ↦
+      hρ.trans_le hx.1).preimage_isClosed_of_isClosed
       isClosed_Icc isClosed_Iic
   have hEne : E.Nonempty := ⟨r, ⟨hρr.le, le_rfl⟩, hr0⟩
   have hEbdd : BddBelow E := ⟨ρ, fun x hx ↦ hx.1.1⟩

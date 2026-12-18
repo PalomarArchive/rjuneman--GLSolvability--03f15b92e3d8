@@ -68,7 +68,8 @@ private theorem integrableOn_Ioi_of_bound {g G : ℝ → ℝ} {r : ℝ} (hr : 0 
     Integrable.mono' hG
       ((hc.mono (Ioi_subset_Ioi (by norm_num))).aestronglyMeasurable measurableSet_Ioi)
       ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall hb))
-  have h1 : IntegrableOn g (Icc r 2) := (hc.mono fun t ht ↦ hr.trans_le ht.1).integrableOn_Icc
+  have h1 : IntegrableOn g (Icc r 2) :=
+    (hc.mono fun t (ht : t ∈ Icc r 2) ↦ hr.trans_le ht.1).integrableOn_Icc
   refine (h1.union h2).mono_set fun t ht ↦ ?_
   rcases le_or_gt t 2 with h | h
   · exact Or.inl ⟨le_of_lt ht, h⟩
@@ -124,7 +125,8 @@ theorem IsHighModeBasis.integrableOn_Ioc_highMode (hw : IsVortexProfile w) (hk :
     exact ae_restrict_of_forall_mem measurableSet_Ioc hM
   have h2 : IntegrableOn (fun s ↦ w s ^ 2 * s * inner ℝ (f s) (z i s))
       (Icc (1 / 2) (max r (1 / 2))) :=
-    (hc.mono fun t ht ↦ (by norm_num : (0 : ℝ) < 1 / 2).trans_le ht.1).integrableOn_Icc
+    (hc.mono fun t (ht : t ∈ Icc (1 / 2) (max r (1 / 2))) ↦
+      (by norm_num : (0 : ℝ) < 1 / 2).trans_le ht.1).integrableOn_Icc
   refine (h1.union h2).mono_set fun t ht ↦ ?_
   rcases le_or_gt t (1 / 2) with h | h
   · exact Or.inl ⟨ht.1, h⟩

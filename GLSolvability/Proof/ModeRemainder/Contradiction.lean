@@ -230,7 +230,8 @@ theorem IsVortexProfile.exists_blowup_outer (hw : IsVortexProfile w) :
     rw [norm_zero] at hx
     linarith
   have hψc : ContinuousOn (psi w (φ n)) {x : ℝ² | ‖x‖ ∈ Icc ρ₀ (R n)} := by
-    refine (h1.mono fun x hx ↦ mem_closedBall_zero_iff.2 hx.2).div
+    refine (h1.mono fun x (hx : x ∈ {x : ℝ² | ‖x‖ ∈ Icc ρ₀ (R n)}) ↦
+      mem_closedBall_zero_iff.2 hx.2).div
       (continuous_const.mul hw.contDiff_vortex.continuous).continuousOn fun x hx ↦ ?_
     exact mul_ne_zero Complex.I_ne_zero (hw.vortex_ne_zero (hx0 x hx.1))
   have hψ₂ : ∀ x : ℝ², ‖x‖ ∈ Ioo ρ₀ (R n) → ContDiffAt ℝ 2 (psi w (φ n)) x := fun x hx ↦

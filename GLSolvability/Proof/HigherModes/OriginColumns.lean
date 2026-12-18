@@ -142,7 +142,7 @@ theorem column_zero (hw : IsVortexProfile w) (hS : HSetup w α K δ) {k : ℕ} (
       exact hT₂
     obtain ⟨C, hC, v, v', hv, hb⟩ := column_zero_aux hw hS (k := 2) le_rfl hT₂'
       (Λ := fun r ↦ -log r)
-      ((continuousOn_log.mono fun r hr ↦ ne_of_gt hr.1).neg.div_const 2)
+      ((continuousOn_log.mono fun r (hr : r ∈ Ioo 0 δ) ↦ ne_of_gt hr.1).neg.div_const 2)
       (fun r hr ↦ by
         obtain ⟨hr0, -, -, -, -, hL, -⟩ := hS.facts hw hr
         refine ⟨by linarith, ?_, ?_⟩

@@ -75,7 +75,7 @@ private theorem solvesProfileODE_of_abs_le_one {w : ℝ → ℝ}
   have hev : ∀ᶠ r in 𝓝 T, |w r| < 2 :=
     hc.abs.eventually_lt continuousAt_const ((hb T ⟨hT, le_rfl⟩).trans_lt (by norm_num))
   obtain ⟨l, u, hu, hsu⟩ := mem_nhds_iff_exists_Ioo_subset.mp hev
-  refine ⟨u, hu.2, (hW.mono fun r hr ↦ hr.1).solvesProfileODE fun r hr ↦ ?_⟩
+  refine ⟨u, hu.2, (hW.mono fun r (hr : r ∈ Ioo 0 u) ↦ hr.1).solvesProfileODE fun r hr ↦ ?_⟩
   rcases le_or_gt r T with h | h
   · exact (hb r ⟨hr.1, h⟩).trans (by norm_num)
   · exact (hsu ⟨hu.1.trans h, hr.2⟩).le
@@ -373,7 +373,7 @@ theorem exists_isVortexProfile :
     not_turns_and_overshoots h₁ h₂
   have hsolve {α T : ℝ} (hb : ∀ r ∈ Ioo 0 T, 0 < W α r ∧ W α r < 1) :
       SolvesProfileODE (W α) (Ioo 0 T) :=
-    ((hW α).mono fun r hr ↦ hr.1).solvesProfileODE fun r hr ↦
+    ((hW α).mono fun r (hr : r ∈ Ioo 0 T) ↦ hr.1).solvesProfileODE fun r hr ↦
       abs_le.mpr ⟨by linarith [(hb r hr).1], by linarith [(hb r hr).2]⟩
   -- step 7: neither turning nor overshooting means good on `(0, ∞)`
   have hgood : ∀ α > 0, α ∉ A → α ∉ B →

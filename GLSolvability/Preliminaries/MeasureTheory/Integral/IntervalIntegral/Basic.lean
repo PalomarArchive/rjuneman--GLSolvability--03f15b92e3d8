@@ -33,4 +33,5 @@ theorem ContinuousOn.intervalIntegrable_zero_of_bounded {h : ℝ → ℝ} (hc : 
     refine HasFiniteIntegral.restrict_of_bounded M measure_Ioc_lt_top ?_
     exact ae_restrict_of_forall_mem measurableSet_Ioc fun t ht ↦ by
       simpa [Real.norm_eq_abs] using hM t ht
-  exact h01.trans (hc.mono fun t ht ↦ lt_of_lt_of_le (lt_min one_pos hs) ht.1).intervalIntegrable
+  exact h01.trans
+    (hc.mono fun t (ht : t ∈ uIcc 1 s) ↦ lt_of_lt_of_le (lt_min one_pos hs) ht.1).intervalIntegrable

@@ -125,7 +125,8 @@ theorem IsVortexProfile.eqOn_zero_of_disc (hw : IsVortexProfile w) {R : ℝ} (hR
     simpa [psi] using h
   -- `ψ` is continuous on the closed annulus `R/2 ≤ |x| ≤ R` and zero on `|x| = R`
   have hψc : ContinuousOn ψ {x : ℝ² | R / 2 ≤ ‖x‖ ∧ ‖x‖ ≤ R} := by
-    refine (hc.mono fun x hx ↦ mem_closedBall_zero_iff.2 hx.2).div
+    refine (hc.mono fun x (hx : x ∈ {x : ℝ² | R / 2 ≤ ‖x‖ ∧ ‖x‖ ≤ R}) ↦
+      mem_closedBall_zero_iff.2 hx.2).div
       (continuous_const.mul hw.contDiff_vortex.continuous).continuousOn fun x hx ↦ hne x ?_
     rintro rfl
     simp only [mem_ofPred_eq, norm_zero] at hx

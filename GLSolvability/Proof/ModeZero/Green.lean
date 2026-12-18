@@ -216,7 +216,7 @@ theorem IsVortexProfile.exists_modeZero_imag_solution (hw : IsVortexProfile w) :
     intro r hr
     rcases le_total r 1 with h | h
     · rw [← Ioc_union_Ioi_eq_Ioi h]
-      exact ((hcg₂.mono fun x hx ↦ hr.trans_le hx.1).integrableOn_Icc.mono_set
+      exact ((hcg₂.mono fun x (hx : x ∈ Icc r 1) ↦ hr.trans_le hx.1).integrableOn_Icc.mono_set
         Ioc_subset_Icc_self).union hint1
     · exact hint1.mono_set (Ioi_subset_Ioi h)
   -- `a(r) = ∫_r^∞ g₂`, `b(r) = ∫₀^r g₁`

@@ -75,6 +75,8 @@ private theorem norm_fderiv_le_of_harmonic_closedBall {g : ℂ → ℝ} {r M : �
     (hg : HarmonicOnNhd g (closedBall 0 r)) (hM : ∀ z ∈ sphere (0 : ℂ) r, |g z| ≤ M) :
     ‖fderiv ℝ g 0‖ ≤ 2 * M / r := by
   have h0 : (0 : ℂ) ∈ ball 0 r := mem_ball_self hr
+  have hns : ∀ w ∈ ball (0 : ℂ) r, w ∉ sphere 0 |r| := fun w hw hs ↦
+    (mem_ball.mp hw).ne ((mem_sphere.mp hs).trans (abs_of_pos hr))
   have hc : ContinuousOn g (sphere 0 r) :=
     fun z hz => (hg z (sphere_subset_closedBall hz)).1.continuousAt.continuousWithinAt
   have hi := hc.circleIntegrable hr.le
@@ -83,10 +85,10 @@ private theorem norm_fderiv_le_of_harmonic_closedBall {g : ℂ → ℝ} {r M : �
     (fun z => herglotzRieszKernel 0 w z • (g z : ℂ)) 0 r
   let A (z : ℂ) := (2 * z / (z - 0) ^ 2) • (g z : ℂ)
   let d := Real.circleAverage A 0 r
-  have hd : HasDerivAt H d 0 := hasDerivAt_circleAverage_herglotzRieszKernel_smul hiC h0
+  have hd : HasDerivAt H d 0 := hasDerivAt_circleAverage_herglotzRieszKernel_smul hiC (hns 0 h0)
   have he : g =ᶠ[𝓝 (0 : ℂ)] fun w => (H w).re := by
     filter_upwards [ball_mem_nhds (0 : ℂ) hr] with w hw
-    exact ((re_circleAverage_herglotzRieszKernel_smul hi hw).trans
+    exact ((re_circleAverage_herglotzRieszKernel_smul hi (hns w hw)).trans
       (hg.circleAverage_re_herglotzRieszKernel_smul hw)).symm
   have hre := Complex.reCLM.hasFDerivAt.comp 0 (hd.hasFDerivAt.restrictScalars ℝ)
   have hreal := hre.congr_of_eventuallyEq he

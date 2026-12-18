@@ -209,10 +209,7 @@ fresh GitHub runner, `lake comparator` built both files in its bubblewrap sandbo
 scratch, and confirmed that the five theorems prove the statements of `Challenge.lean`, use only `propext`,
 `Quot.sound` and `Classical.choice`, and are accepted by the Lean kernel. Only Lean's own kernel was used, not the
 additional checkers of `--paranoid`. The downloaded Mathlib cache is trusted: before the run, the project's `.lake`
-directory held only Mathlib and its cache, and nothing of this project had been compiled. Before the upgrade to
-v4.37.0, the standalone [comparator](https://github.com/leanprover/comparator) v4.33.0 had passed in the same way
-with Lean and Mathlib v4.33.1
-([run 50250269009](https://github.com/rjuneman/GLSolvability/actions/runs/50250269009), commit `842ec36`).
+directory held only Mathlib and its cache, and nothing of this project had been compiled.
 
 ## Mathematics in the library
 

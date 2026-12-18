@@ -367,10 +367,10 @@ Mathlib).
   `C²` on `(a,b) × ℝ`, `r ↦ q̂_j(r)` is `C²` with derivatives the coefficients of `∂_r q`,
   `∂_r² q`.
 - **Uses:** none
-- **Mathlib:** `fourierCoeff`, `span_fourier_closure_eq_top`,
+- **Mathlib:** `AddCircle.fourierCoeff`, `AddCircle.span_fourier_closure_eq_top`,
   `hasDerivAt_integral_of_dominated_loc_of_deriv_le`
-- **Status:** proved (13 Dec 2026), axioms std, with Mathlib's `fourierCoeffOn` on `[-π, π]`;
-  (iii) is stated for `C¹` and is applied twice for `C²` · **Risk:** low
+- **Status:** proved (13 Dec 2026), axioms std, with Mathlib's `AddCircle.fourierCoeffOn` on
+  `[-π, π]`; (iii) is stated for `C¹` and is applied twice for `C²` · **Risk:** low
 
 ### M5 — Fejér kernel
 - **Lean:** `GLSolvability/Preliminaries/Analysis/Fourier/Fejer.lean`
@@ -1041,11 +1041,12 @@ Mathlib).
   - Size about 130 lines. Uses M1, M7.
 - **Part 2: the annulus** (`Proof/Elliptic/AnnulusDirichlet.lean`).
   1. *Modes of a finite sum* (`angularMode_eq_of_finiteSum`): `angularMode q j r` is
-     `fourierCoeffOn` of `θ ↦ ∑ c_k e^{ikθ}` on `[−π, π]`; linearity
-     (`fourierCoeffOn` of a finite sum) and orthonormality of `e^{ikθ}` on `[−π, π]`
-     (`fourierCoeffOn_eq_integral`, `integral_exp_mul_complex`, or the `fourier` basis of
-     `AddCircle (2π)`: `fourierCoeff_toLp`/`orthonormal_fourier`); F2's `modeCoeff_modeProfile`
-     does a similar computation.
+     `AddCircle.fourierCoeffOn` of `θ ↦ ∑ c_k e^{ikθ}` on `[−π, π]`; linearity
+     (`AddCircle.fourierCoeffOn` of a finite sum) and orthonormality of `e^{ikθ}` on `[−π, π]`
+     (`AddCircle.fourierCoeffOn_eq_integral`, `integral_exp_mul_complex`, or the
+     `AddCircle.fourier` basis of `AddCircle (2π)`:
+     `AddCircle.fourierCoeff_toLp`/`AddCircle.orthonormal_fourier`); F2's
+     `modeCoeff_modeProfile` does a similar computation.
   2. *Conjugate symmetry* (`angularMode_ofReal_neg`): `conj ∫ e^{−ijθ} v = ∫ e^{ijθ} v` for real
      `v` (`integral_conj`, `Complex.conj_ofReal`, `Complex.exp_conj`).
   3. *Uniqueness* (`eqOn_annulus_of_annularScalarOp`). `e = u − v` is continuous on the closed
@@ -1089,7 +1090,7 @@ Mathlib).
     `j = −n`). R8 should take its angular-derivative forcing explicitly (finite-sum form on the
     closed range `[ρ, R]`) and identify modes with `eqOn_of_isAnnularModeSolution`.
 - **Size:** about 580 lines in two files.
-- **Mathlib:** `fourierCoeffOn_eq_integral`, `integral_conj`, `Complex.exp_conj`,
+- **Mathlib:** `AddCircle.fourierCoeffOn_eq_integral`, `integral_conj`, `Complex.exp_conj`,
   `InnerProductSpace.laplacian_sub`, `IsOpen.preimage`, `closure_minimal`, `frontier_subset_closure`
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** med
 
@@ -2065,7 +2066,7 @@ at `0` from the right.
      `Pi.smul_apply`, `smul_eq_mul`).
   2. *Subadditivity.* Each of the three suprema is subadditive: for `iSup₂` of a sum, bound each
      term by `le_iSup₂` and use `iSup₂_le`, `add_le_add`. Termwise: `‖a + b‖ₑ ≤ ‖a‖ₑ + ‖b‖ₑ`
-     (`enorm_add_le`); `ofReal (|(a + b).re| / L) ≤ ofReal (|a.re| / L) + ofReal (|b.re| / L)`
+     (`eNorm_add_le`); `ofReal (|(a + b).re| / L) ≤ ofReal (|a.re| / L) + ofReal (|b.re| / L)`
      (`Complex.add_re`, `abs_add_le`, `add_div`, `ENNReal.ofReal_add` for nonnegative terms,
      `ENNReal.ofReal_le_ofReal`; `L = log² r ≥ 0`); likewise `r² |·|`. Then regroup the six terms
      (`add_add_add_comm`, `add_le_add`).
@@ -2101,7 +2102,7 @@ at `0` from the right.
   `ofReal_norm` (not the deprecated `ofReal_norm_eq_enorm`); `ENNReal.ofReal_add_le`.
 - **Size:** about 300 lines.
 - **Mathlib:** `iSup₂_le`, `le_iSup₂`, `ENNReal.mul_iSup`, `ENNReal.ofReal_add`,
-  `ENNReal.ofReal_mul`, `ENNReal.toReal_mono`, `ENNReal.toReal_add`, `enorm_add_le`,
+  `ENNReal.ofReal_mul`, `ENNReal.toReal_mono`, `ENNReal.toReal_add`, `eNorm_add_le`,
   `Complex.norm_le_abs_re_add_abs_im`
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
 
@@ -2412,8 +2413,8 @@ at `0` from the right.
      (`integral_exp_mul_complex` or `integral_cos`/`integral_sin` by parts); so
      `h⁰(0) = 0`, `hˡ₂(0) = 0`, and `h¹₁(0) + h²₁(0) = (h(0) − conj h(0))/2 + (h(0) + conj h(0))/2
      = h(0)`; hence `H(0) = 0`.
-  6. *Modes of `H`.* `angularMode` is linear for continuous data (`fourierCoeffOn` of sums); the
-     modes `|j| ≤ 2` of `ψ⁰ + ∑ ψˡₖ` equal those of `ψ` (steps 3, 4 and F2's
+  6. *Modes of `H`.* `angularMode` is linear for continuous data (`AddCircle.fourierCoeffOn` of
+     sums); the modes `|j| ≤ 2` of `ψ⁰ + ∑ ψˡₖ` equal those of `ψ` (steps 3, 4 and F2's
      `angularMode_modeProfile`
      / the mode-0 analogue: type 1 + type 2 of mode `k` is the full mode `±k` part).
   7. *Hölder.* For compact `K ⊆ closedBall 0 ρ`, use `h`'s Hölder constant on `closedBall 0 ρ`
@@ -2518,8 +2519,9 @@ at `0` from the right.
      constant `(iW)⁻¹` into the integral (`intervalIntegral.integral_div` or `integral_mul_const`):
      `psi w H_N (polar r θ) = fejerMean N (φ ↦ ψ(polar r φ)) θ`. No continuity needed.
   2. *Modes.* `g(φ) = ψ(polar r φ)` is continuous (H continuous, `W ≠ 0` off `0`) and `2π`-periodic;
-     `angularMode q j r = fourierCoeffOn … (φ ↦ q (polar r φ)) j` and step 1 (as functions of `θ`,
-     `funext`) give the modes from M5 `fourierCoeffOn_fejerMean`. Absence of low modes follows.
+     `angularMode q j r = AddCircle.fourierCoeffOn … (φ ↦ q (polar r φ)) j` and step 1 (as
+     functions of `θ`, `funext`) give the modes from M5 `fourierCoeffOn_fejerMean`. Absence of low
+     modes follows.
   3. *Finite angular sum.* `c j r = (1 − |j|/(N+1)) · angularMode ψ j r`, continuous on `(0, ∞)` by
      F2 `continuousOn_angularMode` on `(0, ρ)` for every `ρ` (ψ is continuous off the origin), and
      step 1 with M5 `fejerMean_eq_sum`.
@@ -2559,7 +2561,7 @@ at `0` from the right.
   should take `HasModesAtLeast … 3` and `IsFiniteAngularSum … N` as hypotheses) and D10 (via
   `tendstoLocallyUniformlyOn_univ` and `TendstoLocallyUniformlyOn.comp_strictMono`).
 - **Size:** about 550 lines.
-- **Mathlib:** `fourierCoeffOn`, `intervalIntegral.norm_integral_le_of_norm_le`,
+- **Mathlib:** `AddCircle.fourierCoeffOn`, `intervalIntegral.norm_integral_le_of_norm_le`,
   `IsCompact.uniformContinuousOn_of_continuous`, `tendstoLocallyUniformly_iff_forall_isCompact`,
   `HolderOnWith`, `iSup₂_le`
 - **Status:** proved (14 Dec 2026), axioms std · **Risk:** low
@@ -3931,8 +3933,9 @@ All constants are independent of `ρ` and `R` and of the number of modes.
      `c_j = angularMode v j` solving `IsAnnularModeSolution w 0 j ρ R f̂_j c_j`. Boundary values
      `c_j(ρ) = c_j(R) = 0` (`angularMode` reads only the circle, where `v = 0`). Mode `0`:
      `f̂₀ = 0`, so `c₀ = 0` (E8 `eqOn_of_isAnnularModeSolution` against the zero solution).
-     Modes `j ≠ 0`: `r² ‖f̂_j r‖ ≤ S` (`‖f̂_j(r)‖ ≤ sup_θ |f(polar r θ)|`, `fourierCoeffOn` bound),
-     so step 1. Then `|v(polar r θ)| ≤ ∑_{0<|j|≤N} S/j² ≤ 2S ∑_{n ≥ 1} n⁻² = (π²/3) S`
+     Modes `j ≠ 0`: `r² ‖f̂_j r‖ ≤ S` (`‖f̂_j(r)‖ ≤ sup_θ |f(polar r θ)|`,
+     `AddCircle.fourierCoeffOn` bound), so step 1. Then
+     `|v(polar r θ)| ≤ ∑_{0<|j|≤N} S/j² ≤ 2S ∑_{n ≥ 1} n⁻² = (π²/3) S`
      (`hasSum_zeta_two`, `sum_le_hasSum`), and every `x` with `‖x‖ ∈ [ρ, R]` is `polar ‖x‖ θ`
      (`EuclideanSpace.exists_polar`).
 - **Audit** (fresh subagent, 15 Dec 2026): ready; R2 (both statements) and R3 true as written
@@ -3942,7 +3945,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
   `S/0 = 0`; `∑_{j∈ℤ} j⁻² = π²/3` by `HasSum.of_nat_of_neg_add_one` and `hasSum_zeta_two`. Import
   `PolarRepresentation` added. Adequate for R8 (R2's output is R6's input with `M = (π²/3) S`).
 - **Size:** about 250 lines.
-- **Mathlib:** `hasSum_zeta_two`, `sum_le_hasSum`, `fourierCoeffOn_eq_integral`,
+- **Mathlib:** `hasSum_zeta_two`, `sum_le_hasSum`, `AddCircle.fourierCoeffOn_eq_integral`,
   `intervalIntegral.norm_integral_le_of_norm_le_const`
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** low
 

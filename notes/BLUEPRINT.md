@@ -1,5 +1,11 @@
 # GLSolvability blueprint (dependency map)
 
+**About this file.** This is the plan the formalisation was built from: the dependency map from
+Mathlib to the five frozen statements in `Challenge.lean`. It is kept as a map from the paper to
+the Lean code. Every node is proved, and where this file and the Lean code differ, the code is
+authoritative. The risk ratings, size estimates, "suggested route" proofs and audit notes were
+written while the formalisation was under way and are not maintained.
+
 **Status (17 Dec 2026):**
 - Every node is proved. `Solution.lean` proves the five statements of `Challenge.lean` using only
   the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and the library has no `sorry`.
@@ -7,11 +13,9 @@
   since then was approved by the author and is listed under Decision 1.
 - The external comparator has not been run yet (`comparator.json` is ready).
 
-This file is the **single source of truth** for planning: the dependency map from Mathlib to the
-five frozen statements in `Challenge.lean` (the fifth added on 16 Dec 2026, Decision 9). The
-LaTeX blueprint was retired (Decision 6). Each node records its own status. The errata in the
-paper, and where the formalisation differs from the paper and the earlier literature, are in
-`ERRATA_AND_DEVIATIONS.md`.
+The fifth statement was added on 16 Dec 2026 (Decision 9). The LaTeX blueprint was retired
+(Decision 6). The errata in the paper, and where the formalisation differs from the paper and the
+earlier literature, are in `ERRATA_AND_DEVIATIONS.md`.
 
 Sources:
 
@@ -25,15 +29,21 @@ Sources:
 
 ## 1. How to read this file
 
-Each node has an identifier (`V6`, `E4`, …), a proposed Lean declaration and file, an informal
+Each node has an identifier (`V6`, `E4`, …), its Lean declarations and file, an informal
 statement, the nodes it **uses** (statement and proof dependencies together), the Mathlib results it
 builds on, a proof sketch, a status and a risk. Edges point from `Uses` to the node. The graph is
 acyclic. A script can check this: node headers match `^### ([A-Z]+[0-9]+) `, and `Uses` lines list
 node identifiers separated by commas.
 
-Status values: `stated` (in `Challenge.lean`, compiles, proof `sorry`), `todo`, `blocked` (needs an
-author decision or an informal proof first). Risk ratings (`low`, `med`, `high`) estimate the
-formalisation effort and the mathematical uncertainty.
+Status values:
+- `proved`: the node's Lean declarations are proved, with the date and the axioms used (`std`
+  means only `propext`, `Classical.choice` and `Quot.sound`).
+- `stated`: the definitions and statements of `Challenge.lean` (chapter S). There the five
+  theorems are `sorry` by design; `Solution.lean` proves them (nodes X2–X5 and X8, checked by X6).
+- Node M18 was proved and then removed (17 Dec 2026), since none of the five theorems uses it.
+
+Risk ratings (`low`, `med`, `high`) estimated, before the proofs were written, the formalisation
+effort and the mathematical uncertainty.
 
 ### Global invariants
 

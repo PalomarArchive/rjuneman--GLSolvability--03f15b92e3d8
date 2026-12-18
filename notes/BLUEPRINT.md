@@ -11,8 +11,10 @@ written while the formalisation was under way and are not maintained.
   the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and the library has no `sorry`.
 - The author decided Decisions 1–10 (§3). `Challenge.lean` is frozen (Decision 1); every change
   since then was approved by the author and is listed under Decision 1.
-- Lean's comparator passed on 18 Dec 2026 (workflow `comparator.yml`, run 50250269009, commit
-  `842ec36`; see X6).
+- Lean's comparator passed on 18 Dec 2026 with Lean v4.33.1 (workflow `comparator.yml`, run
+  50250269009, commit `842ec36`; see X6).
+- On 18 Dec 2026 the project moved to Lean and Mathlib v4.37.0 (Decision 7). `Challenge.lean` did
+  not change.
 
 The fifth statement was added on 16 Dec 2026 (Decision 9). The LaTeX blueprint was retired
 (Decision 6). The errata in the paper, and where the formalisation differs from the paper and the
@@ -4584,8 +4586,8 @@ All constants are independent of `ρ` and `R` and of the number of modes.
   with the author's approval), and both build. `Challenge` gives its five `sorry` warnings,
   `Solution` none. Since then `mk_all` needs `--lib GLSolvability`, as a bare `mk_all` also
   looks for folders `Challenge/` and `Solution/`.
-- **Status:** proved (15 Dec 2026), axioms std. The comparator passed on 18 Dec 2026 (run
-  50250269009 of `.github/workflows/comparator.yml`, commit `842ec36`) · **Risk:** low
+- **Status:** proved (15 Dec 2026), axioms std. The comparator passed on 18 Dec 2026 with Lean
+  v4.33.1 (run 50250269009 of `.github/workflows/comparator.yml`, commit `842ec36`) · **Risk:** low
 
 
 ### X7 — Whole-plane nondegeneracy (Note (A1))
@@ -4715,8 +4717,19 @@ scripts, the workflow itself, `lean-toolchain`, `lakefile.toml` or `lake-manifes
 started by hand. Changes to Markdown or TeX files alone do not start it.
 
 A separate workflow, `.github/workflows/comparator.yml`, started by hand, runs Lean's comparator
-v4.33.0 on `Challenge.lean` and `Solution.lean` with `comparator.json`, on a fresh runner and in
-the comparator's sandbox (added 18 Dec 2026 at the author's request).
+on `Challenge.lean` and `Solution.lean` with `comparator.json`, on a fresh runner and in the
+comparator's sandbox (added 18 Dec 2026 at the author's request).
+
+On 18 Dec 2026, at the author's request, the project moved from Lean and Mathlib v4.33.1 to
+v4.37.0, the newest Mathlib release (Lean's toolchain matches Mathlib's exactly). `Challenge.lean`
+compiled unchanged, so it, its hash, `Solution.lean` and chapter S are as before. The library
+needed only renamed lemmas and tactic adjustments, and no statement changed in substance: Mathlib
+moved the Fourier coefficients into the `AddCircle` namespace, so the lemmas that mention them
+(in `Preliminaries/Analysis/Fourier/`, `Proof/Fourier/` and `Proof/Elliptic/AnnulusDirichlet.lean`)
+now name `AddCircle.fourierCoeffOn` and `AddCircle.fourier`, the same definitions.
+Since then `comparator.yml` runs `lake comparator`, which is part of Lean since v4.35.0 and
+sandboxes the build with bubblewrap; it replaces the standalone comparator v4.33.0 used for run
+50250269009.
 
 **Decision 8: the type of mode vectors** (approved 13 Dec 2026). Mode vectors `(u₁, u₂)` in
 chapters F, K, Z, T and H, the real mode coefficients of F2 and the solutions of the radial

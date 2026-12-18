@@ -155,10 +155,10 @@ The paper leaves some conventions implicit. The Lean statements make the followi
 ## How to verify
 
 You need git and [elan](https://github.com/leanprover/elan), which installs the Lean version pinned in
-[`lean-toolchain`](lean-toolchain) (v4.33.1). In a clone of this repository:
+[`lean-toolchain`](lean-toolchain) (v4.37.0). In a clone of this repository:
 
 ```bash
-lake exe cache get              # download Mathlib's prebuilt files (Mathlib v4.33.1)
+lake exe cache get              # download Mathlib's prebuilt files (Mathlib v4.37.0)
 lake build                      # build the library GLSolvability: Lean checks every proof
 lake build Challenge Solution   # build the statements and their proofs
 ```
@@ -197,18 +197,19 @@ preliminaries (`GLSolvability/Preliminaries/`) 39 files and about 7,300 lines.
 
 [`Challenge.lean`](Challenge.lean) states the five results in one file of 152 lines that imports only Mathlib, with
 each proof left as `sorry`. [`Solution.lean`](Solution.lean) repeats its definitions and statements verbatim, imports
-the library, and proves each theorem from it. Lean's [comparator](https://github.com/leanprover/comparator), configured
-by [`comparator.json`](comparator.json), checks that the two files state the same theorems about the same definitions
-and that the Solution uses only the standard axioms.
+the library, and proves each theorem from it. Lean's comparator (`lake comparator`, part of Lean since v4.35.0),
+configured by [`comparator.json`](comparator.json), checks that the two files state the same theorems about the same
+definitions and that the Solution uses only the standard axioms.
 
 **What has been run.** On every change, CI builds both files and runs `check_solution.sh`, which performs the axiom
 check. The comparator itself runs in a separate workflow, [`comparator.yml`](.github/workflows/comparator.yml),
-started by hand. It passed on 18 Dec 2026
-([run 50250269009](https://github.com/rjuneman/GLSolvability/actions/runs/50250269009), commit `842ec36`). On a fresh
-GitHub runner, comparator v4.33.0 built both files in its sandbox, compiling the library from scratch, and confirmed
-that the five theorems prove the statements of `Challenge.lean`, use only `propext`, `Quot.sound` and
-`Classical.choice`, and are accepted by the Lean kernel. Only the Lean kernel was used, not the optional second
-kernel (nanoda), and the downloaded Mathlib cache is trusted, as the comparator's README permits.
+started by hand, which runs `lake comparator` in its bubblewrap sandbox. It passed on 18 Dec 2026, with Lean and
+Mathlib v4.33.1 ([run 50250269009](https://github.com/rjuneman/GLSolvability/actions/runs/50250269009), commit
+`842ec36`). On a fresh GitHub runner, the standalone [comparator](https://github.com/leanprover/comparator) v4.33.0
+built both files in its sandbox, compiling the library from scratch, and confirmed that the five theorems prove the
+statements of `Challenge.lean`, use only `propext`, `Quot.sound` and `Classical.choice`, and are accepted by the Lean
+kernel. Only the Lean kernel was used, not the optional second kernel (nanoda), and the downloaded Mathlib cache is
+trusted, as the comparator's README permits. It has not yet been run with Lean v4.37.0.
 
 ## Mathematics in the library
 

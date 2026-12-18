@@ -3696,8 +3696,8 @@ at `0` from the right.
   1. *At `0`.* H1's basis `u` spans; `O(r⁻¹)` at `0` kills the coefficients of columns `0` and `3`
      (H1 `HigherModeOrigin.singular_coeffs_eq_zero`, with `OriginEnvelopes` from H1's main
      theorem), so `v = c₁u₁ + c₂u₂` and, by the envelopes with derivatives, `|v| ≤ C r^{k−2}`,
-     `|v'| ≤ C r^{k−3}` on `(0, δ]`. (The H1 auditor checked this step:
-     `dispatch/orch/audit-H1-consumer.lean`, about 100 lines.)
+     `|v'| ≤ C r^{k−3}` on `(0, δ]`. (The H1 auditor checked this step in
+     about 100 lines of Lean.)
   2. *At `∞`.* H2's basis `U` spans; boundedness kills the coefficients of the growing columns
      `1` and `2` (exponential growth of the second component first, then `r^k`), as in H2's
      independence proof (`HigherModeInfinity.highMode_independent`), so `v = d₀U₀ + d₃U₃` and

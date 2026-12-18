@@ -1,6 +1,7 @@
 # The degree-one Ginzburg–Landau vortex in Lean 4: existence, nondegeneracy and linearized invertibility
 
 [![Build GLSolvability](https://github.com/rjuneman/GLSolvability/actions/workflows/build-project.yml/badge.svg?branch=main)](https://github.com/rjuneman/GLSolvability/actions/workflows/build-project.yml)
+[![Comparator](https://github.com/rjuneman/GLSolvability/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/rjuneman/GLSolvability/actions/workflows/comparator.yml)
 
 This repository is a [Lean 4](https://lean-lang.org) formalisation of the basic theory of the
 degree-one Ginzburg–Landau vortex in the plane, namely W(x) = w(r) e^{iθ} solving ΔW + (1 − |W|²) W = 0:
@@ -184,9 +185,9 @@ and similarly for the other four. Then
 
 checks that the library's copies of the statements agree with `Challenge.lean`.
 
-Continuous integration runs all of these on every change, together with the hash check of `Challenge.lean` and a
-check that every Lean file is a Lean module within the size limits
-([workflow](.github/workflows/build-project.yml)).
+Continuous integration runs all of these on every change to the Lean code, the scripts or the build configuration,
+together with the hash check of `Challenge.lean` and a check that every Lean file is a Lean module within the size
+limits ([workflow](.github/workflows/build-project.yml)).
 
 **Size.** The repository has 187 Lean files with about 47,300 lines: the library `GLSolvability` (184 files, about
 46,800 lines), of which the proof itself (`GLSolvability/Proof/`) has 126 files and about 38,600 lines and the general

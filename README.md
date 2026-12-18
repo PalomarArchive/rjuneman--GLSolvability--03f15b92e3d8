@@ -262,14 +262,15 @@ Fejér kernel, polar coordinates on `EuclideanSpace ℝ (Fin 2)`, and a diagonal
 
 ## How this was made
 
-The Lean code was written by AI coding agents under the direction of the author:
-[Claude Code](https://www.anthropic.com/claude-code) coordinated the work, verified and committed each step, and
-OpenAI's Codex wrote many of the individual proofs. The author wrote and approved the statements in `Challenge.lean` and the
-decisions recorded in [`BLUEPRINT.md`](notes/BLUEPRINT.md) §3. The plan of the proof and the errata were audited by separate
-Claude sessions that had not written what they checked; in this repository, "independent" refers to such separate
-sessions, not to human referees. Lean's kernel checks every proof against the statements. The log of the work and the
-status ledger of the blueprint nodes were removed on 18 Dec 2026; their last versions, `notes/PROGRESS.md` and
-`notes/AXIOM_STATUS.md`, are in commit `ba6d0ac`.
+The author approved the statements in `Challenge.lean` and the decisions recorded in `BLUEPRINT.md` §3. The blueprint
+itself was drafted by Claude, and the Lean code was written by AI coding agents under the author's direction: Claude
+Code (Opus 5.5, Extra High reasoning effort) orchestrated the workflow by coordinating tasks, verifying results, and
+committing each step, while OpenAI Codex workers (`gpt-6.2-sol`, low and medium reasoning effort) wrote many of the
+individual proofs. Gemini 4 Hydrogen provided additional workflow and technical guidance.
+
+The overall process draws on Scott Armstrong's talk slides “Agentic workflows for math research in late 2026” and “A
+Beginner’s Guide on How to Autoformalize Mathematics in Lean” by Lukas Liehr, David Muñoz-Lahoz, and Mitchell A.
+Taylor.
 
 ## License
 

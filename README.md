@@ -26,7 +26,8 @@ Lean's standard axioms.
   profiles.
 - **Positivity.** w(r) > 0 for every r > 0, so W(x) ≠ 0 for x ≠ 0. This is proved by a reflection argument.
 - **Nondegeneracy.** Every bounded φ ∈ C²(ℝ²) with L\_W[φ] = 0 is a real linear combination of iW, ∂\_{x₁}W and
-  ∂\_{x₂}W. The paper cites Pacard–Rivière for nondegeneracy; here it is proved directly, one Fourier mode at a time.
+  ∂\_{x₂}W. The paper cites del Pino–Felmer–Kowalczyk and Pacard–Rivière for nondegeneracy; here it is proved
+  directly, one Fourier mode at a time.
 - **Theorem 1.1 of del Pino–Juneman–Musso.** Under orthogonality conditions with respect to ∂\_{x₁}W and ∂\_{x₂}W, the equation L\_W[φ] = h has a solution with
   ‖φ‖\_\* ≤ C ‖h‖\_\*\*.
 - **Remark 1.2 of del Pino–Juneman–Musso.** Without orthogonality conditions, L\_W[φ] = h has a solution with the weaker bounds
@@ -239,6 +240,7 @@ Fejér kernel, polar coordinates on `EuclideanSpace ℝ (Fin 2)`, and a diagonal
 | HH94 | R.-M. Hervé, M. Hervé, *Étude qualitative des solutions réelles d'une équation différentielle liée à l'équation de Ginzburg–Landau*, Ann. Inst. H. Poincaré Anal. Non Linéaire 11 (1994) 427–440 (local solutions near the origin; positivity) |
 | CEQ94 | X. Chen, C. M. Elliott, T. Qi, *Shooting method for vortex solutions of a complex-valued Ginzburg–Landau equation*, Proc. Roy. Soc. Edinburgh Sect. A 124 (1994) 1075–1088 (existence by shooting; positivity) |
 | PR00 | F. Pacard, T. Rivière, *Linear and Nonlinear Aspects of Vortices*, Birkhäuser (2000) (nondegeneracy; cited by the paper, replaced here by a direct proof) |
+| DFK04 | M. del Pino, P. Felmer, M. Kowalczyk, *Minimality and non-degeneracy of degree-one Ginzburg–Landau vortex as a Hardy's type inequality*, Int. Math. Res. Not. 30 (2004) 1511–1527 (nondegeneracy; cited by the paper, replaced here by a direct proof) |
 
 ## Documents
 

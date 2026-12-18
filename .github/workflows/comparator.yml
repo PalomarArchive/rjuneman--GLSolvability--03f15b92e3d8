@@ -1,13 +1,13 @@
 name: Comparator
 
-# Runs Lean's comparator (https://github.com/leanprover/comparator) on Challenge.lean and
-# Solution.lean, as configured by comparator.json. If it succeeds, the five theorems listed there
-# are guaranteed to prove the same statements as in Challenge.lean, to use no axioms beyond
-# propext, Quot.sound and Classical.choice, and to be accepted by the Lean kernel.
+# Runs Lean's comparator (`lake comparator`, part of Lean since v4.35.0; see `lake help comparator`)
+# on Challenge.lean and Solution.lean, as configured by comparator.json. If it succeeds, the five
+# theorems listed there are guaranteed to prove the same statements as in Challenge.lean, to use no
+# axioms beyond propext, Quot.sound and Classical.choice, and to be accepted by the Lean kernel.
 #
-# The run follows the comparator's README: a fresh runner on which Solution.lean has never been
-# compiled (only Mathlib's cache is downloaded), an unprivileged user, the landrun sandbox, and
-# systemd-run with Unix sockets disabled. It is started by hand from the Actions tab.
+# The run follows the requirements in `lake help comparator`: a fresh runner on which Solution.lean
+# has never been compiled (only Mathlib's cache is downloaded), an unprivileged user, and the
+# bubblewrap sandbox. It is started by hand from the Actions tab.
 
 on:
   workflow_dispatch:
@@ -21,15 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     name: Run the comparator
     timeout-minutes: 300
-    env:
-      # The comparator release for Lean v4.33 (the standalone tool; from Lean v4.35.0 it is
-      # `lake comparator`).
-      COMPARATOR_REF: v4.33.0
-      # The lean4export release that comparator v4.33.0 pins in its lake-manifest.json.
-      LEAN4EXPORT_REF: v4.33.0
-      # landrun's main branch when comparator v4.33.0 was released (10 Aug 2026), as its README
-      # asks for landrun built from main.
-      LANDRUN_REF: 811cfff51ceaf3d9843708aa6d22e9b84ccac8b4
     steps:
       - name: Checkout project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -52,91 +43,50 @@ jobs:
             exit 1
           fi
 
-      - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version: stable
-          cache: false
-
-      - name: Build landrun
+      - name: Install bubblewrap
         shell: bash
         run: |
-          git clone --quiet https://github.com/Zouuup/landrun "$RUNNER_TEMP/landrun"
-          git -C "$RUNNER_TEMP/landrun" checkout --quiet "$LANDRUN_REF"
-          cd "$RUNNER_TEMP/landrun"
-          go build -o landrun ./cmd/landrun
-          echo "landrun $(git rev-parse HEAD)"
+          sudo apt-get update -q
+          sudo apt-get install -y -q bubblewrap
+          # Ubuntu 24.04 lets AppArmor restrict unprivileged user namespaces, which bwrap needs.
+          if [ "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null)" = 1 ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          echo "$(bwrap --version) at $(command -v bwrap)"
 
-      - name: Check that landrun enforces its sandbox
+      - name: Check that bubblewrap enforces its sandbox
         shell: bash
         run: |
-          landrun="$RUNNER_TEMP/landrun/landrun"
-          echo "Linux security modules: $(cat /sys/kernel/security/lsm)"
-          grep -qw landlock /sys/kernel/security/lsm || {
-            echo "::error::Landlock is not enabled on this runner"
-            exit 1
-          }
-          # The comparator always passes --best-effort, so the probes do too. On a kernel with an
-          # older Landlock ABI, landrun then enforces what the kernel supports; it runs without
-          # any sandbox only if Landlock is missing, which the probes below detect. (GitHub's
-          # runners have ABI v8: filesystem rules are enforced, but not the ABI v9 restriction on
-          # Unix sockets, which systemd-run's RestrictAddressFamilies=~AF_UNIX supplies below.)
+          # Mounts as in the comparator's sandbox: `/` read-only, and no network.
+          sandbox=(bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --)
           # An allowed command must run ...
-          "$landrun" --best-effort --ldd --add-exec --ro / -- /usr/bin/true || {
-            echo "::error::landrun cannot run an allowed command"
+          "${sandbox[@]}" /usr/bin/true || {
+            echo "::error::bwrap cannot run a command in its sandbox"
             exit 1
           }
-          # ... and a write to a read-only path must fail.
-          probe="$RUNNER_TEMP/landrun-probe"
-          if "$landrun" --best-effort --ldd --add-exec --ro / -- /usr/bin/touch "$probe" ||
-            [ -e "$probe" ]; then
-            echo "::error::landrun did not block a write to a read-only path"
+          # ... a write to a read-only path must fail ...
+          probe="$RUNNER_TEMP/bwrap-probe"
+          if "${sandbox[@]}" /usr/bin/touch "$probe" || [ -e "$probe" ]; then
+            echo "::error::bwrap did not block a write to a read-only path"
             exit 1
           fi
-          echo "OK: landrun blocks writes outside the paths it is given"
-
-      - name: Build lean4export with the project's Lean version
-        shell: bash
-        run: |
-          git clone --quiet --depth 1 --branch "$LEAN4EXPORT_REF" \
-            https://github.com/leanprover/lean4export "$RUNNER_TEMP/lean4export"
-          # lean4export reads the project's .olean files, so it must use the same Lean version.
-          cp lean-toolchain "$RUNNER_TEMP/lean4export/lean-toolchain"
-          cd "$RUNNER_TEMP/lean4export"
-          ~/.elan/bin/lake build
-          echo "lean4export $(git rev-parse HEAD), built with $(cat lean-toolchain)"
-
-      - name: Build the comparator with the project's Lean version
-        shell: bash
-        run: |
-          git clone --quiet --depth 1 --branch "$COMPARATOR_REF" \
-            https://github.com/leanprover/comparator "$RUNNER_TEMP/comparator"
-          cp lean-toolchain "$RUNNER_TEMP/comparator/lean-toolchain"
-          cd "$RUNNER_TEMP/comparator"
-          ~/.elan/bin/lake build
-          echo "comparator $(git rev-parse HEAD), built with $(cat lean-toolchain)"
-
-      - name: Write the comparator configuration
-        shell: bash
-        run: |
-          # Comparator v4.33.0 requires the field enable_nanoda; the Lean kernel is the only
-          # kernel used here.
-          jq '. + {enable_nanoda: false}' comparator.json > "$RUNNER_TEMP/comparator.json"
-          cat "$RUNNER_TEMP/comparator.json"
+          # ... and so must a connection to the network.
+          if "${sandbox[@]}" /usr/bin/curl -sS --max-time 10 -o /dev/null https://github.com; then
+            echo "::error::bwrap did not block the network"
+            exit 1
+          fi
+          echo "OK: bwrap blocks writes outside the paths it is given, and the network"
 
       - name: Run the comparator
         shell: bash
         run: |
-          export PATH="$RUNNER_TEMP/landrun:$RUNNER_TEMP/lean4export/.lake/build/bin:$RUNNER_TEMP/comparator/.lake/build/bin:$HOME/.elan/bin:$PATH"
-          # As in the comparator's README: run as the unprivileged runner user, with Unix
-          # sockets disabled, from the project directory.
-          sudo systemd-run --uid="$(id -u)" --gid="$(id -g)" \
-            --property=RestrictAddressFamilies=~AF_UNIX \
-            --wait --pipe --collect --quiet \
-            --setenv=PATH="$PATH" --setenv=HOME="$HOME" \
-            --working-directory="$GITHUB_WORKSPACE" \
-            -- bash -c 'lake env comparator "$1"' bash "$RUNNER_TEMP/comparator.json" \
-            | tee "$RUNNER_TEMP/comparator.log"
+          # As `lake help comparator` requires: not a privileged user.
+          if [ "$(id -u)" = 0 ]; then
+            echo "::error::the comparator must not run as root"
+            exit 1
+          fi
+          set -o pipefail
+          ~/.elan/bin/lake comparator --config comparator.json | tee "$RUNNER_TEMP/comparator.log"
           grep -qx "Your solution is okay!" "$RUNNER_TEMP/comparator.log" || {
             echo "::error::the comparator did not report success"
             exit 1
@@ -149,8 +99,8 @@ jobs:
           {
             echo "### Comparator: passed"
             echo
-            echo "Comparator $COMPARATOR_REF, lean4export $LEAN4EXPORT_REF and landrun"
-            echo "\`$LANDRUN_REF\`, with Lean $(cat lean-toolchain), on commit \`$GITHUB_SHA\`."
+            echo "\`lake comparator\` of Lean $(cat lean-toolchain), with $(bwrap --version), on"
+            echo "commit \`$GITHUB_SHA\`."
             echo "The five theorems of \`comparator.json\` prove the statements of \`Challenge.lean\`,"
             echo "use only \`propext\`, \`Quot.sound\` and \`Classical.choice\`, and are accepted by"
             echo "the Lean kernel."

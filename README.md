@@ -190,7 +190,7 @@ together with the hash check of `Challenge.lean` and a check that every Lean fil
 limits ([workflow](.github/workflows/build-project.yml)).
 
 **Size.** The repository has 187 Lean files with about 47,300 lines: the library `GLSolvability` (184 files, about
-46,800 lines), of which the proof itself (`GLSolvability/Proof/`) has 126 files and about 38,600 lines and the general
+46,800 lines), of which the proof itself (`GLSolvability/Proof/`) has 126 files and about 38,700 lines and the general
 preliminaries (`GLSolvability/Preliminaries/`) 39 files and about 7,300 lines.
 
 ### Comparator

@@ -217,7 +217,8 @@ automation:
     proofs rests on Lean's kernel, which checks every proof against the statements of
     Challenge.lean, on the comparator check of Challenge.lean against Solution.lean, on
     the axiom check of Solution.lean, and on the check that the library's copies of the
-    statements agree with Challenge.lean, all run by continuous integration.
+    statements agree with Challenge.lean; continuous integration runs all but the comparator
+    on every change, and the comparator runs in a workflow started by hand.
 
 review:
   status: "statements checked by a source author and by AI agents"

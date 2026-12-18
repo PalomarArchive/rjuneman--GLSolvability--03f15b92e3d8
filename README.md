@@ -264,9 +264,9 @@ Fejér kernel, polar coordinates on `EuclideanSpace ℝ (Fin 2)`, and a diagonal
 
 The author approved the statements in `Challenge.lean` and the decisions recorded in `BLUEPRINT.md` §3. The blueprint
 itself was drafted by Claude, and the Lean code was written by AI coding agents under the author's direction: Claude
-Code (Opus 5.5, Extra High reasoning effort) orchestrated the workflow by coordinating tasks, verifying results, and
-committing each step, while OpenAI Codex workers (`gpt-6.2-sol`, low and medium reasoning effort) wrote many of the
-individual proofs. Gemini 4 Hydrogen provided additional workflow and technical guidance.
+Code (`claude-opus-5-5`, extra high reasoning effort) orchestrated the workflow by coordinating tasks, verifying
+results, and committing each step, while OpenAI Codex workers (`gpt-6.2-sol`, low and medium reasoning effort) wrote
+many of the individual proofs. Gemini 4 Hydrogen provided additional workflow and technical guidance.
 
 The overall process draws on Scott Armstrong's talk slides “Agentic workflows for math research in late 2026” and “A
 Beginner’s Guide on How to Autoformalize Mathematics in Lean” by Lukas Liehr, David Muñoz-Lahoz, and Mitchell A.

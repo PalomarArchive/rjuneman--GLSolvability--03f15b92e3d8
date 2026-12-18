@@ -35,6 +35,9 @@ Two comparisons are made.
 
 Terms are always compared up to the names of bound variables. Binder information (explicit or
 implicit) is compared.
+
+The definitions are `meta`, as they run only inside `#eval`: in a module such as `Challenge.lean`,
+`Lean` is imported through Mathlib for meta code only, so a non-`meta` definition cannot use it.
 -/
 
 @[expose] public section
@@ -44,7 +47,7 @@ namespace GLStatementCheck
 open Lean Meta Elab Command
 
 /-- Rename every bound variable to `x`, keeping binder information. -/
-partial def eraseBinderNames : Expr → Expr
+meta partial def eraseBinderNames : Expr → Expr
   | .forallE _ t b bi => .forallE `x (eraseBinderNames t) (eraseBinderNames b) bi
   | .lam _ t b bi => .lam `x (eraseBinderNames t) (eraseBinderNames b) bi
   | .letE _ t v b nd => .letE `x (eraseBinderNames t) (eraseBinderNames v) (eraseBinderNames b) nd
@@ -54,16 +57,16 @@ partial def eraseBinderNames : Expr → Expr
   | e => e
 
 /-- Replace every proof subterm by the constant `_proof`. -/
-def eraseProofs (e : Expr) : MetaM Expr :=
+meta def eraseProofs (e : Expr) : MetaM Expr :=
   Meta.transform e (pre := fun s => do
     if (← isProof s) then return .done (mkConst `_proof) else return .continue)
 
 /-- Map the library's namespace to `GLChallenge`. -/
-def normalizeName (n : Name) : Name := n.replacePrefix `GLSolvability `GLChallenge
+meta def normalizeName (n : Name) : Name := n.replacePrefix `GLSolvability `GLChallenge
 
 /-- A printed form of a term, insensitive to bound-variable names; with `normalize`, also to
 proofs and to the namespace. -/
-def render (normalize : Bool) (e : Expr) : CommandElabM String := do
+meta def render (normalize : Bool) (e : Expr) : CommandElabM String := do
   let e ← if normalize then
       let e ← liftTermElabM (eraseProofs e)
       pure (e.replace fun | .const n ls => some (.const (normalizeName n) ls) | _ => none)
@@ -72,14 +75,14 @@ def render (normalize : Bool) (e : Expr) : CommandElabM String := do
 
 /-- The definitions of `Challenge.lean` (with the auxiliary constants of the structure
 `IsVortexProfile`), by their names relative to the namespace. -/
-def copiedConstants : List Name := [
+meta def copiedConstants : List Name := [
   `LocallyHolder, `IsVortexProfile, `IsVortexProfile.mk, `IsVortexProfile.rec,
   `IsVortexProfile.continuousOn, `IsVortexProfile.contDiffOn, `IsVortexProfile.ode,
   `IsVortexProfile.apply_zero, `IsVortexProfile.tendsto_atTop,
   `vortex, `linearizedOp, `psi, `normStar, `normStarStar, `SatisfiesOrthogonality]
 
 /-- Each theorem of `Challenge.lean` with the `Prop`-valued definition that states it. -/
-def statementPairs : List (String × Name × Name) := [
+meta def statementPairs : List (String × Name × Name) := [
   ("TheoremV", `isVortexProfile_exists_unique, `TheoremV),
   ("CorollaryV", `IsVortexProfile.pos_and_vortex_ne_zero, `CorollaryV),
   ("TheoremA", `exists_solution_of_orthogonal, `TheoremA),
@@ -89,7 +92,7 @@ def statementPairs : List (String × Name × Name) := [
 /-- Write a fingerprint to `$GL_FINGERPRINT_DIR/<label>.txt`. The definitions are read from the
 namespace `ns`. The statements are the types of the theorems of `Challenge.lean`, or, with
 `fromProps`, the values of the `Prop`-valued definitions in `ns`. -/
-def fingerprint (label : String) (ns : Name) (fromProps normalize : Bool) :
+meta def fingerprint (label : String) (ns : Name) (fromProps normalize : Bool) :
     CommandElabM Unit := do
   let env ← getEnv
   let mut out := ""

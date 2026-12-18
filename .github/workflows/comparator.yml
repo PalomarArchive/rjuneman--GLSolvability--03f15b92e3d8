@@ -76,14 +76,20 @@ jobs:
             echo "::error::Landlock is not enabled on this runner"
             exit 1
           }
+          # The comparator always passes --best-effort, so the probes do too. On a kernel with an
+          # older Landlock ABI, landrun then enforces what the kernel supports; it runs without
+          # any sandbox only if Landlock is missing, which the probes below detect. (GitHub's
+          # runners have ABI v8: filesystem rules are enforced, but not the ABI v9 restriction on
+          # Unix sockets, which systemd-run's RestrictAddressFamilies=~AF_UNIX supplies below.)
           # An allowed command must run ...
-          "$landrun" --ldd --add-exec --ro / -- /usr/bin/true || {
+          "$landrun" --best-effort --ldd --add-exec --ro / -- /usr/bin/true || {
             echo "::error::landrun cannot run an allowed command"
             exit 1
           }
           # ... and a write to a read-only path must fail.
           probe="$RUNNER_TEMP/landrun-probe"
-          if "$landrun" --ldd --add-exec --ro / -- /usr/bin/touch "$probe" || [ -e "$probe" ]; then
+          if "$landrun" --best-effort --ldd --add-exec --ro / -- /usr/bin/touch "$probe" ||
+            [ -e "$probe" ]; then
             echo "::error::landrun did not block a write to a read-only path"
             exit 1
           fi

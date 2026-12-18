@@ -204,7 +204,7 @@ definitions and that the Solution uses only the standard axioms.
 **What has been run.** On every change, CI builds both files and runs `check_solution.sh`, which performs the axiom
 check. The comparator itself runs in a separate workflow, [`comparator.yml`](.github/workflows/comparator.yml),
 started by hand. With Lean and Mathlib v4.37.0 it passed on 18 Dec 2026
-([run 50297317090](https://github.com/rjuneman/GLSolvability/actions/runs/50297317090), commit `96933bf`). On a
+([run 50301313140](https://github.com/rjuneman/GLSolvability/actions/runs/50301313140), commit `aad7bb6`). On a
 fresh GitHub runner, `lake comparator` built both files in its bubblewrap sandbox, compiling the library from
 scratch, and confirmed that the five theorems prove the statements of `Challenge.lean`, use only `propext`,
 `Quot.sound` and `Classical.choice`, and are accepted by the Lean kernel. Only Lean's own kernel was used, not the

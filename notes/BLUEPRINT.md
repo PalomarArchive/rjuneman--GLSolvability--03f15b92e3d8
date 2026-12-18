@@ -14,7 +14,7 @@ written while the formalisation was under way and are not maintained.
 - On 18 Dec 2026 the project moved to Lean and Mathlib v4.37.0 (Decision 7). `Challenge.lean` did
   not change.
 - Lean's comparator passed on 18 Dec 2026 with Lean v4.37.0 (workflow `comparator.yml`, run
-  50297317090, commit `96933bf`), as it had with Lean v4.33.1 (run 50250269009, commit `842ec36`);
+  50301313140, commit `aad7bb6`), as it had with Lean v4.33.1 (run 50250269009, commit `842ec36`);
   see X6.
 
 The fifth statement was added on 16 Dec 2026 (Decision 9). The LaTeX blueprint was retired
@@ -4592,7 +4592,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
   looks for folders `Challenge/` and `Solution/`.
 - **Status:** proved (15 Dec 2026), axioms std. The comparator (`.github/workflows/comparator.yml`)
   passed on 18 Dec 2026 with Lean v4.33.1 (run 50250269009, commit `842ec36`) and with Lean v4.37.0
-  (run 50297317090, commit `96933bf`) · **Risk:** low
+  (run 50301313140, commit `aad7bb6`) · **Risk:** low
 
 
 ### X7 — Whole-plane nondegeneracy (Note (A1))
@@ -4734,7 +4734,7 @@ moved the Fourier coefficients into the `AddCircle` namespace, so the lemmas tha
 now name `AddCircle.fourierCoeffOn` and `AddCircle.fourier`, the same definitions.
 Since then `comparator.yml` runs `lake comparator`, which is part of Lean since v4.35.0 and
 sandboxes the build with bubblewrap; it replaces the standalone comparator v4.33.0 used for run
-50250269009. It passed on `main` in run 50297317090 (commit `96933bf`).
+50250269009. It passed on `main` in run 50301313140 (commit `aad7bb6`).
 
 **Decision 8: the type of mode vectors** (approved 13 Dec 2026). Mode vectors `(u₁, u₂)` in
 chapters F, K, Z, T and H, the real mode coefficients of F2 and the solutions of the radial

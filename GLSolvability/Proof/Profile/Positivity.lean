@@ -88,7 +88,7 @@ private theorem deriv_ne_zero_at_last_zero (hw : IsVortexProfile w) {R : ℝ}
   · have ht₀ := hR.trans_le ht.1
     have hh := (hw.hasDerivAt_deriv ht₀).hasDerivWithinAt (s := Ici t)
     rw [hw.deriv_deriv_eq ht₀] at hh
-    convert hh using 1 <;> try rfl
+    convert hh using 1
     simp only [p, q, div_eq_mul_inv, one_mul]
     ring
 

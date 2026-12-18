@@ -53,7 +53,7 @@ private theorem wronskianDeriv {φ ψ a b : ℝ → ℝ} {t : ℝ}
     HasDerivAt (fun u ↦ ψ u * deriv φ u - φ u * deriv ψ u)
       (φ t * ψ t * (b t * (1 - ψ t ^ 2) - a t * (1 - φ t ^ 2))) t := by
   have h := (hψ.hasDerivAt.mul hφ'.hasDerivAt).sub (hφ.hasDerivAt.mul hψ'.hasDerivAt)
-  convert h using 1 <;> try rfl
+  convert h using 1
   rw [hφode, hψode]
   ring
 
@@ -156,7 +156,7 @@ theorem reflection_comparison {T₀ T : ℝ} (hT : T₀ < T) {φ ψ : ℝ → �
     have hψsq := (hasDerivAt_const T₀ (1 : ℝ)).sub ((hdψ T₀).hasDerivAt.pow 2)
     have hφsq := (hasDerivAt_const T₀ (1 : ℝ)).sub ((hdφ T₀).hasDerivAt.pow 2)
     have h := (hb'.mul hψsq).sub (ha'.mul hφsq)
-    convert h using 1 <;> try rfl
+    convert h using 1
     simp [hφ₀, hψ₀, hb₀]
     ring
   have hratio {s : ℝ} (hpos : ∀ t ∈ Ioc T₀ s, 0 < ψ t)

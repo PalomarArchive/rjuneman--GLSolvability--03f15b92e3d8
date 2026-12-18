@@ -4,14 +4,14 @@
 - Every node is proved. `Solution.lean` proves the five statements of `Challenge.lean` using only
   the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and the library has no `sorry`.
 - The author decided Decisions 1–10 (§3). `Challenge.lean` is frozen (Decision 1); every change
-  since then was approved by the author and is recorded in `AXIOM_STATUS.md`.
+  since then was approved by the author and is listed under Decision 1.
 - The external comparator has not been run yet (`comparator.json` is ready).
 
 This file is the **single source of truth** for planning: the dependency map from Mathlib to the
 five frozen statements in `Challenge.lean` (the fifth added on 16 Dec 2026, Decision 9). The
-LaTeX blueprint was retired (Decision 6). The
-per-node status ledger is `AXIOM_STATUS.md`. The errata in the paper, and where the formalisation
-differs from the paper and the earlier literature, are in `ERRATA_AND_DEVIATIONS.md`.
+LaTeX blueprint was retired (Decision 6). Each node records its own status. The errata in the
+paper, and where the formalisation differs from the paper and the earlier literature, are in
+`ERRATA_AND_DEVIATIONS.md`.
 
 Sources:
 
@@ -4632,7 +4632,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 **Decision 1: `Challenge.lean` is frozen** (approved). No agent may modify its definitions or
 theorem statements.
-- Its SHA-256 is recorded in `Challenge.lean.sha256` and `AXIOM_STATUS.md`, and CI enforces it.
+- Its SHA-256 is recorded in `Challenge.lean.sha256`, and CI enforces it.
 - The interpretive choices approved with it:
   1. `h` is locally Hölder, and `φ ∈ C²(ℝ²)` solves `Lφ = h` pointwise. The paper does not state
      the regularity of `h` or the notion of solution.
@@ -4644,6 +4644,14 @@ theorem statements.
   4. Theorem B adds `sup_{0<|x|≤2}|ψ| ≤ C‖h‖_**`, which Remark 1.2 does not state. It follows from
      Remark 3.9 and (4.17).
   5. Suprema involving `ψ` exclude the origin, where `ψ` is undefined.
+- Changes since the freeze. Each was approved by the author, none changed an existing definition
+  or statement, and each time the hash was regenerated.
+  1. 16 Dec 2026: the nondegeneracy theorem added as a fifth statement (Decision 9).
+  2. 16 Dec 2026: the file converted to a Lean module, in its header only (Decision 10).
+  3. 17 Dec 2026: a new version uploaded by the author. It has shorter docstrings without the
+     note's numbering, drops the module docstring's list of conventions and the section comments,
+     and moves the nondegeneracy theorem from Section 5 to Section 3, before the norms. Apart from
+     comments, the code changed only by that move. `Solution.lean` was then synced with it.
 
 **Decision 2: positivity of every profile (V6)** (resolved). The author supplied Hervé–Hervé [9]
 and Chen–Elliott–Qi [1] (`refs/`, git-ignored).
@@ -4706,8 +4714,8 @@ author asked for (A1) of the note, in its kernel-inclusion form, as a fifth publ
 `Challenge.lean`: every bounded `φ ∈ C²(ℝ²)` with `L_W[φ] = 0` is `a iW + b ∂_{x₁}W + c ∂_{x₂}W`
 with `a, b, c ∈ ℝ`.
 - `Challenge.lean` gained the theorem `exists_eq_of_linearizedOp_eq_zero` (no new definitions or
-  imports), and `Challenge.lean.sha256` and `AXIOM_STATUS.md` record the new hash. The existing
-  definitions and statements are unchanged.
+  imports), and `Challenge.lean.sha256` records the new hash. The existing definitions and
+  statements are unchanged.
 - Its copy is `GLSolvability.Nondegeneracy` (`Statements/Nondegeneracy.lean`), compared by
   `scripts/check_statements.sh` (one more statement pair in `scripts/StatementFingerprint.lean`).
 - Nodes S13, Z8, X7 and X8; `Solution.lean` closes it as in X6.
@@ -4720,8 +4728,8 @@ with `a, b, c ∈ ℝ`.
 `Challenge.lean`, `Solution.lean` and `GLSolvability/Statements/`, is a module: after the copyright
 comment come `module`, the imports as `public import`, the module docstring and
 `@[expose] public section` (left open to the end of the file), so visibility and unfolding across
-files are as before. No definition or statement changed; `Challenge.lean.sha256` and
-`AXIOM_STATUS.md` record the new hash.
+files are as before. No definition or statement changed; `Challenge.lean.sha256` records the new
+hash.
 - A private declaration may not appear in a public signature or an exposed body. Four helpers
   became public for this (`originLayer`, `originGreen`, `originGreenDeriv` in
   `ModeSystem/OriginGreen.lean`, `layerSign₂` in `HigherModes/InfinityGreen.lean`), and the private

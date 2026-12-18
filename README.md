@@ -139,7 +139,8 @@ The paper leaves some conventions implicit. The Lean statements make the followi
    the author, and frozen on 12 Dec 2026, before the proofs were written. The nondegeneracy theorem was added as a
    fifth statement on 16 Dec 2026. The file's SHA-256 hash is recorded in [`Challenge.lean.sha256`](Challenge.lean.sha256),
    and CI fails if the file changes without the hash being updated. Every later change to the file is recorded,
-   with its reason, in [`AXIOM_STATUS.md`](notes/AXIOM_STATUS.md); none changed an existing definition or statement.
+   with its reason, under Decision 1 of [`BLUEPRINT.md`](notes/BLUEPRINT.md); none changed an existing definition or
+   statement.
 2. **No gaps.** The proofs contain no `sorry`, and nothing is assumed: no added axioms, no hypotheses beyond those in
    the statements. Automated checks enforce this on every change.
 3. **The same statements.** The library keeps its own copies of the definitions and statements
@@ -250,9 +251,6 @@ Fejér kernel, polar coordinates on `EuclideanSpace ℝ (Fin 2)`, and a diagonal
   formalisation differs from the paper and the earlier literature.
 - [BLUEPRINT.md](notes/BLUEPRINT.md): the dependency map of the proof, from Mathlib to the five statements, with the
   author's decisions (§3) and the audit record (§5).
-- [AXIOM\_STATUS.md](notes/AXIOM_STATUS.md): the status ledger of the blueprint nodes and the record of the frozen
-  statements.
-- [PROGRESS.md](notes/PROGRESS.md): the log of the work, batch by batch.
 
 ## How this was made
 
@@ -261,7 +259,9 @@ The Lean code was written by AI coding agents under the direction of the author:
 OpenAI's Codex wrote many of the individual proofs. The author wrote and approved the statements in `Challenge.lean` and the
 decisions recorded in [`BLUEPRINT.md`](notes/BLUEPRINT.md) §3. The plan of the proof and the errata were audited by separate
 Claude sessions that had not written what they checked; in this repository, "independent" refers to such separate
-sessions, not to human referees. Lean's kernel checks every proof against the statements.
+sessions, not to human referees. Lean's kernel checks every proof against the statements. The log of the work and the
+status ledger of the blueprint nodes were removed on 18 Dec 2026; their last versions, `notes/PROGRESS.md` and
+`notes/AXIOM_STATUS.md`, are in commit `ba6d0ac`.
 
 ## License
 

@@ -20,9 +20,6 @@ the end). `BLUEPRINT.md` gives the details node by node.
 
 ## Part 1: Errata
 
-**Status:** E-1, E-2 and E-3 were approved by the author on 12 Dec 2026. Each was derived by hand
-and then re-derived independently in the blueprint audit (`BLUEPRINT.md` §5).
-
 **None of them affects Theorem 1.1, Remark 1.2 or the frozen statements in `Challenge.lean`.**
 They change only intermediate asymptotic expansions or a sign. The envelopes that later arguments
 use are unchanged.
@@ -130,18 +127,9 @@ contributes `O(r²)` to `p(u·v' − u'·v)`, because `p ≍ r³`.
 
 **Impact.** The bound (2.3) is invariant under `h ↦ −h`, so Proposition 2.1 holds as stated.
 
-### Checked, not an erratum: Lemma 3.5
-
-The 24 November blueprint flagged Lemma 3.5 ((3.12), mode `k = 1` at the origin) for possible
-resonances. A full check finds that the printed expansions are correct; the author approved
-dropping the flag on 12 Dec 2026. `BLUEPRINT.md`, node T2, records the reason.
-
 ---
 
 ## Part 2: An expository point
-
-**Status:** recorded on 18 Dec 2026. The author classified it as an expository point, not an
-erratum: what is intended is clear, although the text does not say it explicitly.
 
 ### Propositions 3.4 and 4.4: the choice of `z₂,₁` and `z₂,ₖ`
 
@@ -172,9 +160,6 @@ this choice explicitly.
 ---
 
 ## Part 3: How the statements differ from the paper
-
-The author approved these choices together with `Challenge.lean` (`BLUEPRINT.md`, Decisions 1
-and 9). `informal-statements.tex` states the five results in ordinary mathematical language.
 
 1. **The profile.** The paper takes `w` to be the unique solution of (1.3) with `w(0) = 0` and
    `w(r) → 1`, and cites [1, 9] for its existence, uniqueness and the properties `0 < w < 1`,

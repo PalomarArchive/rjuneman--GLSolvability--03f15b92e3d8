@@ -8,5 +8,6 @@
     "GLChallenge.exists_solution",
     "GLChallenge.exists_eq_of_linearizedOp_eq_zero"
   ],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": false
 }

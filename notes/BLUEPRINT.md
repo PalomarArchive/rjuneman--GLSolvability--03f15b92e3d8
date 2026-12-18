@@ -33,8 +33,8 @@ Sources:
 Each node has an identifier (`V6`, `E4`, …), its Lean declarations and file, an informal
 statement, the nodes it **uses** (statement and proof dependencies together), the Mathlib results it
 builds on, a proof sketch, a status and a risk. Edges point from `Uses` to the node. The graph is
-acyclic. A script can check this: node headers match `^### ([A-Z]+[0-9]+) `, and `Uses` lines list
-node identifiers separated by commas.
+acyclic. Node headers match `^### ([A-Z]+[0-9]+) `, and `Uses` lines list node identifiers
+separated by commas.
 
 Status values:
 - `proved`: the node's Lean declarations are proved, with the date and the axioms used (`std`

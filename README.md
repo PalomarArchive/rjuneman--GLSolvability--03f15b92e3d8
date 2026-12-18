@@ -203,13 +203,16 @@ definitions and that the Solution uses only the standard axioms.
 
 **What has been run.** On every change, CI builds both files and runs `check_solution.sh`, which performs the axiom
 check. The comparator itself runs in a separate workflow, [`comparator.yml`](.github/workflows/comparator.yml),
-started by hand, which runs `lake comparator` in its bubblewrap sandbox. It passed on 18 Dec 2026, with Lean and
-Mathlib v4.33.1 ([run 50250269009](https://github.com/rjuneman/GLSolvability/actions/runs/50250269009), commit
-`842ec36`). On a fresh GitHub runner, the standalone [comparator](https://github.com/leanprover/comparator) v4.33.0
-built both files in its sandbox, compiling the library from scratch, and confirmed that the five theorems prove the
-statements of `Challenge.lean`, use only `propext`, `Quot.sound` and `Classical.choice`, and are accepted by the Lean
-kernel. Only the Lean kernel was used, not the optional second kernel (nanoda), and the downloaded Mathlib cache is
-trusted, as the comparator's README permits. It has not yet been run with Lean v4.37.0.
+started by hand. With Lean and Mathlib v4.37.0 it passed on 18 Dec 2026
+([run 50294797331](https://github.com/rjuneman/GLSolvability/actions/runs/50294797331), commit `3f8d0e1`). On a
+fresh GitHub runner, `lake comparator` built both files in its bubblewrap sandbox, compiling the library from
+scratch, and confirmed that the five theorems prove the statements of `Challenge.lean`, use only `propext`,
+`Quot.sound` and `Classical.choice`, and are accepted by the Lean kernel. Only Lean's own kernel was used, not the
+additional checkers of `--paranoid`. The downloaded Mathlib cache is trusted: before the run, the project's `.lake`
+directory held only Mathlib and its cache, and nothing of this project had been compiled. Before the upgrade to
+v4.37.0, the standalone [comparator](https://github.com/leanprover/comparator) v4.33.0 had passed in the same way
+with Lean and Mathlib v4.33.1
+([run 50250269009](https://github.com/rjuneman/GLSolvability/actions/runs/50250269009), commit `842ec36`).
 
 ## Mathematics in the library
 

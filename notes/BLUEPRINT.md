@@ -10,7 +10,8 @@
 This file is the **single source of truth** for planning: the dependency map from Mathlib to the
 five frozen statements in `Challenge.lean` (the fifth added on 16 Dec 2026, Decision 9). The
 LaTeX blueprint was retired (Decision 6). The
-per-node status ledger is `AXIOM_STATUS.md`, and the errata in the paper are in `ERRATA.md`.
+per-node status ledger is `AXIOM_STATUS.md`. The errata in the paper, and where the formalisation
+differs from the paper and the earlier literature, are in `ERRATA_AND_DEVIATIONS.md`.
 
 Sources:
 
@@ -3073,7 +3074,7 @@ at `0` from the right.
   `[2, ∞)`: a solution with `|ψ|, |ψ'| ≤ C A` (Z7 supplies `f = h₂⁰`, `A = C‖h‖_**` by G4).
 - **Uses:** Z5, V12
 - **Proof:** Direct differentiation. The page-8 formula with `+` signs yields `−h₂⁰` (erratum E-3,
-  approved 12 Dec 2026; derivation in `ERRATA.md`). The bounds are unaffected.
+  approved 12 Dec 2026; derivation in `ERRATA_AND_DEVIATIONS.md`). The bounds are unaffected.
 - **Design** (autonomous, 15 Dec 2026). As for Z1: an abstract right-hand side `f` continuous on
   `(0, ∞)` with `|f| ≤ A/r` on `(0, 2]` and `|f| ≤ A` on `[2, ∞)` (G4's bounds for `h₂⁰`,
   `A = C‖h‖_**`; Z7 applies Z6 with them, so Z6 no longer uses G4), one constant `C` depending
@@ -3309,8 +3310,8 @@ at `0` from the right.
 - **Proof:** Substituting `(r, −r⁻¹)` leaves the residual `4r⁻³ + O(r⁻⁵)` in the first equation.
   Since `r⁻¹` lies in the kernel of the Euler operator `E = ∂² + r⁻¹∂ − r⁻²` and
   `E[r⁻¹ log r] = −2r⁻³`, the correction is `2r⁻¹ log r`, not `O(r⁻¹)` (erratum E-1, approved
-  12 Dec 2026; derivation in `ERRATA.md`). Proposition 3.4 uses only the envelopes `O(r)` and
-  `O(r⁻¹)`, which are unaffected.
+  12 Dec 2026; derivation in `ERRATA_AND_DEVIATIONS.md`). Proposition 3.4 uses only the envelopes
+  `O(r)` and `O(r⁻¹)`, which are unaffected.
 - **Design** (autonomous, 15 Dec 2026). One theorem: four global solutions of (3.9)
   (`IsModeSolution w 1 1 (Ioi 0) 0`), column `0` exactly T1's `translationSol`, and for `r ≥ R₀`
   componentwise bounds (the two components of the exponential columns have different envelopes,
@@ -3600,8 +3601,8 @@ at `0` from the right.
 - **Proof:** Write `w = αr + βr³ + …`. From (1.3), `β = −α/8 ≠ 0`, so
   `2w'/w − 2/r = 4(β/α)r + O(r³) = −r/2 + O(r³)`. The resulting forcing `≍ r⁻²` in the `(1,−1)`
   direction meets the indicial root `0` of `λ² + 2λ` when `k = 2` (erratum E-2, approved
-  12 Dec 2026; derivation in `ERRATA.md`). For `k ≥ 3` the printed remainders are correct. The
-  envelopes of Proposition 4.4 are unaffected.
+  12 Dec 2026; derivation in `ERRATA_AND_DEVIATIONS.md`). For `k ≥ 3` the printed remainders are
+  correct. The envelopes of Proposition 4.4 are unaffected.
 - **Design** (autonomous, 15 Dec 2026). One theorem for each `k ≥ 2`, type 1
   (`IsModeSolution w k 1 (Ioi 0) 0`; type 2 follows by K2), the exact analogue of T2: four
   solutions with, on `(0, δ]`, `δ ≤ 1/2`, `‖u i − eulerBasis k i‖ ≤ C · env_i` and
@@ -3712,12 +3713,14 @@ at `0` from the right.
   (4.10) with derivatives: norms on `(0, 1/2]`, components on `[1/2, ∞)`; one constant, depending
   on `k`), for H5–H7 to consume. Powers as `zpow` (`r ^ (-(k : ℤ))`), as in H1; exponential
   envelopes as in T5.
-- **Gap in the paper's proof.** Proposition 4.4 takes for `z₂,ₖ` the H1 column `r^{k−2}(1,−1) + …`
-  and asserts that it is `(O(r^k), O(r^{k−2}))` at `∞` ("the remaining behaviour"), but that
-  column may have an exponentially growing component. Fix (as the blueprint does for T5's `z₂₁`):
-  subtract the multiple of `z₃,ₖ` (the regular column `r^k(1,1) + …`, whose exponential
-  coefficient is nonzero) that cancels it; the envelopes at `0` are unchanged. The statement of
-  the proposition is unaffected.
+- **Expository point in the paper** (classified by the author, 18 Dec 2026; Part 2 of
+  `ERRATA_AND_DEVIATIONS.md`). Proposition 4.4 takes for `z₂,ₖ` the H1 column
+  `r^{k−2}(1,−1) + …` and asserts that it is `(O(r^k), O(r^{k−2}))` at `∞` ("the remaining
+  behaviour"). That column is determined only up to adding multiples of `z₃,ₖ` (the regular
+  column `r^k(1,1) + …`, whose exponential coefficient is nonzero), so the intended choice is the
+  one without an exponentially growing component. As for T5's `z₂₁`: subtract the multiple of
+  `z₃,ₖ` that cancels it; the envelopes at `0` are unchanged. The statement of the proposition is
+  unaffected.
 - **Proof** (suggested route; as T5). H1's basis `u` (columns `r^{−k}(1,−1)`, `r^{k−2}(1,−1)`,
   `r^k(1,1)`, `r^{−k−2}(1,1)` plus remainders) and H2's basis `U` (`U 0 = (r^{−k}, −k r^{−k−2})
   + …`, `U 1 = (r^k, −k r^{k−2}) + …`, `U 2`, `U 3` exponential).
@@ -3738,10 +3741,11 @@ at `0` from the right.
      bounded and `O(r^{k−2})` at `0`, so `0` by H3) gives `c₁ = 0`; then `c₀ = 0`.
 - **Audit** (fresh subagent, 15 Dec 2026): ready; true as written for every `k ≥ 2`, proved in
   scratch (851 lines in three files, standard axioms): `z 0 = U₀ − ν U₃`, `z 1 = u₁ − μ u₂` (the
-  paper's gap), `z 2 = u₂`, `z 3 = U₃`; at `k = 2` the logarithmic remainder of H1's column `0` is
-  `≤ |C| r^{1−k}`. Fix to step 5: independence entirely in the `U` basis (`U₂`, then `U₁` with
-  `a₁ = d₁₁ − μ d₂₁ ≠ 0` by H3, then `U₀`, `U₃`). H2's exponential columns need a `k`-version of
-  T5's `colExp_atTop`. Import only `ModeOne.BasisWeights` (name clashes with `BasisColumns`).
+  paper's expository point), `z 2 = u₂`, `z 3 = U₃`; at `k = 2` the logarithmic remainder of H1's
+  column `0` is `≤ |C| r^{1−k}`. Fix to step 5: independence entirely in the `U` basis (`U₂`, then
+  `U₁` with `a₁ = d₁₁ − μ d₂₁ ≠ 0` by H3, then `U₀`, `U₃`). H2's exponential columns need a
+  `k`-version of T5's `colExp_atTop`. Import only `ModeOne.BasisWeights` (name clashes with
+  `BasisColumns`).
 - **Size:** about 850 lines in three files.
 - **Status:** proved (15 Dec 2026), axioms std · **Risk:** med
 
@@ -4624,7 +4628,7 @@ All constants are independent of `ρ` and `R` and of the number of modes.
 
 ---
 
-## 3. Author decisions (12–16 Dec 2026)
+## 3. Author decisions (12–18 Dec 2026)
 
 **Decision 1: `Challenge.lean` is frozen** (approved). No agent may modify its definitions or
 theorem statements.
@@ -4648,8 +4652,11 @@ and Chen–Elliott–Qi [1] (`refs/`, git-ignored).
 - Two fresh-subagent audits found no critical or major problem (§5).
 
 **Decision 3: errata** (approved). E-1 (T3, Lemma 3.6), E-2 (H1, Lemma 4.5 at `k = 2`) and E-3
-(Z6, the page-8 sign) are recorded, with derivations, in `ERRATA.md`. None touches a frozen
-statement. T3, H1 and Z6 are unblocked.
+(Z6, the page-8 sign) are recorded, with derivations, in `ERRATA_AND_DEVIATIONS.md`. None touches
+a frozen statement. T3, H1 and Z6 are unblocked.
+- On 18 Dec 2026 the author classified the choice of `z₂,₁` and `z₂,ₖ` in the proofs of
+  Propositions 3.4 and 4.4 (nodes T5, H4) as an expository point, not an erratum: the intended
+  choice is clear but not written out. It is recorded in Part 2 of `ERRATA_AND_DEVIATIONS.md`.
 
 **Decision 4: Lemma 3.5** (approved). The resonance flag is dropped. Node T2 records why (3.12) has
 no resonance.

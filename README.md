@@ -31,8 +31,10 @@ Lean's standard axioms.
   ‖φ‖\_\* ≤ C ‖h‖\_\*\*.
 - **Remark 1.2 of del Pino–Juneman–Musso.** Without orthogonality conditions, L\_W[φ] = h has a solution with the weaker bounds
   of Remark 1.2, together with a bound near the origin that the remark does not state.
-- **Errata.** Formalising the paper found three errata in intermediate expansions and a sign. None of them affects
-  Theorem 1.1, Remark 1.2 or the statements proved here. See [ERRATA.md](notes/ERRATA.md).
+- **Errata and deviations.** Formalising the paper found three errata in intermediate expansions and a sign, and one
+  expository point. None of them affects Theorem 1.1, Remark 1.2 or the statements proved here. The same file records
+  where the statements and proofs here differ from the paper and from the earlier literature. See
+  [ERRATA_AND_DEVIATIONS.md](notes/ERRATA_AND_DEVIATIONS.md).
 
 All five results depend only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -242,7 +244,8 @@ Fejér kernel, polar coordinates on `EuclideanSpace ℝ (Fin 2)`, and a diagonal
 
 - [informal-statements.tex](notes/informal-statements.tex): the informal specification of the five statements,
   approved by the author, which `Challenge.lean` formalises.
-- [ERRATA.md](notes/ERRATA.md): errata in the paper, with derivations.
+- [ERRATA_AND_DEVIATIONS.md](notes/ERRATA_AND_DEVIATIONS.md): errata in the paper, with derivations, and where the
+  formalisation differs from the paper and the earlier literature.
 - [BLUEPRINT.md](notes/BLUEPRINT.md): the dependency map of the proof, from Mathlib to the five statements, with the
   author's decisions (§3) and the audit record (§5).
 - [AXIOM\_STATUS.md](notes/AXIOM_STATUS.md): the status ledger of the blueprint nodes and the record of the frozen

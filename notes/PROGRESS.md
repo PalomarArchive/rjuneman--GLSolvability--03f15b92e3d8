@@ -393,7 +393,7 @@
   27 Nov. Real-part orthogonality was approved on 24 Nov. The 97-node LaTeX blueprint of 25–26 Nov
   is retired (see above).
 
-## Batches and later changes (13–17 Dec 2026)
+## Batches and later changes (13–18 Dec 2026)
 
 In order.
 
@@ -565,6 +565,12 @@ In order.
   the new `Challenge.lean`, the sections of this log, the README's line count of `Challenge.lean`,
   its list of documents, `Proof/Elementary.lean` in the README and in the layout table, and the
   name of the CI step that checks the hash.
+- **`ERRATA.md` renamed `ERRATA_AND_DEVIATIONS.md`** (18 Dec 2026, at the author's request). Part 1
+  keeps the errata E-1 to E-3, now noting where the proofs of Propositions 3.4 and 4.4 repeat E-1
+  and E-2. Part 2 records the choice of `z₂,₁` and `z₂,ₖ` in those proofs as an expository point,
+  as the author classified it (the blueprint's node H4 had called it a gap). Parts 3 and 4 record
+  where the statements and proofs differ from the paper and from [1, 4, 9, 14]. Earlier entries
+  in this log keep the old file name.
 
 ## Next
 

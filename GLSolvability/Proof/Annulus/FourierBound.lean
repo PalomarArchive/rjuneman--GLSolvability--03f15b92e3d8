@@ -236,7 +236,7 @@ theorem IsVortexProfile.abs_le_of_annularScalarOp_massless (hw : IsVortexProfile
     refine (hrep r hx θ).trans (Finset.sum_congr rfl fun j hj ↦ ?_)
     have hjN : |j| ≤ (N : ℤ) := abs_le.mpr (Finset.mem_Icc.mp hj)
     have h := angularMode_eq_of_finiteSum (q := fun x ↦ (u x : ℂ)) (N := N) (hrep r hx) j
-    simp only [hc_def, h, if_pos hjN]
+    simp only [hc_def, h, ite_eq_left hjN]
   calc |u (polar r θ)| = ‖((u (polar r θ) : ℝ) : ℂ)‖ := by
         rw [Complex.norm_real, Real.norm_eq_abs]
     _ ≤ ∑ j ∈ Finset.Icc (-(N : ℤ)) N, ‖c j r * Complex.exp (j * θ * Complex.I)‖ := by

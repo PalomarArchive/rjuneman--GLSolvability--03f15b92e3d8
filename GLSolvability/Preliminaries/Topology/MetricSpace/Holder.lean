@@ -95,6 +95,6 @@ theorem HolderOnWith.continuousLinearMap_comp {f : X → E} {s : Set X} {C r : �
   apply holderOnWith_of_dist_le
   intro x hx y hy
   rw [Function.comp_apply, Function.comp_apply, dist_eq_norm, ← map_sub, NNReal.coe_mul,
-    coe_nnnorm, mul_assoc]
+    coe_nnNorm, mul_assoc]
   exact (T.le_opNorm _).trans (mul_le_mul_of_nonneg_left
     (by simpa only [dist_eq_norm] using hf.dist_le hx hy) (norm_nonneg T))

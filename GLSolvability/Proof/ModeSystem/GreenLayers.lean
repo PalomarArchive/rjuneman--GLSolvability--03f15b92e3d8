@@ -98,13 +98,13 @@ theorem layer_spec {b : Bool} {R M : ℝ} (hM : 0 ≤ M) {f p σ : ℝ → ℝ}
   refine fun t ht ↦ ⟨hint t ht, ?_, ?_⟩
   · cases b
     · have e : layer false R f = fun ρ ↦ ∫ s in Ioc R ρ, f s := rfl
-      rw [e, layerSign, cond_false, one_mul]
+      rw [e, layerSign, Bool.cond_false, one_mul]
       exact hasDerivAt_integral_Ioc ht (hint t ht) hf
     · have ha : R < (R + t) / 2 := by linarith
       have := hasDerivAt_integral_Ioi (f := f) (hint _ ha)
         (hf.mono (Ioi_subset_Ioi ha.le)) (by linarith : (R + t) / 2 < t)
       have e : layer true R f = fun ρ ↦ ∫ s in Ioi ρ, f s := rfl
-      rw [e, layerSign, cond_true, neg_one_mul]
+      rw [e, layerSign, Bool.cond_true, neg_one_mul]
       exact this
   · calc |layer b R f t| ≤ ∫ s in layerSet b R t, M * p s := by
           rw [← Real.norm_eq_abs]

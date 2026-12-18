@@ -267,8 +267,8 @@ theorem w_inv_sq_isLittleO : (fun r : ℝ ↦ (r ^ 2)⁻¹) =o[atTop] fun r ↦ 
 private theorem w_rpow_exp_neg_le {p r : ℝ} (hr : 1 ≤ r) (hp : p ≤ 0) :
     0 ≤ r ^ p * exp (-(√2 * r)) ∧ r ^ p * exp (-(√2 * r)) ≤ 1 := by
   have h0 : 0 < r := by linarith
-  refine ⟨by positivity, mul_le_one₀ (Real.rpow_le_one_of_one_le_of_nonpos hr hp) (by positivity)
-    (exp_le_one_iff.2 ?_)⟩
+  refine ⟨by positivity, (mul_le_of_le_one_left (by positivity)
+    (Real.rpow_le_one_of_one_le_of_nonpos hr hp)).trans (exp_le_one_iff.2 ?_)⟩
   have := Real.sqrt_nonneg 2
   nlinarith
 

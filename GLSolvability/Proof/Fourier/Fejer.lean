@@ -130,7 +130,7 @@ private theorem continuousAt_vortex (hw : IsVortexProfile w) {x : ℝ²} (hx : x
   have hev : vortex w =ᶠ[𝓝 x]
       fun y ↦ (w ‖y‖ : ℂ) * ((y 0 : ℂ) + (y 1 : ℂ) * Complex.I) / (‖y‖ : ℂ) := by
     filter_upwards [isOpen_ne.mem_nhds hx] with y hy
-    rw [vortex, if_neg hy]
+    rw [vortex, ite_eq_right hy]
   refine ContinuousAt.congr ?_ hev.symm
   have hwn : Continuous (fun y : ℝ² ↦ w ‖y‖) :=
     hw.continuousOn.comp_continuous continuous_norm fun y ↦ norm_nonneg y
@@ -333,7 +333,7 @@ theorem IsVortexProfile.normStarStar_fejerTruncation_le (hw : IsVortexProfile w)
     · rw [hT]
       exact le_top
     have hb : ∀ y : ℝ², ‖y‖ ≤ 2 → ‖H y‖ ≤ T.toReal := fun y hy ↦ by
-      rw [← toReal_enorm]
+      rw [← toReal_eNorm]
       exact ENNReal.toReal_mono hT (le_iSup₂_of_le (f := fun (y : ℝ²) (_ : ‖y‖ ≤ 2) ↦ ‖H y‖ₑ)
         y hy le_rfl)
     rw [← ofReal_norm, ENNReal.ofReal_le_iff_le_toReal hT, fejerTruncation]
@@ -371,7 +371,7 @@ theorem IsVortexProfile.normStarStar_fejerTruncation_le (hw : IsVortexProfile w)
     · rw [hT]
       exact le_top
     have hb : ∀ y : ℝ², 2 ≤ ‖y‖ → |(psi w H y).im| ≤ T.toReal := fun y hy ↦ by
-      rw [← Real.norm_eq_abs, ← toReal_enorm]
+      rw [← Real.norm_eq_abs, ← toReal_eNorm]
       exact ENNReal.toReal_mono hT (le_iSup₂_of_le
         (f := fun (y : ℝ²) (_ : 2 ≤ ‖y‖) ↦ ‖(psi w H y).im‖ₑ) y hy le_rfl)
     rw [← ofReal_norm, ENNReal.ofReal_le_iff_le_toReal hT, Real.norm_eq_abs]

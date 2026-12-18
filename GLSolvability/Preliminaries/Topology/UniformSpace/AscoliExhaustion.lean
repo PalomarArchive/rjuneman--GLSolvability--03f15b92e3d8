@@ -53,9 +53,9 @@ private theorem compact_restrictions {K : Set E} {u : ℕ → E → F} {C : ℝ}
     else 0
   have hw (n : ℕ) (hn : N ≤ n) (x : K) : w n x = u n x := by
     dsimp only [w]
-    rw [dif_pos hn]
+    rw [dite_eq_left hn]
     rfl
-  have hw₀ (n : ℕ) (hn : ¬ N ≤ n) : w n = 0 := dif_neg hn
+  have hw₀ (n : ℕ) (hn : ¬ N ≤ n) : w n = 0 := dite_eq_right hn
   refine ⟨w, closure (range w), ?_, fun n => subset_closure (mem_range_self n),
     eventually_atTop.mpr ⟨N, hw⟩⟩
   apply BoundedContinuousFunction.arzela_ascoli (Metric.closedBall 0 (max C 0))
@@ -76,7 +76,7 @@ private theorem compact_restrictions {K : Set E} {u : ℕ → E → F} {C : ℝ}
       exact (hN n hn).2.dist_le_mul x x.property y y.property
     · apply LipschitzWith.of_dist_le_mul
       intro x y
-      simpa only [hw₀ n hn, BoundedContinuousFunction.coe_zero, Pi.zero_apply, dist_self] using
+      simpa only [hw₀ n hn, FunLike.coe_zero, Pi.zero_apply, dist_self] using
         (mul_nonneg L.coe_nonneg (dist_nonneg : 0 ≤ dist x y))
 
 variable [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -98,7 +98,7 @@ theorem exists_tendstoLocallyUniformlyOn_subseq {Ω : Set E} (hΩ : IsOpen Ω) {
   have hA (m : ℕ) : A m ⊆ Ω := by
     rintro _ ⟨y, _, rfl⟩
     exact y.property
-  have hcA (m : ℕ) : IsCompact (A m) := (K.isCompact m).image continuous_subtype_val
+  have hcA (m : ℕ) : IsCompact (A m) := (K.isCompact m).image continuous_subtypeVal
   have hex (m : ℕ) :
       ∃ (w : ℕ → A m →ᵇ F) (S : Set (A m →ᵇ F)), IsCompact S ∧ (∀ n, w n ∈ S) ∧
         ∀ᶠ n in atTop, ∀ x : A m, w n x = u n x := by
@@ -112,7 +112,7 @@ theorem exists_tendstoLocallyUniformlyOn_subseq {Ω : Set E} (hΩ : IsOpen Ω) {
   have hconv (m : ℕ) :
       TendstoUniformly (fun n (y : A m) => u (φ n) y) (V m).val atTop := by
     have ht : Tendsto (fun n => w m (φ n)) atTop (𝓝 (V m).val) :=
-      continuous_subtype_val.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hV) m)
+      continuous_subtypeVal.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hV) m)
     rw [Metric.tendstoUniformly_iff]
     intro ε hε
     filter_upwards [Metric.tendstoUniformly_iff.mp
@@ -124,7 +124,7 @@ theorem exists_tendstoLocallyUniformlyOn_subseq {Ω : Set E} (hΩ : IsOpen Ω) {
   let v (x : E) : F :=
     if hx : x ∈ Ω then (V (K.find ⟨x, hx⟩)).val ⟨x, hmem x hx⟩ else 0
   have hv (x : E) (hx : x ∈ Ω) : Tendsto (fun n => u (φ n) x) atTop (𝓝 (v x)) := by
-    rw [show v x = _ from dif_pos hx]
+    rw [show v x = _ from dite_eq_left hx]
     exact (hconv (K.find ⟨x, hx⟩)).tendsto_at ⟨x, hmem x hx⟩
   refine ⟨φ, v, hφ, ?_, ?_⟩
   · rw [tendstoLocallyUniformlyOn_iff_forall_isCompact hΩ]

@@ -36,7 +36,7 @@ theorem vortex_polar (w : ℝ → ℝ) {r : ℝ} (hr : 0 < r) (θ : ℝ) :
   have hn : ‖EuclideanSpace.polar r θ‖ = r :=
     (EuclideanSpace.norm_polar r θ).trans (abs_of_pos hr)
   have hx : EuclideanSpace.polar r θ ≠ 0 := norm_ne_zero_iff.mp (hn.trans_ne hr.ne')
-  rw [vortex, if_neg hx, hn, Complex.exp_mul_I]
+  rw [vortex, ite_eq_right hx, hn, Complex.exp_mul_I]
   simp only [EuclideanSpace.polar, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Complex.ofReal_mul, Complex.ofReal_cos, Complex.ofReal_sin]
   apply (div_eq_iff (Complex.ofReal_ne_zero.mpr hr.ne')).2
@@ -47,10 +47,10 @@ theorem vortex_planeRotation (w : ℝ → ℝ) (t : ℝ) (x : EuclideanSpace ℝ
     vortex w (EuclideanSpace.planeRotation t x) = Complex.exp (t * Complex.I) * vortex w x := by
   by_cases hx : x = 0
   · subst x
-    rw [map_zero, vortex, if_pos rfl, mul_zero]
+    rw [map_zero, vortex, ite_eq_left rfl, mul_zero]
   have hRx : EuclideanSpace.planeRotation t x ≠ 0 :=
     fun h => hx ((EuclideanSpace.planeRotation t).map_eq_zero_iff.mp h)
-  rw [vortex, if_neg hRx, vortex, if_neg hx, (EuclideanSpace.planeRotation t).norm_map,
+  rw [vortex, ite_eq_right hRx, vortex, ite_eq_right hx, (EuclideanSpace.planeRotation t).norm_map,
     ← Complex.orthonormalBasisOneI_repr_symm_apply, EuclideanSpace.planeRotation]
   simp only [LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.symm_apply_apply,
     rotation_apply, Circle.coe_exp, Complex.orthonormalBasisOneI_repr_symm_apply]
@@ -61,10 +61,10 @@ theorem vortex_planeReflection (w : ℝ → ℝ) (x : EuclideanSpace ℝ (Fin 2)
     vortex w (EuclideanSpace.planeReflection x) = conj (vortex w x) := by
   by_cases hx : x = 0
   · subst x
-    rw [map_zero, vortex, if_pos rfl, map_zero]
+    rw [map_zero, vortex, ite_eq_left rfl, map_zero]
   have hSx : EuclideanSpace.planeReflection x ≠ 0 :=
     fun h => hx (EuclideanSpace.planeReflection.map_eq_zero_iff.mp h)
-  rw [vortex, if_neg hSx, vortex, if_neg hx, EuclideanSpace.planeReflection.norm_map]
+  rw [vortex, ite_eq_right hSx, vortex, ite_eq_right hx, EuclideanSpace.planeReflection.norm_map]
   simp only [← Complex.orthonormalBasisOneI_repr_symm_apply, EuclideanSpace.planeReflection,
     LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.symm_apply_apply, Complex.conjLIE_apply,
     map_div₀, map_mul, Complex.conj_ofReal]

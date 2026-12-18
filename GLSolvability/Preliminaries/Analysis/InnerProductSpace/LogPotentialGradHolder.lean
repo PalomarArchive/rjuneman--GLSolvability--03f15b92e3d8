@@ -208,7 +208,7 @@ theorem exists_holderWith_logPotentialGrad (a : ℝ) {α : ℝ≥0} (hα : α < 
       _ = _ := by
         change c * ((F : ℝ) * (2 * d) * (B + B)) = (c * (4 * B)) * F * d
         ring
-  rw [edist_nndist, edist_nndist, ← ENNReal.coe_rpow_of_nonneg _ α.coe_nonneg, ← ENNReal.coe_mul,
+  rw [eDist_nnDist, eDist_nnDist, ← ENNReal.coe_rpow_of_nonneg _ α.coe_nonneg, ← ENNReal.coe_mul,
     ENNReal.coe_le_coe]
   have h : dist (logPotentialGrad f x) (logPotentialGrad f x') ≤
       ((C * F : ℝ≥0) : ℝ) * dist x x' ^ (α : ℝ) := by

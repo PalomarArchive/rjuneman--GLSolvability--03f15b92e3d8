@@ -153,7 +153,7 @@ theorem polar_eq_sum_angularMode {q : ℝ² → ℂ} {N : ℕ} {r : ℝ} {c : �
       ∑ j ∈ Finset.Icc (-(N : ℤ)) N, angularMode q j r * Complex.exp (j * θ * Complex.I) := by
   rw [hq θ]
   refine Finset.sum_congr rfl fun k hk ↦ ?_
-  rw [angularMode_eq_of_finiteSum hq k, if_pos (abs_le.mpr (Finset.mem_Icc.mp hk))]
+  rw [angularMode_eq_of_finiteSum hq k, ite_eq_left (abs_le.mpr (Finset.mem_Icc.mp hk))]
 
 /-- **Rotation derivatives of finite sums** (blueprint R8, step 1(b)). -/
 theorem IsFiniteAngularSum.rotDeriv {q : ℝ² → ℂ} {N : ℕ} {s : Set ℝ}
@@ -226,12 +226,12 @@ theorem angularMode_re_zero {q : ℝ² → ℂ} {N : ℕ} {s : Set ℝ} (hq : Is
   obtain ⟨c, -, hqs⟩ := hq
   have hc0 : c 0 r = 0 := by
     have h := angularMode_eq_of_finiteSum (c := fun j ↦ c j r) (hqs r hr) 0
-    rw [if_pos (by simp)] at h
+    rw [ite_eq_left (by simp)] at h
     rw [← h, h0]
   have h := angularMode_eq_of_finiteSum (q := fun x ↦ ((q x).re : ℂ))
     (c := fun j ↦ (c j r + starRingEnd ℂ (c (-j) r)) / 2)
     (fun θ ↦ by rw [hqs r hr θ]; exact re_sum N (fun j ↦ c j r) θ) 0
-  rw [h, if_pos (by simp)]
+  rw [h, ite_eq_left (by simp)]
   simp [hc0]
 
 /-- The imaginary part of a finite sum without mode `0` has no mode `0`. -/
@@ -241,12 +241,12 @@ theorem angularMode_im_zero {q : ℝ² → ℂ} {N : ℕ} {s : Set ℝ} (hq : Is
   obtain ⟨c, -, hqs⟩ := hq
   have hc0 : c 0 r = 0 := by
     have h := angularMode_eq_of_finiteSum (c := fun j ↦ c j r) (hqs r hr) 0
-    rw [if_pos (by simp)] at h
+    rw [ite_eq_left (by simp)] at h
     rw [← h, h0]
   have h := angularMode_eq_of_finiteSum (q := fun x ↦ ((q x).im : ℂ))
     (c := fun j ↦ (c j r - starRingEnd ℂ (c (-j) r)) / (2 * Complex.I))
     (fun θ ↦ by rw [hqs r hr θ]; exact im_sum N (fun j ↦ c j r) θ) 0
-  rw [h, if_pos (by simp)]
+  rw [h, ite_eq_left (by simp)]
   simp [hc0]
 
 /-- **Radial factors** (blueprint R8, step 1(a)): `g(|x|) q` is a finite sum on `s ⊆ [0, ∞)` when

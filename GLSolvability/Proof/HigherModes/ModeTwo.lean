@@ -173,7 +173,7 @@ theorem IsSingleMode.polar_eq_modeProfile_modeCoeff {q : ℝ² → ℂ} {k : ℕ
   obtain ⟨v, hv⟩ := hq
   intro r hr θ
   have hm := (modeCoeff_modeProfile hk (hv r hr)).1 k hk l
-  rw [if_pos ⟨rfl, rfl⟩] at hm
+  rw [ite_eq_left ⟨rfl, rfl⟩] at hm
   rw [hm, hv r hr θ]
 
 /-! ### Step 2: the radial solution (`k ≥ 2`) -/

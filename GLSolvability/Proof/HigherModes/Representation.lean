@@ -229,7 +229,7 @@ theorem IsHighModeBasis.hasDerivAt_highModeCoeff (hw : IsVortexProfile w) (hk : 
       (half_lt_self hr)).neg
     rw [neg_neg] at hd
     refine hd.congr_of_eventuallyEq (Eventually.of_forall fun ρ ↦ ?_)
-    simp only [highModeCoeff, if_pos hi, Pi.neg_apply]
+    simp only [highModeCoeff, ite_eq_left hi, Pi.neg_apply]
   · have hi' : i = 1 ∨ i = 2 := by
       revert hi; fin_cases i <;> decide
     have hii : IntervalIntegrable (fun s ↦ w s ^ 2 * s * inner ℝ (f s) (z i s)) volume 0 r :=
@@ -239,7 +239,7 @@ theorem IsHighModeBasis.hasDerivAt_highModeCoeff (hw : IsVortexProfile w) (hk : 
       (hc.stronglyMeasurableAtFilter isOpen_Ioi r hr) (hc.continuousAt (Ioi_mem_nhds hr))
     refine hd.congr_of_eventuallyEq ?_
     filter_upwards [Ioi_mem_nhds hr] with ρ hρ
-    simp only [highModeCoeff, if_neg hi]
+    simp only [highModeCoeff, ite_eq_right hi]
     rw [intervalIntegral.integral_of_le (le_of_lt hρ)]
 
 /-- **Paper Proposition 4.8** (blueprint H6), with the particular solution (4.16): for `k ≥ 2`, a

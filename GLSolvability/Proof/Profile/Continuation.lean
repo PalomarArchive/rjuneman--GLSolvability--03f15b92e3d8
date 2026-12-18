@@ -203,7 +203,7 @@ private theorem exists_truncated_continuation {w : ℝ → ℝ} {ρ R : ℝ}
   have hright : EqOn (fun r ↦ (Y r).1) W (Ioi ρ) := by
     intro r hr
     by_cases h : r < R
-    · simpa only [W, if_pos h, profileState] using (congrArg Prod.fst (hover ⟨hr, h⟩)).symm
+    · simpa only [W, ite_eq_left h, profileState] using (congrArg Prod.fst (hover ⟨hr, h⟩)).symm
     · simp [W, h]
   have hw₁ := truncated_congr isOpen_Ioo hw hleft
   have hw₂ := truncated_congr isOpen_Ioi
@@ -217,7 +217,7 @@ private theorem exists_truncated_continuation {w : ℝ → ℝ} {ρ R : ℝ}
     · have h' : r ∈ Ioi ρ := hρR.trans_le (le_of_not_gt h)
       exact ⟨hw₂.1.contDiffAt (isOpen_Ioi.mem_nhds h'), hw₂.2 r h'⟩
   exact ⟨W, ⟨fun r hr ↦ (hc r hr).1.contDiffWithinAt, fun r hr ↦ (hc r hr).2⟩,
-    fun r hr ↦ if_pos hr⟩
+    fun r hr ↦ ite_eq_left hr⟩
 
 private theorem exists_truncated_solution (α : ℝ) :
     ∃ W : ℝ → ℝ, SolvesTruncatedProfileODE W (Ioi 0) ∧ W 0 = 0 ∧

@@ -145,11 +145,11 @@ private theorem eulerBasis_isBigO {k : ℕ} (hk : 2 ≤ k) (l : Filter ℝ) :
   have hk1 : k ≠ 1 := by omega
   have e1 : eulerBasis k 1 = fun r ↦ r ^ ((k : ℤ) - 2) • !₂[(1 : ℝ), -1] := by
     funext r
-    simp only [eulerBasis, Matrix.cons_val_one, Matrix.cons_val_zero, if_neg hk1]
+    simp only [eulerBasis, Matrix.cons_val_one, Matrix.cons_val_zero, ite_eq_right hk1]
   have e1' : eulerBasisDeriv k 1 =
       fun r ↦ (((k : ℝ) - 2) * r ^ ((k : ℤ) - 3)) • !₂[(1 : ℝ), -1] := by
     funext r
-    simp only [eulerBasisDeriv, Matrix.cons_val_one, Matrix.cons_val_zero, if_neg hk1]
+    simp only [eulerBasisDeriv, Matrix.cons_val_one, Matrix.cons_val_zero, ite_eq_right hk1]
   refine ⟨isBigO_smul_vec _ (isBigO_refl _ _),
     isBigO_smul_vec _ ((isBigO_refl _ _).const_mul_left _), ?_, ?_,
     isBigO_smul_vec _ (isBigO_refl _ _),

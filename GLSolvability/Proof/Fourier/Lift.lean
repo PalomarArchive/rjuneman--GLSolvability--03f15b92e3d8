@@ -98,7 +98,7 @@ private theorem angularPower_polar (k : ℕ) {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     rw [Complex.exp_mul_I, div_eq_iff hr']
     simp [EuclideanSpace.polar, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
     ring
-  rw [angularPower, EuclideanSpace.norm_polar_of_pos hr, h, ← Complex.exp_nat_mul]
+  rw [angularPower, EuclideanSpace.norm_polar_of_pos hr, h, ← Complex.exp_natCast_mul]
   push_cast
   ring_nf
 

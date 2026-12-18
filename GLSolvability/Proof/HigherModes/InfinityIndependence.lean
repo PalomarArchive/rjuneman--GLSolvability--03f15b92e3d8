@@ -114,9 +114,9 @@ theorem highMode_independent {k : ℕ} (hk : 1 ≤ k) {R C₀ C₁ C₂ C₃ : �
     have h := abs_le_of_sub (h₃ r hr).2 (by positivity)
     rw [abs_of_pos (show (0 : ℝ) < r ^ (-(1 / 2 : ℝ)) * exp (-(√2 * r)) by positivity)] at h
     have q1 : r ^ (-(1 / 2 : ℝ)) * exp (-(√2 * r)) ≤ 1 :=
-      mul_le_one₀ (rp1 r hr _ (by norm_num)) hE.le (ex1 r hr)
+      (mul_le_of_le_one_left hE.le (rp1 r hr _ (by norm_num))).trans (ex1 r hr)
     have q2 : r ^ (-(3 / 2 : ℝ)) * exp (-(√2 * r)) ≤ 1 :=
-      mul_le_one₀ (rp1 r hr _ (by norm_num)) hE.le (ex1 r hr)
+      (mul_le_of_le_one_left hE.le (rp1 r hr _ (by norm_num))).trans (ex1 r hr)
     have q2' := mul_le_mul_of_nonneg_left q2 (abs_nonneg C₃)
     have := rk1 r hr
     have : 0 ≤ 1 + |C₃| := by positivity

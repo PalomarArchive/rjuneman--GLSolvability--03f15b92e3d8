@@ -85,7 +85,7 @@ theorem normStar_add_le (w : ℝ → ℝ) (φ χ : ℝ² → ℂ) :
   rw [psi_add]
   have h1 := biSup_le_add (P := fun x : ℝ² ↦ 0 < ‖x‖ ∧ ‖x‖ ≤ 2)
     (f := fun x ↦ ‖(psi w φ + psi w χ) x‖ₑ) (g := fun x ↦ ‖psi w φ x‖ₑ)
-    (k := fun x ↦ ‖psi w χ x‖ₑ) (fun x _ ↦ enorm_add_le _ _)
+    (k := fun x ↦ ‖psi w χ x‖ₑ) (fun x _ ↦ eNorm_add_le _ _)
   have h2 := biSup_le_add (P := fun x : ℝ² ↦ 2 ≤ ‖x‖)
     (f := fun x ↦ ENNReal.ofReal (|((psi w φ + psi w χ) x).re| / Real.log ‖x‖ ^ 2))
     (g := fun x ↦ ENNReal.ofReal (|(psi w φ x).re| / Real.log ‖x‖ ^ 2))
@@ -97,7 +97,7 @@ theorem normStar_add_le (w : ℝ → ℝ) (φ χ : ℝ² → ℂ) :
     (f := fun x ↦ ‖((psi w φ + psi w χ) x).im‖ₑ) (g := fun x ↦ ‖(psi w φ x).im‖ₑ)
     (k := fun x ↦ ‖(psi w χ x).im‖ₑ) (fun x _ ↦ by
       rw [Pi.add_apply, Complex.add_im]
-      exact enorm_add_le _ _)
+      exact eNorm_add_le _ _)
   refine (add_le_add (add_le_add h1 h2) h3).trans (le_of_eq ?_)
   ring
 
@@ -116,7 +116,7 @@ theorem normStar_smul (w : ℝ → ℝ) (c : ℝ) (φ : ℝ² → ℂ) :
       = ENNReal.ofReal |c| * ENNReal.ofReal (|z.re| / L) := fun z L ↦ by
     rw [Complex.re_ofReal_mul, abs_mul, mul_div_assoc, ENNReal.ofReal_mul (abs_nonneg c)]
   have e3 : ∀ z : ℂ, ‖((c : ℂ) * z).im‖ₑ = ENNReal.ofReal |c| * ‖z.im‖ₑ := fun z ↦ by
-    rw [Complex.im_ofReal_mul, Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs, abs_mul,
+    rw [Complex.im_ofReal_mul, Real.eNorm_eq_ofReal_abs, Real.eNorm_eq_ofReal_abs, abs_mul,
       ENNReal.ofReal_mul (abs_nonneg c)]
   unfold normStar
   simp only [psi_real_smul_apply, e1, e2, e3, biSup_const_mul]
@@ -129,7 +129,7 @@ theorem normStarStar_add_le (w : ℝ → ℝ) (h k : ℝ² → ℂ) :
   rw [psi_add]
   have h1 := biSup_le_add (P := fun x : ℝ² ↦ ‖x‖ ≤ 2)
     (f := fun x ↦ ‖(h + k) x‖ₑ) (g := fun x ↦ ‖h x‖ₑ)
-    (k := fun x ↦ ‖k x‖ₑ) (fun x _ ↦ enorm_add_le _ _)
+    (k := fun x ↦ ‖k x‖ₑ) (fun x _ ↦ eNorm_add_le _ _)
   have h2 := biSup_le_add (P := fun x : ℝ² ↦ 2 ≤ ‖x‖)
     (f := fun x ↦ ENNReal.ofReal (‖x‖ ^ 2 * |((psi w h + psi w k) x).re|))
     (g := fun x ↦ ENNReal.ofReal (‖x‖ ^ 2 * |(psi w h x).re|))
@@ -141,7 +141,7 @@ theorem normStarStar_add_le (w : ℝ → ℝ) (h k : ℝ² → ℂ) :
     (f := fun x ↦ ‖((psi w h + psi w k) x).im‖ₑ) (g := fun x ↦ ‖(psi w h x).im‖ₑ)
     (k := fun x ↦ ‖(psi w k x).im‖ₑ) (fun x _ ↦ by
       rw [Pi.add_apply, Complex.add_im]
-      exact enorm_add_le _ _)
+      exact eNorm_add_le _ _)
   refine (add_le_add (add_le_add h1 h2) h3).trans (le_of_eq ?_)
   ring
 
@@ -155,7 +155,7 @@ theorem normStarStar_smul (w : ℝ → ℝ) (c : ℝ) (h : ℝ² → ℂ) :
       = ENNReal.ofReal |c| * ENNReal.ofReal (L * |z.re|) := fun z L ↦ by
     rw [Complex.re_ofReal_mul, abs_mul, mul_left_comm, ENNReal.ofReal_mul (abs_nonneg c)]
   have e3 : ∀ z : ℂ, ‖((c : ℂ) * z).im‖ₑ = ENNReal.ofReal |c| * ‖z.im‖ₑ := fun z ↦ by
-    rw [Complex.im_ofReal_mul, Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs, abs_mul,
+    rw [Complex.im_ofReal_mul, Real.eNorm_eq_ofReal_abs, Real.eNorm_eq_ofReal_abs, abs_mul,
       ENNReal.ofReal_mul (abs_nonneg c)]
   unfold normStarStar
   simp only [psi_real_smul_apply, Pi.smul_apply, e1, e2, e3, biSup_const_mul]
@@ -178,7 +178,7 @@ theorem normStar_le_of_bounds {φ : ℝ² → ℂ} {A B D : ℝ}
     rw [div_le_iff₀ hL]
     exact hB x hx
   · refine iSup₂_le fun x hx ↦ ?_
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     exact ENNReal.ofReal_le_ofReal (hD x hx)
 
 /-- **Bounds into `‖·‖_**`** (blueprint G4): if `|h| ≤ A` on `r ≤ 2`, `|h₁| ≤ B r⁻²` and
@@ -198,7 +198,7 @@ theorem normStarStar_le_of_bounds {h : ℝ² → ℂ} {A B D : ℝ}
     rw [← le_div_iff₀' hr]
     exact hB x hx
   · refine iSup₂_le fun x hx ↦ ?_
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     exact ENNReal.ofReal_le_ofReal (hD x hx)
 
 /-- The first supremum of `‖h‖_**` is at most the norm. -/
@@ -266,7 +266,7 @@ theorem IsVortexProfile.enorm_le_normStarStar (hw : IsVortexProfile w) (h : ℝ�
       _ ≤ ENNReal.ofReal (|(psi w h x).re| + |(psi w h x).im|) :=
           ENNReal.ofReal_le_ofReal (hnorm.trans (Complex.norm_le_abs_re_add_abs_im _))
       _ ≤ ENNReal.ofReal |(psi w h x).re| + ‖(psi w h x).im‖ₑ := by
-          rw [Real.enorm_eq_ofReal_abs]; exact ENNReal.ofReal_add_le
+          rw [Real.eNorm_eq_ofReal_abs]; exact ENNReal.ofReal_add_le
       _ ≤ _ := add_le_add hre le_rfl
   refine key.trans ?_
   unfold normStarStar

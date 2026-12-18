@@ -53,7 +53,7 @@ private theorem contDiff_toComplex :
 private theorem vortex_eventuallyEq {w : ℝ → ℝ} {x : ℝ²} (hx : x ≠ 0) :
     vortex w =ᶠ[𝓝 x] fun y ↦ ((w ‖y‖ / ‖y‖ : ℝ) : ℂ) * ((y 0 : ℂ) + (y 1 : ℂ) * Complex.I) := by
   filter_upwards [isOpen_compl_singleton.mem_nhds hx] with y hy
-  rw [vortex, if_neg (mem_compl_singleton_iff.mp hy)]
+  rw [vortex, ite_eq_right (mem_compl_singleton_iff.mp hy)]
   push_cast
   ring
 
@@ -78,7 +78,7 @@ private theorem contDiffAt_vortex_zero {w : ℝ → ℝ} (hw : IsVortexProfile w
     by_cases hy0 : y = 0
     · subst hy0
       simp [vortex]
-    · rw [vortex, if_neg hy0, hrep ‖y‖ ⟨norm_nonneg y, hy⟩]
+    · rw [vortex, ite_eq_right hy0, hrep ‖y‖ ⟨norm_nonneg y, hy⟩]
       have : (‖y‖ : ℂ) ≠ 0 := by exact_mod_cast (norm_pos_iff.mpr hy0).ne'
       push_cast
       field_simp

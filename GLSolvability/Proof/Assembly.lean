@@ -71,13 +71,13 @@ private theorem BBounds.add {φ χ : ℝ² → ℂ} {K K' N : ℝ≥0∞} (h₁ 
     (h₂ : BBounds w χ K' N) : BBounds w (φ + χ) (K + K') N := by
   rw [BBounds, psi_add]
   refine ⟨iSup₂_le fun x hx ↦ ?_, fun x hx ↦ ⟨?_, ?_⟩⟩
-  · refine (enorm_add_le _ _).trans ((add_le_add ?_ ?_).trans (add_mul K K' N).ge)
+  · refine (eNorm_add_le _ _).trans ((add_le_add ?_ ?_).trans (add_mul K K' N).ge)
     · exact (le_iSup₂ (f := fun x (_ : 0 < ‖x‖ ∧ ‖x‖ ≤ 2) ↦ ‖psi w φ x‖ₑ) x hx).trans h₁.1
     · exact (le_iSup₂ (f := fun x (_ : 0 < ‖x‖ ∧ ‖x‖ ≤ 2) ↦ ‖psi w χ x‖ₑ) x hx).trans h₂.1
   · rw [Pi.add_apply, Complex.add_re, add_mul, add_mul]
-    exact (enorm_add_le _ _).trans (add_le_add (h₁.2 x hx).1 (h₂.2 x hx).1)
+    exact (eNorm_add_le _ _).trans (add_le_add (h₁.2 x hx).1 (h₂.2 x hx).1)
   · rw [Pi.add_apply, Complex.add_im, add_mul]
-    exact (enorm_add_le _ _).trans (add_le_add (h₁.2 x hx).2 (h₂.2 x hx).2)
+    exact (eNorm_add_le _ _).trans (add_le_add (h₁.2 x hx).2 (h₂.2 x hx).2)
 
 private theorem BBounds.mono {φ : ℝ² → ℂ} {K K' M N : ℝ≥0∞} (h : BBounds w φ K M)
     (hK : K ≤ K') (hM : M ≤ N) : BBounds w φ K' N := by
@@ -115,7 +115,7 @@ private theorem bBounds_of_normStar {φ : ℝ² → ℂ} {K N : ℝ≥0∞} (h :
   have hL : 0 < Real.log ‖x‖ ^ 2 := pow_pos (Real.log_pos (by linarith)) 2
   have e : ‖(psi w φ x).re‖ₑ = ENNReal.ofReal (Real.log ‖x‖ ^ 2) *
       ENNReal.ofReal (|(psi w φ x).re| / Real.log ‖x‖ ^ 2) := by
-    rw [← ENNReal.ofReal_mul hL.le, mul_div_cancel₀ _ hL.ne', Real.enorm_eq_ofReal_abs]
+    rw [← ENNReal.ofReal_mul hL.le, mul_div_cancel₀ _ hL.ne', Real.eNorm_eq_ofReal_abs]
   have hl : ENNReal.ofReal (Real.log ‖x‖ ^ 2) ≤ 4 * ‖x‖ₑ := by
     rw [← ofReal_norm, ← ENNReal.ofReal_ofNat 4, ← ENNReal.ofReal_mul (by norm_num)]
     exact ENNReal.ofReal_le_ofReal (log_sq_le (by linarith))

@@ -149,7 +149,7 @@ private theorem exists_radial_kernel {r : ℝ} (hr : 0 < r) :
     · exact mem_closedBall_self b.rIn_pos.le
   let m := ∫ z, f z
   have hm : 0 < m :=
-    hc.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero hfc (fun _ ↦ b.nonneg) hf₀
+    hc.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero hfc (fun _ ↦ b.nonneg) hf₀
   let k (z : Plane) := f z / m
   refine ⟨k, fun s ↦ b (s ^ 2) / m, hc.div_const m, ?_, ?_, fun _ ↦ rfl⟩
   · apply (closure_mono ?_).trans hs
@@ -374,7 +374,7 @@ theorem exists_harmonicOnNhd_ae_eq_of_integral_mul_laplacian_eq_zero
   have he (p : Ω) : EqOn v (w p) (U p) := by
     intro x hx
     have hxΩ := hsub p hx
-    rw [show v x = w ⟨x, hxΩ⟩ x from dif_pos hxΩ]
+    rw [show v x = w ⟨x, hxΩ⟩ x from dite_eq_left hxΩ]
     exact hagree ⟨x, hxΩ⟩ p ⟨hpU ⟨x, hxΩ⟩, hx⟩
   have hev (p : Ω) : v =ᶠ[𝓝 (p : Plane)] w p :=
     (he p).eventuallyEq_of_mem ((hU p).mem_nhds (hpU p))

@@ -85,13 +85,13 @@ theorem lipschitzWith_truncatedNonlinearity : LipschitzWith 11 truncatedNonlinea
   have hcM : MapsTo c univ (Icc (-2) 2) := fun x _ ↦
     ⟨le_max_left _ _, max_le (by norm_num) (min_le_left _ _)⟩
   have hh : LipschitzOnWith 8 (fun t : ℝ ↦ 4 * t - t ^ 3) (Icc (-2) 2) := by
-    apply Convex.lipschitzOnWith_of_nnnorm_deriv_le (fun x _ ↦ by fun_prop) _ (convex_Icc _ _)
+    apply Convex.lipschitzOnWith_of_nnNorm_deriv_le (fun x _ ↦ by fun_prop) _ (convex_Icc _ _)
     intro x hx
     have hd : deriv (fun t : ℝ ↦ 4 * t - t ^ 3) x = 4 - 3 * x ^ 2 := by
       have := ((hasDerivAt_id x).const_mul 4).sub (hasDerivAt_pow 3 x)
       simp only [id, mul_one, Nat.cast_ofNat] at this
       exact this.deriv
-    rw [hd, ← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs, abs_le]
+    rw [hd, ← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs, abs_le]
     obtain ⟨h1, h2⟩ := hx
     constructor <;> push_cast <;> nlinarith
   have hcomp : LipschitzWith 8 (fun x ↦ 4 * c x - c x ^ 3) := by

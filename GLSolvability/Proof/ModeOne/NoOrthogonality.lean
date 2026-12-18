@@ -49,12 +49,12 @@ theorem mode_one_without_orthogonality {w : ℝ → ℝ} (hw : IsVortexProfile w
   refine ⟨φ, hφ, hL, iSup₂_le fun x hx ↦ ?_, fun x hx ↦ ⟨?_, ?_⟩⟩
   · rw [← ofReal_norm, ← ofReal_mul_toReal hC hne]
     exact ENNReal.ofReal_le_ofReal (hA x (norm_pos_iff.mp hx.1) hx.2)
-  · rw [Real.enorm_eq_ofReal_abs, ← ofReal_norm, ← ENNReal.ofReal_toReal hne]
+  · rw [Real.eNorm_eq_ofReal_abs, ← ofReal_norm, ← ENNReal.ofReal_toReal hne]
     change _ ≤ ENNReal.ofReal C * _ * _
     rw [← ENNReal.ofReal_mul hC, ← ENNReal.ofReal_mul (mul_nonneg hC (norm_nonneg _))]
     refine ENNReal.ofReal_le_ofReal ((hB x hx).1.trans (le_of_eq ?_))
     ring
-  · rw [Real.enorm_eq_ofReal_abs, ← ofReal_mul_toReal hC hne]
+  · rw [Real.eNorm_eq_ofReal_abs, ← ofReal_mul_toReal hC hne]
     exact ENNReal.ofReal_le_ofReal (hB x hx).2
 
 end GLSolvability

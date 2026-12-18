@@ -175,7 +175,7 @@ theorem IsVortexProfile.integral_inner_lowModeProjection_one (hw : IsVortexProfi
   congr 1
   refine setIntegral_congr_fun measurableSet_Ioi fun r (hr : 0 < r) ↦ ?_
   simp only [modeCoeff_lowModeProjection hw hh.continuous le_rfl .one .one hr, and_self,
-    if_true]
+    ite_true]
 
 /-- **`h²₁` pairs with `∂₁W` as `h` does** (blueprint F7). -/
 theorem IsVortexProfile.integral_inner_lowModeProjection_two (hw : IsVortexProfile w)
@@ -188,7 +188,7 @@ theorem IsVortexProfile.integral_inner_lowModeProjection_two (hw : IsVortexProfi
   congr 1
   refine setIntegral_congr_fun measurableSet_Ioi fun r (hr : 0 < r) ↦ ?_
   simp only [modeCoeff_lowModeProjection hw hh.continuous le_rfl .two .two hr, and_self,
-    if_true]
+    ite_true]
 
 /-- **The cross pairings of mode `1` vanish** (blueprint F7): `⟨h¹₁, ∂₁W⟩ = 0` and
 `⟨h²₁, ∂₂W⟩ = 0`. -/

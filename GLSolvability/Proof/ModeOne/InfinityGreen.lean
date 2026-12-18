@@ -333,14 +333,14 @@ theorem expGreen_tail {R : ℝ} {ν p₁ σ₁ p₂ σ₂ : ℝ → ℝ}
   have e1 : exp (√2 * r) * exp (-(2 * √2 * r)) * exp (√2 * r) = 1 := by
     rw [← exp_add, ← exp_add]; ring_nf; exact exp_zero
   refine ⟨d1, d2.congr_deriv ?_, ?_, ?_⟩
-  · simp only [expTail, green, layerSign, cond_true]
+  · simp only [expTail, green, layerSign, Bool.cond_true]
     linear_combination (h r) * e1
   · simp only [expTail, green]
     rw [abs_mul, abs_of_pos (exp_pos _)]
     calc exp (√2 * r) * |_| ≤ exp (√2 * r) * (M * σ₂ r) :=
           mul_le_mul_of_nonneg_left bY (exp_pos _).le
       _ = M * (exp (√2 * r) * σ₂ r) := by ring
-  · simp only [expTail', greenDeriv, layerSign, cond_true, exp_sqrt_two_cancel]
+  · simp only [expTail', greenDeriv, layerSign, Bool.cond_true, exp_sqrt_two_cancel]
     calc |_ + -1 * exp (-(√2 * r)) * _| ≤ |√2 * exp (√2 * r) * layer true R (fun t ↦
           exp (-(2 * √2 * t)) * layer true R (fun s ↦ exp (√2 * s) * h s) t) r| +
           |-1 * exp (-(√2 * r)) * layer true R (fun s ↦ exp (√2 * s) * h s) r| := abs_add_le _ _
@@ -386,14 +386,14 @@ theorem expGreen_mixed {R : ℝ} {ν p₁ σ₁ p₂ σ₂ : ℝ → ℝ}
   have e1 : exp (-(√2 * r)) * exp (2 * √2 * r) * exp (-(√2 * r)) = 1 := by
     rw [← exp_add, ← exp_add]; ring_nf; exact exp_zero
   refine ⟨d1, d2.congr_deriv ?_, ?_, ?_⟩
-  · simp only [expMixed, green, layerSign, cond_true, cond_false]
+  · simp only [expMixed, green, layerSign, Bool.cond_true, Bool.cond_false]
     linear_combination (h r) * e1
   · simp only [expMixed, green]
     rw [abs_mul, abs_neg, abs_of_pos (exp_pos _)]
     calc exp (-(√2 * r)) * |_| ≤ exp (-(√2 * r)) * (M * σ₂ r) :=
           mul_le_mul_of_nonneg_left bY (exp_pos _).le
       _ = M * (exp (-(√2 * r)) * σ₂ r) := by ring
-  · simp only [expMixed', greenDeriv, layerSign, cond_false, neg_mul, exp_sqrt_two_cancel',
+  · simp only [expMixed', greenDeriv, layerSign, Bool.cond_false, neg_mul, exp_sqrt_two_cancel',
       one_mul]
     refine (abs_add_le _ _).trans ?_
     rw [show M * (√2 * exp (-(√2 * r)) * σ₂ r + exp (√2 * r) * σ₁ r) =

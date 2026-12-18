@@ -146,7 +146,7 @@ private theorem holderOnWith_harmonic_fderiv {H : Plane → ℝ} {x₀ : Plane}
   obtain ⟨M, hM⟩ := exists_nnnorm_bound (E := Plane →L[ℝ] Plane →L[ℝ] ℝ)
     (isCompact_closedBall x₀ ((r : ℝ) / 2)) hc
   have hLip : LipschitzOnWith M (fderiv ℝ H) K :=
-    (convex_closedBall _ _).lipschitzOnWith_of_nnnorm_fderiv_le
+    (convex_closedBall _ _).lipschitzOnWith_of_nnNorm_fderiv_le
       (fun x hx ↦ (hd.contDiffAt (isOpen_ball.mem_nhds (hK hx))).differentiableAt one_ne_zero)
       (fun x hx ↦ hM x hx)
   exact (hLip.mono ball_subset_closedBall).holderOnWith_of_edist_le

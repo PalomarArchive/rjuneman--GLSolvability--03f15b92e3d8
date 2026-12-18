@@ -203,10 +203,10 @@ private theorem coef_sub_sum {f : ℝ → ℂ} (hf : Continuous f) (S : Finset �
     rw [intervalIntegral.integral_const_mul, integral_ef]
     by_cases hjm : j = m
     · subst hjm
-      simp only [neg_add_cancel, if_true, Complex.real_smul]
+      simp only [neg_add_cancel, ite_true, Complex.real_smul]
       push_cast
       field_simp
-    · rw [if_neg (by omega), if_neg hjm, mul_zero, smul_zero]
+    · rw [ite_eq_right (by omega), ite_eq_right hjm, mul_zero, smul_zero]
   simp_rw [hterm]
   rw [Finset.sum_ite_eq]
 
@@ -268,7 +268,7 @@ private theorem continuousAt_vortex (hw : IsVortexProfile w) {x : ℝ²} (hx : x
   have hev : vortex w =ᶠ[nhds x]
       fun y ↦ (w ‖y‖ : ℂ) * ((y 0 : ℂ) + (y 1 : ℂ) * Complex.I) / (‖y‖ : ℂ) := by
     filter_upwards [isOpen_ne.mem_nhds hx] with y hy
-    rw [vortex, if_neg hy]
+    rw [vortex, ite_eq_right hy]
   refine ContinuousAt.congr ?_ hev.symm
   have hwn : Continuous (fun y : ℝ² ↦ w ‖y‖) :=
     hw.continuousOn.comp_continuous continuous_norm fun y ↦ norm_nonneg y
@@ -448,7 +448,8 @@ private theorem modeZeroProjection_apply_zero (h : ℝ² → ℂ) : modeZeroProj
     rw [map_zero, ef_one, one_mul]
   rw [modeZeroProjection, rotationAverage]
   simp_rw [he]
-  rw [intervalIntegral.integral_mul_const, integral_ef, if_neg one_ne_zero, zero_mul, smul_zero]
+  rw [intervalIntegral.integral_mul_const, integral_ef, ite_eq_right one_ne_zero, zero_mul,
+    smul_zero]
 
 private theorem lowModeProjection_apply_zero (k : ℕ) (l : ModeType) (h : ℝ² → ℂ) :
     lowModeProjection k l h 0 =
@@ -464,13 +465,13 @@ private theorem lowModeProjection_apply_zero (k : ℕ) (l : ModeType) (h : ℝ²
   rw [lowModeProjection, rotationAverage]
   simp_rw [he]
   rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_add (hi _) (hi _),
-    integral_ef, integral_ef, if_neg (by omega)]
+    integral_ef, integral_ef, ite_eq_right (by omega)]
   by_cases hk : k = 1
   · subst hk
-    simp only [if_true, Nat.cast_one, neg_add_cancel, zero_add, Complex.real_smul]
+    simp only [ite_true, Nat.cast_one, neg_add_cancel, zero_add, Complex.real_smul]
     push_cast
     field_simp
-  · rw [if_neg (by omega), if_neg hk, add_zero, zero_mul, smul_zero]
+  · rw [ite_eq_right (by omega), ite_eq_right hk, add_zero, zero_mul, smul_zero]
 
 /-- The high-mode datum with the sum over `k ∈ {1, 2}` unfolded (blueprint F6). -/
 theorem highModeRemainder_eq_sub (h : ℝ² → ℂ) (x : ℝ²) :
@@ -493,7 +494,7 @@ theorem eq_add_highModeRemainder (h : ℝ² → ℂ) (x : ℝ²) :
 theorem highModeRemainder_apply_zero (h : ℝ² → ℂ) : highModeRemainder h 0 = 0 := by
   rw [highModeRemainder_eq_sub, modeZeroProjection_apply_zero, lowModeProjection_apply_zero,
     lowModeProjection_apply_zero, lowModeProjection_apply_zero, lowModeProjection_apply_zero]
-  simp only [if_true, show (2 : ℕ) ≠ 1 by norm_num, if_false, ModeType.sign]
+  simp only [ite_true, show (2 : ℕ) ≠ 1 by norm_num, ite_false, ModeType.sign]
   push_cast
   ring
 
@@ -520,7 +521,7 @@ theorem IsVortexProfile.hasModesAtLeast_highModeRemainder (hw : IsVortexProfile 
       show Finset.Icc (-2 : ℤ) 2 = {-2, -1, 0, 1, 2} by decide]
     simp [ef_zero]
     ring
-  rw [angularMode_eq_coef, hslice, coef_sub_sum hqc, if_pos]
+  rw [angularMode_eq_coef, hslice, coef_sub_sum hqc, ite_eq_left]
   · exact sub_self _
   · rw [Finset.mem_Icc]
     have := abs_lt.mp hj

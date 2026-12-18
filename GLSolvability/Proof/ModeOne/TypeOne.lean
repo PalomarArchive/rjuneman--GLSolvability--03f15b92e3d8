@@ -317,7 +317,7 @@ theorem IsVortexProfile.exists_modeOne_solution (hw : IsVortexProfile w) :
         (f s 0 * s⁻¹ - l.sign * f s 1 * (deriv w s / w s))) = 0 := by
       refine (setIntegral_congr_fun measurableSet_Ioi fun r hr ↦ ?_).trans horth
       have hm := (modeCoeff_modeProfile le_rfl (hf r hr)).1 1 le_rfl l
-      rw [if_pos ⟨rfl, rfl⟩] at hm
+      rw [ite_eq_left ⟨rfl, rfl⟩] at hm
       rw [hm]
     refine (norm_modeLift_le 1 l u x).trans ((b₂ horth' ‖x‖ (norm_pos_iff.mpr hx)).trans ?_)
     linarith

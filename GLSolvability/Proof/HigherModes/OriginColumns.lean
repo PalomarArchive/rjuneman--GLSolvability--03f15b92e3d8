@@ -157,7 +157,7 @@ theorem column_zero (hw : IsVortexProfile w) (hS : HSetup w α K δ) {k : ℕ} (
     refine ⟨C, hC, v, v', hv, fun r hr ↦ ?_⟩
     obtain ⟨hr0, hr8, -, -, -, hL, -⟩ := hS.facts hw hr
     have hneg : log r < 0 := by linarith
-    simp only [if_true, abs_of_neg hneg]
+    simp only [ite_true, abs_of_neg hneg]
     exact hb r hr
   · obtain ⟨T₂, T₂', hT₂⟩ := exists_originGreen_zpow δ (c := (k : ℝ) ^ 2 - 2 * k) (-(k : ℤ))
       (-(k : ℤ)) (by push_cast; ring) (by omega) (by omega)
@@ -168,7 +168,7 @@ theorem column_zero (hw : IsVortexProfile w) (hS : HSetup w α K δ) {k : ℕ} (
       (fun r hr ↦ ⟨le_rfl, by rw [mul_one]; linarith [(hS.facts hw hr).2.1]⟩)
     refine ⟨C, hC, v, v', hv, fun r hr ↦ ?_⟩
     have hk2 : k ≠ 2 := by omega
-    simp only [hk2, if_false]
+    simp only [hk2, ite_false]
     exact hb r hr
 
 /-! ### Columns 1, 2, 3 -/

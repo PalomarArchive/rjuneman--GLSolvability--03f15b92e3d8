@@ -50,7 +50,7 @@ private theorem exists_limit_of_bounded_deriv {v d : ℝ → ℝ} {a L : ℝ} (h
     ∃ b : ℝ, Tendsto v (𝓝[>] 0) (𝓝 b) := by
   let C : ℝ≥0 := ⟨L, hL⟩
   have hl : LipschitzOnWith C v (Ioo 0 a) :=
-    (convex_Ioo 0 a).lipschitzOnWith_of_nnnorm_deriv_le
+    (convex_Ioo 0 a).lipschitzOnWith_of_nnNorm_deriv_le
       (fun r hr => (hd r hr).differentiableAt)
       (fun r hr => by
         apply NNReal.coe_le_coe.mp
@@ -416,6 +416,6 @@ theorem eventuallyEq_of_solvesProfileODE {w₁ w₂ : ℝ → ℝ} {ε α : ℝ}
   have h := ge_of_tendsto (tendsto_pow_atTop_nhds_zero_of_lt_one hq₀ hq)
     (Eventually.of_forall fun n => hiter n r hr)
   have he : v r = 0 := abs_eq_zero.mp (le_antisymm h (abs_nonneg _))
-  exact (div_left_inj' hr.1.ne').mp (sub_eq_zero.mp he)
+  exact (div_left_inj₀ hr.1.ne').mp (sub_eq_zero.mp he)
 
 end GLSolvability

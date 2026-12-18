@@ -197,7 +197,7 @@ theorem linearIndependent_eulerBasis {k : ℕ} (hk : 1 ≤ k) {r : ℝ} (hr : 0 
   have hm : p 0 * q 1 - p 1 * q 0 ≠ 0 := by
     by_cases h : k = 1
     · subst k
-      simp only [p, q, Matrix.cons_val_zero, Matrix.cons_val_one, Nat.cast_one, if_true,
+      simp only [p, q, Matrix.cons_val_zero, Matrix.cons_val_one, Nat.cast_one, ite_true,
         show (-(1 : ℤ) - 1) = -2 by norm_num, zpow_neg, zpow_ofNat, pow_one]
       have he : r⁻¹ * ((1 - Real.log r) / r ^ 2) - r⁻¹ * Real.log r * (-1 * (r ^ 2)⁻¹) =
           (r ^ 3)⁻¹ := by ring

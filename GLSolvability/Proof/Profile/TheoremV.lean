@@ -34,7 +34,7 @@ theorem norm_vortex (w : ℝ → ℝ) {x : EuclideanSpace ℝ (Fin 2)} (hx : x �
   have hnorm : ‖(x 0 : ℂ) + (x 1 : ℂ) * Complex.I‖ = ‖x‖ := by
     rw [Complex.norm_add_mul_I, EuclideanSpace.norm_eq, Fin.sum_univ_two]
     simp only [Real.norm_eq_abs, sq_abs]
-  rw [vortex, if_neg hx, norm_div, norm_mul, hnorm]
+  rw [vortex, ite_eq_right hx, norm_div, norm_mul, hnorm]
   simp only [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg x)]
   exact mul_div_cancel_right₀ _ (norm_ne_zero_iff.mpr hx)
 

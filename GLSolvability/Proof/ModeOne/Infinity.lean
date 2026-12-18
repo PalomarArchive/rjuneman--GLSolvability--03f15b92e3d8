@@ -217,9 +217,9 @@ theorem IsVortexProfile.exists_modeOne_infinity_basis (hw : IsVortexProfile w) :
       have hr0 := hR0.trans hr
       have h := abs_le_of_abs_sub_le (hb₃' r hr).2.1
       have q1 : r ^ (-(1 / 2 : ℝ)) * exp (-(√2 * r)) ≤ 1 :=
-        mul_le_one₀ (rp1 r hr _ (by norm_num)) (exp_pos _).le (ex1 r hr)
+        (mul_le_of_le_one_left (exp_pos _).le (rp1 r hr _ (by norm_num))).trans (ex1 r hr)
       have q2 : r ^ (-(3 / 2 : ℝ)) * exp (-(√2 * r)) ≤ 1 :=
-        mul_le_one₀ (rp1 r hr _ (by norm_num)) (exp_pos _).le (ex1 r hr)
+        (mul_le_of_le_one_left (exp_pos _).le (rp1 r hr _ (by norm_num))).trans (ex1 r hr)
       have q0 : 0 ≤ r ^ (-(3 / 2 : ℝ)) * exp (-(√2 * r)) := by positivity
       rw [abs_of_pos (show 0 < r ^ (-(1 / 2 : ℝ)) * exp (-(√2 * r)) by positivity)] at h
       have : C₃ * (r ^ (-(3 / 2 : ℝ)) * exp (-(√2 * r))) ≤ |C₃| :=

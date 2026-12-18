@@ -115,7 +115,7 @@ theorem liftSum_polar (hm : 1 ≤ m) {r : ℝ} (hr : 0 < r) (θ : ℝ) :
   have hkm : (k : ℤ) ≠ -(k : ℤ) := by omega
   simp only [add_mul, ite_mul, zero_mul, Finset.sum_add_distrib, Finset.sum_ite_eq',
     Finset.mem_Icc]
-  rw [if_pos ⟨by omega, by omega⟩, if_pos ⟨by omega, by omega⟩, modeLift_polar k _ _ hr,
+  rw [ite_eq_left ⟨by omega, by omega⟩, ite_eq_left ⟨by omega, by omega⟩, modeLift_polar k _ _ hr,
     modeLift_polar k _ _ hr, modeProfile_eq_exp, modeProfile_eq_exp]
   ring
 
@@ -131,18 +131,18 @@ theorem continuousOn_liftCoeff {s : Set ℝ}
     ((continuous_negAmp .two).comp_continuousOn (hU k hk .two))
   refine ContinuousOn.add ?_ ?_
   · by_cases h : j = (k : ℤ)
-    · simp only [h, if_true]; exact hp
-    · simp only [h, if_false]; exact continuousOn_const
+    · simp only [h, ite_true]; exact hp
+    · simp only [h, ite_false]; exact continuousOn_const
   · by_cases h : j = -(k : ℤ)
-    · simp only [h, if_true]; exact hn
-    · simp only [h, if_false]; exact continuousOn_const
+    · simp only [h, ite_true]; exact hn
+    · simp only [h, ite_false]; exact continuousOn_const
 
 /-- The coefficients of `liftSum` vanish below `m`. -/
 theorem liftCoeff_eq_zero {j : ℤ} (hj : |j| < m) (r : ℝ) : liftCoeff U m N j r = 0 := by
   obtain ⟨h1, h2⟩ := abs_lt.mp hj
   refine Finset.sum_eq_zero fun k hk ↦ ?_
   have hk' := Finset.mem_Icc.mp hk
-  rw [if_neg (by omega), if_neg (by omega), add_zero]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), add_zero]
 
 /-- The coefficients of `liftSum` at `±k` for `m ≤ k ≤ N`. -/
 theorem liftCoeff_natCast (hm : 1 ≤ m) {k : ℕ} (hk : k ∈ Finset.Icc m N) (r : ℝ) :
@@ -151,13 +151,13 @@ theorem liftCoeff_natCast (hm : 1 ≤ m) {k : ℕ} (hk : k ∈ Finset.Icc m N) (
   have hk' := Finset.mem_Icc.mp hk
   constructor
   · rw [liftCoeff, Finset.sum_eq_single_of_mem k hk fun i hi hik ↦ ?_]
-    · rw [if_pos rfl, if_neg (by omega), add_zero]
+    · rw [ite_eq_left rfl, ite_eq_right (by omega), add_zero]
     · have hi' := Finset.mem_Icc.mp hi
-      rw [if_neg (by omega), if_neg (by omega), add_zero]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), add_zero]
   · rw [liftCoeff, Finset.sum_eq_single_of_mem k hk fun i hi hik ↦ ?_]
-    · rw [if_neg (by omega), if_pos rfl, zero_add]
+    · rw [ite_eq_right (by omega), ite_eq_left rfl, zero_add]
     · have hi' := Finset.mem_Icc.mp hi
-      rw [if_neg (by omega), if_neg (by omega), add_zero]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), add_zero]
 
 /-- **`liftSum` is a finite angular sum.** -/
 theorem isFiniteAngularSum_liftSum (hm : 1 ≤ m) {s : Set ℝ} (hs : s ⊆ Ioi 0)
@@ -218,7 +218,7 @@ theorem eq_liftSum_modeCoeff {q : ℝ² → ℂ} (hm : 1 ≤ m) {s : Set ℝ} (h
   refine Finset.sum_congr rfl fun j hj ↦ ?_
   have hjN : |j| ≤ N := abs_le.mpr (Finset.mem_Icc.mp hj)
   have hcj : c j r = angularMode q j r := by
-    rw [angularMode_eq_of_finiteSum (hc r hx) j, if_pos hjN]
+    rw [angularMode_eq_of_finiteSum (hc r hx) j, ite_eq_left hjN]
   congr 1
   rw [hcj]
   by_cases hjm : |j| < m

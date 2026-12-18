@@ -68,19 +68,19 @@ private theorem abs_integral_Ioc_inv_sq_le {g : ℝ → ℝ} {r b M : ℝ} (hr :
 
 private theorem highModeCoeff_zero {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ²} (r : ℝ) :
     highModeCoeff w z f 0 r = -∫ s in Ioi r, w s ^ 2 * s * inner ℝ (f s) (z 0 s) := by
-  rw [highModeCoeff, if_pos (Or.inl rfl)]
+  rw [highModeCoeff, ite_eq_left (Or.inl rfl)]
 
 private theorem highModeCoeff_three {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ²} (r : ℝ) :
     highModeCoeff w z f 3 r = -∫ s in Ioi r, w s ^ 2 * s * inner ℝ (f s) (z 3 s) := by
-  rw [highModeCoeff, if_pos (Or.inr rfl)]
+  rw [highModeCoeff, ite_eq_left (Or.inr rfl)]
 
 private theorem highModeCoeff_one {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ²} (r : ℝ) :
     highModeCoeff w z f 1 r = ∫ s in Ioc 0 r, w s ^ 2 * s * inner ℝ (f s) (z 1 s) := by
-  rw [highModeCoeff, if_neg (by decide)]
+  rw [highModeCoeff, ite_eq_right (by decide)]
 
 private theorem highModeCoeff_two {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ²} (r : ℝ) :
     highModeCoeff w z f 2 r = ∫ s in Ioc 0 r, w s ^ 2 * s * inner ℝ (f s) (z 2 s) := by
-  rw [highModeCoeff, if_neg (by decide)]
+  rw [highModeCoeff, ite_eq_right (by decide)]
 
 /-- The hypotheses of H7 that the proof uses, for `k = m + 2`. -/
 structure Setting (w : ℝ → ℝ) (m : ℕ) (z : Fin 4 → ℝ → ℝ²) (f : ℝ → ℝ²) (K C₀ A : ℝ) :
@@ -614,15 +614,15 @@ theorem IsHighModeBasis.exists_highMode_estimates (hw : IsVortexProfile w) (hk :
   refine ⟨fun r hr ↦ ?_, fun r hr ↦ ?_⟩
   · have hr0 := hr.1
     rcases m with _ | _ | n
-    · rw [if_pos (by norm_num)]
+    · rw [ite_eq_left (by norm_num)]
       refine (H.small_zero hr).trans ?_
       norm_num at hP ⊢
       nlinarith
-    · rw [if_neg (by norm_num), if_pos (by norm_num)]
+    · rw [ite_eq_right (by norm_num), ite_eq_left (by norm_num)]
       refine (H.small_one hr).trans ?_
       have hL : 0 ≤ r * |log r| := by positivity
       nlinarith [mul_nonneg hKAC2 hL, mul_nonneg hAC2 hL]
-    · rw [if_neg (by omega), if_neg (by omega)]
+    · rw [ite_eq_right (by omega), ite_eq_right (by omega)]
       refine (H.small_ge hr).trans ?_
       rw [show n + 1 + 1 + 2 = n + 4 by ring]
       have hP' : 0 ≤ 2 ^ (n + 4) * A * C₀ ^ 2 := by positivity

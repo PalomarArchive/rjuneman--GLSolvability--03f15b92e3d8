@@ -229,7 +229,7 @@ theorem IsModeOneBasis.hasDerivAt_modeOneCoeff (hw : IsVortexProfile w)
       (hc.stronglyMeasurableAtFilter isOpen_Ioi r hr) (hc.continuousAt (Ioi_mem_nhds hr))
     refine hd.congr_of_eventuallyEq ?_
     filter_upwards [Ioi_mem_nhds hr] with ρ hρ
-    simp only [modeOneCoeff, hi, if_false]
+    simp only [modeOneCoeff, hi, ite_false]
     rw [intervalIntegral.integral_of_le (le_of_lt hρ)]
 
 /-- **Paper Proposition 3.8** (blueprint T7), with the particular solution (3.17): for a matched

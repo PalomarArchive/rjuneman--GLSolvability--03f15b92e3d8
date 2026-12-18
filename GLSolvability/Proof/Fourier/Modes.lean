@@ -360,7 +360,7 @@ theorem angularMode_modeProfile {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r : �
   rw [angularMode, he, coeff_two_frequencies]
   by_cases h : j = (k : ℤ)
   · have hn : (k : ℤ) ≠ -(k : ℤ) := by omega
-    cases l <;> simp only [h, if_neg hn, add_zero, positiveAmplitude]
+    cases l <;> simp only [h, ite_eq_right hn, add_zero, positiveAmplitude]
   · cases l <;> simp [h, negativeAmplitude]
 
 /-- The real coefficients of a single mode `k ≥ 1` of type `l` with coefficients `v`: `v` in mode
@@ -384,7 +384,7 @@ theorem modeCoeff_modeProfile {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r : ℝ}
     · subst k'
       have hplus := angularMode_modeProfile hk hq (k : ℤ)
       have hminus := angularMode_modeProfile hk hq (-(k : ℤ))
-      simp only [if_neg hneg] at hminus
+      simp only [ite_eq_right hneg] at hminus
       cases l <;> cases l' <;> (first | rw [hm.1] | rw [hm.2]) <;>
         simp only [hplus, hminus] <;> ext i <;> fin_cases i <;> simp <;> ring
     · have hplus : angularMode q k' r = 0 := by
@@ -407,7 +407,7 @@ theorem continuousOn_angularMode {q : EuclideanSpace ℝ (Fin 2) → ℂ} {r₁ 
   let p (z : S × ℝ) := polar z.1 z.2
   have hp : Continuous p :=
     EuclideanSpace.continuous_polar.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
   have hmem (z : S × ℝ) : p z ∈ {x | r₁ < ‖x‖ ∧ ‖x‖ < r₂} := by
     have hz : 0 < (z.1 : ℝ) := hr₁.trans_lt z.1.2.1
     change r₁ < ‖polar z.1 z.2‖ ∧ ‖polar z.1 z.2‖ < r₂

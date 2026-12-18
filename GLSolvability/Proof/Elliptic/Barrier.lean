@@ -75,7 +75,7 @@ private theorem gaussian_laplacian (o : Plane) (k D : ℝ) (x : Plane) :
   rw [← hs]
   simp only [Fin.sum_univ_two]
   have hb (i : Fin 2) : innerSL ℝ (b i) (b i) = 1 := by
-    rw [innerSL_apply_apply, b.inner_eq_ite, if_pos rfl]
+    rw [innerSL_apply_apply, b.inner_eq_ite, ite_eq_left rfl]
   simp only [hb]
   change _ = 4 * k * gaussian o k D x * (k * (_ + _) - 1)
   ring

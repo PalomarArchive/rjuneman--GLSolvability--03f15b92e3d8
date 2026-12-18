@@ -234,7 +234,7 @@ private theorem unitC_polar {r : ℝ} (hr : 0 < r) (θ : ℝ) :
 
 private theorem angExp_polar (j : ℤ) {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     angExp j (polar r θ) = Complex.exp (j * θ * Complex.I) := by
-  rw [angExp, unitC_polar hr, ← Complex.exp_int_mul, mul_assoc]
+  rw [angExp, unitC_polar hr, ← Complex.exp_intCast_mul, mul_assoc]
 
 private theorem contDiffAt_unitC {x : ℝ²} (hx : x ≠ 0) : ContDiffAt ℝ 2 unitC x := by
   have h0 : ContDiff ℝ 2 (fun y : ℝ² ↦ (y 0 : ℂ)) :=
@@ -328,8 +328,8 @@ theorem IsVortexProfile.exists_annulus_dirichlet (hw : IsVortexProfile w) {m : �
       exact h
   have hFc (j : ℤ) : ContinuousOn (F j) (Icc ρ R) := by
     by_cases hj : |j| ≤ (N : ℤ)
-    · exact (hcf j).congr fun t ht ↦ by rw [hFmode j t ht, if_pos hj]
-    · exact continuousOn_const.congr fun t ht ↦ by rw [hFmode j t ht, if_neg hj]
+    · exact (hcf j).congr fun t ht ↦ by rw [hFmode j t ht, ite_eq_left hj]
+    · exact continuousOn_const.congr fun t ht ↦ by rw [hFmode j t ht, ite_eq_right hj]
   set G₁ : ℤ → ℂ := fun j ↦ angularMode (fun x ↦ (g₁ x : ℂ)) j ρ with hG₁_def
   set G₂ : ℤ → ℂ := fun j ↦ angularMode (fun x ↦ (g₂ x : ℂ)) j R with hG₂_def
   have hG₁ (j : ℤ) : G₁ j = if |j| ≤ N then c₁ j ρ else 0 :=
@@ -451,7 +451,7 @@ theorem IsVortexProfile.exists_annulus_dirichlet (hw : IsVortexProfile w) {m : �
       beta_reduce at h
       have hsum : ∑ k ∈ S, cf k r * Complex.exp (k * θ * Complex.I) =
           ∑ k ∈ S, F k r * Complex.exp (k * θ * Complex.I) :=
-        Finset.sum_congr rfl fun k hk ↦ by rw [hFmode k r hxI, if_pos (hSmem k hk)]
+        Finset.sum_congr rfl fun k hk ↦ by rw [hFmode k r hxI, ite_eq_left (hSmem k hk)]
       rw [hsum] at h
       rw [← h, Complex.ofReal_re]
     simp only [hev.deriv_eq, hrad2.deriv, (hrad1 r hx).deriv, hang, hd1, hang2.deriv,
@@ -474,7 +474,7 @@ theorem IsVortexProfile.exists_annulus_dirichlet (hw : IsVortexProfile w) {m : �
     rw [hrep ρ (left_mem_Icc.mpr hρR.le) θ]
     refine Eq.trans ?_ (hg₁s ρ rfl θ).symm
     refine Finset.sum_congr rfl fun k hk ↦ ?_
-    rw [haρ k, hG₁ k, if_pos (hSmem k hk)]
+    rw [haρ k, hG₁ k, ite_eq_left (hSmem k hk)]
   · -- The outer boundary.
     intro x hx
     obtain ⟨θ, hθ⟩ := exists_polar x
@@ -484,7 +484,7 @@ theorem IsVortexProfile.exists_annulus_dirichlet (hw : IsVortexProfile w) {m : �
     rw [hrep R (right_mem_Icc.mpr hρR.le) θ]
     refine Eq.trans ?_ (hg₂s R rfl θ).symm
     refine Finset.sum_congr rfl fun k hk ↦ ?_
-    rw [haR k, hG₂ k, if_pos (hSmem k hk)]
+    rw [haR k, hG₂ k, ite_eq_left (hSmem k hk)]
   · -- The modes.
     intro j
     have hev (t : ℝ) (ht : t ∈ Ioo ρ R) :
@@ -493,21 +493,21 @@ theorem IsVortexProfile.exists_annulus_dirichlet (hw : IsVortexProfile w) {m : �
       eventually_of_mem (isOpen_Ioo.mem_nhds ht) fun s hs ↦ hvmode j s (hIoo hs)
     unfold IsAnnularModeSolution
     by_cases hj : |j| ≤ (N : ℤ)
-    · refine ⟨(hac j).congr fun t ht ↦ by rw [hvmode j t ht, if_pos hj], a' j,
+    · refine ⟨(hac j).congr fun t ht ↦ by rw [hvmode j t ht, ite_eq_left hj], a' j,
         fun t ht ↦ ⟨?_, ?_⟩⟩
-      · exact (hode j t ht).1.congr_of_eventuallyEq (by simpa only [if_pos hj] using hev t ht)
+      · exact (hode j t ht).1.congr_of_eventuallyEq (by simpa only [ite_eq_left hj] using hev t ht)
       · refine (hode j t ht).2.congr_deriv ?_
-        rw [hvmode j t (hIoo ht), if_pos hj]
+        rw [hvmode j t (hIoo ht), ite_eq_left hj]
         simp only [hq_def, neg_smul, sub_neg_eq_add]
         rfl
-    · refine ⟨continuousOn_const.congr fun t ht ↦ by rw [hvmode j t ht, if_neg hj],
+    · refine ⟨continuousOn_const.congr fun t ht ↦ by rw [hvmode j t ht, ite_eq_right hj],
         fun _ ↦ 0, fun t ht ↦ ⟨?_, ?_⟩⟩
       · exact (hasDerivAt_const t (0 : ℂ)).congr_of_eventuallyEq
-          (by simpa only [if_neg hj] using hev t ht)
+          (by simpa only [ite_eq_right hj] using hev t ht)
       · have hF0 : angularMode (fun x ↦ (f x : ℂ)) j t = 0 := by
           have h := hFmode j t (hIoo ht)
-          rwa [if_neg hj] at h
-        rw [hvmode j t (hIoo ht), if_neg hj, hF0]
+          rwa [ite_eq_right hj] at h
+        rw [hvmode j t (hIoo ht), ite_eq_right hj, hF0]
         simpa using hasDerivAt_const t (0 : ℂ)
 
 /-- **Uniqueness for the mode equations** (blueprint E8; for R2 and R8): two solutions of the

@@ -86,7 +86,7 @@ theorem eq_zero_of_bounded_euler {k : ℕ} (hk : 3 ≤ k) {u u' : ℝ → ℝ²}
     rw [hc (mem_Ioi.mpr hr)]
     simp only [Finset.sum_apply, Fin.sum_univ_four, Pi.smul_apply, eulerBasis,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-      show n + 3 ≠ 1 by omega, if_false, e1, e2, zpow_neg, zpow_natCast, smul_smul,
+      show n + 3 ≠ 1 by omega, ite_false, e1, e2, zpow_neg, zpow_natCast, smul_smul,
       Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one,
       Fin.succ_one_eq_two]
     module

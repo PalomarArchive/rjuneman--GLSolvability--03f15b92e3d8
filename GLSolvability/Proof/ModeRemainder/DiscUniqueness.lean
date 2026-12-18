@@ -50,7 +50,7 @@ private theorem continuousOn_polar_integral {F : ℝ² → ℝ} {a b : ℝ} (ha 
   let S := Icc a b
   have hp : Continuous fun z : S × ℝ ↦ polar (z.1 : ℝ) z.2 :=
     EuclideanSpace.continuous_polar.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
   have hmem (z : S × ℝ) : polar (z.1 : ℝ) z.2 ∈ {x : ℝ² | a ≤ ‖x‖ ∧ ‖x‖ ≤ b} := by
     have hz : 0 < (z.1 : ℝ) := ha.trans_le z.1.2.1
     change a ≤ ‖polar (z.1 : ℝ) z.2‖ ∧ ‖polar (z.1 : ℝ) z.2‖ ≤ b

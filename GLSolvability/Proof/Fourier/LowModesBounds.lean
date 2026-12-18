@@ -247,7 +247,7 @@ private theorem normStarStar_rotationAverage_le (hw : IsVortexProfile w) {κ : �
   have hS2t : S2 ≠ ⊤ := fun e ↦ hT (by simp [e])
   have hS3t : S3 ≠ ⊤ := fun e ↦ hT (by simp [e])
   have b1 : ∀ y : ℝ², ‖y‖ ≤ 2 → ‖h y‖ ≤ S1.toReal := fun y hy ↦ by
-    rw [← toReal_enorm]
+    rw [← toReal_eNorm]
     exact ENNReal.toReal_mono hS1t (le_iSup₂ (f := fun (y : ℝ²) (_ : ‖y‖ ≤ 2) ↦ ‖h y‖ₑ) y hy)
   have b2 : ∀ y : ℝ², 2 ≤ ‖y‖ → |(psi w h y).re| ≤ S2.toReal / ‖y‖ ^ 2 := fun y hy ↦ by
     have := ENNReal.toReal_mono hS2t (le_iSup₂ (f := fun (y : ℝ²) (_ : 2 ≤ ‖y‖) ↦
@@ -256,7 +256,7 @@ private theorem normStarStar_rotationAverage_le (hw : IsVortexProfile w) {κ : �
     rw [le_div_iff₀' (by positivity)]
     exact this
   have b3 : ∀ y : ℝ², 2 ≤ ‖y‖ → |(psi w h y).im| ≤ S3.toReal := fun y hy ↦ by
-    rw [← Real.norm_eq_abs, ← toReal_enorm]
+    rw [← Real.norm_eq_abs, ← toReal_eNorm]
     exact ENNReal.toReal_mono hS3t
       (le_iSup₂ (f := fun (y : ℝ²) (_ : 2 ≤ ‖y‖) ↦ ‖(psi w h y).im‖ₑ) y hy)
   have g1 := h1 _ b1

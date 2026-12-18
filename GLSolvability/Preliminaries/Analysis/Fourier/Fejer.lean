@@ -216,7 +216,7 @@ theorem integral_fejerKernel (N : ℕ) : ∫ t in -π..π, fejerKernel N t = 2 *
   have hm (t : ℝ) : mode 0 t = 1 := by simp [mode]
   have hz : (0 : ℤ) ∈ Finset.Icc (-(N : ℤ)) N := by simp
   have hw : weight N 0 = 1 := by simp [weight]
-  simp only [neg_zero, hm, one_mul, hz, if_true, hw, Complex.ofReal_one] at h
+  simp only [neg_zero, hm, one_mul, hz, ite_true, hw, Complex.ofReal_one] at h
   simp_rw [← fejerKernel_eq_modes] at h
   rw [intervalIntegral.integral_ofReal, Complex.real_smul, Complex.ofReal_inv] at h
   have hπ : ((2 * π : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr two_pi_pos.ne'
@@ -304,7 +304,7 @@ theorem fejerKernel_le_of_abs_ge (N : ℕ) {δ t : ℝ} (hδ : 0 < δ)
   let z := Complex.exp (Complex.I * (t : ℂ))
   have hz : ‖z‖ = 1 := Complex.norm_exp_I_mul_ofReal t
   have hm (k : ℕ) : mode k t = z ^ k := by
-    rw [mode, ← Complex.exp_nat_mul]
+    rw [mode, ← Complex.exp_natCast_mul]
     push_cast
     congr 1
     ring

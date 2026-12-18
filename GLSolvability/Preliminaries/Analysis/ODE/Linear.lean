@@ -156,7 +156,7 @@ private theorem linear_glue {a c b : ℝ} (hac : a ≤ c) (hcb : c ≤ b)
     rcases ht.2.lt_or_eq with h | rfl
     · simp [w, h]
     · simpa [w] using hc.symm
-  have hlv : EqOn w v (Icc c b) := fun t ht ↦ if_neg (not_lt_of_ge ht.1)
+  have hlv : EqOn w v (Icc c b) := fun t ht ↦ ite_eq_right (not_lt_of_ge ht.1)
   have hdu (t : ℝ) (ht : t ∈ Icc a c) :
       HasDerivWithinAt w (A t (w t) + f t) (Icc a c) t :=
     hlu ht ▸ (hu t ht).congr_of_mem (fun _ h ↦ hlu h) ht
@@ -264,7 +264,7 @@ theorem exists_hasDerivAt_linearODE [CompleteSpace E] {I : Set ℝ} (hI : IsOpen
   have heq : u =ᶠ[𝓝 t] v s := by
     filter_upwards [Icc_mem_nhds (ht' s).1 (ht' s).2] with r hr
     have hrI := hs s hr
-    rw [show u r = v ⟨r, hrI⟩ r from dif_pos hrI]
+    rw [show u r = v ⟨r, hrI⟩ r from dite_eq_left hrI]
     exact hagree ⟨r, hrI⟩ s ⟨Ioo_subset_Icc_self (ht' ⟨r, hrI⟩), hr⟩
   rw [heq.eq_of_nhds]
   exact ((hv s t (Ioo_subset_Icc_self (ht' s))).hasDerivAt

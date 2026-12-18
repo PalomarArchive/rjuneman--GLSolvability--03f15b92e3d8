@@ -54,12 +54,12 @@ private theorem mul_abs_log_le {s r : ℝ} (hs : 0 < s) (hsr : s ≤ r) (hr : r 
 private theorem modeOneCoeff_of_ne {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ²} {i : Fin 4}
     (hi : i ≠ 3) (r : ℝ) :
     modeOneCoeff w z f i r = ∫ s in Ioc 0 r, w s ^ 2 * s * inner ℝ (f s) (z i s) := by
-  rw [modeOneCoeff, if_neg hi]
+  rw [modeOneCoeff, ite_eq_right hi]
 
 /-- The coefficient `3` of (3.17). -/
 private theorem modeOneCoeff_three {z : Fin 4 → ℝ → ℝ²} {f : ℝ → ℝ²} (r : ℝ) :
     modeOneCoeff w z f 3 r = -∫ s in Ioi r, w s ^ 2 * s * inner ℝ (f s) (z 3 s) := by
-  rw [modeOneCoeff, if_pos rfl]
+  rw [modeOneCoeff, ite_eq_left rfl]
 
 /-- The hypotheses of T8 that the proof uses. -/
 structure ModeOneSetting (w : ℝ → ℝ) (z : Fin 4 → ℝ → ℝ²) (f : ℝ → ℝ²) (K C₀ A : ℝ) : Prop where

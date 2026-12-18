@@ -54,9 +54,9 @@ private theorem originLayerSet_subset {b : Bool} {δ t : ℝ} (ht : t ∈ Ioo 0 
     originLayerSet b δ t ⊆ Ioo 0 δ := by
   intro s hs
   cases b
-  · simp only [originLayerSet, cond_false, mem_Ioc] at hs
+  · simp only [originLayerSet, Bool.cond_false, mem_Ioc] at hs
     exact ⟨hs.1, hs.2.trans_lt ht.2⟩
-  · simp only [originLayerSet, cond_true, mem_Ioo] at hs
+  · simp only [originLayerSet, Bool.cond_true, mem_Ioo] at hs
     exact ⟨ht.1.trans hs.1, hs.2⟩
 
 private theorem measurableSet_originLayerSet (b : Bool) (δ t : ℝ) :
@@ -115,11 +115,11 @@ private theorem originLayer_spec {b : Bool} {δ M : ℝ} (hM : 0 ≤ M) {f p σ 
   refine fun t ht ↦ ⟨hint t ht, ?_, ?_⟩
   · cases b
     · have e : originLayer false δ f = fun ρ ↦ ∫ s in Ioc 0 ρ, f s := rfl
-      rw [e, layerSign, cond_false, one_mul]
+      rw [e, layerSign, Bool.cond_false, one_mul]
       exact hasDerivAt_integral_Ioc_zero ht (hint t ht) hf
     · have ht2 : t / 2 ∈ Ioo 0 δ := ⟨by linarith [ht.1], by linarith [ht.1, ht.2]⟩
       have e : originLayer true δ f = fun ρ ↦ ∫ s in Ioo ρ δ, f s := rfl
-      rw [e, layerSign, cond_true, neg_one_mul]
+      rw [e, layerSign, Bool.cond_true, neg_one_mul]
       exact hasDerivAt_integral_Ioo_tail ht (hint _ ht2) hf
   · calc |originLayer b δ f t| ≤ ∫ s in originLayerSet b δ t, M * p s := by
           rw [← Real.norm_eq_abs]

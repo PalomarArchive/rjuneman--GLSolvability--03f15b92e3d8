@@ -45,7 +45,7 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 private theorem lipschitzOn_closedBall_of_deriv_bound {f : E → F} {x : E} {r : ℝ} {L : ℝ≥0}
     (h : ∀ y ∈ closedBall x r, DifferentiableAt ℝ f y ∧ ‖fderiv ℝ f y‖ ≤ L) :
     LipschitzOnWith L f (closedBall x r) :=
-  (convex_closedBall x r).lipschitzOnWith_of_nnnorm_fderiv_le
+  (convex_closedBall x r).lipschitzOnWith_of_nnNorm_fderiv_le
     (fun y hy => (h y hy).1) (fun y hy => NNReal.coe_le_coe.mp (h y hy).2)
 
 omit [MeasurableSpace E] [BorelSpace E] in

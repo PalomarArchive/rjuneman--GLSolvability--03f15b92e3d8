@@ -28,7 +28,7 @@ project:
 
 classification:
   arxiv: ["math.AP"]
-  msc2020: ["35Q56", "35J61", "35J47", "34B15", "03B35"]
+  msc2020: ["35Q56", "35J61", "35J47", "34B15"]
 
 sources:
   - title: >-

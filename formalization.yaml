@@ -1,0 +1,279 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    The degree-one Ginzburg–Landau vortex in Lean 4: existence, nondegeneracy and
+    linearized invertibility
+  description: >-
+    A Lean 4 and Mathlib formalization of the basic theory of the degree-one
+    Ginzburg–Landau vortex W(x) = w(r) e^{i theta} in the plane, solving
+    Delta W + (1 - |W|^2) W = 0. It proves existence and uniqueness of the radial profile
+    w (with w(0) = 0 and w(r) -> 1), its positivity, so that W vanishes only at the
+    origin, and the nondegeneracy of W: every bounded C^2 solution of the linearized
+    equation L_W[phi] = 0 is a real linear combination of iW, d_{x1}W and d_{x2}W. It also
+    proves the solvability theory of M. del Pino, R. Juneman and M. Musso, Solvability for
+    the Ginzburg–Landau equation linearized at the degree-one vortex, J. Funct. Anal. 289
+    (2025) 111105: Theorem 1.1 (under orthogonality conditions with respect to d_{x1}W and
+    d_{x2}W, L_W[phi] = h has a solution with ||phi||_* <= C ||h||_**) and Remark 1.2
+    (without orthogonality conditions, a solution exists with weaker bounds at infinity).
+    The profile facts and nondegeneracy, which the del Pino–Juneman–Musso paper takes from
+    the literature, are proved here from the profile equation; nondegeneracy is proved
+    directly, one Fourier mode at a time. Three errata in the paper found while
+    formalizing, and one expository point, are recorded in notes/ERRATA_AND_DEVIATIONS.md;
+    none affects the formalized statements.
+  authors: ["Rowan Juneman"]
+  responsible_maintainers: ["Rowan Juneman"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35Q56", "35J61", "35J47", "34B15", "03B35"]
+
+sources:
+  - title: >-
+      Solvability for the Ginzburg–Landau equation linearized at the degree-one vortex
+    authors: ["Manuel del Pino", "Rowan Juneman", "Monica Musso"]
+    id: "doi:10.1016/j.jfa.2025.111105"
+    type: "paper"
+    location: >-
+      https://arxiv.org/abs/2410.12646 (J. Funct. Anal. 289 (2025) 111105); Theorem 1.1
+      and Remark 1.2
+    relationship: "formalizes"
+    note: >-
+      Theorem 1.1 and Remark 1.2, as GLChallenge.exists_solution_of_orthogonal and
+      GLChallenge.exists_solution. The Lean statement of Remark 1.2 adds a bound near the
+      origin that the remark does not state (see fidelity). Three errata in intermediate
+      expansions and a sign are corrected in the formal proof, and one expository point is
+      written out (notes/ERRATA_AND_DEVIATIONS.md, Parts 1 and 2); none affects Theorem
+      1.1 or Remark 1.2. The formalization is by one of the paper's authors.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: >-
+      Étude qualitative des solutions réelles d'une équation différentielle liée à
+      l'équation de Ginzburg–Landau
+    authors: ["R.-M. Hervé", "M. Hervé"]
+    type: "paper"
+    location: >-
+      Ann. Inst. H. Poincaré Anal. Non Linéaire 11 (1994) 427–440; Propositions 1 and 3
+    relationship: "adapts"
+    note: >-
+      The local solutions of the profile equation near the origin (Prop. 1) and the
+      reflection argument for positivity of the profile (Prop. 3), used in
+      GLChallenge.isVortexProfile_exists_unique and
+      GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: >-
+      Shooting method for vortex solutions of a complex-valued Ginzburg–Landau equation
+    authors: ["X. Chen", "C. M. Elliott", "T. Qi"]
+    type: "paper"
+    location: >-
+      Proc. Roy. Soc. Edinburgh Sect. A 124 (1994) 1075–1088; Section 2 and Lemma 5.4
+    relationship: "adapts"
+    note: >-
+      Existence of the profile by shooting (Section 2) and the reflection comparison
+      (Lemma 5.4), used in GLChallenge.isVortexProfile_exists_unique and
+      GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: >-
+      Minimality and non-degeneracy of degree-one Ginzburg–Landau vortex as a Hardy's type
+      inequality
+    authors: ["Manuel del Pino", "Patricio Felmer", "Michał Kowalczyk"]
+    type: "paper"
+    location: "Int. Math. Res. Not. 2004, no. 30, 1511–1527"
+    relationship: "independently-proves"
+    note: >-
+      Nondegeneracy of the degree-one vortex, on which the paper's proofs of Lemmas 2.2,
+      3.3 and 4.3 rest (reference [4] of the paper). The formalization does not use this
+      source: it proves nondegeneracy directly from the mode equations, one Fourier mode
+      at a time, and derives GLChallenge.exists_eq_of_linearizedOp_eq_zero from these
+      results (notes/ERRATA_AND_DEVIATIONS.md, Part 4).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Linear and Nonlinear Aspects of Vortices: The Ginzburg–Landau Model"
+    authors: ["Frank Pacard", "Tristan Rivière"]
+    type: "book"
+    location: >-
+      Progress in Nonlinear Differential Equations and Their Applications 39, Birkhäuser,
+      Boston, 2000; Theorem 3.2
+    relationship: "independently-proves"
+    note: >-
+      Nondegeneracy of the degree-one vortex, on which the paper's proofs of Lemmas 2.2,
+      3.3 and 4.3 rest (reference [14] of the paper). The formalization does not use this
+      source: it proves nondegeneracy directly, one Fourier mode at a time (maximum
+      principle in mode 0, a dimension count with positivity propagation in mode 1, an
+      energy identity in modes k >= 2), and derives
+      GLChallenge.exists_eq_of_linearizedOp_eq_zero from these results.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete for the five statements of Challenge.lean: existence and uniqueness of the
+    degree-one radial profile; positivity of the profile, so that the vortex vanishes only
+    at the origin; nondegeneracy, stated as the inclusion of the bounded kernel of L_W in
+    the real span of iW, d_{x1}W and d_{x2}W; Theorem 1.1 of the paper; and Remark 1.2 of
+    the paper with an added bound near the origin. The solvability and nondegeneracy
+    theorems hold for every function satisfying the profile equation and boundary
+    conditions, so they assume nothing about the vortex beyond its defining equation. No
+    result is assumed from the literature. Not formalized: the paper's applications and
+    vortices of degree other than one.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "GLChallenge.isVortexProfile_exists_unique"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GLChallenge.exists_eq_of_linearizedOp_eq_zero"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GLChallenge.exists_solution_of_orthogonal"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GLChallenge.exists_solution"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    (1) Regularity: h is locally Hölder continuous and phi in C^2(R^2) solves L_W[phi] = h
+    pointwise; the paper does not state the regularity of h or the notion of solution.
+    (2) Orthogonality is int Re(h conj(d_{xj}W)) dx = 0, requiring only this real
+    integrand to be integrable; the paper's Re int h conj(d_{xj}W) dx need not exist
+    when ||h||_** < infinity, so this is a strict generalization. (3) The theorems
+    quantify over every profile w satisfying the profile equation and boundary conditions,
+    with existence and uniqueness proved separately. (4) The statement of Remark 1.2 adds
+    sup_{0<|x|<=2} |psi| <= C ||h||_**, which the remark does not state but its proof
+    gives. (5) Suprema involving psi = phi/(iW) exclude the origin, where psi is
+    undefined. (6) Nondegeneracy is stated as an inclusion only. (7) Three errata in
+    intermediate expansions and a sign of the paper are corrected in the proof, and one
+    expository point is written out; none affects the formalized statements. (8) The
+    nondegeneracy that the paper takes from del Pino–Felmer–Kowalczyk and Pacard–Rivière
+    is proved directly. notes/ERRATA_AND_DEVIATIONS.md records all of these, with where
+    the proofs differ from the paper and from the earlier literature.
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: >-
+        Rowan Juneman, an author of the formalized paper, approved the informal
+        specification (notes/informal-statements.tex), the statements in Challenge.lean,
+        the errata and the decisions recorded in notes/BLUEPRINT.md §3.
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Run with extra high reasoning effort. Claude drafted the blueprint
+        (notes/BLUEPRINT.md); Claude Code orchestrated the workflow, dispatching blueprint
+        nodes to Codex workers in tmux panes, verifying each node (build, axioms,
+        statement check) and committing it, and wrote parts of the Lean code. Separate
+        Claude sessions that had not written the material audited the blueprint, the
+        errata and the new arguments before proofs were written.
+      cost:
+        wall_time: "24 November - 18 December 2026, for the whole project"
+        spend_usd: "not separately tracked (subscriptions)"
+        hardware: >-
+          one Linux cloud server (4 vCPU, 8 GB RAM, 160 GB local disk); the models ran on
+          their providers' services
+    - method: "agent"
+      models: ["gpt-6.2-sol"]
+      framework: "OpenAI Codex CLI"
+      tool_setup: >-
+        Codex workers, run with low and medium reasoning effort, wrote many of the
+        individual proofs from task specifications giving the files they could edit, the
+        exact theorem signatures in stub files compiling with sorry, and the verification
+        command.
+    - method: "agent"
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI Codex CLI"
+      tool_setup: >-
+        Checked that the definitions and statements in Challenge.lean faithfully express
+        the informal results.
+    - method: "other"
+      models: ["Gemini 4 Hydrogen"]
+      tool_setup: "Additional workflow and technical guidance."
+  spend_usd: "not separately tracked (subscriptions)"
+  notes: >-
+    The account is in README.md, under "How this was made". In this repository,
+    "independent" means a separate agent session, not a human referee. Correctness of the
+    proofs rests on Lean's kernel, which checks every proof against the statements of
+    Challenge.lean, on the comparator check of Challenge.lean against Solution.lean, on
+    the axiom check of Solution.lean, and on the check that the library's copies of the
+    statements agree with Challenge.lean, all run by continuous integration.
+
+review:
+  status: "statements checked by a source author and by AI agents"
+  reviewers:
+    - "Rowan Juneman (author of the formalized paper and of the formalization)"
+    - "claude-opus-5-5 (Claude Code)"
+    - "gpt-6.3-astra (OpenAI Codex)"
+  notes: >-
+    The proofs are verified by Lean's kernel and the comparator, so review concerned the
+    fidelity of the statements: that the definitions and theorems in Challenge.lean
+    faithfully express the informal results. Rowan Juneman, an author of the paper,
+    checked them against the paper and the informal specification
+    (notes/informal-statements.tex), and Claude and Codex sessions also checked them.
+    Separate Claude sessions audited the blueprint, the errata and the new arguments
+    before the proofs were written (notes/BLUEPRINT.md §5). No independent human reviewer
+    has checked the statements.
+
+alignment:
+  namespace: "GLChallenge"
+  statements:
+    - source: >-
+        Existence and uniqueness of the degree-one radial profile (Hervé–Hervé;
+        Chen–Elliott–Qi)
+      lean: "GLChallenge.isVortexProfile_exists_unique"
+      module: "Challenge"
+      status: "proved"
+      note: "Any two profiles agree on [0, infinity)."
+    - source: >-
+        Positivity of the profile (Hervé–Hervé, Prop. 3; Chen–Elliott–Qi, Lemma 5.4)
+      lean: "GLChallenge.IsVortexProfile.pos_and_vortex_ne_zero"
+      module: "Challenge"
+      status: "proved"
+      note: "w(r) > 0 for r > 0, and W(x) != 0 for x != 0."
+    - source: >-
+        Nondegeneracy of the degree-one vortex (del Pino–Felmer–Kowalczyk; Pacard–Rivière,
+        Theorem 3.2)
+      lean: "GLChallenge.exists_eq_of_linearizedOp_eq_zero"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Stated as the inclusion of the bounded kernel in the span of iW, d_{x1}W, d_{x2}W;
+        proved independently.
+    - source: "del Pino–Juneman–Musso, Theorem 1.1"
+      lean: "GLChallenge.exists_solution_of_orthogonal"
+      module: "Challenge"
+      status: "proved"
+      note: "With the regularity and orthogonality conventions listed under fidelity."
+    - source: "del Pino–Juneman–Musso, Remark 1.2"
+      lean: "GLChallenge.exists_solution"
+      module: "Challenge"
+      status: "proved"
+      note: "With an added bound near the origin."
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib; checked with Lean's comparator. The repository was started
+  from the Lean community's LeanProject template. The workflow draws on Scott Armstrong's
+  talk slides "Agentic workflows for math research in late 2026" and on "A Beginner's
+  Guide on How to Autoformalize Mathematics in Lean" by Lukas Liehr, David Muñoz-Lahoz and
+  Mitchell A. Taylor.
